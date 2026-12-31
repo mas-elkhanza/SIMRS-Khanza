@@ -53,9 +53,6 @@ public class InventoryIndikatorPengelolaanObat extends javax.swing.JDialog {
     private FileReader myObj;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
-    private final String posisipakai="riwayat_barang_medis.posisi in ('Pemberian Obat','Penjualan','Piutang','Resep Pulang','Pengambilan Medis','Stok Pasien Ranap','Retur Pasien','Retur Jual','Retur Piutang')",
-                         keteranganrusak="(pengeluaran_obat_bhp.keterangan like '%kadaluarsa%' or pengeluaran_obat_bhp.keterangan like '%kadaluwarsa%' or pengeluaran_obat_bhp.keterangan like '%kedaluarsa%' or "+
-                                         "pengeluaran_obat_bhp.keterangan like '%kedaluwarsa%' or pengeluaran_obat_bhp.keterangan like '%expire%' or pengeluaran_obat_bhp.keterangan like '%rusak%')";
 
     /**
      * @param parent
@@ -400,13 +397,72 @@ public class InventoryIndikatorPengelolaanObat extends javax.swing.JDialog {
                 }
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append("<tr class='isi2'>").
+                                        append("<td valign='top' colspan='17' align='center'>").
+                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                            append("<font size='2' face='Tahoma'>INDIKATOR PENGELOLAAN OBAT/BHP/ALKES<br></font>").
+                                            append("Bulan Pantau ").append(bulanpantau).append(", Periode Pemakaian ").append(periodeawal).append(" s.d. ").append(periodeakhir).append(", Waktu Tunggu ").append(Math.round(Valid.SetAngka(WaktuTunggu.getText()))).append(" hari<br><br>").
+                                        append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Barang</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Barang</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Satuan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Stok Awal</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Stok Akhir</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pakai 12 Bln</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Bln Pakai</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Rata2/Bln</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tersedia(Bln)</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ED/Rusak</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Harga Beli</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nilai Distribusi</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Rerata Persediaan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ITOR</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nilai ED/Rusak</b></td>").
+                                    append("</tr>");
+                        for (i = 0; i < tabMode.getRowCount(); i++) {
+                            htmlContent.append("<tr class='isi'>").
+                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,0).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,1).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,2).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,3).toString()).append("</td>").
+                                            append("<td valign='top' align='right'>").append(tbDokter.getValueAt(i,4).toString()).append("</td>").
+                                            append("<td valign='top' align='right'>").append(tbDokter.getValueAt(i,5).toString()).append("</td>").
+                                            append("<td valign='top' align='right'>").append(tbDokter.getValueAt(i,6).toString()).append("</td>").
+                                            append("<td valign='top' align='right'>").append(tbDokter.getValueAt(i,7).toString()).append("</td>").
+                                            append("<td valign='top' align='right'>").append(tbDokter.getValueAt(i,8).toString()).append("</td>").
+                                            append("<td valign='top' align='right'>").append(tbDokter.getValueAt(i,9).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,10).toString()).append("</td>").
+                                            append("<td valign='top' align='right'>").append(tbDokter.getValueAt(i,11).toString()).append("</td>").
+                                            append("<td valign='top' align='right'>").append(Valid.SetAngka(Double.parseDouble(tbDokter.getValueAt(i,12).toString()))).append("</td>").
+                                            append("<td valign='top' align='right'>").append(Valid.SetAngka(Double.parseDouble(tbDokter.getValueAt(i,13).toString()))).append("</td>").
+                                            append("<td valign='top' align='right'>").append(Valid.SetAngka(Double.parseDouble(tbDokter.getValueAt(i,14).toString()))).append("</td>").
+                                            append("<td valign='top' align='right'>").append(tbDokter.getValueAt(i,15).toString()).append("</td>").
+                                            append("<td valign='top' align='right'>").append(Valid.SetAngka(Double.parseDouble(tbDokter.getValueAt(i,16).toString()))).append("</td>").
+                                        append("</tr>");
+                        }
+                        htmlContent.append("<tr class='isi2'>").
+                                        append("<td valign='top' colspan='17'><br>").
+                                            append(LRekap.getText().replace("<","&lt;")).append("<br><br>").
+                                            append("Tersedia(Bln) = Stok Akhir / rata-rata pemakaian per bulan dari 12 bulan terakhir, bulan tanpa pemakaian tidak dihitung. Jika lebih kecil dari Waktu Tunggu, proses penambahan stok perlu direviu (Juknis RKO Kemenkes 2024). ").
+                                            append("ITOR = Nilai Distribusi / Rerata Persediaan, standar 8-12 kali/tahun. Stok Mati = ada stok tetapi tidak ada pemakaian 3 bulan terakhir, standar 0%. ").
+                                            append("Nilai ED/Rusak = Stok Keluar dengan keterangan kadaluarsa/rusak dibanding nilai Stok Akhir, standar 0% (Pudjaningsih 1996, Depkes 2010).").
+                                        append("</td>").
+                                    append("</tr>");
                         LoadHTML.setText(
                             "<html>"+
                               "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
-                               isiLaporan()+
+                               htmlContent.toString()+
                               "</table>"+
                             "</html>"
                         );
+                        htmlContent=null;
                         f = new File("IndikatorPengelolaanObat.html");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
@@ -417,13 +473,72 @@ public class InventoryIndikatorPengelolaanObat extends javax.swing.JDialog {
                         Desktop.getDesktop().browse(f.toURI());
                         break;
                     case "Laporan 2 (WPS)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append("<tr class='isi2'>").
+                                        append("<td valign='top' colspan='17' align='center'>").
+                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                            append("<font size='2' face='Tahoma'>INDIKATOR PENGELOLAAN OBAT/BHP/ALKES<br></font>").
+                                            append("Bulan Pantau ").append(bulanpantau).append(", Periode Pemakaian ").append(periodeawal).append(" s.d. ").append(periodeakhir).append(", Waktu Tunggu ").append(Math.round(Valid.SetAngka(WaktuTunggu.getText()))).append(" hari<br><br>").
+                                        append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Barang</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Barang</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Satuan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Stok Awal</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Stok Akhir</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pakai 12 Bln</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Bln Pakai</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Rata2/Bln</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tersedia(Bln)</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ED/Rusak</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Harga Beli</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nilai Distribusi</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Rerata Persediaan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ITOR</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nilai ED/Rusak</b></td>").
+                                    append("</tr>");
+                        for (i = 0; i < tabMode.getRowCount(); i++) {
+                            htmlContent.append("<tr class='isi'>").
+                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,0).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,1).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,2).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,3).toString()).append("</td>").
+                                            append("<td valign='top' align='right'>").append(tbDokter.getValueAt(i,4).toString()).append("</td>").
+                                            append("<td valign='top' align='right'>").append(tbDokter.getValueAt(i,5).toString()).append("</td>").
+                                            append("<td valign='top' align='right'>").append(tbDokter.getValueAt(i,6).toString()).append("</td>").
+                                            append("<td valign='top' align='right'>").append(tbDokter.getValueAt(i,7).toString()).append("</td>").
+                                            append("<td valign='top' align='right'>").append(tbDokter.getValueAt(i,8).toString()).append("</td>").
+                                            append("<td valign='top' align='right'>").append(tbDokter.getValueAt(i,9).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,10).toString()).append("</td>").
+                                            append("<td valign='top' align='right'>").append(tbDokter.getValueAt(i,11).toString()).append("</td>").
+                                            append("<td valign='top' align='right'>").append(Valid.SetAngka(Double.parseDouble(tbDokter.getValueAt(i,12).toString()))).append("</td>").
+                                            append("<td valign='top' align='right'>").append(Valid.SetAngka(Double.parseDouble(tbDokter.getValueAt(i,13).toString()))).append("</td>").
+                                            append("<td valign='top' align='right'>").append(Valid.SetAngka(Double.parseDouble(tbDokter.getValueAt(i,14).toString()))).append("</td>").
+                                            append("<td valign='top' align='right'>").append(tbDokter.getValueAt(i,15).toString()).append("</td>").
+                                            append("<td valign='top' align='right'>").append(Valid.SetAngka(Double.parseDouble(tbDokter.getValueAt(i,16).toString()))).append("</td>").
+                                        append("</tr>");
+                        }
+                        htmlContent.append("<tr class='isi2'>").
+                                        append("<td valign='top' colspan='17'><br>").
+                                            append(LRekap.getText().replace("<","&lt;")).append("<br><br>").
+                                            append("Tersedia(Bln) = Stok Akhir / rata-rata pemakaian per bulan dari 12 bulan terakhir, bulan tanpa pemakaian tidak dihitung. Jika lebih kecil dari Waktu Tunggu, proses penambahan stok perlu direviu (Juknis RKO Kemenkes 2024). ").
+                                            append("ITOR = Nilai Distribusi / Rerata Persediaan, standar 8-12 kali/tahun. Stok Mati = ada stok tetapi tidak ada pemakaian 3 bulan terakhir, standar 0%. ").
+                                            append("Nilai ED/Rusak = Stok Keluar dengan keterangan kadaluarsa/rusak dibanding nilai Stok Akhir, standar 0% (Pudjaningsih 1996, Depkes 2010).").
+                                        append("</td>").
+                                    append("</tr>");
                         LoadHTML.setText(
                             "<html>"+
                               "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
-                               isiLaporan()+
+                               htmlContent.toString()+
                               "</table>"+
                             "</html>"
                         );
+                        htmlContent=null;
                         f = new File("IndikatorPengelolaanObat.wps");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
@@ -434,13 +549,72 @@ public class InventoryIndikatorPengelolaanObat extends javax.swing.JDialog {
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 3 (Excel)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append("<tr class='isi2'>").
+                                        append("<td valign='top' colspan='17' align='center'>").
+                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                            append("<font size='2' face='Tahoma'>INDIKATOR PENGELOLAAN OBAT/BHP/ALKES<br></font>").
+                                            append("Bulan Pantau ").append(bulanpantau).append(", Periode Pemakaian ").append(periodeawal).append(" s.d. ").append(periodeakhir).append(", Waktu Tunggu ").append(Math.round(Valid.SetAngka(WaktuTunggu.getText()))).append(" hari<br><br>").
+                                        append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Barang</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Barang</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Satuan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Stok Awal</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Stok Akhir</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pakai 12 Bln</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Bln Pakai</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Rata2/Bln</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tersedia(Bln)</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ED/Rusak</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Harga Beli</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nilai Distribusi</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Rerata Persediaan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ITOR</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nilai ED/Rusak</b></td>").
+                                    append("</tr>");
+                        for (i = 0; i < tabMode.getRowCount(); i++) {
+                            htmlContent.append("<tr class='isi'>").
+                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,0).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,1).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,2).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,3).toString()).append("</td>").
+                                            append("<td valign='top' align='right'>").append(tbDokter.getValueAt(i,4).toString()).append("</td>").
+                                            append("<td valign='top' align='right'>").append(tbDokter.getValueAt(i,5).toString()).append("</td>").
+                                            append("<td valign='top' align='right'>").append(tbDokter.getValueAt(i,6).toString()).append("</td>").
+                                            append("<td valign='top' align='right'>").append(tbDokter.getValueAt(i,7).toString()).append("</td>").
+                                            append("<td valign='top' align='right'>").append(tbDokter.getValueAt(i,8).toString()).append("</td>").
+                                            append("<td valign='top' align='right'>").append(tbDokter.getValueAt(i,9).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,10).toString()).append("</td>").
+                                            append("<td valign='top' align='right'>").append(tbDokter.getValueAt(i,11).toString()).append("</td>").
+                                            append("<td valign='top' align='right'>").append(Valid.SetAngka(Double.parseDouble(tbDokter.getValueAt(i,12).toString()))).append("</td>").
+                                            append("<td valign='top' align='right'>").append(Valid.SetAngka(Double.parseDouble(tbDokter.getValueAt(i,13).toString()))).append("</td>").
+                                            append("<td valign='top' align='right'>").append(Valid.SetAngka(Double.parseDouble(tbDokter.getValueAt(i,14).toString()))).append("</td>").
+                                            append("<td valign='top' align='right'>").append(tbDokter.getValueAt(i,15).toString()).append("</td>").
+                                            append("<td valign='top' align='right'>").append(Valid.SetAngka(Double.parseDouble(tbDokter.getValueAt(i,16).toString()))).append("</td>").
+                                        append("</tr>");
+                        }
+                        htmlContent.append("<tr class='isi2'>").
+                                        append("<td valign='top' colspan='17'><br>").
+                                            append(LRekap.getText().replace("<","&lt;")).append("<br><br>").
+                                            append("Tersedia(Bln) = Stok Akhir / rata-rata pemakaian per bulan dari 12 bulan terakhir, bulan tanpa pemakaian tidak dihitung. Jika lebih kecil dari Waktu Tunggu, proses penambahan stok perlu direviu (Juknis RKO Kemenkes 2024). ").
+                                            append("ITOR = Nilai Distribusi / Rerata Persediaan, standar 8-12 kali/tahun. Stok Mati = ada stok tetapi tidak ada pemakaian 3 bulan terakhir, standar 0%. ").
+                                            append("Nilai ED/Rusak = Stok Keluar dengan keterangan kadaluarsa/rusak dibanding nilai Stok Akhir, standar 0% (Pudjaningsih 1996, Depkes 2010).").
+                                        append("</td>").
+                                    append("</tr>");
                         LoadHTML.setText(
                             "<html>"+
                               "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
-                               isiLaporan()+
+                               htmlContent.toString()+
                               "</table>"+
                             "</html>"
                         );
+                        htmlContent=null;
                         f = new File("IndikatorPengelolaanObat.xls");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
@@ -541,8 +715,6 @@ public class InventoryIndikatorPengelolaanObat extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnAllKeyPressed
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
-        runBackground(() ->tampil());
-
         ThnCari.addItemListener(e -> {
             if(e.getStateChange()==java.awt.event.ItemEvent.SELECTED){
                 kriteriaberubah=true;
@@ -664,12 +836,6 @@ public class InventoryIndikatorPengelolaanObat extends javax.swing.JDialog {
                 filterbatchriwayat = "riwayat_barang_medis.no_batch='' and riwayat_barang_medis.no_faktur=''";
             }
 
-            StringBuilder pakaibulan=new StringBuilder();
-            for(i=0;i<12;i++){
-                pakaibulan.append("sum(case when bulan.bulan='").append(awalperiode.plusMonths(i).toString().substring(0,7).replace("-","")).append("' then bulan.pakai else 0 end) as pakai").append(i).append(",");
-            }
-            String bulanpantaudata=awalbulanpantau.toString().substring(0,7).replace("-","");
-
             file=new File("./cache/indikatorpengelolaanobat.iyem");
             file.createNewFile();
             fileWriter = new FileWriter(file);
@@ -686,17 +852,23 @@ public class InventoryIndikatorPengelolaanObat extends javax.swing.JDialog {
                 "  where bangsal.status='1' and "+filterbatchgudang+" group by gudangbarang.kode_brng "+
                 ") as stok on databarang.kode_brng=stok.kode_brng "+
                 "left join ( "+
-                "  select bulan.kode_brng,"+pakaibulan+"sum(bulan.ubah) as ubahawal,sum(case when bulan.bulan>='"+bulanpantaudata+"' then bulan.ubah else 0 end) as ubahakhir,"+
-                "  sum(case when bulan.bulan<'"+bulanpantaudata+"' then bulan.rusak else 0 end) as rusak from ( "+
+                "  select bulan.kode_brng,"+
+                "  sum(case when bulan.bulan=? then bulan.pakai else 0 end) as pakai0,sum(case when bulan.bulan=? then bulan.pakai else 0 end) as pakai1,"+
+                "  sum(case when bulan.bulan=? then bulan.pakai else 0 end) as pakai2,sum(case when bulan.bulan=? then bulan.pakai else 0 end) as pakai3,"+
+                "  sum(case when bulan.bulan=? then bulan.pakai else 0 end) as pakai4,sum(case when bulan.bulan=? then bulan.pakai else 0 end) as pakai5,"+
+                "  sum(case when bulan.bulan=? then bulan.pakai else 0 end) as pakai6,sum(case when bulan.bulan=? then bulan.pakai else 0 end) as pakai7,"+
+                "  sum(case when bulan.bulan=? then bulan.pakai else 0 end) as pakai8,sum(case when bulan.bulan=? then bulan.pakai else 0 end) as pakai9,"+
+                "  sum(case when bulan.bulan=? then bulan.pakai else 0 end) as pakai10,sum(case when bulan.bulan=? then bulan.pakai else 0 end) as pakai11,"+
+                "  sum(bulan.ubah) as ubahawal,sum(case when bulan.bulan>=? then bulan.ubah else 0 end) as ubahakhir,sum(case when bulan.bulan<? then bulan.rusak else 0 end) as rusak from ( "+
                 "    select riwayat_barang_medis.kode_brng,date_format(riwayat_barang_medis.tanggal,'%Y%m') as bulan,"+
-                "    sum(case when "+posisipakai+" then riwayat_barang_medis.keluar-riwayat_barang_medis.masuk else 0 end) as pakai,0 as rusak,"+
+                "    sum(case when riwayat_barang_medis.posisi in ('Pemberian Obat','Penjualan','Piutang','Resep Pulang','Pengambilan Medis','Stok Pasien Ranap','Retur Pasien','Retur Jual','Retur Piutang') then riwayat_barang_medis.keluar-riwayat_barang_medis.masuk else 0 end) as pakai,0 as rusak,"+
                 "    sum(case when bangsal.status='1' and "+filterbatchriwayat+" then riwayat_barang_medis.stok_akhir-riwayat_barang_medis.stok_awal else 0 end) as ubah "+
                 "    from riwayat_barang_medis force index(tanggal) left join bangsal on riwayat_barang_medis.kd_bangsal=bangsal.kd_bangsal "+
                 "    where riwayat_barang_medis.tanggal>=? group by riwayat_barang_medis.kode_brng,bulan "+
                 "    union all "+
                 "    select detail_pengeluaran_obat_bhp.kode_brng,date_format(pengeluaran_obat_bhp.tanggal,'%Y%m') as bulan,"+
-                "    sum(case when "+keteranganrusak+" then 0 else detail_pengeluaran_obat_bhp.jumlah end) as pakai,"+
-                "    sum(case when "+keteranganrusak+" then detail_pengeluaran_obat_bhp.jumlah else 0 end) as rusak,0 as ubah "+
+                "    sum(case when (pengeluaran_obat_bhp.keterangan like '%kadaluarsa%' or pengeluaran_obat_bhp.keterangan like '%kadaluwarsa%' or pengeluaran_obat_bhp.keterangan like '%kedaluarsa%' or pengeluaran_obat_bhp.keterangan like '%kedaluwarsa%' or pengeluaran_obat_bhp.keterangan like '%expire%' or pengeluaran_obat_bhp.keterangan like '%rusak%') then 0 else detail_pengeluaran_obat_bhp.jumlah end) as pakai,"+
+                "    sum(case when (pengeluaran_obat_bhp.keterangan like '%kadaluarsa%' or pengeluaran_obat_bhp.keterangan like '%kadaluwarsa%' or pengeluaran_obat_bhp.keterangan like '%kedaluarsa%' or pengeluaran_obat_bhp.keterangan like '%kedaluwarsa%' or pengeluaran_obat_bhp.keterangan like '%expire%' or pengeluaran_obat_bhp.keterangan like '%rusak%') then detail_pengeluaran_obat_bhp.jumlah else 0 end) as rusak,0 as ubah "+
                 "    from pengeluaran_obat_bhp inner join detail_pengeluaran_obat_bhp on pengeluaran_obat_bhp.no_keluar=detail_pengeluaran_obat_bhp.no_keluar "+
                 "    where pengeluaran_obat_bhp.tanggal>=? group by detail_pengeluaran_obat_bhp.kode_brng,bulan "+
                 "  ) as bulan group by bulan.kode_brng "+
@@ -704,8 +876,13 @@ public class InventoryIndikatorPengelolaanObat extends javax.swing.JDialog {
                 "where databarang.status='1' order by databarang.nama_brng"
             );
             try {
-                ps.setString(1,awalperiode.toString());
-                ps.setString(2,awalperiode.toString());
+                for(i=0;i<12;i++){
+                    ps.setString(i+1,awalperiode.plusMonths(i).toString().substring(0,7).replace("-",""));
+                }
+                ps.setString(13,awalbulanpantau.toString().substring(0,7).replace("-",""));
+                ps.setString(14,awalbulanpantau.toString().substring(0,7).replace("-",""));
+                ps.setString(15,awalperiode.toString());
+                ps.setString(16,awalperiode.toString());
                 rs = ps.executeQuery();
                 while (rs.next()) {
                     stokawal=rs.getDouble("stoksaatini")-rs.getDouble("ubahawal");
@@ -769,7 +946,6 @@ public class InventoryIndikatorPengelolaanObat extends javax.swing.JDialog {
 
             fileWriter.close();
             iyembuilder=null;
-            pakaibulan=null;
         } catch (Exception e) {
             System.out.println("Notifikasi : " + e);
         } finally {
@@ -849,68 +1025,6 @@ public class InventoryIndikatorPengelolaanObat extends javax.swing.JDialog {
             response = null;
             root = null;
         }
-    }
-
-    private StringBuilder isiLaporan(){
-        StringBuilder htmlContent = new StringBuilder();
-        htmlContent.append("<tr class='isi2'>").
-                        append("<td valign='top' colspan='17' align='center'>").
-                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                            append("<font size='2' face='Tahoma'>INDIKATOR PENGELOLAAN OBAT/BHP/ALKES<br></font>").
-                            append("Bulan Pantau ").append(bulanpantau).append(", Periode Pemakaian ").append(periodeawal).append(" s.d. ").append(periodeakhir).append(", Waktu Tunggu ").append(Math.round(Valid.SetAngka(WaktuTunggu.getText()))).append(" hari<br><br>").
-                        append("</td>").
-                    append("</tr>").
-                    append("<tr class='isi'>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Barang</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Barang</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Satuan</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Stok Awal</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Stok Akhir</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pakai 12 Bln</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Bln Pakai</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Rata2/Bln</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tersedia(Bln)</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ED/Rusak</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Harga Beli</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nilai Distribusi</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Rerata Persediaan</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ITOR</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nilai ED/Rusak</b></td>").
-                    append("</tr>");
-        for (i = 0; i < tabMode.getRowCount(); i++) {
-            htmlContent.append("<tr class='isi'>").
-                            append("<td valign='top'>").append(tbDokter.getValueAt(i,0).toString()).append("</td>").
-                            append("<td valign='top'>").append(tbDokter.getValueAt(i,1).toString()).append("</td>").
-                            append("<td valign='top'>").append(tbDokter.getValueAt(i,2).toString()).append("</td>").
-                            append("<td valign='top'>").append(tbDokter.getValueAt(i,3).toString()).append("</td>").
-                            append("<td valign='top' align='right'>").append(tbDokter.getValueAt(i,4).toString()).append("</td>").
-                            append("<td valign='top' align='right'>").append(tbDokter.getValueAt(i,5).toString()).append("</td>").
-                            append("<td valign='top' align='right'>").append(tbDokter.getValueAt(i,6).toString()).append("</td>").
-                            append("<td valign='top' align='right'>").append(tbDokter.getValueAt(i,7).toString()).append("</td>").
-                            append("<td valign='top' align='right'>").append(tbDokter.getValueAt(i,8).toString()).append("</td>").
-                            append("<td valign='top' align='right'>").append(tbDokter.getValueAt(i,9).toString()).append("</td>").
-                            append("<td valign='top'>").append(tbDokter.getValueAt(i,10).toString()).append("</td>").
-                            append("<td valign='top' align='right'>").append(tbDokter.getValueAt(i,11).toString()).append("</td>").
-                            append("<td valign='top' align='right'>").append(Valid.SetAngka(Double.parseDouble(tbDokter.getValueAt(i,12).toString()))).append("</td>").
-                            append("<td valign='top' align='right'>").append(Valid.SetAngka(Double.parseDouble(tbDokter.getValueAt(i,13).toString()))).append("</td>").
-                            append("<td valign='top' align='right'>").append(Valid.SetAngka(Double.parseDouble(tbDokter.getValueAt(i,14).toString()))).append("</td>").
-                            append("<td valign='top' align='right'>").append(tbDokter.getValueAt(i,15).toString()).append("</td>").
-                            append("<td valign='top' align='right'>").append(Valid.SetAngka(Double.parseDouble(tbDokter.getValueAt(i,16).toString()))).append("</td>").
-                        append("</tr>");
-        }
-        htmlContent.append("<tr class='isi2'>").
-                        append("<td valign='top' colspan='17'><br>").
-                            append(LRekap.getText().replace("<","&lt;")).append("<br><br>").
-                            append("Tersedia(Bln) = Stok Akhir / rata-rata pemakaian per bulan dari 12 bulan terakhir, bulan tanpa pemakaian tidak dihitung. Jika lebih kecil dari Waktu Tunggu, proses penambahan stok perlu direviu (Juknis RKO Kemenkes 2024). ").
-                            append("ITOR = Nilai Distribusi / Rerata Persediaan, standar 8-12 kali/tahun. Stok Mati = ada stok tetapi tidak ada pemakaian 3 bulan terakhir, standar 0%. ").
-                            append("Nilai ED/Rusak = Stok Keluar dengan keterangan kadaluarsa/rusak dibanding nilai Stok Akhir, standar 0% (Pudjaningsih 1996, Depkes 2010).").
-                        append("</td>").
-                    append("</tr>");
-        return htmlContent;
     }
 
     private void LoadData(){
