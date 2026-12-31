@@ -1186,51 +1186,52 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                 rs=ps.executeQuery();
                 while(rs.next()){
                     jan="Tidak";
-                    if(Sequel.cariInteger("select count(reg_periksa.no_rkm_medis) from reg_periksa where left(reg_periksa.tgl_registrasi,7)='"+ThnCari.getSelectedItem()+"-01' and reg_periksa.no_rkm_medis='"+rs.getString("no_rkm_medis")+"' "+querydokter+querypoli+querycarabayar)>0){
+                    double[] datajumlah=Sequel.cariIsiAngkaArray("select ifnull(sum(left(reg_periksa.tgl_registrasi,7)='"+ThnCari.getSelectedItem()+"-01' and reg_periksa.no_rkm_medis is not null),0),ifnull(sum(left(reg_periksa.tgl_registrasi,7)='"+ThnCari.getSelectedItem()+"-02' and reg_periksa.no_rkm_medis is not null),0),ifnull(sum(left(reg_periksa.tgl_registrasi,7)='"+ThnCari.getSelectedItem()+"-03' and reg_periksa.no_rkm_medis is not null),0),ifnull(sum(left(reg_periksa.tgl_registrasi,7)='"+ThnCari.getSelectedItem()+"-04' and reg_periksa.no_rkm_medis is not null),0),ifnull(sum(left(reg_periksa.tgl_registrasi,7)='"+ThnCari.getSelectedItem()+"-05' and reg_periksa.no_rkm_medis is not null),0),ifnull(sum(left(reg_periksa.tgl_registrasi,7)='"+ThnCari.getSelectedItem()+"-06' and reg_periksa.no_rkm_medis is not null),0),ifnull(sum(left(reg_periksa.tgl_registrasi,7)='"+ThnCari.getSelectedItem()+"-07' and reg_periksa.no_rkm_medis is not null),0),ifnull(sum(left(reg_periksa.tgl_registrasi,7)='"+ThnCari.getSelectedItem()+"-08' and reg_periksa.no_rkm_medis is not null),0),ifnull(sum(left(reg_periksa.tgl_registrasi,7)='"+ThnCari.getSelectedItem()+"-09' and reg_periksa.no_rkm_medis is not null),0),ifnull(sum(left(reg_periksa.tgl_registrasi,7)='"+ThnCari.getSelectedItem()+"-10' and reg_periksa.no_rkm_medis is not null),0),ifnull(sum(left(reg_periksa.tgl_registrasi,7)='"+ThnCari.getSelectedItem()+"-11' and reg_periksa.no_rkm_medis is not null),0),ifnull(sum(left(reg_periksa.tgl_registrasi,7)='"+ThnCari.getSelectedItem()+"-12' and reg_periksa.no_rkm_medis is not null),0) from reg_periksa where reg_periksa.tgl_registrasi between '"+ThnCari.getSelectedItem()+"-01-01' and '"+ThnCari.getSelectedItem()+"-12-31 23:59:59' and reg_periksa.no_rkm_medis='"+rs.getString("no_rkm_medis")+"' "+querydokter+querypoli+querycarabayar,12);
+                    if((int)datajumlah[0]>0){
                         jan="Ya";
                     }
                     feb="Tidak";
-                    if(Sequel.cariInteger("select count(reg_periksa.no_rkm_medis) from reg_periksa where left(reg_periksa.tgl_registrasi,7)='"+ThnCari.getSelectedItem()+"-02' and reg_periksa.no_rkm_medis='"+rs.getString("no_rkm_medis")+"' "+querydokter+querypoli+querycarabayar)>0){
+                    if((int)datajumlah[1]>0){
                         feb="Ya";
                     }
                     mar="Tidak";
-                    if(Sequel.cariInteger("select count(reg_periksa.no_rkm_medis) from reg_periksa where left(reg_periksa.tgl_registrasi,7)='"+ThnCari.getSelectedItem()+"-03' and reg_periksa.no_rkm_medis='"+rs.getString("no_rkm_medis")+"' "+querydokter+querypoli+querycarabayar)>0){
+                    if((int)datajumlah[2]>0){
                         mar="Ya";
                     }
                     apr="Tidak";
-                    if(Sequel.cariInteger("select count(reg_periksa.no_rkm_medis) from reg_periksa where left(reg_periksa.tgl_registrasi,7)='"+ThnCari.getSelectedItem()+"-04' and reg_periksa.no_rkm_medis='"+rs.getString("no_rkm_medis")+"' "+querydokter+querypoli+querycarabayar)>0){
+                    if((int)datajumlah[3]>0){
                         apr="Ya";
                     }
                     mei="Tidak";
-                    if(Sequel.cariInteger("select count(reg_periksa.no_rkm_medis) from reg_periksa where left(reg_periksa.tgl_registrasi,7)='"+ThnCari.getSelectedItem()+"-05' and reg_periksa.no_rkm_medis='"+rs.getString("no_rkm_medis")+"' "+querydokter+querypoli+querycarabayar)>0){
+                    if((int)datajumlah[4]>0){
                         mei="Ya";
                     }
                     jun="Tidak";
-                    if(Sequel.cariInteger("select count(reg_periksa.no_rkm_medis) from reg_periksa where left(reg_periksa.tgl_registrasi,7)='"+ThnCari.getSelectedItem()+"-06' and reg_periksa.no_rkm_medis='"+rs.getString("no_rkm_medis")+"' "+querydokter+querypoli+querycarabayar)>0){
+                    if((int)datajumlah[5]>0){
                         jun="Ya";
                     }
                     jul="Tidak";
-                    if(Sequel.cariInteger("select count(reg_periksa.no_rkm_medis) from reg_periksa where left(reg_periksa.tgl_registrasi,7)='"+ThnCari.getSelectedItem()+"-07' and reg_periksa.no_rkm_medis='"+rs.getString("no_rkm_medis")+"' "+querydokter+querypoli+querycarabayar)>0){
+                    if((int)datajumlah[6]>0){
                         jul="Ya";
                     }
                     agu="Tidak";
-                    if(Sequel.cariInteger("select count(reg_periksa.no_rkm_medis) from reg_periksa where left(reg_periksa.tgl_registrasi,7)='"+ThnCari.getSelectedItem()+"-08' and reg_periksa.no_rkm_medis='"+rs.getString("no_rkm_medis")+"' "+querydokter+querypoli+querycarabayar)>0){
+                    if((int)datajumlah[7]>0){
                         agu="Ya";
                     }
                     sep="Tidak";
-                    if(Sequel.cariInteger("select count(reg_periksa.no_rkm_medis) from reg_periksa where left(reg_periksa.tgl_registrasi,7)='"+ThnCari.getSelectedItem()+"-09' and reg_periksa.no_rkm_medis='"+rs.getString("no_rkm_medis")+"' "+querydokter+querypoli+querycarabayar)>0){
+                    if((int)datajumlah[8]>0){
                         sep="Ya";
                     }
                     okt="Tidak";
-                    if(Sequel.cariInteger("select count(reg_periksa.no_rkm_medis) from reg_periksa where left(reg_periksa.tgl_registrasi,7)='"+ThnCari.getSelectedItem()+"-10' and reg_periksa.no_rkm_medis='"+rs.getString("no_rkm_medis")+"' "+querydokter+querypoli+querycarabayar)>0){
+                    if((int)datajumlah[9]>0){
                         okt="Ya";
                     }
                     nov="Tidak";
-                    if(Sequel.cariInteger("select count(reg_periksa.no_rkm_medis) from reg_periksa where left(reg_periksa.tgl_registrasi,7)='"+ThnCari.getSelectedItem()+"-11' and reg_periksa.no_rkm_medis='"+rs.getString("no_rkm_medis")+"' "+querydokter+querypoli+querycarabayar)>0){
+                    if((int)datajumlah[10]>0){
                         nov="Ya";
                     }
                     des="Tidak";
-                    if(Sequel.cariInteger("select count(reg_periksa.no_rkm_medis) from reg_periksa where left(reg_periksa.tgl_registrasi,7)='"+ThnCari.getSelectedItem()+"-12' and reg_periksa.no_rkm_medis='"+rs.getString("no_rkm_medis")+"' "+querydokter+querypoli+querycarabayar)>0){
+                    if((int)datajumlah[11]>0){
                         des="Ya";
                     }
                     htmlContent.append("<tr class='isi'>").

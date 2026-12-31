@@ -19,7 +19,7 @@
     header("Pragma: no-cache");
     
     if(!isset($_SESSION["nama_instansi"])){
-        $querypengaturan                    = bukaquery("select setting.nama_instansi,setting.alamat_instansi,setting.kabupaten,setting.propinsi,setting.kontak,setting.email,setting.kode_ppk,setting.kode_ppkinhealth,setting.kode_ppkkemenkes,setting.logo from setting");
+        $querypengaturan                    = bukaquery("select setting.nama_instansi,setting.alamat_instansi,setting.kabupaten,setting.propinsi,setting.kontak,setting.email,setting.kode_ppk,setting.kode_ppkinhealth,setting.kode_ppkkemenkes from setting");
         while($pengaturan = mysqli_fetch_array($querypengaturan)) {
             $_SESSION["nama_instansi"]      = $pengaturan["nama_instansi"];
             $_SESSION["alamat_instansi"]    = $pengaturan["alamat_instansi"];
@@ -30,7 +30,6 @@
             $_SESSION["kode_ppk"]           = $pengaturan["kode_ppk"];
             $_SESSION["kode_ppkinhealth"]   = $pengaturan["kode_ppkinhealth"];
             $_SESSION["kode_ppkkemenkes"]   = $pengaturan["kode_ppkkemenkes"];
-            $_SESSION["photo"]              = base64_encode($pengaturan["logo"]);
         }
     }
     

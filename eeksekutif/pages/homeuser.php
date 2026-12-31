@@ -65,7 +65,7 @@
         <aside id="leftsidebar" class="sidebar">
             <div class="user-info">
                 <div class="image" style="float:none; display:block; margin:0 auto; text-align:center;">
-                    <img src="<?='data: image/jpeg;base64,'.$_SESSION["photo"];?>" width="70" height="65" alt="Photo" />
+                    <img src="logo.php" width="70" height="65" alt="Logo" />
                 </div>
                 <div class="info-container">
                     <div class="name" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style="float:none; display:block; margin:0 auto; text-align:center;">Selamat datang <?=encrypt_decrypt($_SESSION["ses_eksekutif"],"d");?></div>

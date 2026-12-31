@@ -214,6 +214,12 @@ import rekammedis.RMReaksiTransfusi;
  */
 public final class DlgRawatInap extends javax.swing.JDialog {
     private Timer timerJam;
+    private final String[] tabelsatusehat={
+        "satu_sehat_observationttvsuhu","satu_sehat_observationttvtensi","satu_sehat_observationttvnadi","satu_sehat_observationttvrespirasi",
+        "satu_sehat_observationttvspo2","satu_sehat_observationttvgcs","satu_sehat_observationttvkesadaran","satu_sehat_observationttvtb",
+        "satu_sehat_observationttvbb","satu_sehat_observationttvlp","satu_sehat_clinicalimpression","satu_sehat_careplan",
+        "satu_sehat_allergy_intolerance"
+    };
     private final DefaultTableModel tabModeDr,tabModePr,tabModeDrPr,
             tabModePemeriksaan,tabModeObstetri,tabModeGinekologi;
     private sekuel Sequel=new sekuel();
@@ -7176,6 +7182,16 @@ private void BtnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                                     "gcs='"+TGCS.getText()+"',kesadaran='"+cmbKesadaran.getSelectedItem()+"',alergi='"+TAlergi.getText()+"',tgl_perawatan='"+Valid.SetTgl(DTPTgl.getSelectedItem()+"")+"',"+
                                     "jam_rawat='"+cmbJam.getSelectedItem()+":"+cmbMnt.getSelectedItem()+":"+cmbDtk.getSelectedItem()+"',"+
                                     "rtl='"+TindakLanjut.getText()+"',penilaian='"+TPenilaian.getText()+"',instruksi='"+TInstruksi.getText()+"',evaluasi='"+TEvaluasi.getText()+"',nip='"+KdPeg.getText()+"'")==true){
+                                    if(!(tbPemeriksaan.getValueAt(tbPemeriksaan.getSelectedRow(),1)+" "+tbPemeriksaan.getValueAt(tbPemeriksaan.getSelectedRow(),4)+" "+tbPemeriksaan.getValueAt(tbPemeriksaan.getSelectedRow(),5)).equals(
+                                            TNoRw.getText()+" "+Valid.SetTgl(DTPTgl.getSelectedItem()+"")+" "+cmbJam.getSelectedItem()+":"+cmbMnt.getSelectedItem()+":"+cmbDtk.getSelectedItem())){
+                                        for(String tabel : tabelsatusehat){
+                                            Sequel.mengedittf2(tabel,"no_rawat=? and tgl_perawatan=? and jam_rawat=? and status='Ranap'","no_rawat=?,tgl_perawatan=?,jam_rawat=?",6,new String[]{
+                                                TNoRw.getText(),Valid.SetTgl(DTPTgl.getSelectedItem()+""),cmbJam.getSelectedItem()+":"+cmbMnt.getSelectedItem()+":"+cmbDtk.getSelectedItem(),
+                                                tbPemeriksaan.getValueAt(tbPemeriksaan.getSelectedRow(),1).toString(),tbPemeriksaan.getValueAt(tbPemeriksaan.getSelectedRow(),4).toString(),
+                                                tbPemeriksaan.getValueAt(tbPemeriksaan.getSelectedRow(),5).toString()
+                                            });
+                                        }
+                                    }
                                     tbPemeriksaan.setValueAt(TNoRw.getText(),tbPemeriksaan.getSelectedRow(), 1);
                                     tbPemeriksaan.setValueAt(TNoRM.getText(),tbPemeriksaan.getSelectedRow(), 2);
                                     tbPemeriksaan.setValueAt(TPasien.getText(),tbPemeriksaan.getSelectedRow(), 3);
@@ -7221,6 +7237,16 @@ private void BtnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                                                 "gcs='"+TGCS.getText()+"',kesadaran='"+cmbKesadaran.getSelectedItem()+"',alergi='"+TAlergi.getText()+"',tgl_perawatan='"+Valid.SetTgl(DTPTgl.getSelectedItem()+"")+"',"+
                                                 "jam_rawat='"+cmbJam.getSelectedItem()+":"+cmbMnt.getSelectedItem()+":"+cmbDtk.getSelectedItem()+"',"+
                                                 "rtl='"+TindakLanjut.getText()+"',penilaian='"+TPenilaian.getText()+"',instruksi='"+TInstruksi.getText()+"',evaluasi='"+TEvaluasi.getText()+"'")==true){
+                                                if(!(tbPemeriksaan.getValueAt(tbPemeriksaan.getSelectedRow(),1)+" "+tbPemeriksaan.getValueAt(tbPemeriksaan.getSelectedRow(),4)+" "+tbPemeriksaan.getValueAt(tbPemeriksaan.getSelectedRow(),5)).equals(
+                                                        TNoRw.getText()+" "+Valid.SetTgl(DTPTgl.getSelectedItem()+"")+" "+cmbJam.getSelectedItem()+":"+cmbMnt.getSelectedItem()+":"+cmbDtk.getSelectedItem())){
+                                                    for(String tabel : tabelsatusehat){
+                                                        Sequel.mengedittf2(tabel,"no_rawat=? and tgl_perawatan=? and jam_rawat=? and status='Ranap'","no_rawat=?,tgl_perawatan=?,jam_rawat=?",6,new String[]{
+                                                            TNoRw.getText(),Valid.SetTgl(DTPTgl.getSelectedItem()+""),cmbJam.getSelectedItem()+":"+cmbMnt.getSelectedItem()+":"+cmbDtk.getSelectedItem(),
+                                                            tbPemeriksaan.getValueAt(tbPemeriksaan.getSelectedRow(),1).toString(),tbPemeriksaan.getValueAt(tbPemeriksaan.getSelectedRow(),4).toString(),
+                                                            tbPemeriksaan.getValueAt(tbPemeriksaan.getSelectedRow(),5).toString()
+                                                        });
+                                                    }
+                                                }
                                                 tbPemeriksaan.setValueAt(TNoRw.getText(),tbPemeriksaan.getSelectedRow(), 1);
                                                 tbPemeriksaan.setValueAt(TNoRM.getText(),tbPemeriksaan.getSelectedRow(), 2);
                                                 tbPemeriksaan.setValueAt(TPasien.getText(),tbPemeriksaan.getSelectedRow(), 3);
