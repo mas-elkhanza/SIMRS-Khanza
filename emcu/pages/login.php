@@ -18,7 +18,6 @@
     <link href="plugins/node-waves/waves.min.css" rel="stylesheet" />
     <link href="plugins/animate-css/animate.min.css" rel="stylesheet" />
     <link href="css/style2.css" rel="stylesheet">
-    <link href="css/themes/all-themes.css" rel="stylesheet" />
     <link href="css/login.css" rel="stylesheet" type="text/css" />
     <script>
         function PopupCenter(pageURL, title,w,h) {

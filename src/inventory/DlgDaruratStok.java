@@ -237,7 +237,6 @@ public class DlgDaruratStok extends javax.swing.JDialog {
 
             }
         ));
-        tbDokter.setToolTipText("<html>\n  <b>Panduan Hitung Darurat Stok</b>\n  <br>Pakai/Hari = (jumlah keluar - jumlah masuk) pada periode Pemakaian / jumlah hari periode\n  <br>Titik Pesan = Pakai/Hari x (Lead Time + Buffer), dibulatkan ke atas, minimal sama dengan Stok Minimal\n  <br>Target Stok = Titik Pesan + (Pakai/Hari x Pesan Untuk)\n  <br>Saran Pesan = (Target Stok - Stok Saat Ini) / Isi, dibulatkan ke atas, dalam Sat.Beli\n  <br>Cukup(Hari) = Stok Saat Ini / Pakai/Hari, tampil - jika tidak ada pemakaian\n  <br><br>\n  <b>Contoh :</b> pemakaian 3 bulan (92 hari) 4.600 tablet, stok 900, minimal 500, 1 box = 100 tablet, Lead Time 7, Buffer 3, Pesan Untuk 30\n  <br>Pakai/Hari = 4.600 / 92 = 50, Titik Pesan = 50 x (7 + 3) = 500, Target Stok = 500 + (50 x 30) = 2.000\n  <br>Saran Pesan = (2.000 - 900) / 100 = 11 box, Cukup(Hari) = 900 / 50 = 18 hari\n  <br><br>\n  Centang barang yang mau dipesan lalu klik Pesan, Saran Pesan bisa diubah sebelum dipesan.\n</html>");
         tbDokter.setName("tbDokter"); // NOI18N
         tbDokter.addPropertyChangeListener(new java.beans.PropertyChangeListener() {
             public void propertyChange(java.beans.PropertyChangeEvent evt) {
@@ -923,6 +922,9 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         jumlahpesan=Valid.SetAngka(tbDokter.getValueAt(i,10).toString());
                         hargapesan=Double.parseDouble(tbDokter.getValueAt(i,13).toString());
                         isipesan=Double.parseDouble(tbDokter.getValueAt(i,12).toString());
+                        if(isipesan<=0){
+                            isipesan=1;
+                        }
                         suratpemesanan.tabMode().addRow(new Object[]{
                             jumlahpesan,tbDokter.getValueAt(i,11).toString(),tbDokter.getValueAt(i,1).toString(),
                             tbDokter.getValueAt(i,2).toString(),tbDokter.getValueAt(i,14).toString(),

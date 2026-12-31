@@ -50,7 +50,7 @@
     <link href="plugins/jquery-datatable/skin/bootstrap/css/dataTables.bootstrap.css" rel="stylesheet">
     <link href="plugins/bootstrap-select/css/bootstrap-select.min.css" rel="stylesheet" />
     <link href="css/style2.css" rel="stylesheet">
-    <link href="css/themes/all-themes.css" rel="stylesheet" />
+    <link href="css/themes/theme-pink.min.css" rel="stylesheet" />
     <script src="plugins/jquery/jquery.min.js"></script>
 </head>
 <body class="theme-pink">

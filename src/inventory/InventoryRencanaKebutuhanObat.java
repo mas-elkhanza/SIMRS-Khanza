@@ -277,7 +277,6 @@ public class InventoryRencanaKebutuhanObat extends javax.swing.JDialog {
 
             }
         ));
-        tbDokter.setToolTipText("<html><b>Panduan Hitung Rencana Kebutuhan Obat (Juknis RKO Kemenkes)</b><br>Semua jumlah dalam satuan terkecil. Tahun lalu = tahun Tanggal - 1, tahun ini = tahun Tanggal, tahun rencana = tahun Tanggal + 1<br>Sisa Stok 31-12 tahun lalu = stok saat ini - (stok akhir - stok awal) riwayat barang sejak 1 Januari tahun ini, termasuk stok opname<br>Prediksi Pengadaan tahun ini = realisasi Penerimaan + Pengadaan 1 Januari s.d. Tanggal, bisa diubah<br>Pakai/Bln = pemakaian tahun lalu (Januari - Desember) / 12<br>ABC = 70% / 20% / 10% nilai pakai tahun lalu, VEN = Vital / Esensial / Non Esensial, PUT : V = Prioritas, E = Utama, N = Tambahan<br>Buffer (%) : AV, BV, CV 30, AE 25, BE dan AN 20, CE dan BN 15, CN 10<br>Prediksi Sisa 31-12 tahun ini = Sisa Stok + Prediksi Pengadaan - (12 x Pakai/Bln)<br>Jml Kebutuhan = (12 x Pakai/Bln) + (Buffer x 12 x Pakai/Bln) + (Lead Time x Pakai/Bln)<br>Renc.Kebutuhan = Jml Kebutuhan - Prediksi Sisa<br>% Rencana Pengadaan = Rencana Pengadaan / Renc.Kebutuhan x 100%, Penilaian Sesuai jika selisihnya tidak lebih dari 5% (V), 10% (E), 20% (N)</html>");
         tbDokter.setComponentPopupMenu(Popup);
         tbDokter.setName("tbDokter"); // NOI18N
         tbDokter.addPropertyChangeListener(new java.beans.PropertyChangeListener() {

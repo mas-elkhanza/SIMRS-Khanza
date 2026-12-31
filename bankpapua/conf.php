@@ -14,7 +14,11 @@
     }
     
 
-    function  bukakoneksi(){
+    function  bukakoneksi(){
+     	global $konektorkhanza;
+     	if($konektorkhanza instanceof mysqli){
+     	    return $konektorkhanza;
+     	}
      	global $db_hostname, $db_username, $db_password, $db_name;
          try{
              $konektor=mysqli_connect($db_hostname,$db_username,$db_password);
@@ -33,6 +37,7 @@
              mysqli_close($konektor);
              die("<font color=red><h3>Cannot chose database..!!</h3></font>");
          }
+	$konektorkhanza=$konektor;
 	return $konektor;
     }
      
@@ -41,7 +46,6 @@
     function cleankar($dirty){
 	$konektor=bukakoneksi();
 	$clean = mysqli_real_escape_string($konektor,$dirty);	
-	mysqli_close($konektor);
 	return preg_replace('/[^a-zA-Z0-9\s_,@. ]/', '',$clean);
     }
     
@@ -299,8 +303,11 @@
     }
     
     function tutupkoneksi(){
-       global  $konektor;
-       mysqli_close($konektor);
+       global $konektorkhanza;
+       if($konektorkhanza instanceof mysqli){
+           mysqli_close($konektorkhanza);
+       }
+       $konektorkhanza=null;
     }
 
     function bukaquery($sql){    
@@ -313,7 +320,6 @@
         if(!$result){
             die(/*mysqli_error($konektor).*/"hmmmmmmm.....??????????");
         }
-        mysqli_close($konektor);
         return $result;
     }
     
@@ -329,7 +335,6 @@
         }catch(mysqli_sql_exception $e){
             $result=false;
         }
-        mysqli_close($konektor);
         return $result;
     }
 
@@ -343,7 +348,6 @@
         if(!$result){
             die(/*mysqli_error().*/"<br/><font color=red><b>Gagal..!!</b>");
         }
-        mysqli_close($konektor);
         return $result;
     }
 
@@ -357,7 +361,6 @@
         if(!$result){
             die("<font color=red><b>Gagal</b>, Data masih dipakai di tabel lain !");
         }
-        mysqli_close($konektor);
         return $result;
     }
 

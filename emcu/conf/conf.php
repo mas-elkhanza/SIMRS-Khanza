@@ -56,7 +56,11 @@
         return $db_hostname;
     }
     
-    function  bukakoneksi(){
+    function  bukakoneksi(){
+     	global $konektorkhanza;
+     	if($konektorkhanza instanceof mysqli){
+     	    return $konektorkhanza;
+     	}
      	global $db_hostname, $db_username, $db_password, $db_name;
          try{
              $konektor=mysqli_connect($db_hostname,$db_username,$db_password);
@@ -75,6 +79,7 @@
              mysqli_close($konektor);
              die("<font color=red><h3>Cannot chose database..!!</h3></font>");
          }
+	$konektorkhanza=$konektor;
 	return $konektor;
     }
      
@@ -331,22 +336,23 @@
 
 
     function tutupkoneksi(){
-       global  $konektor;
-       mysqli_close($konektor);
+       global $konektorkhanza;
+       if($konektorkhanza instanceof mysqli){
+           mysqli_close($konektorkhanza);
+       }
+       $konektorkhanza=null;
     }
 
     function bukaquery($sql){    
         $konektor=bukakoneksi();
         $result=mysqli_query($konektor, $sql)
         or die (/*mysqli_error($konektor)*/"<br/><font color=red><b>Terjadi Kesalahan</b></font>".JSRedirect2("index.php?act=Home",4));
-        mysqli_close($konektor);
         return $result;
     }
      
     function bukaquery2($sql){
         $konektor=bukakoneksi();
         $result=mysqli_query($konektor,$sql);
-        mysqli_close($konektor);
         return $result;
     }
 
@@ -354,7 +360,6 @@
         $konektor=bukakoneksi();
         $result=mysqli_query($konektor,$sql)
         or die(/*mysqli_error().*/"<br/><font color=red><b>Gagal</b>");
-        mysqli_close($konektor);
         return $result;
     }
     
@@ -366,7 +371,6 @@
         $konektor=bukakoneksi();
         $result=mysqli_query($konektor,$sql)
         or die("<font color=red><b>Gagal</b>, Data masih dipakai di tabel lain !");
-        mysqli_close($konektor);
         return $result;
     }
     

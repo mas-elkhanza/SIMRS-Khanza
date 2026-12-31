@@ -57,7 +57,6 @@ public class InventoryCariRencanaKebutuhanObat extends javax.swing.JDialog {
     private JsonNode response;
     private FileReader myObj;
     private JsonNode realisasirko,pengajuanrko;
-    private int tahunrealisasi=0;
     private InventoryPengajuanBarangMedis pengajuan;
 
     /** Creates new form InventoryCariRencanaKebutuhanObat
@@ -955,7 +954,7 @@ public class InventoryCariRencanaKebutuhanObat extends javax.swing.JDialog {
                     JsonNode tw;
                     String norencana=tbDokter.getValueAt(tbDokter.getSelectedRow(),1).toString();
                     realisasi(tahun);
-                    diajukan(tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString(),tahun);
+                    diajukan(tahun);
                     myObj = new FileReader("./cache/carirencanakebutuhanobat.iyem");
                     root = mapper.readTree(myObj);
                     response = root.path("carirencanakebutuhanobat");
@@ -998,7 +997,7 @@ public class InventoryCariRencanaKebutuhanObat extends javax.swing.JDialog {
                 if(pengajuan.tabMode().getRowCount()==0){
                     pengajuan.dispose();
                     pengajuan=null;
-                    JOptionPane.showMessageDialog(null,"Rencana pengadaan pada RKO ini sudah terealisasi semua...!!!!");
+                    JOptionPane.showMessageDialog(null,"Rencana pengadaan pada RKO ini sudah diajukan atau terealisasi semua...!!!!");
                 }else{
                     pengajuan.panggilgetData();
                     pengajuan.setVisible(true);
@@ -1442,7 +1441,6 @@ public class InventoryCariRencanaKebutuhanObat extends javax.swing.JDialog {
 
     private void tampil() {
         Valid.tabelKosong(tabMode);
-        tahunrealisasi=0;
         try{
             ps=koneksi.prepareStatement(
                 "select rencana_kebutuhan_obat.tanggal,rencana_kebutuhan_obat.no_rencana,rencana_kebutuhan_obat.tahun_rencana,"+
@@ -1573,110 +1571,93 @@ public class InventoryCariRencanaKebutuhanObat extends javax.swing.JDialog {
         }
     }
     
-    private void realisasi(int tahun){
-        if(tahun!=tahunrealisasi){
-            try {
-                file=new File("./cache/realisasirencanakebutuhanobat.iyem");
-                file.createNewFile();
-                fileWriter = new FileWriter(file);
-                StringBuilder iyembuilder = new StringBuilder();
-                ps2=koneksi.prepareStatement(
-                    "select riwayat_barang_medis.kode_brng,"+
-                    "sum(case when month(riwayat_barang_medis.tanggal)<=3 then riwayat_barang_medis.masuk-riwayat_barang_medis.keluar else 0 end) as tw1,"+
-                    "sum(case when month(riwayat_barang_medis.tanggal) between 4 and 6 then riwayat_barang_medis.masuk-riwayat_barang_medis.keluar else 0 end) as tw2,"+
-                    "sum(case when month(riwayat_barang_medis.tanggal) between 7 and 9 then riwayat_barang_medis.masuk-riwayat_barang_medis.keluar else 0 end) as tw3,"+
-                    "sum(case when month(riwayat_barang_medis.tanggal)>=10 then riwayat_barang_medis.masuk-riwayat_barang_medis.keluar else 0 end) as tw4 "+
-                    "from riwayat_barang_medis force index(tanggal) where riwayat_barang_medis.tanggal between ? and ? and riwayat_barang_medis.posisi in ('Penerimaan','Pengadaan') "+
-                    "group by riwayat_barang_medis.kode_brng"
-                );
-                try {
-                    ps2.setString(1,tahun+"-01-01");
-                    ps2.setString(2,tahun+"-12-31");
-                    rs2=ps2.executeQuery();
-                    while(rs2.next()){
-                        iyembuilder.append("\"").append(String.valueOf(rs2.getString("kode_brng")).replace("\\","\\\\").replace("\"","\\\"")).append("\":{").
-                                        append("\"TW1\":\"").append(rs2.getDouble("tw1")).append("\",").
-                                        append("\"TW2\":\"").append(rs2.getDouble("tw2")).append("\",").
-                                        append("\"TW3\":\"").append(rs2.getDouble("tw3")).append("\",").
-                                        append("\"TW4\":\"").append(rs2.getDouble("tw4")).append("\"").
-                                    append("},");
-                    }
-                } catch (Exception e) {
-                    System.out.println("Notifikasi : "+e);
-                } finally{
-                    if(rs2!=null){
-                        rs2.close();
-                    }
-                    if(ps2!=null){
-                        ps2.close();
-                    }
-                }
-                if (iyembuilder.length() > 0) {
-                    iyembuilder.setLength(iyembuilder.length() - 1);
-                }
-                fileWriter.write("{\"realisasirencanakebutuhanobat\":{"+iyembuilder+"}}");
-                fileWriter.flush();
-                fileWriter.close();
-                iyembuilder=null;
-                tahunrealisasi=tahun;
-            } catch (Exception e) {
-                System.out.println("Notifikasi : "+e);
-            } finally {
-                if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
+    private void realisasi(int tahun) throws Exception{
+        realisasirko=null;
+        StringBuilder iyembuilder = new StringBuilder();
+        ps2=koneksi.prepareStatement(
+            "select riwayat_barang_medis.kode_brng,"+
+            "sum(case when month(riwayat_barang_medis.tanggal)<=3 then riwayat_barang_medis.masuk-riwayat_barang_medis.keluar else 0 end) as tw1,"+
+            "sum(case when month(riwayat_barang_medis.tanggal) between 4 and 6 then riwayat_barang_medis.masuk-riwayat_barang_medis.keluar else 0 end) as tw2,"+
+            "sum(case when month(riwayat_barang_medis.tanggal) between 7 and 9 then riwayat_barang_medis.masuk-riwayat_barang_medis.keluar else 0 end) as tw3,"+
+            "sum(case when month(riwayat_barang_medis.tanggal)>=10 then riwayat_barang_medis.masuk-riwayat_barang_medis.keluar else 0 end) as tw4 "+
+            "from riwayat_barang_medis force index(tanggal) where riwayat_barang_medis.tanggal between ? and ? and riwayat_barang_medis.posisi in ('Penerimaan','Pengadaan') "+
+            "group by riwayat_barang_medis.kode_brng"
+        );
+        try {
+            ps2.setString(1,tahun+"-01-01");
+            ps2.setString(2,tahun+"-12-31");
+            rs2=ps2.executeQuery();
+            while(rs2.next()){
+                iyembuilder.append("\"").append(String.valueOf(rs2.getString("kode_brng")).replace("\\","\\\\").replace("\"","\\\"")).append("\":{").
+                                append("\"TW1\":\"").append(rs2.getDouble("tw1")).append("\",").
+                                append("\"TW2\":\"").append(rs2.getDouble("tw2")).append("\",").
+                                append("\"TW3\":\"").append(rs2.getDouble("tw3")).append("\",").
+                                append("\"TW4\":\"").append(rs2.getDouble("tw4")).append("\"").
+                            append("},");
+            }
+        } finally{
+            if(rs2!=null){
+                rs2.close();
+            }
+            if(ps2!=null){
+                ps2.close();
             }
         }
-        try {
-            realisasirko=mapper.readTree(new File("./cache/realisasirencanakebutuhanobat.iyem")).path("realisasirencanakebutuhanobat");
-        } catch (Exception e) {
-            System.out.println("Notifikasi : "+e);
-            realisasirko=mapper.createObjectNode();
+        if (iyembuilder.length() > 0) {
+            iyembuilder.setLength(iyembuilder.length() - 1);
         }
+        file=new File("./cache/realisasirencanakebutuhanobat.iyem");
+        file.createNewFile();
+        fileWriter = new FileWriter(file);
+        try {
+            fileWriter.write("{\"realisasirencanakebutuhanobat\":{"+iyembuilder+"}}");
+            fileWriter.flush();
+        } finally {
+            fileWriter.close();
+        }
+        iyembuilder=null;
+        realisasirko=mapper.readTree(file).path("realisasirencanakebutuhanobat");
     }
 
-    private void diajukan(String tanggalrencana,int tahun){
+    private void diajukan(int tahun) throws Exception{
+        pengajuanrko=null;
+        StringBuilder iyembuilder = new StringBuilder();
+        ps2=koneksi.prepareStatement(
+            "select detail_pengajuan_barang_medis.kode_brng,sum(detail_pengajuan_barang_medis.jumlah2) as jumlah from detail_pengajuan_barang_medis "+
+            "inner join pengajuan_barang_medis on detail_pengajuan_barang_medis.no_pengajuan=pengajuan_barang_medis.no_pengajuan "+
+            "where pengajuan_barang_medis.tanggal between ? and ? and pengajuan_barang_medis.status<>'Ditolak' group by detail_pengajuan_barang_medis.kode_brng"
+        );
         try {
-            file=new File("./cache/pengajuanrencanakebutuhanobat.iyem");
-            file.createNewFile();
-            fileWriter = new FileWriter(file);
-            StringBuilder iyembuilder = new StringBuilder();
-            ps2=koneksi.prepareStatement(
-                "select detail_pengajuan_barang_medis.kode_brng,sum(detail_pengajuan_barang_medis.jumlah2) as jumlah from detail_pengajuan_barang_medis "+
-                "inner join pengajuan_barang_medis on detail_pengajuan_barang_medis.no_pengajuan=pengajuan_barang_medis.no_pengajuan "+
-                "where pengajuan_barang_medis.tanggal between ? and ? and pengajuan_barang_medis.status<>'Ditolak' group by detail_pengajuan_barang_medis.kode_brng"
-            );
-            try {
-                ps2.setString(1,tanggalrencana);
-                ps2.setString(2,tahun+"-12-31");
-                rs2=ps2.executeQuery();
-                while(rs2.next()){
-                    iyembuilder.append("\"").append(String.valueOf(rs2.getString("kode_brng")).replace("\\","\\\\").replace("\"","\\\"")).append("\":{").
-                                    append("\"Jumlah\":\"").append(rs2.getDouble("jumlah")).append("\"").
-                                append("},");
-                }
-            } catch (Exception e) {
-                System.out.println("Notifikasi : "+e);
-            } finally{
-                if(rs2!=null){
-                    rs2.close();
-                }
-                if(ps2!=null){
-                    ps2.close();
-                }
+            ps2.setString(1,tahun+"-01-01");
+            ps2.setString(2,tahun+"-12-31");
+            rs2=ps2.executeQuery();
+            while(rs2.next()){
+                iyembuilder.append("\"").append(String.valueOf(rs2.getString("kode_brng")).replace("\\","\\\\").replace("\"","\\\"")).append("\":{").
+                                append("\"Jumlah\":\"").append(rs2.getDouble("jumlah")).append("\"").
+                            append("},");
             }
-            if (iyembuilder.length() > 0) {
-                iyembuilder.setLength(iyembuilder.length() - 1);
+        } finally{
+            if(rs2!=null){
+                rs2.close();
             }
+            if(ps2!=null){
+                ps2.close();
+            }
+        }
+        if (iyembuilder.length() > 0) {
+            iyembuilder.setLength(iyembuilder.length() - 1);
+        }
+        file=new File("./cache/pengajuanrencanakebutuhanobat.iyem");
+        file.createNewFile();
+        fileWriter = new FileWriter(file);
+        try {
             fileWriter.write("{\"pengajuanrencanakebutuhanobat\":{"+iyembuilder+"}}");
             fileWriter.flush();
-            fileWriter.close();
-            iyembuilder=null;
-            pengajuanrko=mapper.readTree(file).path("pengajuanrencanakebutuhanobat");
-        } catch (Exception e) {
-            System.out.println("Notifikasi : "+e);
-            pengajuanrko=mapper.createObjectNode();
         } finally {
-            if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
+            fileWriter.close();
         }
+        iyembuilder=null;
+        pengajuanrko=mapper.readTree(file).path("pengajuanrencanakebutuhanobat");
     }
 
     public void isCek(){
