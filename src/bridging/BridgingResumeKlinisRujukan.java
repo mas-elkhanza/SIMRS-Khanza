@@ -846,7 +846,7 @@ public final class BridgingResumeKlinisRujukan extends javax.swing.JDialog {
 
         jLabel26.setText("Tanggal :");
         jLabel26.setName("jLabel26"); // NOI18N
-        jLabel26.setPreferredSize(new java.awt.Dimension(70, 23));
+        jLabel26.setPreferredSize(new java.awt.Dimension(52, 23));
         panelGlass9.add(jLabel26);
 
         DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
@@ -872,7 +872,7 @@ public final class BridgingResumeKlinisRujukan extends javax.swing.JDialog {
 
         jLabel28.setText("Key Word :");
         jLabel28.setName("jLabel28"); // NOI18N
-        jLabel28.setPreferredSize(new java.awt.Dimension(80, 23));
+        jLabel28.setPreferredSize(new java.awt.Dimension(59, 23));
         panelGlass9.add(jLabel28);
 
         TCari.setName("TCari"); // NOI18N
@@ -903,13 +903,13 @@ public final class BridgingResumeKlinisRujukan extends javax.swing.JDialog {
 
         jLabel29.setText("Record :");
         jLabel29.setName("jLabel29"); // NOI18N
-        jLabel29.setPreferredSize(new java.awt.Dimension(60, 23));
+        jLabel29.setPreferredSize(new java.awt.Dimension(47, 23));
         panelGlass9.add(jLabel29);
 
         LCount.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         LCount.setText("0");
         LCount.setName("LCount"); // NOI18N
-        LCount.setPreferredSize(new java.awt.Dimension(70, 23));
+        LCount.setPreferredSize(new java.awt.Dimension(50, 23));
         panelGlass9.add(LCount);
         internalFrame3.add(panelGlass9, java.awt.BorderLayout.PAGE_END);
         TabRawat.addTab("Data Resume Klinis", internalFrame3);

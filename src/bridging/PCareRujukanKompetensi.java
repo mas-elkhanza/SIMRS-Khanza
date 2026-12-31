@@ -1480,7 +1480,7 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
 
         jLabel44.setText("Tgl.Daftar :");
         jLabel44.setName("jLabel44"); // NOI18N
-        jLabel44.setPreferredSize(new java.awt.Dimension(70, 23));
+        jLabel44.setPreferredSize(new java.awt.Dimension(61, 23));
         panelGlass9.add(jLabel44);
 
         DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
@@ -1488,7 +1488,7 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
         DTPCari1.setOpaque(false);
-        DTPCari1.setPreferredSize(new java.awt.Dimension(95, 23));
+        DTPCari1.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(DTPCari1);
 
         jLabel45.setText("s.d.");
@@ -1501,12 +1501,12 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
         DTPCari2.setOpaque(false);
-        DTPCari2.setPreferredSize(new java.awt.Dimension(95, 23));
+        DTPCari2.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(DTPCari2);
 
         jLabel46.setText("Key Word :");
         jLabel46.setName("jLabel46"); // NOI18N
-        jLabel46.setPreferredSize(new java.awt.Dimension(80, 23));
+        jLabel46.setPreferredSize(new java.awt.Dimension(59, 23));
         panelGlass9.add(jLabel46);
 
         TCari.setName("TCari"); // NOI18N
@@ -1537,7 +1537,7 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
 
         jLabel47.setText("Record :");
         jLabel47.setName("jLabel47"); // NOI18N
-        jLabel47.setPreferredSize(new java.awt.Dimension(60, 23));
+        jLabel47.setPreferredSize(new java.awt.Dimension(47, 23));
         panelGlass9.add(jLabel47);
 
         LCount.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);

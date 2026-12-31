@@ -966,7 +966,7 @@ public final class BPJSRujukanKompetensi extends javax.swing.JDialog {
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
         DTPCari1.setOpaque(false);
-        DTPCari1.setPreferredSize(new java.awt.Dimension(95, 23));
+        DTPCari1.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(DTPCari1);
 
         jLabel25.setText("s.d.");
@@ -979,12 +979,12 @@ public final class BPJSRujukanKompetensi extends javax.swing.JDialog {
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
         DTPCari2.setOpaque(false);
-        DTPCari2.setPreferredSize(new java.awt.Dimension(95, 23));
+        DTPCari2.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(DTPCari2);
 
         jLabel26.setText("Key Word :");
         jLabel26.setName("jLabel26"); // NOI18N
-        jLabel26.setPreferredSize(new java.awt.Dimension(80, 23));
+        jLabel26.setPreferredSize(new java.awt.Dimension(59, 23));
         panelGlass9.add(jLabel26);
 
         TCari.setName("TCari"); // NOI18N
@@ -1015,7 +1015,7 @@ public final class BPJSRujukanKompetensi extends javax.swing.JDialog {
 
         jLabel27.setText("Record :");
         jLabel27.setName("jLabel27"); // NOI18N
-        jLabel27.setPreferredSize(new java.awt.Dimension(60, 23));
+        jLabel27.setPreferredSize(new java.awt.Dimension(47, 23));
         panelGlass9.add(jLabel27);
 
         LCount.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);

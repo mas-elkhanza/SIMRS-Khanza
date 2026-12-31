@@ -970,7 +970,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Total</td>").
                         append("</tr>");
             i=1;
-            ps=koneksi.prepareStatement("select reg_periksa.kd_poli,poliklinik.nm_poli from reg_periksa inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli "+
+            ps=koneksi.prepareStatement("select reg_periksa.kd_poli,poliklinik.nm_poli,sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-01' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-02' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-03' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-04' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-05' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-06' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-07' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-08' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-09' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-10' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-11' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-12' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-13' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-14' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-15' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-16' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-17' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-18' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-19' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-20' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-21' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-22' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-23' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-24' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-25' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-26' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-27' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-28' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-29' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-30' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-31' and reg_periksa.no_rawat is not null) from reg_periksa inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli "+
                     "where reg_periksa.kd_poli<>'IGDK' and reg_periksa.tgl_registrasi between ? and ? group by reg_periksa.kd_poli order by reg_periksa.kd_poli");
             try {
                 ps.setString(1,Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-01");
@@ -981,38 +981,37 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                 ttltgl21=0;ttltgl22=0;ttltgl23=0;ttltgl24=0;ttltgl25=0;ttltgl26=0;ttltgl27=0;ttltgl28=0;ttltgl29=0;ttltgl30=0;
                 ttltgl31=0;
                 while(rs.next()){
-                    double[] datajumlah=Sequel.cariIsiAngkaArray("select sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-01' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-02' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-03' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-04' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-05' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-06' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-07' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-08' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-09' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-10' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-11' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-12' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-13' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-14' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-15' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-16' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-17' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-18' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-19' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-20' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-21' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-22' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-23' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-24' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-25' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-26' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-27' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-28' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-29' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-30' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-31' and reg_periksa.no_rawat is not null) from reg_periksa where reg_periksa.tgl_registrasi between '"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-01' and last_day('"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-01') and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"'",31);
-                    tgl1=(int)datajumlah[0];
-                    tgl2=(int)datajumlah[1];
-                    tgl3=(int)datajumlah[2];
-                    tgl4=(int)datajumlah[3];
-                    tgl5=(int)datajumlah[4];
-                    tgl6=(int)datajumlah[5];
-                    tgl7=(int)datajumlah[6];
-                    tgl8=(int)datajumlah[7];
-                    tgl9=(int)datajumlah[8];
-                    tgl10=(int)datajumlah[9];
-                    tgl11=(int)datajumlah[10];
-                    tgl12=(int)datajumlah[11];
-                    tgl13=(int)datajumlah[12];
-                    tgl14=(int)datajumlah[13];
-                    tgl15=(int)datajumlah[14];
-                    tgl16=(int)datajumlah[15];
-                    tgl17=(int)datajumlah[16];
-                    tgl18=(int)datajumlah[17];
-                    tgl19=(int)datajumlah[18];
-                    tgl20=(int)datajumlah[19];
-                    tgl21=(int)datajumlah[20];
-                    tgl22=(int)datajumlah[21];
-                    tgl23=(int)datajumlah[22];
-                    tgl24=(int)datajumlah[23];
-                    tgl25=(int)datajumlah[24];
-                    tgl26=(int)datajumlah[25];
-                    tgl27=(int)datajumlah[26];
-                    tgl28=(int)datajumlah[27];
-                    tgl29=(int)datajumlah[28];
-                    tgl30=(int)datajumlah[29];
-                    tgl31=(int)datajumlah[30];
+                    tgl1=rs.getInt(3);
+                    tgl2=rs.getInt(4);
+                    tgl3=rs.getInt(5);
+                    tgl4=rs.getInt(6);
+                    tgl5=rs.getInt(7);
+                    tgl6=rs.getInt(8);
+                    tgl7=rs.getInt(9);
+                    tgl8=rs.getInt(10);
+                    tgl9=rs.getInt(11);
+                    tgl10=rs.getInt(12);
+                    tgl11=rs.getInt(13);
+                    tgl12=rs.getInt(14);
+                    tgl13=rs.getInt(15);
+                    tgl14=rs.getInt(16);
+                    tgl15=rs.getInt(17);
+                    tgl16=rs.getInt(18);
+                    tgl17=rs.getInt(19);
+                    tgl18=rs.getInt(20);
+                    tgl19=rs.getInt(21);
+                    tgl20=rs.getInt(22);
+                    tgl21=rs.getInt(23);
+                    tgl22=rs.getInt(24);
+                    tgl23=rs.getInt(25);
+                    tgl24=rs.getInt(26);
+                    tgl25=rs.getInt(27);
+                    tgl26=rs.getInt(28);
+                    tgl27=rs.getInt(29);
+                    tgl28=rs.getInt(30);
+                    tgl29=rs.getInt(31);
+                    tgl30=rs.getInt(32);
+                    tgl31=rs.getInt(33);
                     
                     ttltgl1=ttltgl1+tgl1;
                     ttltgl2=ttltgl2+tgl2;
@@ -1189,7 +1188,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Total</td>").
                         append("</tr>");
             i=1;
-            ps=koneksi.prepareStatement("select reg_periksa.kd_poli,poliklinik.nm_poli from reg_periksa inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli "+
+            ps=koneksi.prepareStatement("select reg_periksa.kd_poli,poliklinik.nm_poli,sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-01' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-02' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-03' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-04' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-05' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-06' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-07' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-08' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-09' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-10' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-11' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-12' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-13' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-14' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-15' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-16' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-17' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-18' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-19' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-20' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-21' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-22' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-23' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-24' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-25' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-26' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-27' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-28' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-29' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-30' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-31' and reg_periksa.no_rawat is not null) from reg_periksa inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli "+
                     "where reg_periksa.kd_poli<>'IGDK' and reg_periksa.tgl_registrasi between ? and ? group by reg_periksa.kd_poli order by reg_periksa.kd_poli");
             try {
                 ps.setString(1,Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-01");
@@ -1200,38 +1199,37 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                 ttltgl21=0;ttltgl22=0;ttltgl23=0;ttltgl24=0;ttltgl25=0;ttltgl26=0;ttltgl27=0;ttltgl28=0;ttltgl29=0;ttltgl30=0;
                 ttltgl31=0;
                 while(rs.next()){
-                    double[] datajumlah2=Sequel.cariIsiAngkaArray("select sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-01' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-02' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-03' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-04' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-05' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-06' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-07' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-08' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-09' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-10' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-11' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-12' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-13' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-14' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-15' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-16' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-17' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-18' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-19' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-20' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-21' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-22' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-23' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-24' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-25' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-26' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-27' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-28' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-29' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-30' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-31' and reg_periksa.no_rawat is not null) from reg_periksa where reg_periksa.tgl_registrasi between '"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-01' and last_day('"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-01') and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"'",31);
-                    tgl1=(int)datajumlah2[0];
-                    tgl2=(int)datajumlah2[1];
-                    tgl3=(int)datajumlah2[2];
-                    tgl4=(int)datajumlah2[3];
-                    tgl5=(int)datajumlah2[4];
-                    tgl6=(int)datajumlah2[5];
-                    tgl7=(int)datajumlah2[6];
-                    tgl8=(int)datajumlah2[7];
-                    tgl9=(int)datajumlah2[8];
-                    tgl10=(int)datajumlah2[9];
-                    tgl11=(int)datajumlah2[10];
-                    tgl12=(int)datajumlah2[11];
-                    tgl13=(int)datajumlah2[12];
-                    tgl14=(int)datajumlah2[13];
-                    tgl15=(int)datajumlah2[14];
-                    tgl16=(int)datajumlah2[15];
-                    tgl17=(int)datajumlah2[16];
-                    tgl18=(int)datajumlah2[17];
-                    tgl19=(int)datajumlah2[18];
-                    tgl20=(int)datajumlah2[19];
-                    tgl21=(int)datajumlah2[20];
-                    tgl22=(int)datajumlah2[21];
-                    tgl23=(int)datajumlah2[22];
-                    tgl24=(int)datajumlah2[23];
-                    tgl25=(int)datajumlah2[24];
-                    tgl26=(int)datajumlah2[25];
-                    tgl27=(int)datajumlah2[26];
-                    tgl28=(int)datajumlah2[27];
-                    tgl29=(int)datajumlah2[28];
-                    tgl30=(int)datajumlah2[29];
-                    tgl31=(int)datajumlah2[30];
+                    tgl1=rs.getInt(3);
+                    tgl2=rs.getInt(4);
+                    tgl3=rs.getInt(5);
+                    tgl4=rs.getInt(6);
+                    tgl5=rs.getInt(7);
+                    tgl6=rs.getInt(8);
+                    tgl7=rs.getInt(9);
+                    tgl8=rs.getInt(10);
+                    tgl9=rs.getInt(11);
+                    tgl10=rs.getInt(12);
+                    tgl11=rs.getInt(13);
+                    tgl12=rs.getInt(14);
+                    tgl13=rs.getInt(15);
+                    tgl14=rs.getInt(16);
+                    tgl15=rs.getInt(17);
+                    tgl16=rs.getInt(18);
+                    tgl17=rs.getInt(19);
+                    tgl18=rs.getInt(20);
+                    tgl19=rs.getInt(21);
+                    tgl20=rs.getInt(22);
+                    tgl21=rs.getInt(23);
+                    tgl22=rs.getInt(24);
+                    tgl23=rs.getInt(25);
+                    tgl24=rs.getInt(26);
+                    tgl25=rs.getInt(27);
+                    tgl26=rs.getInt(28);
+                    tgl27=rs.getInt(29);
+                    tgl28=rs.getInt(30);
+                    tgl29=rs.getInt(31);
+                    tgl30=rs.getInt(32);
+                    tgl31=rs.getInt(33);
                     
                     ttltgl1=ttltgl1+tgl1;
                     ttltgl2=ttltgl2+tgl2;
@@ -1302,7 +1300,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                                     append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((tgl1+tgl2+tgl3+tgl4+tgl5+tgl6+tgl7+tgl8+tgl9+tgl10+tgl11+tgl12+tgl13+tgl14+tgl15+tgl16+tgl17+tgl18+tgl19+tgl20+tgl21+tgl22+tgl23+tgl24+tgl25+tgl26+tgl27+tgl28+tgl29+tgl30+tgl31)).append("</td>").
                                 append("</tr>");
                     ps2=koneksi.prepareStatement(
-                        "select reg_periksa.kd_dokter,dokter.nm_dokter from reg_periksa inner join dokter on reg_periksa.kd_dokter=dokter.kd_dokter "+
+                        "select reg_periksa.kd_dokter,dokter.nm_dokter,sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-01' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-02' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-03' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-04' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-05' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-06' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-07' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-08' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-09' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-10' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-11' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-12' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-13' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-14' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-15' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-16' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-17' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-18' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-19' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-20' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-21' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-22' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-23' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-24' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-25' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-26' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-27' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-28' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-29' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-30' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-31' and reg_periksa.no_rawat is not null) from reg_periksa inner join dokter on reg_periksa.kd_dokter=dokter.kd_dokter "+
                         "where reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=? group by reg_periksa.kd_dokter order by reg_periksa.kd_dokter");
                     try {
                         ps2.setString(1,Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-01");
@@ -1310,38 +1308,37 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                         ps2.setString(3,rs.getString("kd_poli"));
                         rs2=ps2.executeQuery();
                         while(rs2.next()){
-                            double[] datajumlah3=Sequel.cariIsiAngkaArray("select sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-01' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-02' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-03' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-04' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-05' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-06' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-07' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-08' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-09' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-10' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-11' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-12' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-13' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-14' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-15' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-16' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-17' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-18' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-19' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-20' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-21' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-22' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-23' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-24' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-25' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-26' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-27' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-28' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-29' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-30' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-31' and reg_periksa.no_rawat is not null) from reg_periksa where reg_periksa.tgl_registrasi between '"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-01' and last_day('"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-01') and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"' and reg_periksa.kd_dokter='"+rs2.getString("kd_dokter")+"'",31);
-                            tgl1=(int)datajumlah3[0];
-                            tgl2=(int)datajumlah3[1];
-                            tgl3=(int)datajumlah3[2];
-                            tgl4=(int)datajumlah3[3];
-                            tgl5=(int)datajumlah3[4];
-                            tgl6=(int)datajumlah3[5];
-                            tgl7=(int)datajumlah3[6];
-                            tgl8=(int)datajumlah3[7];
-                            tgl9=(int)datajumlah3[8];
-                            tgl10=(int)datajumlah3[9];
-                            tgl11=(int)datajumlah3[10];
-                            tgl12=(int)datajumlah3[11];
-                            tgl13=(int)datajumlah3[12];
-                            tgl14=(int)datajumlah3[13];
-                            tgl15=(int)datajumlah3[14];
-                            tgl16=(int)datajumlah3[15];
-                            tgl17=(int)datajumlah3[16];
-                            tgl18=(int)datajumlah3[17];
-                            tgl19=(int)datajumlah3[18];
-                            tgl20=(int)datajumlah3[19];
-                            tgl21=(int)datajumlah3[20];
-                            tgl22=(int)datajumlah3[21];
-                            tgl23=(int)datajumlah3[22];
-                            tgl24=(int)datajumlah3[23];
-                            tgl25=(int)datajumlah3[24];
-                            tgl26=(int)datajumlah3[25];
-                            tgl27=(int)datajumlah3[26];
-                            tgl28=(int)datajumlah3[27];
-                            tgl29=(int)datajumlah3[28];
-                            tgl30=(int)datajumlah3[29];
-                            tgl31=(int)datajumlah3[30];
+                            tgl1=rs2.getInt(3);
+                            tgl2=rs2.getInt(4);
+                            tgl3=rs2.getInt(5);
+                            tgl4=rs2.getInt(6);
+                            tgl5=rs2.getInt(7);
+                            tgl6=rs2.getInt(8);
+                            tgl7=rs2.getInt(9);
+                            tgl8=rs2.getInt(10);
+                            tgl9=rs2.getInt(11);
+                            tgl10=rs2.getInt(12);
+                            tgl11=rs2.getInt(13);
+                            tgl12=rs2.getInt(14);
+                            tgl13=rs2.getInt(15);
+                            tgl14=rs2.getInt(16);
+                            tgl15=rs2.getInt(17);
+                            tgl16=rs2.getInt(18);
+                            tgl17=rs2.getInt(19);
+                            tgl18=rs2.getInt(20);
+                            tgl19=rs2.getInt(21);
+                            tgl20=rs2.getInt(22);
+                            tgl21=rs2.getInt(23);
+                            tgl22=rs2.getInt(24);
+                            tgl23=rs2.getInt(25);
+                            tgl24=rs2.getInt(26);
+                            tgl25=rs2.getInt(27);
+                            tgl26=rs2.getInt(28);
+                            tgl27=rs2.getInt(29);
+                            tgl28=rs2.getInt(30);
+                            tgl29=rs2.getInt(31);
+                            tgl30=rs2.getInt(32);
+                            tgl31=rs2.getInt(33);
                             htmlContent.append("<tr class='isi'>").
                                             append("<td valign='middle' align='center'></td>").
                                             append("<td valign='middle' align='left'>").append(rs2.getString("nm_dokter")).append("</td>").
@@ -1502,7 +1499,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Total</td>").
                         append("</tr>");
             i=1;
-            ps=koneksi.prepareStatement("select reg_periksa.kd_poli,poliklinik.nm_poli from reg_periksa inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli "+
+            ps=koneksi.prepareStatement("select reg_periksa.kd_poli,poliklinik.nm_poli,sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-01' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-02' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-03' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-04' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-05' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-06' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-07' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-08' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-09' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-10' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-11' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-12' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-13' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-14' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-15' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-16' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-17' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-18' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-19' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-20' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-21' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-22' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-23' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-24' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-25' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-26' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-27' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-28' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-29' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-30' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-31' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-01' and reg_periksa.no_rawat is not null and reg_periksa.stts_daftar='Baru'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-02' and reg_periksa.no_rawat is not null and reg_periksa.stts_daftar='Baru'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-03' and reg_periksa.no_rawat is not null and reg_periksa.stts_daftar='Baru'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-04' and reg_periksa.no_rawat is not null and reg_periksa.stts_daftar='Baru'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-05' and reg_periksa.no_rawat is not null and reg_periksa.stts_daftar='Baru'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-06' and reg_periksa.no_rawat is not null and reg_periksa.stts_daftar='Baru'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-07' and reg_periksa.no_rawat is not null and reg_periksa.stts_daftar='Baru'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-08' and reg_periksa.no_rawat is not null and reg_periksa.stts_daftar='Baru'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-09' and reg_periksa.no_rawat is not null and reg_periksa.stts_daftar='Baru'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-10' and reg_periksa.no_rawat is not null and reg_periksa.stts_daftar='Baru'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-11' and reg_periksa.no_rawat is not null and reg_periksa.stts_daftar='Baru'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-12' and reg_periksa.no_rawat is not null and reg_periksa.stts_daftar='Baru'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-13' and reg_periksa.no_rawat is not null and reg_periksa.stts_daftar='Baru'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-14' and reg_periksa.no_rawat is not null and reg_periksa.stts_daftar='Baru'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-15' and reg_periksa.no_rawat is not null and reg_periksa.stts_daftar='Baru'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-16' and reg_periksa.no_rawat is not null and reg_periksa.stts_daftar='Baru'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-17' and reg_periksa.no_rawat is not null and reg_periksa.stts_daftar='Baru'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-18' and reg_periksa.no_rawat is not null and reg_periksa.stts_daftar='Baru'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-19' and reg_periksa.no_rawat is not null and reg_periksa.stts_daftar='Baru'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-20' and reg_periksa.no_rawat is not null and reg_periksa.stts_daftar='Baru'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-21' and reg_periksa.no_rawat is not null and reg_periksa.stts_daftar='Baru'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-22' and reg_periksa.no_rawat is not null and reg_periksa.stts_daftar='Baru'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-23' and reg_periksa.no_rawat is not null and reg_periksa.stts_daftar='Baru'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-24' and reg_periksa.no_rawat is not null and reg_periksa.stts_daftar='Baru'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-25' and reg_periksa.no_rawat is not null and reg_periksa.stts_daftar='Baru'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-26' and reg_periksa.no_rawat is not null and reg_periksa.stts_daftar='Baru'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-27' and reg_periksa.no_rawat is not null and reg_periksa.stts_daftar='Baru'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-28' and reg_periksa.no_rawat is not null and reg_periksa.stts_daftar='Baru'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-29' and reg_periksa.no_rawat is not null and reg_periksa.stts_daftar='Baru'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-30' and reg_periksa.no_rawat is not null and reg_periksa.stts_daftar='Baru'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-31' and reg_periksa.no_rawat is not null and reg_periksa.stts_daftar='Baru') from reg_periksa inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli "+
                     "where reg_periksa.kd_poli<>'IGDK' and reg_periksa.tgl_registrasi between ? and ? group by reg_periksa.kd_poli order by reg_periksa.kd_poli");
             try {
                 ps.setString(1,Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-01");
@@ -1516,38 +1513,37 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                 ttltglbaru21=0;ttltglbaru22=0;ttltglbaru23=0;ttltglbaru24=0;ttltglbaru25=0;ttltglbaru26=0;ttltglbaru27=0;ttltglbaru28=0;ttltglbaru29=0;ttltglbaru30=0;
                 ttltglbaru31=0;
                 while(rs.next()){
-                    double[] datajumlah4=Sequel.cariIsiAngkaArray("select sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-01' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-02' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-03' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-04' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-05' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-06' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-07' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-08' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-09' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-10' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-11' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-12' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-13' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-14' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-15' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-16' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-17' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-18' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-19' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-20' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-21' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-22' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-23' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-24' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-25' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-26' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-27' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-28' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-29' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-30' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-31' and reg_periksa.no_rawat is not null) from reg_periksa where reg_periksa.tgl_registrasi between '"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-01' and last_day('"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-01') and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"'",31);
-                    tgl1=(int)datajumlah4[0];
-                    tgl2=(int)datajumlah4[1];
-                    tgl3=(int)datajumlah4[2];
-                    tgl4=(int)datajumlah4[3];
-                    tgl5=(int)datajumlah4[4];
-                    tgl6=(int)datajumlah4[5];
-                    tgl7=(int)datajumlah4[6];
-                    tgl8=(int)datajumlah4[7];
-                    tgl9=(int)datajumlah4[8];
-                    tgl10=(int)datajumlah4[9];
-                    tgl11=(int)datajumlah4[10];
-                    tgl12=(int)datajumlah4[11];
-                    tgl13=(int)datajumlah4[12];
-                    tgl14=(int)datajumlah4[13];
-                    tgl15=(int)datajumlah4[14];
-                    tgl16=(int)datajumlah4[15];
-                    tgl17=(int)datajumlah4[16];
-                    tgl18=(int)datajumlah4[17];
-                    tgl19=(int)datajumlah4[18];
-                    tgl20=(int)datajumlah4[19];
-                    tgl21=(int)datajumlah4[20];
-                    tgl22=(int)datajumlah4[21];
-                    tgl23=(int)datajumlah4[22];
-                    tgl24=(int)datajumlah4[23];
-                    tgl25=(int)datajumlah4[24];
-                    tgl26=(int)datajumlah4[25];
-                    tgl27=(int)datajumlah4[26];
-                    tgl28=(int)datajumlah4[27];
-                    tgl29=(int)datajumlah4[28];
-                    tgl30=(int)datajumlah4[29];
-                    tgl31=(int)datajumlah4[30];
+                    tgl1=rs.getInt(3);
+                    tgl2=rs.getInt(4);
+                    tgl3=rs.getInt(5);
+                    tgl4=rs.getInt(6);
+                    tgl5=rs.getInt(7);
+                    tgl6=rs.getInt(8);
+                    tgl7=rs.getInt(9);
+                    tgl8=rs.getInt(10);
+                    tgl9=rs.getInt(11);
+                    tgl10=rs.getInt(12);
+                    tgl11=rs.getInt(13);
+                    tgl12=rs.getInt(14);
+                    tgl13=rs.getInt(15);
+                    tgl14=rs.getInt(16);
+                    tgl15=rs.getInt(17);
+                    tgl16=rs.getInt(18);
+                    tgl17=rs.getInt(19);
+                    tgl18=rs.getInt(20);
+                    tgl19=rs.getInt(21);
+                    tgl20=rs.getInt(22);
+                    tgl21=rs.getInt(23);
+                    tgl22=rs.getInt(24);
+                    tgl23=rs.getInt(25);
+                    tgl24=rs.getInt(26);
+                    tgl25=rs.getInt(27);
+                    tgl26=rs.getInt(28);
+                    tgl27=rs.getInt(29);
+                    tgl28=rs.getInt(30);
+                    tgl29=rs.getInt(31);
+                    tgl30=rs.getInt(32);
+                    tgl31=rs.getInt(33);
                     
                     ttltgl1=ttltgl1+tgl1;
                     ttltgl2=ttltgl2+tgl2;
@@ -1617,39 +1613,38 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                                     append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append(tgl31).append("</td>").
                                     append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((tgl1+tgl2+tgl3+tgl4+tgl5+tgl6+tgl7+tgl8+tgl9+tgl10+tgl11+tgl12+tgl13+tgl14+tgl15+tgl16+tgl17+tgl18+tgl19+tgl20+tgl21+tgl22+tgl23+tgl24+tgl25+tgl26+tgl27+tgl28+tgl29+tgl30+tgl31)).append("</td>").
                                 append("</tr>");
-                    double[] datajumlah5=Sequel.cariIsiAngkaArray("select sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-01' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-02' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-03' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-04' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-05' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-06' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-07' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-08' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-09' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-10' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-11' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-12' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-13' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-14' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-15' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-16' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-17' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-18' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-19' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-20' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-21' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-22' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-23' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-24' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-25' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-26' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-27' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-28' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-29' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-30' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-31' and reg_periksa.no_rawat is not null) from reg_periksa where reg_periksa.tgl_registrasi between '"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-01' and last_day('"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-01') and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"' and reg_periksa.stts_daftar='Baru'",31);
                     
-                    tglbaru1=(int)datajumlah5[0];
-                    tglbaru2=(int)datajumlah5[1];
-                    tglbaru3=(int)datajumlah5[2];
-                    tglbaru4=(int)datajumlah5[3];
-                    tglbaru5=(int)datajumlah5[4];
-                    tglbaru6=(int)datajumlah5[5];
-                    tglbaru7=(int)datajumlah5[6];
-                    tglbaru8=(int)datajumlah5[7];
-                    tglbaru9=(int)datajumlah5[8];
-                    tglbaru10=(int)datajumlah5[9];
-                    tglbaru11=(int)datajumlah5[10];
-                    tglbaru12=(int)datajumlah5[11];
-                    tglbaru13=(int)datajumlah5[12];
-                    tglbaru14=(int)datajumlah5[13];
-                    tglbaru15=(int)datajumlah5[14];
-                    tglbaru16=(int)datajumlah5[15];
-                    tglbaru17=(int)datajumlah5[16];
-                    tglbaru18=(int)datajumlah5[17];
-                    tglbaru19=(int)datajumlah5[18];
-                    tglbaru20=(int)datajumlah5[19];
-                    tglbaru21=(int)datajumlah5[20];
-                    tglbaru22=(int)datajumlah5[21];
-                    tglbaru23=(int)datajumlah5[22];
-                    tglbaru24=(int)datajumlah5[23];
-                    tglbaru25=(int)datajumlah5[24];
-                    tglbaru26=(int)datajumlah5[25];
-                    tglbaru27=(int)datajumlah5[26];
-                    tglbaru28=(int)datajumlah5[27];
-                    tglbaru29=(int)datajumlah5[28];
-                    tglbaru30=(int)datajumlah5[29];
-                    tglbaru31=(int)datajumlah5[30];
+                    tglbaru1=rs.getInt(34);
+                    tglbaru2=rs.getInt(35);
+                    tglbaru3=rs.getInt(36);
+                    tglbaru4=rs.getInt(37);
+                    tglbaru5=rs.getInt(38);
+                    tglbaru6=rs.getInt(39);
+                    tglbaru7=rs.getInt(40);
+                    tglbaru8=rs.getInt(41);
+                    tglbaru9=rs.getInt(42);
+                    tglbaru10=rs.getInt(43);
+                    tglbaru11=rs.getInt(44);
+                    tglbaru12=rs.getInt(45);
+                    tglbaru13=rs.getInt(46);
+                    tglbaru14=rs.getInt(47);
+                    tglbaru15=rs.getInt(48);
+                    tglbaru16=rs.getInt(49);
+                    tglbaru17=rs.getInt(50);
+                    tglbaru18=rs.getInt(51);
+                    tglbaru19=rs.getInt(52);
+                    tglbaru20=rs.getInt(53);
+                    tglbaru21=rs.getInt(54);
+                    tglbaru22=rs.getInt(55);
+                    tglbaru23=rs.getInt(56);
+                    tglbaru24=rs.getInt(57);
+                    tglbaru25=rs.getInt(58);
+                    tglbaru26=rs.getInt(59);
+                    tglbaru27=rs.getInt(60);
+                    tglbaru28=rs.getInt(61);
+                    tglbaru29=rs.getInt(62);
+                    tglbaru30=rs.getInt(63);
+                    tglbaru31=rs.getInt(64);
                     
                     ttltglbaru1=ttltglbaru1+tglbaru1;
                     ttltglbaru2=ttltglbaru2+tglbaru2;
@@ -1941,7 +1936,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Total</td>").
                         append("</tr>");
             i=1;
-            ps=koneksi.prepareStatement("select reg_periksa.kd_poli,poliklinik.nm_poli from reg_periksa inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli "+
+            ps=koneksi.prepareStatement("select reg_periksa.kd_poli,poliklinik.nm_poli,sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-01' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-02' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-03' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-04' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-05' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-06' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-07' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-08' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-09' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-10' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-11' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-12' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-13' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-14' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-15' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-16' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-17' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-18' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-19' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-20' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-21' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-22' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-23' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-24' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-25' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-26' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-27' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-28' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-29' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-30' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-31' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-01' and reg_periksa.no_rawat is not null and pasien.jk='L'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-02' and reg_periksa.no_rawat is not null and pasien.jk='L'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-03' and reg_periksa.no_rawat is not null and pasien.jk='L'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-04' and reg_periksa.no_rawat is not null and pasien.jk='L'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-05' and reg_periksa.no_rawat is not null and pasien.jk='L'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-06' and reg_periksa.no_rawat is not null and pasien.jk='L'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-07' and reg_periksa.no_rawat is not null and pasien.jk='L'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-08' and reg_periksa.no_rawat is not null and pasien.jk='L'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-09' and reg_periksa.no_rawat is not null and pasien.jk='L'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-10' and reg_periksa.no_rawat is not null and pasien.jk='L'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-11' and reg_periksa.no_rawat is not null and pasien.jk='L'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-12' and reg_periksa.no_rawat is not null and pasien.jk='L'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-13' and reg_periksa.no_rawat is not null and pasien.jk='L'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-14' and reg_periksa.no_rawat is not null and pasien.jk='L'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-15' and reg_periksa.no_rawat is not null and pasien.jk='L'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-16' and reg_periksa.no_rawat is not null and pasien.jk='L'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-17' and reg_periksa.no_rawat is not null and pasien.jk='L'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-18' and reg_periksa.no_rawat is not null and pasien.jk='L'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-19' and reg_periksa.no_rawat is not null and pasien.jk='L'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-20' and reg_periksa.no_rawat is not null and pasien.jk='L'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-21' and reg_periksa.no_rawat is not null and pasien.jk='L'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-22' and reg_periksa.no_rawat is not null and pasien.jk='L'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-23' and reg_periksa.no_rawat is not null and pasien.jk='L'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-24' and reg_periksa.no_rawat is not null and pasien.jk='L'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-25' and reg_periksa.no_rawat is not null and pasien.jk='L'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-26' and reg_periksa.no_rawat is not null and pasien.jk='L'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-27' and reg_periksa.no_rawat is not null and pasien.jk='L'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-28' and reg_periksa.no_rawat is not null and pasien.jk='L'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-29' and reg_periksa.no_rawat is not null and pasien.jk='L'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-30' and reg_periksa.no_rawat is not null and pasien.jk='L'),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-31' and reg_periksa.no_rawat is not null and pasien.jk='L') from reg_periksa inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                     "where reg_periksa.kd_poli<>'IGDK' and reg_periksa.tgl_registrasi between ? and ? group by reg_periksa.kd_poli order by reg_periksa.kd_poli");
             try {
                 ps.setString(1,Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-01");
@@ -1955,38 +1950,37 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                 ttltglbaru21=0;ttltglbaru22=0;ttltglbaru23=0;ttltglbaru24=0;ttltglbaru25=0;ttltglbaru26=0;ttltglbaru27=0;ttltglbaru28=0;ttltglbaru29=0;ttltglbaru30=0;
                 ttltglbaru31=0;
                 while(rs.next()){
-                    double[] datajumlah6=Sequel.cariIsiAngkaArray("select sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-01' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-02' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-03' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-04' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-05' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-06' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-07' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-08' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-09' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-10' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-11' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-12' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-13' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-14' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-15' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-16' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-17' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-18' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-19' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-20' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-21' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-22' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-23' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-24' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-25' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-26' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-27' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-28' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-29' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-30' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-31' and reg_periksa.no_rawat is not null) from reg_periksa where reg_periksa.tgl_registrasi between '"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-01' and last_day('"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-01') and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"'",31);
-                    tgl1=(int)datajumlah6[0];
-                    tgl2=(int)datajumlah6[1];
-                    tgl3=(int)datajumlah6[2];
-                    tgl4=(int)datajumlah6[3];
-                    tgl5=(int)datajumlah6[4];
-                    tgl6=(int)datajumlah6[5];
-                    tgl7=(int)datajumlah6[6];
-                    tgl8=(int)datajumlah6[7];
-                    tgl9=(int)datajumlah6[8];
-                    tgl10=(int)datajumlah6[9];
-                    tgl11=(int)datajumlah6[10];
-                    tgl12=(int)datajumlah6[11];
-                    tgl13=(int)datajumlah6[12];
-                    tgl14=(int)datajumlah6[13];
-                    tgl15=(int)datajumlah6[14];
-                    tgl16=(int)datajumlah6[15];
-                    tgl17=(int)datajumlah6[16];
-                    tgl18=(int)datajumlah6[17];
-                    tgl19=(int)datajumlah6[18];
-                    tgl20=(int)datajumlah6[19];
-                    tgl21=(int)datajumlah6[20];
-                    tgl22=(int)datajumlah6[21];
-                    tgl23=(int)datajumlah6[22];
-                    tgl24=(int)datajumlah6[23];
-                    tgl25=(int)datajumlah6[24];
-                    tgl26=(int)datajumlah6[25];
-                    tgl27=(int)datajumlah6[26];
-                    tgl28=(int)datajumlah6[27];
-                    tgl29=(int)datajumlah6[28];
-                    tgl30=(int)datajumlah6[29];
-                    tgl31=(int)datajumlah6[30];
+                    tgl1=rs.getInt(3);
+                    tgl2=rs.getInt(4);
+                    tgl3=rs.getInt(5);
+                    tgl4=rs.getInt(6);
+                    tgl5=rs.getInt(7);
+                    tgl6=rs.getInt(8);
+                    tgl7=rs.getInt(9);
+                    tgl8=rs.getInt(10);
+                    tgl9=rs.getInt(11);
+                    tgl10=rs.getInt(12);
+                    tgl11=rs.getInt(13);
+                    tgl12=rs.getInt(14);
+                    tgl13=rs.getInt(15);
+                    tgl14=rs.getInt(16);
+                    tgl15=rs.getInt(17);
+                    tgl16=rs.getInt(18);
+                    tgl17=rs.getInt(19);
+                    tgl18=rs.getInt(20);
+                    tgl19=rs.getInt(21);
+                    tgl20=rs.getInt(22);
+                    tgl21=rs.getInt(23);
+                    tgl22=rs.getInt(24);
+                    tgl23=rs.getInt(25);
+                    tgl24=rs.getInt(26);
+                    tgl25=rs.getInt(27);
+                    tgl26=rs.getInt(28);
+                    tgl27=rs.getInt(29);
+                    tgl28=rs.getInt(30);
+                    tgl29=rs.getInt(31);
+                    tgl30=rs.getInt(32);
+                    tgl31=rs.getInt(33);
                     
                     ttltgl1=ttltgl1+tgl1;
                     ttltgl2=ttltgl2+tgl2;
@@ -2056,39 +2050,38 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                                     append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append(tgl31).append("</td>").
                                     append("<td valign='middle' bgcolor='#FFFFF8' align='center'>").append((tgl1+tgl2+tgl3+tgl4+tgl5+tgl6+tgl7+tgl8+tgl9+tgl10+tgl11+tgl12+tgl13+tgl14+tgl15+tgl16+tgl17+tgl18+tgl19+tgl20+tgl21+tgl22+tgl23+tgl24+tgl25+tgl26+tgl27+tgl28+tgl29+tgl30+tgl31)).append("</td>").
                                 append("</tr>");
-                    double[] datajumlah7=Sequel.cariIsiAngkaArray("select sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-01' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-02' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-03' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-04' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-05' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-06' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-07' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-08' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-09' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-10' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-11' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-12' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-13' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-14' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-15' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-16' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-17' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-18' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-19' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-20' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-21' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-22' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-23' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-24' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-25' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-26' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-27' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-28' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-29' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-30' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-31' and reg_periksa.no_rawat is not null) from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis where reg_periksa.tgl_registrasi between '"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-01' and last_day('"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-01') and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"' and pasien.jk='L'",31);
                     
-                    tglbaru1=(int)datajumlah7[0];
-                    tglbaru2=(int)datajumlah7[1];
-                    tglbaru3=(int)datajumlah7[2];
-                    tglbaru4=(int)datajumlah7[3];
-                    tglbaru5=(int)datajumlah7[4];
-                    tglbaru6=(int)datajumlah7[5];
-                    tglbaru7=(int)datajumlah7[6];
-                    tglbaru8=(int)datajumlah7[7];
-                    tglbaru9=(int)datajumlah7[8];
-                    tglbaru10=(int)datajumlah7[9];
-                    tglbaru11=(int)datajumlah7[10];
-                    tglbaru12=(int)datajumlah7[11];
-                    tglbaru13=(int)datajumlah7[12];
-                    tglbaru14=(int)datajumlah7[13];
-                    tglbaru15=(int)datajumlah7[14];
-                    tglbaru16=(int)datajumlah7[15];
-                    tglbaru17=(int)datajumlah7[16];
-                    tglbaru18=(int)datajumlah7[17];
-                    tglbaru19=(int)datajumlah7[18];
-                    tglbaru20=(int)datajumlah7[19];
-                    tglbaru21=(int)datajumlah7[20];
-                    tglbaru22=(int)datajumlah7[21];
-                    tglbaru23=(int)datajumlah7[22];
-                    tglbaru24=(int)datajumlah7[23];
-                    tglbaru25=(int)datajumlah7[24];
-                    tglbaru26=(int)datajumlah7[25];
-                    tglbaru27=(int)datajumlah7[26];
-                    tglbaru28=(int)datajumlah7[27];
-                    tglbaru29=(int)datajumlah7[28];
-                    tglbaru30=(int)datajumlah7[29];
-                    tglbaru31=(int)datajumlah7[30];
+                    tglbaru1=rs.getInt(34);
+                    tglbaru2=rs.getInt(35);
+                    tglbaru3=rs.getInt(36);
+                    tglbaru4=rs.getInt(37);
+                    tglbaru5=rs.getInt(38);
+                    tglbaru6=rs.getInt(39);
+                    tglbaru7=rs.getInt(40);
+                    tglbaru8=rs.getInt(41);
+                    tglbaru9=rs.getInt(42);
+                    tglbaru10=rs.getInt(43);
+                    tglbaru11=rs.getInt(44);
+                    tglbaru12=rs.getInt(45);
+                    tglbaru13=rs.getInt(46);
+                    tglbaru14=rs.getInt(47);
+                    tglbaru15=rs.getInt(48);
+                    tglbaru16=rs.getInt(49);
+                    tglbaru17=rs.getInt(50);
+                    tglbaru18=rs.getInt(51);
+                    tglbaru19=rs.getInt(52);
+                    tglbaru20=rs.getInt(53);
+                    tglbaru21=rs.getInt(54);
+                    tglbaru22=rs.getInt(55);
+                    tglbaru23=rs.getInt(56);
+                    tglbaru24=rs.getInt(57);
+                    tglbaru25=rs.getInt(58);
+                    tglbaru26=rs.getInt(59);
+                    tglbaru27=rs.getInt(60);
+                    tglbaru28=rs.getInt(61);
+                    tglbaru29=rs.getInt(62);
+                    tglbaru30=rs.getInt(63);
+                    tglbaru31=rs.getInt(64);
                     
                     ttltglbaru1=ttltglbaru1+tglbaru1;
                     ttltglbaru2=ttltglbaru2+tglbaru2;
@@ -2380,7 +2373,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Total</td>").
                         append("</tr>");
             i=1;
-            ps=koneksi.prepareStatement("select reg_periksa.kd_pj,penjab.png_jawab from reg_periksa inner join penjab on reg_periksa.kd_pj=penjab.kd_pj "+
+            ps=koneksi.prepareStatement("select reg_periksa.kd_pj,penjab.png_jawab,sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-01' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-02' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-03' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-04' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-05' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-06' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-07' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-08' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-09' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-10' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-11' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-12' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-13' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-14' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-15' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-16' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-17' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-18' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-19' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-20' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-21' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-22' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-23' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-24' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-25' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-26' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-27' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-28' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-29' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-30' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-31' and reg_periksa.no_rawat is not null) from reg_periksa inner join penjab on reg_periksa.kd_pj=penjab.kd_pj "+
                     "where reg_periksa.kd_poli<>'IGDK' and reg_periksa.tgl_registrasi between ? and ? group by reg_periksa.kd_pj order by reg_periksa.kd_pj");
             try {
                 ps.setString(1,Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-01");
@@ -2391,38 +2384,37 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                 ttltgl21=0;ttltgl22=0;ttltgl23=0;ttltgl24=0;ttltgl25=0;ttltgl26=0;ttltgl27=0;ttltgl28=0;ttltgl29=0;ttltgl30=0;
                 ttltgl31=0;
                 while(rs.next()){
-                    double[] datajumlah8=Sequel.cariIsiAngkaArray("select sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-01' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-02' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-03' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-04' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-05' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-06' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-07' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-08' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-09' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-10' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-11' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-12' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-13' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-14' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-15' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-16' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-17' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-18' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-19' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-20' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-21' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-22' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-23' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-24' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-25' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-26' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-27' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-28' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-29' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-30' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-31' and reg_periksa.no_rawat is not null) from reg_periksa where reg_periksa.kd_poli<>'IGDK' and reg_periksa.tgl_registrasi between '"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-01' and last_day('"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-01') and reg_periksa.kd_pj='"+rs.getString("kd_pj")+"'",31);
-                    tgl1=(int)datajumlah8[0];
-                    tgl2=(int)datajumlah8[1];
-                    tgl3=(int)datajumlah8[2];
-                    tgl4=(int)datajumlah8[3];
-                    tgl5=(int)datajumlah8[4];
-                    tgl6=(int)datajumlah8[5];
-                    tgl7=(int)datajumlah8[6];
-                    tgl8=(int)datajumlah8[7];
-                    tgl9=(int)datajumlah8[8];
-                    tgl10=(int)datajumlah8[9];
-                    tgl11=(int)datajumlah8[10];
-                    tgl12=(int)datajumlah8[11];
-                    tgl13=(int)datajumlah8[12];
-                    tgl14=(int)datajumlah8[13];
-                    tgl15=(int)datajumlah8[14];
-                    tgl16=(int)datajumlah8[15];
-                    tgl17=(int)datajumlah8[16];
-                    tgl18=(int)datajumlah8[17];
-                    tgl19=(int)datajumlah8[18];
-                    tgl20=(int)datajumlah8[19];
-                    tgl21=(int)datajumlah8[20];
-                    tgl22=(int)datajumlah8[21];
-                    tgl23=(int)datajumlah8[22];
-                    tgl24=(int)datajumlah8[23];
-                    tgl25=(int)datajumlah8[24];
-                    tgl26=(int)datajumlah8[25];
-                    tgl27=(int)datajumlah8[26];
-                    tgl28=(int)datajumlah8[27];
-                    tgl29=(int)datajumlah8[28];
-                    tgl30=(int)datajumlah8[29];
-                    tgl31=(int)datajumlah8[30];
+                    tgl1=rs.getInt(3);
+                    tgl2=rs.getInt(4);
+                    tgl3=rs.getInt(5);
+                    tgl4=rs.getInt(6);
+                    tgl5=rs.getInt(7);
+                    tgl6=rs.getInt(8);
+                    tgl7=rs.getInt(9);
+                    tgl8=rs.getInt(10);
+                    tgl9=rs.getInt(11);
+                    tgl10=rs.getInt(12);
+                    tgl11=rs.getInt(13);
+                    tgl12=rs.getInt(14);
+                    tgl13=rs.getInt(15);
+                    tgl14=rs.getInt(16);
+                    tgl15=rs.getInt(17);
+                    tgl16=rs.getInt(18);
+                    tgl17=rs.getInt(19);
+                    tgl18=rs.getInt(20);
+                    tgl19=rs.getInt(21);
+                    tgl20=rs.getInt(22);
+                    tgl21=rs.getInt(23);
+                    tgl22=rs.getInt(24);
+                    tgl23=rs.getInt(25);
+                    tgl24=rs.getInt(26);
+                    tgl25=rs.getInt(27);
+                    tgl26=rs.getInt(28);
+                    tgl27=rs.getInt(29);
+                    tgl28=rs.getInt(30);
+                    tgl29=rs.getInt(31);
+                    tgl30=rs.getInt(32);
+                    tgl31=rs.getInt(33);
                     
                     ttltgl1=ttltgl1+tgl1;
                     ttltgl2=ttltgl2+tgl2;
@@ -2599,7 +2591,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Total</td>").
                         append("</tr>");
             i=1;
-            ps=koneksi.prepareStatement("select reg_periksa.kd_pj,penjab.png_jawab from reg_periksa inner join penjab on reg_periksa.kd_pj=penjab.kd_pj "+
+            ps=koneksi.prepareStatement("select reg_periksa.kd_pj,penjab.png_jawab,sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-01' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-02' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-03' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-04' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-05' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-06' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-07' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-08' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-09' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-10' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-11' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-12' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-13' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-14' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-15' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-16' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-17' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-18' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-19' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-20' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-21' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-22' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-23' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-24' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-25' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-26' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-27' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-28' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-29' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-30' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-31' and reg_periksa.no_rawat is not null) from reg_periksa inner join penjab on reg_periksa.kd_pj=penjab.kd_pj "+
                     "where reg_periksa.kd_poli<>'IGDK' and reg_periksa.tgl_registrasi between ? and ? group by reg_periksa.kd_pj order by reg_periksa.kd_pj");
             try {
                 ps.setString(1,Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-01");
@@ -2610,38 +2602,37 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                 ttltgl21=0;ttltgl22=0;ttltgl23=0;ttltgl24=0;ttltgl25=0;ttltgl26=0;ttltgl27=0;ttltgl28=0;ttltgl29=0;ttltgl30=0;
                 ttltgl31=0;
                 while(rs.next()){
-                    double[] datajumlah9=Sequel.cariIsiAngkaArray("select sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-01' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-02' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-03' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-04' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-05' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-06' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-07' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-08' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-09' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-10' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-11' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-12' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-13' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-14' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-15' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-16' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-17' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-18' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-19' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-20' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-21' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-22' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-23' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-24' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-25' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-26' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-27' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-28' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-29' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-30' and reg_periksa.no_rawat is not null),sum(reg_periksa.tgl_registrasi='"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-31' and reg_periksa.no_rawat is not null) from reg_periksa where reg_periksa.kd_poli<>'IGDK' and reg_periksa.tgl_registrasi between '"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-01' and last_day('"+Tahun.getSelectedItem()+"-"+Bulan.getSelectedItem()+"-01') and reg_periksa.kd_pj='"+rs.getString("kd_pj")+"'",31);
-                    tgl1=(int)datajumlah9[0];
-                    tgl2=(int)datajumlah9[1];
-                    tgl3=(int)datajumlah9[2];
-                    tgl4=(int)datajumlah9[3];
-                    tgl5=(int)datajumlah9[4];
-                    tgl6=(int)datajumlah9[5];
-                    tgl7=(int)datajumlah9[6];
-                    tgl8=(int)datajumlah9[7];
-                    tgl9=(int)datajumlah9[8];
-                    tgl10=(int)datajumlah9[9];
-                    tgl11=(int)datajumlah9[10];
-                    tgl12=(int)datajumlah9[11];
-                    tgl13=(int)datajumlah9[12];
-                    tgl14=(int)datajumlah9[13];
-                    tgl15=(int)datajumlah9[14];
-                    tgl16=(int)datajumlah9[15];
-                    tgl17=(int)datajumlah9[16];
-                    tgl18=(int)datajumlah9[17];
-                    tgl19=(int)datajumlah9[18];
-                    tgl20=(int)datajumlah9[19];
-                    tgl21=(int)datajumlah9[20];
-                    tgl22=(int)datajumlah9[21];
-                    tgl23=(int)datajumlah9[22];
-                    tgl24=(int)datajumlah9[23];
-                    tgl25=(int)datajumlah9[24];
-                    tgl26=(int)datajumlah9[25];
-                    tgl27=(int)datajumlah9[26];
-                    tgl28=(int)datajumlah9[27];
-                    tgl29=(int)datajumlah9[28];
-                    tgl30=(int)datajumlah9[29];
-                    tgl31=(int)datajumlah9[30];
+                    tgl1=rs.getInt(3);
+                    tgl2=rs.getInt(4);
+                    tgl3=rs.getInt(5);
+                    tgl4=rs.getInt(6);
+                    tgl5=rs.getInt(7);
+                    tgl6=rs.getInt(8);
+                    tgl7=rs.getInt(9);
+                    tgl8=rs.getInt(10);
+                    tgl9=rs.getInt(11);
+                    tgl10=rs.getInt(12);
+                    tgl11=rs.getInt(13);
+                    tgl12=rs.getInt(14);
+                    tgl13=rs.getInt(15);
+                    tgl14=rs.getInt(16);
+                    tgl15=rs.getInt(17);
+                    tgl16=rs.getInt(18);
+                    tgl17=rs.getInt(19);
+                    tgl18=rs.getInt(20);
+                    tgl19=rs.getInt(21);
+                    tgl20=rs.getInt(22);
+                    tgl21=rs.getInt(23);
+                    tgl22=rs.getInt(24);
+                    tgl23=rs.getInt(25);
+                    tgl24=rs.getInt(26);
+                    tgl25=rs.getInt(27);
+                    tgl26=rs.getInt(28);
+                    tgl27=rs.getInt(29);
+                    tgl28=rs.getInt(30);
+                    tgl29=rs.getInt(31);
+                    tgl30=rs.getInt(32);
+                    tgl31=rs.getInt(33);
                     
                     ttltgl1=ttltgl1+tgl1;
                     ttltgl2=ttltgl2+tgl2;

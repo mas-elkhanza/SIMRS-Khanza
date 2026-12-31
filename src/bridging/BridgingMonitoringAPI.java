@@ -207,7 +207,7 @@ public final class BridgingMonitoringAPI extends javax.swing.JDialog {
 
         jLabel1.setText("Tanggal :");
         jLabel1.setName("jLabel1"); // NOI18N
-        jLabel1.setPreferredSize(new java.awt.Dimension(70, 23));
+        jLabel1.setPreferredSize(new java.awt.Dimension(52, 23));
         panelGlass9.add(jLabel1);
 
         DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
@@ -233,7 +233,7 @@ public final class BridgingMonitoringAPI extends javax.swing.JDialog {
 
         jLabel3.setText("Sistem :");
         jLabel3.setName("jLabel3"); // NOI18N
-        jLabel3.setPreferredSize(new java.awt.Dimension(55, 23));
+        jLabel3.setPreferredSize(new java.awt.Dimension(46, 23));
         panelGlass9.add(jLabel3);
 
         CmbSistem.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Semua", "BPJS", "PCare", "Satu Sehat" }));
@@ -243,7 +243,7 @@ public final class BridgingMonitoringAPI extends javax.swing.JDialog {
 
         jLabel4.setText("Status :");
         jLabel4.setName("jLabel4"); // NOI18N
-        jLabel4.setPreferredSize(new java.awt.Dimension(50, 23));
+        jLabel4.setPreferredSize(new java.awt.Dimension(44, 23));
         panelGlass9.add(jLabel4);
 
         CmbStatus.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Semua", "Berhasil", "Gagal", "Request Berulang" }));
@@ -253,7 +253,7 @@ public final class BridgingMonitoringAPI extends javax.swing.JDialog {
 
         jLabel5.setText("Key Word :");
         jLabel5.setName("jLabel5"); // NOI18N
-        jLabel5.setPreferredSize(new java.awt.Dimension(70, 23));
+        jLabel5.setPreferredSize(new java.awt.Dimension(59, 23));
         panelGlass9.add(jLabel5);
 
         TCari.setName("TCari"); // NOI18N

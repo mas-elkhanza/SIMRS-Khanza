@@ -91,6 +91,30 @@
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="MnBukaRujukanActionPerformed"/>
           </Events>
         </MenuItem>
+        <MenuItem class="widget.MenuItem" name="MnRekap">
+          <Properties>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="fe" green="ff" red="ff" type="rgb"/>
+            </Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Tahoma" size="11" style="0"/>
+            </Property>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="32" green="32" red="32" type="rgb"/>
+            </Property>
+            <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
+              <Image iconType="3" name="/picture/category.png"/>
+            </Property>
+            <Property name="text" type="java.lang.String" value="Rekap Respon Rujukan"/>
+            <Property name="name" type="java.lang.String" value="MnRekap" noResource="true"/>
+            <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+              <Dimension value="[250, 28]"/>
+            </Property>
+          </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="MnRekapActionPerformed"/>
+          </Events>
+        </MenuItem>
       </SubComponents>
     </Container>
   </NonVisualComponents>
@@ -1037,7 +1061,7 @@
                         <Component class="widget.Label" name="jLabelInfo">
                           <Properties>
                             <Property name="horizontalAlignment" type="int" value="2"/>
-                            <Property name="text" type="java.lang.String" value="1. Ambil kriteria, 2. Cari faskes, 3. Kirim permintaan, 4. Cek jawaban, 5. Centang faskes yang menerima, 6. Kirim rujukan"/>
+                            <Property name="text" type="java.lang.String" value="1. Ambil kriteria, 2. Cari faskes, 3. Kirim permintaan, 4. Cek jawaban, 5. Centang faskes yang menerima, 6. Simpan. Batas jawaban faskes 15 menit"/>
                             <Property name="name" type="java.lang.String" value="jLabelInfo" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -1127,7 +1151,7 @@
                         <Property name="text" type="java.lang.String" value="Tanggal :"/>
                         <Property name="name" type="java.lang.String" value="jLabel20" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-                          <Dimension value="[70, 23]"/>
+                          <Dimension value="[52, 23]"/>
                         </Property>
                       </Properties>
                     </Component>
@@ -1145,7 +1169,7 @@
                         <Property name="name" type="java.lang.String" value="DTPCari1" noResource="true"/>
                         <Property name="opaque" type="boolean" value="false"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-                          <Dimension value="[95, 23]"/>
+                          <Dimension value="[90, 23]"/>
                         </Property>
                       </Properties>
                     </Component>
@@ -1172,7 +1196,60 @@
                         <Property name="name" type="java.lang.String" value="DTPCari2" noResource="true"/>
                         <Property name="opaque" type="boolean" value="false"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-                          <Dimension value="[95, 23]"/>
+                          <Dimension value="[90, 23]"/>
+                        </Property>
+                      </Properties>
+                    </Component>
+                    <Component class="widget.Label" name="jLabel24">
+                      <Properties>
+                        <Property name="text" type="java.lang.String" value="Jenis :"/>
+                        <Property name="name" type="java.lang.String" value="jLabel24" noResource="true"/>
+                        <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                          <Dimension value="[38, 23]"/>
+                        </Property>
+                      </Properties>
+                    </Component>
+                    <Component class="widget.ComboBox" name="CmbJenis">
+                      <Properties>
+                        <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
+                          <StringArray count="3">
+                            <StringItem index="0" value="Semua"/>
+                            <StringItem index="1" value="IGD"/>
+                            <StringItem index="2" value="Ranap"/>
+                          </StringArray>
+                        </Property>
+                        <Property name="name" type="java.lang.String" value="CmbJenis" noResource="true"/>
+                        <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                          <Dimension value="[72, 23]"/>
+                        </Property>
+                      </Properties>
+                    </Component>
+                    <Component class="widget.Label" name="jLabel25">
+                      <Properties>
+                        <Property name="text" type="java.lang.String" value="Status :"/>
+                        <Property name="name" type="java.lang.String" value="jLabel25" noResource="true"/>
+                        <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                          <Dimension value="[44, 23]"/>
+                        </Property>
+                      </Properties>
+                    </Component>
+                    <Component class="widget.ComboBox" name="CmbStatus">
+                      <Properties>
+                        <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
+                          <StringArray count="8">
+                            <StringItem index="0" value="Semua"/>
+                            <StringItem index="1" value="Belum Dikirim"/>
+                            <StringItem index="2" value="Menunggu"/>
+                            <StringItem index="3" value="Diterima"/>
+                            <StringItem index="4" value="Ditolak"/>
+                            <StringItem index="5" value="Tidak Dijawab"/>
+                            <StringItem index="6" value="Dibatalkan"/>
+                            <StringItem index="7" value="Terkirim"/>
+                          </StringArray>
+                        </Property>
+                        <Property name="name" type="java.lang.String" value="CmbStatus" noResource="true"/>
+                        <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                          <Dimension value="[108, 23]"/>
                         </Property>
                       </Properties>
                     </Component>
@@ -1181,7 +1258,7 @@
                         <Property name="text" type="java.lang.String" value="Key Word :"/>
                         <Property name="name" type="java.lang.String" value="jLabel22" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-                          <Dimension value="[80, 23]"/>
+                          <Dimension value="[59, 23]"/>
                         </Property>
                       </Properties>
                     </Component>
@@ -1189,7 +1266,7 @@
                       <Properties>
                         <Property name="name" type="java.lang.String" value="TCari" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-                          <Dimension value="[205, 23]"/>
+                          <Dimension value="[160, 23]"/>
                         </Property>
                       </Properties>
                       <Events>
@@ -1218,7 +1295,7 @@
                         <Property name="text" type="java.lang.String" value="Record :"/>
                         <Property name="name" type="java.lang.String" value="jLabel23" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-                          <Dimension value="[60, 23]"/>
+                          <Dimension value="[47, 23]"/>
                         </Property>
                       </Properties>
                     </Component>
@@ -1263,11 +1340,11 @@
                   <Image iconType="3" name="/picture/save-16x16.png"/>
                 </Property>
                 <Property name="mnemonic" type="int" value="83"/>
-                <Property name="text" type="java.lang.String" value="Kirim Rujukan"/>
+                <Property name="text" type="java.lang.String" value="Simpan"/>
                 <Property name="toolTipText" type="java.lang.String" value="Alt+S : Kirim rujukan ke faskes yang sudah menerima"/>
                 <Property name="name" type="java.lang.String" value="BtnSimpan" noResource="true"/>
                 <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-                  <Dimension value="[135, 30]"/>
+                  <Dimension value="[100, 30]"/>
                 </Property>
               </Properties>
               <Events>

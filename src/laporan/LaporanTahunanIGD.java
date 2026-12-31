@@ -952,7 +952,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Total</td>").
                         append("</tr>");
             i=1;
-            ps=koneksi.prepareStatement("select reg_periksa.kd_dokter,dokter.nm_dokter from reg_periksa inner join dokter on reg_periksa.kd_dokter=dokter.kd_dokter "+
+            ps=koneksi.prepareStatement("select reg_periksa.kd_dokter,dokter.nm_dokter,sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-01' and no_rawat is not null),sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-02' and no_rawat is not null),sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-03' and no_rawat is not null),sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-04' and no_rawat is not null),sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-05' and no_rawat is not null),sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-06' and no_rawat is not null),sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-07' and no_rawat is not null),sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-08' and no_rawat is not null),sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-09' and no_rawat is not null),sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-10' and no_rawat is not null),sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-11' and no_rawat is not null),sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-12' and no_rawat is not null) from reg_periksa inner join dokter on reg_periksa.kd_dokter=dokter.kd_dokter "+
                         "where reg_periksa.kd_poli='IGDK' and year(reg_periksa.tgl_registrasi)=? group by reg_periksa.kd_dokter order by reg_periksa.kd_dokter");
             try {
                 ps.setString(1,ThnCari.getSelectedItem().toString());
@@ -960,30 +960,29 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                 ttljan=0;ttlfeb=0;ttlmar=0;ttlapr=0;ttlmei=0;ttljun=0;ttljul=0;ttlagu=0;ttlsep=0;ttlokt=0;ttlnov=0;ttldes=0;
                 while(rs.next()){
                     jan=0;
-                    double[] datajumlah2=Sequel.cariIsiAngkaArray("select sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-01' and no_rawat is not null),sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-02' and no_rawat is not null),sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-03' and no_rawat is not null),sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-04' and no_rawat is not null),sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-05' and no_rawat is not null),sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-06' and no_rawat is not null),sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-07' and no_rawat is not null),sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-08' and no_rawat is not null),sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-09' and no_rawat is not null),sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-10' and no_rawat is not null),sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-11' and no_rawat is not null),sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-12' and no_rawat is not null) from reg_periksa where tgl_registrasi between '"+ThnCari.getSelectedItem()+"-01-01' and '"+ThnCari.getSelectedItem()+"-12-31 23:59:59' and kd_poli='IGDK' and kd_dokter='"+rs.getString("kd_dokter")+"'",12);
-                    jan=(int)datajumlah2[0];
+                    jan=rs.getInt(3);
                     feb=0;
-                    feb=(int)datajumlah2[1];
+                    feb=rs.getInt(4);
                     mar=0;
-                    mar=(int)datajumlah2[2];
+                    mar=rs.getInt(5);
                     apr=0;
-                    apr=(int)datajumlah2[3];
+                    apr=rs.getInt(6);
                     mei=0;
-                    mei=(int)datajumlah2[4];
+                    mei=rs.getInt(7);
                     jun=0;
-                    jun=(int)datajumlah2[5];
+                    jun=rs.getInt(8);
                     jul=0;
-                    jul=(int)datajumlah2[6];
+                    jul=rs.getInt(9);
                     agu=0;
-                    agu=(int)datajumlah2[7];
+                    agu=rs.getInt(10);
                     sep=0;
-                    sep=(int)datajumlah2[8];
+                    sep=rs.getInt(11);
                     okt=0;
-                    okt=(int)datajumlah2[9];
+                    okt=rs.getInt(12);
                     nov=0;
-                    nov=(int)datajumlah2[10];
+                    nov=rs.getInt(13);
                     des=0;
-                    des=(int)datajumlah2[11];
+                    des=rs.getInt(14);
                     
                     ttljan=ttljan+jan;
                     ttlfeb=ttlfeb+feb;
@@ -1474,7 +1473,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Total</td>").
                         append("</tr>");
             i=1;
-            ps=koneksi.prepareStatement("select reg_periksa.kd_pj,penjab.png_jawab from reg_periksa inner join penjab on reg_periksa.kd_pj=penjab.kd_pj "+
+            ps=koneksi.prepareStatement("select reg_periksa.kd_pj,penjab.png_jawab,sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-01' and no_rawat is not null),sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-02' and no_rawat is not null),sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-03' and no_rawat is not null),sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-04' and no_rawat is not null),sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-05' and no_rawat is not null),sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-06' and no_rawat is not null),sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-07' and no_rawat is not null),sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-08' and no_rawat is not null),sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-09' and no_rawat is not null),sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-10' and no_rawat is not null),sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-11' and no_rawat is not null),sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-12' and no_rawat is not null) from reg_periksa inner join penjab on reg_periksa.kd_pj=penjab.kd_pj "+
                     "where reg_periksa.kd_poli='IGDK' and year(reg_periksa.tgl_registrasi)=? group by reg_periksa.kd_pj order by reg_periksa.kd_pj");
             try {
                 ps.setString(1,ThnCari.getSelectedItem().toString());
@@ -1482,30 +1481,29 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                 ttljan=0;ttlfeb=0;ttlmar=0;ttlapr=0;ttlmei=0;ttljun=0;ttljul=0;ttlagu=0;ttlsep=0;ttlokt=0;ttlnov=0;ttldes=0;
                 while(rs.next()){
                     jan=0;
-                    double[] datajumlah7=Sequel.cariIsiAngkaArray("select sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-01' and no_rawat is not null),sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-02' and no_rawat is not null),sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-03' and no_rawat is not null),sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-04' and no_rawat is not null),sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-05' and no_rawat is not null),sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-06' and no_rawat is not null),sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-07' and no_rawat is not null),sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-08' and no_rawat is not null),sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-09' and no_rawat is not null),sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-10' and no_rawat is not null),sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-11' and no_rawat is not null),sum(DATE_FORMAT(tgl_registrasi, '%Y-%m')='"+ThnCari.getSelectedItem()+"-12' and no_rawat is not null) from reg_periksa where reg_periksa.kd_poli='IGDK' and tgl_registrasi between '"+ThnCari.getSelectedItem()+"-01-01' and '"+ThnCari.getSelectedItem()+"-12-31 23:59:59' and kd_pj='"+rs.getString("kd_pj")+"'",12);
-                    jan=(int)datajumlah7[0];
+                    jan=rs.getInt(3);
                     feb=0;
-                    feb=(int)datajumlah7[1];
+                    feb=rs.getInt(4);
                     mar=0;
-                    mar=(int)datajumlah7[2];
+                    mar=rs.getInt(5);
                     apr=0;
-                    apr=(int)datajumlah7[3];
+                    apr=rs.getInt(6);
                     mei=0;
-                    mei=(int)datajumlah7[4];
+                    mei=rs.getInt(7);
                     jun=0;
-                    jun=(int)datajumlah7[5];
+                    jun=rs.getInt(8);
                     jul=0;
-                    jul=(int)datajumlah7[6];
+                    jul=rs.getInt(9);
                     agu=0;
-                    agu=(int)datajumlah7[7];
+                    agu=rs.getInt(10);
                     sep=0;
-                    sep=(int)datajumlah7[8];
+                    sep=rs.getInt(11);
                     okt=0;
-                    okt=(int)datajumlah7[9];
+                    okt=rs.getInt(12);
                     nov=0;
-                    nov=(int)datajumlah7[10];
+                    nov=rs.getInt(13);
                     des=0;
-                    des=(int)datajumlah7[11];
+                    des=rs.getInt(14);
                     
                     ttljan=ttljan+jan;
                     ttlfeb=ttlfeb+feb;

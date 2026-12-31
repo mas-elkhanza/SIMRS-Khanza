@@ -572,7 +572,7 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
 
         jLabel13.setText("Tanggal :");
         jLabel13.setName("jLabel13"); // NOI18N
-        jLabel13.setPreferredSize(new java.awt.Dimension(70, 23));
+        jLabel13.setPreferredSize(new java.awt.Dimension(52, 23));
         panelGlass9.add(jLabel13);
 
         DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
@@ -580,7 +580,7 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
         DTPCari1.setOpaque(false);
-        DTPCari1.setPreferredSize(new java.awt.Dimension(95, 23));
+        DTPCari1.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(DTPCari1);
 
         jLabel14.setText("s.d.");
@@ -593,12 +593,12 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
         DTPCari2.setOpaque(false);
-        DTPCari2.setPreferredSize(new java.awt.Dimension(95, 23));
+        DTPCari2.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(DTPCari2);
 
         jLabel15.setText("Key Word :");
         jLabel15.setName("jLabel15"); // NOI18N
-        jLabel15.setPreferredSize(new java.awt.Dimension(80, 23));
+        jLabel15.setPreferredSize(new java.awt.Dimension(59, 23));
         panelGlass9.add(jLabel15);
 
         TCari.setName("TCari"); // NOI18N
@@ -629,7 +629,7 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
 
         jLabel16.setText("Record :");
         jLabel16.setName("jLabel16"); // NOI18N
-        jLabel16.setPreferredSize(new java.awt.Dimension(60, 23));
+        jLabel16.setPreferredSize(new java.awt.Dimension(47, 23));
         panelGlass9.add(jLabel16);
 
         LCount.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -647,7 +647,7 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
 
         BtnSimpan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
         BtnSimpan.setMnemonic('S');
-        BtnSimpan.setText("Kirim");
+        BtnSimpan.setText("Simpan");
         BtnSimpan.setToolTipText("Alt+S");
         BtnSimpan.setName("BtnSimpan"); // NOI18N
         BtnSimpan.setPreferredSize(new java.awt.Dimension(100, 30));
