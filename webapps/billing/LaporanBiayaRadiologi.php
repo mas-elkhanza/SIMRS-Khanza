@@ -4,6 +4,7 @@
 ?>
 <html>
     <head>
+        <link rel="icon" href="../favicon.ico" type="image/x-icon"/>
         <link href="style.css" rel="stylesheet" type="text/css" media="screen" />
     </head>
     <body>

@@ -56,7 +56,7 @@
                     $jam_datang   = preg_replace('/[^0-9: \-]/','',trim(isset($_POST['jam_datang'])?$_POST['jam_datang']:""));   
 				    if ((!empty($id))&&(!empty($keterangan))) {
                                 Ubah(" rekap_presensi "," keterangan='$keterangan'  WHERE id='$id' and jam_datang='$jam_datang'  ", " Keterangan ");
-                                echo"<html><head><title></title><meta http-equiv='refresh' content='1;URL=?page=TampilPulang'></head><body></body></html>";
+                                echo"<html><head><link rel='icon' href='../favicon.ico' type='image/x-icon'/><title></title><meta http-equiv='refresh' content='1;URL=?page=TampilPulang'></head><body></body></html>";
                     }else if (empty($id)||empty($keterangan)){
                         echo '<b>Semua field harus isi..!!</b>';
                     }

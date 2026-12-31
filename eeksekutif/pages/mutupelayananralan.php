@@ -73,7 +73,7 @@
                             $rekapDokter    = [];
                             $rekapPoli      = [];
                             $queryMutuRalan = bukaquery(
-                                "select reg_periksa.no_rkm_medis,dokter.nm_dokter,poliklinik.nm_poli,round((TIME_TO_SEC(concat(nota_jalan.tanggal,' ',nota_jalan.jam))-TIME_TO_SEC(concat(reg_periksa.tgl_registrasi,' ',reg_periksa.jam_reg)))/60,2) as durasi ".
+                                "select reg_periksa.no_rkm_medis,dokter.nm_dokter,poliklinik.nm_poli,round(TIMESTAMPDIFF(SECOND,concat(reg_periksa.tgl_registrasi,' ',reg_periksa.jam_reg),concat(nota_jalan.tanggal,' ',nota_jalan.jam))/60,2) as durasi ".
                                 "from reg_periksa inner join dokter on reg_periksa.kd_dokter=dokter.kd_dokter inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli ".
                                 "inner join nota_jalan on reg_periksa.no_rawat=nota_jalan.no_rawat where reg_periksa.tgl_registrasi between '$thncariralan-$blncariralan-$tglcariralan' and '$thncariralan2-$blncariralan2-$tglcariralan2' ".
                                 "order by reg_periksa.tgl_registrasi,reg_periksa.jam_reg"

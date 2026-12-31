@@ -2386,7 +2386,7 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
         FormInput.add(jLabel134);
         jLabel134.setBounds(655, 520, 80, 23);
 
-        SistemSarafSensorik.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "TAK", "Sakit Nyeri", "Rasa Kebas" }));
+        SistemSarafSensorik.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "TAK", "Sakit Nyeri", "Rasa kebas" }));
         SistemSarafSensorik.setName("SistemSarafSensorik"); // NOI18N
         SistemSarafSensorik.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -2946,7 +2946,7 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
         FormInput.add(IntegumentTurgor);
         IntegumentTurgor.setBounds(472, 890, 86, 23);
 
-        IntegumentDecubitus.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak Ada", "Usia > 65 tahun", "Obesitas", "Imobilisasi", "Paraplegi/Vegetative State ", "Dirawat Di HCU", "Penyakit Kronis (DM, CHF, CKD)", "Inkontinentia Uri/Alvi" }));
+        IntegumentDecubitus.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak Ada", "Usia > 65 tahun", "Obesitas", "Imobilisasi", "Paraplegi/Vegetative State", "Dirawat Di HCU", "Penyakit Kronis (DM, CHF, CKD)", "Inkontinentia Uri/Alvi" }));
         IntegumentDecubitus.setName("IntegumentDecubitus"); // NOI18N
         IntegumentDecubitus.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -3413,7 +3413,7 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
         FormInput.add(jLabel179);
         jLabel179.setBounds(44, 1260, 180, 23);
 
-        AktifitasSehari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Mandiri", "Bantuan minimal", "Bantuan Sebagian", "Ketergantungan Total" }));
+        AktifitasSehari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Mandiri", "Bantuan Minimal", "Bantuan Sebagian", "Ketergantungan Total" }));
         AktifitasSehari2.setName("AktifitasSehari2"); // NOI18N
         AktifitasSehari2.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -3428,7 +3428,7 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
         FormInput.add(jLabel181);
         jLabel181.setBounds(395, 1260, 70, 23);
 
-        Berjalan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "TAK", "Penurunan Kekuatan/ROM", "Paralisis", "Sering Jatuh", "Deformitas", "Hilang keseimbangan", "Riwayat Patah Tulang", "Lain-lain" }));
+        Berjalan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "TAK", "Penurunan Kekuatan/ROM", "Paralisis", "Sering Jatuh", "Deformitas", "Hilang Keseimbangan", "Riwayat Patah Tulang", "Lain-lain" }));
         Berjalan.setName("Berjalan"); // NOI18N
         Berjalan.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -9829,8 +9829,8 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
                 Berjalan.setSelectedItem("Sering Jatuh");
             }else if(tbObat.getValueAt(tbObat.getSelectedRow(),99).toString().contains("Deformitas")){
                 Berjalan.setSelectedItem("Deformitas");
-            }else if(tbObat.getValueAt(tbObat.getSelectedRow(),99).toString().contains("Hilang keseimbangan")){
-                Berjalan.setSelectedItem("Hilang keseimbangan");
+            }else if(tbObat.getValueAt(tbObat.getSelectedRow(),99).toString().contains("Hilang Keseimbangan")){
+                Berjalan.setSelectedItem("Hilang Keseimbangan");
             }else if(tbObat.getValueAt(tbObat.getSelectedRow(),99).toString().contains("Riwayat Patah Tulang")){
                 Berjalan.setSelectedItem("Riwayat Patah Tulang");
             }else{

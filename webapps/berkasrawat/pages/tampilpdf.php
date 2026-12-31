@@ -16,6 +16,7 @@
 
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
+    <link rel="icon" href="../../favicon.ico" type="image/x-icon"/>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <link href="../css/default.css" rel="stylesheet" type="text/css" />
 </head>

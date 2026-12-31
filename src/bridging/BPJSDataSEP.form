@@ -2543,7 +2543,7 @@
                           <Properties>
                             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                               <StringArray count="2">
-                                <StringItem index="0" value="0. Tidak "/>
+                                <StringItem index="0" value="0. Tidak"/>
                                 <StringItem index="1" value="1.Ya"/>
                               </StringArray>
                             </Property>
@@ -3257,7 +3257,7 @@
                           <Properties>
                             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                               <StringArray count="13">
-                                <StringItem index="0" value=" "/>
+                                <StringItem index="0" value=""/>
                                 <StringItem index="1" value="1. Radioterapi"/>
                                 <StringItem index="2" value="2. Kemoterapi"/>
                                 <StringItem index="3" value="3. Rehabilitasi Medik"/>
@@ -3299,7 +3299,7 @@
                           <Properties>
                             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                               <StringArray count="6">
-                                <StringItem index="0" value=" "/>
+                                <StringItem index="0" value=""/>
                                 <StringItem index="1" value="1. Poli spesialis tidak tersedia pada hari sebelumnya"/>
                                 <StringItem index="2" value="2. Jam Poli telah berakhir pada hari sebelumnya"/>
                                 <StringItem index="3" value="3. Spesialis yang dimaksud tidak praktek pada hari sebelumnya"/>

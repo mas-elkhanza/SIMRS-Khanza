@@ -19,6 +19,7 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <link rel="icon" href="favicon.ico" type="image/x-icon"/>
   <title><?php echo $setting["nama_instansi"];?></title>
   <meta charset="utf-8">
     <meta name="description" content="">

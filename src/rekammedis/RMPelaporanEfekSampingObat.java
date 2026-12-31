@@ -1454,7 +1454,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
         FormInput.add(jLabel39);
         jLabel39.setBounds(70, 140, 120, 23);
 
-        Kesudahan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Sembuh", "Meninggal", "Sembuh dengan gejala sisa", "Belum Sembuh", "Tidak Tahu" }));
+        Kesudahan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Sembuh", "Meninggal", "Sembuh Dengan Gejala Sisa", "Belum Sembuh", "Tidak Tahu" }));
         Kesudahan.setName("Kesudahan"); // NOI18N
         Kesudahan.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -1499,7 +1499,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
         FormInput.add(jLabel49);
         jLabel49.setBounds(580, 460, 95, 23);
 
-        HasilKesudahan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Sembuh", "Meninggal", "Sembuh dengan gejala sisa", "Belum Sembuh", "Tidak Tahu" }));
+        HasilKesudahan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Sembuh", "Meninggal", "Sembuh Dengan Gejala Sisa", "Belum Sembuh", "Tidak Tahu" }));
         HasilKesudahan.setName("HasilKesudahan"); // NOI18N
         HasilKesudahan.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {

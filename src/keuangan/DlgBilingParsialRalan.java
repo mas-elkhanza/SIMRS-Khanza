@@ -1014,9 +1014,10 @@ public class DlgBilingParsialRalan extends javax.swing.JDialog {
         } 
         
         try {
-            notaralan=Sequel.cariIsi("select set_nota.cetaknotasimpanralan from set_nota"); 
-            centangdokterralan=Sequel.cariIsi("select set_nota.centangdokterralan from set_nota"); 
-            rinciandokterralan=Sequel.cariIsi("select set_nota.rinciandokterralan from set_nota"); 
+            String[] datasetnota=Sequel.cariIsiArray("select set_nota.cetaknotasimpanralan,set_nota.centangdokterralan,set_nota.rinciandokterralan from set_nota",3);
+            notaralan=datasetnota[0]; 
+            centangdokterralan=datasetnota[1]; 
+            rinciandokterralan=datasetnota[2]; 
         } catch (Exception e) {
             notaralan="No"; 
             centangdokterralan="No";

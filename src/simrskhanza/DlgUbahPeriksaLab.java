@@ -643,55 +643,29 @@ public final class DlgUbahPeriksaLab extends javax.swing.JDialog {
                     sukses=true;
                     status="";
                     ttljmdokter=0;ttljmpetugas=0;ttlkso=0;ttlpendapatan=0;ttlbhp=0;ttljasasarana=0;ttljmperujuk=0;ttlmenejemen=0;
-                    ttljmdokter=Sequel.cariIsiAngka("select sum(tarif_tindakan_dokter) from periksa_lab where periksa_lab.kategori='PK' and no_rawat='"+TNoRw.getText() +
+                    double[] dataperiksalab=Sequel.cariIsiAngkaArray("select sum(tarif_tindakan_dokter),sum(tarif_tindakan_petugas),sum(kso),sum(bhp),sum(biaya),sum(bagian_rs),sum(tarif_perujuk),sum(menejemen) from periksa_lab where periksa_lab.kategori='PK' and no_rawat='"+TNoRw.getText() +
                               "' and tgl_periksa='"+Tanggal.getText() +
-                              "' and jam='"+Jam.getText() +"'");
-                    ttljmpetugas=Sequel.cariIsiAngka("select sum(tarif_tindakan_petugas) from periksa_lab where periksa_lab.kategori='PK' and no_rawat='"+TNoRw.getText() +
+                              "' and jam='"+Jam.getText() +"'",8);
+                    ttljmdokter=dataperiksalab[0];
+                    ttljmpetugas=dataperiksalab[1];
+                    ttlkso=dataperiksalab[2];
+                    ttlbhp=dataperiksalab[3];
+                    ttlpendapatan=dataperiksalab[4];
+                    ttljasasarana=dataperiksalab[5];
+                    ttljmperujuk=dataperiksalab[6];
+                    ttlmenejemen=dataperiksalab[7];
+                    double[] datadetailperiksalab=Sequel.cariIsiAngkaArray("select sum(bagian_dokter),sum(bagian_laborat),sum(kso),sum(bhp),sum(biaya_item),sum(bagian_rs),sum(bagian_perujuk),sum(menejemen) from detail_periksa_lab where no_rawat='"+TNoRw.getText() +
                               "' and tgl_periksa='"+Tanggal.getText() +
-                              "' and jam='"+Jam.getText() +"'");
-                    ttlkso=Sequel.cariIsiAngka("select sum(kso) from periksa_lab where periksa_lab.kategori='PK' and no_rawat='"+TNoRw.getText() +
-                              "' and tgl_periksa='"+Tanggal.getText() +
-                              "' and jam='"+Jam.getText() +"'");
-                    ttlbhp=Sequel.cariIsiAngka("select sum(bhp) from periksa_lab where periksa_lab.kategori='PK' and no_rawat='"+TNoRw.getText() +
-                              "' and tgl_periksa='"+Tanggal.getText() +
-                              "' and jam='"+Jam.getText() +"'");
-                    ttlpendapatan=Sequel.cariIsiAngka("select sum(biaya) from periksa_lab where periksa_lab.kategori='PK' and no_rawat='"+TNoRw.getText() +
-                              "' and tgl_periksa='"+Tanggal.getText() +
-                              "' and jam='"+Jam.getText() +"'");
-                    ttljasasarana=Sequel.cariIsiAngka("select sum(bagian_rs) from periksa_lab where periksa_lab.kategori='PK' and no_rawat='"+TNoRw.getText() +
-                              "' and tgl_periksa='"+Tanggal.getText() +
-                              "' and jam='"+Jam.getText() +"'");
-                    ttljmperujuk=Sequel.cariIsiAngka("select sum(tarif_perujuk) from periksa_lab where periksa_lab.kategori='PK' and no_rawat='"+TNoRw.getText() +
-                              "' and tgl_periksa='"+Tanggal.getText() +
-                              "' and jam='"+Jam.getText() +"'");
-                    ttlmenejemen=Sequel.cariIsiAngka("select sum(menejemen) from periksa_lab where periksa_lab.kategori='PK' and no_rawat='"+TNoRw.getText() +
-                              "' and tgl_periksa='"+Tanggal.getText() +
-                              "' and jam='"+Jam.getText() +"'");
+                              "' and jam='"+Jam.getText() +"'",8);
                     
-                    ttljmdokter=ttljmdokter+Sequel.cariIsiAngka("select sum(bagian_dokter) from detail_periksa_lab where no_rawat='"+TNoRw.getText() +
-                              "' and tgl_periksa='"+Tanggal.getText() +
-                              "' and jam='"+Jam.getText() +"'");
-                    ttljmpetugas=ttljmpetugas+Sequel.cariIsiAngka("select sum(bagian_laborat) from detail_periksa_lab where no_rawat='"+TNoRw.getText() +
-                              "' and tgl_periksa='"+Tanggal.getText() +
-                              "' and jam='"+Jam.getText() +"'");
-                    ttlkso=ttlkso+Sequel.cariIsiAngka("select sum(kso) from detail_periksa_lab where no_rawat='"+TNoRw.getText() +
-                              "' and tgl_periksa='"+Tanggal.getText() +
-                              "' and jam='"+Jam.getText() +"'");
-                    ttlbhp=ttlbhp+Sequel.cariIsiAngka("select sum(bhp) from detail_periksa_lab where no_rawat='"+TNoRw.getText() +
-                              "' and tgl_periksa='"+Tanggal.getText() +
-                              "' and jam='"+Jam.getText() +"'");
-                    ttlpendapatan=ttlpendapatan+Sequel.cariIsiAngka("select sum(biaya_item) from detail_periksa_lab where no_rawat='"+TNoRw.getText() +
-                              "' and tgl_periksa='"+Tanggal.getText() +
-                              "' and jam='"+Jam.getText() +"'");
-                    ttljasasarana=ttljasasarana+Sequel.cariIsiAngka("select sum(bagian_rs) from detail_periksa_lab where no_rawat='"+TNoRw.getText() +
-                              "' and tgl_periksa='"+Tanggal.getText() +
-                              "' and jam='"+Jam.getText() +"'");
-                    ttljmperujuk=ttljmperujuk+Sequel.cariIsiAngka("select sum(bagian_perujuk) from detail_periksa_lab where no_rawat='"+TNoRw.getText() +
-                              "' and tgl_periksa='"+Tanggal.getText() +
-                              "' and jam='"+Jam.getText() +"'");
-                    ttlmenejemen=ttlmenejemen+Sequel.cariIsiAngka("select sum(menejemen) from detail_periksa_lab where no_rawat='"+TNoRw.getText() +
-                              "' and tgl_periksa='"+Tanggal.getText() +
-                              "' and jam='"+Jam.getText() +"'");
+                    ttljmdokter=ttljmdokter+datadetailperiksalab[0];
+                    ttljmpetugas=ttljmpetugas+datadetailperiksalab[1];
+                    ttlkso=ttlkso+datadetailperiksalab[2];
+                    ttlbhp=ttlbhp+datadetailperiksalab[3];
+                    ttlpendapatan=ttlpendapatan+datadetailperiksalab[4];
+                    ttljasasarana=ttljasasarana+datadetailperiksalab[5];
+                    ttljmperujuk=ttljmperujuk+datadetailperiksalab[6];
+                    ttlmenejemen=ttlmenejemen+datadetailperiksalab[7];
                     
                     status=Sequel.cariIsi("select status from periksa_lab where periksa_lab.kategori='PK' and no_rawat='"+TNoRw.getText() +
                                   "' and tgl_periksa='"+Tanggal.getText() +

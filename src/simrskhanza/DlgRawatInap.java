@@ -2581,7 +2581,7 @@ public final class DlgRawatInap extends javax.swing.JDialog {
         panelGlass14.add(jLabel51);
         jLabel51.setBounds(753, 40, 90, 23);
 
-        cmbArah.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Depan", "Axial", "Belakang" }));
+        cmbArah.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "depan", "axial", "belakang" }));
         cmbArah.setName("cmbArah"); // NOI18N
         cmbArah.setPreferredSize(new java.awt.Dimension(55, 28));
         cmbArah.addKeyListener(new java.awt.event.KeyAdapter() {

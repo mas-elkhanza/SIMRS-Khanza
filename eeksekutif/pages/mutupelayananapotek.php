@@ -84,9 +84,9 @@
                             $jumlahData     = 0;
                             $queryMutuApt   = bukaquery(
                                 "select reg_periksa.no_rkm_medis,dokter.nm_dokter,poliklinik.nm_poli,".
-                                "round((TIME_TO_SEC(concat(resep_obat.tgl_perawatan,' ',resep_obat.jam))-TIME_TO_SEC(concat(resep_obat.tgl_peresepan,' ',resep_obat.jam_peresepan)))/60,2) as durasivalidasi,".
-                                "round((TIME_TO_SEC(concat(resep_obat.tgl_penyerahan,' ',resep_obat.jam_penyerahan))-TIME_TO_SEC(concat(resep_obat.tgl_perawatan,' ',resep_obat.jam)))/60,2) as durasipenyerahan,".
-                                "round((TIME_TO_SEC(concat(resep_obat.tgl_penyerahan,' ',resep_obat.jam_penyerahan))-TIME_TO_SEC(concat(resep_obat.tgl_peresepan,' ',resep_obat.jam_peresepan)))/60,2) as durasipelayanan ".
+                                "round(TIMESTAMPDIFF(SECOND,concat(resep_obat.tgl_peresepan,' ',resep_obat.jam_peresepan),concat(resep_obat.tgl_perawatan,' ',resep_obat.jam))/60,2) as durasivalidasi,".
+                                "round(TIMESTAMPDIFF(SECOND,concat(resep_obat.tgl_perawatan,' ',resep_obat.jam),concat(resep_obat.tgl_penyerahan,' ',resep_obat.jam_penyerahan))/60,2) as durasipenyerahan,".
+                                "round(TIMESTAMPDIFF(SECOND,concat(resep_obat.tgl_peresepan,' ',resep_obat.jam_peresepan),concat(resep_obat.tgl_penyerahan,' ',resep_obat.jam_penyerahan))/60,2) as durasipelayanan ".
                                 "from reg_periksa inner join dokter on reg_periksa.kd_dokter=dokter.kd_dokter ".
                                 "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis ".
                                 "inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli ".

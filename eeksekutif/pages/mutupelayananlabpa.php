@@ -87,9 +87,9 @@
                             $jumlahData     = 0;
                             $queryMutuLabPa = bukaquery(
                                 "select reg_periksa.no_rkm_medis,dokter.nm_dokter,permintaan_labpa.noorder,".
-                                "round((TIME_TO_SEC(concat(permintaan_labpa.tgl_sampel,' ',permintaan_labpa.jam_sampel))-TIME_TO_SEC(concat(permintaan_labpa.tgl_permintaan,' ',permintaan_labpa.jam_permintaan)))/60,2) as permintaansampel,".
-                                "round((TIME_TO_SEC(concat(permintaan_labpa.tgl_hasil,' ',permintaan_labpa.jam_hasil))-TIME_TO_SEC(concat(permintaan_labpa.tgl_sampel,' ',permintaan_labpa.jam_sampel)))/60,2) as sampelhasil,".
-                                "round((TIME_TO_SEC(concat(permintaan_labpa.tgl_hasil,' ',permintaan_labpa.jam_hasil))-TIME_TO_SEC(concat(permintaan_labpa.tgl_permintaan,' ',permintaan_labpa.jam_permintaan)))/60,2) as permintaanhasil ".
+                                "round(TIMESTAMPDIFF(SECOND,concat(permintaan_labpa.tgl_permintaan,' ',permintaan_labpa.jam_permintaan),concat(permintaan_labpa.tgl_sampel,' ',permintaan_labpa.jam_sampel))/60,2) as permintaansampel,".
+                                "round(TIMESTAMPDIFF(SECOND,concat(permintaan_labpa.tgl_sampel,' ',permintaan_labpa.jam_sampel),concat(permintaan_labpa.tgl_hasil,' ',permintaan_labpa.jam_hasil))/60,2) as sampelhasil,".
+                                "round(TIMESTAMPDIFF(SECOND,concat(permintaan_labpa.tgl_permintaan,' ',permintaan_labpa.jam_permintaan),concat(permintaan_labpa.tgl_hasil,' ',permintaan_labpa.jam_hasil))/60,2) as permintaanhasil ".
                                 "from reg_periksa inner join dokter on reg_periksa.kd_dokter=dokter.kd_dokter ".
                                 "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis ".
                                 "inner join permintaan_labpa on reg_periksa.no_rawat=permintaan_labpa.no_rawat ".

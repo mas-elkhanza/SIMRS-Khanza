@@ -3085,7 +3085,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         panelGlass13.add(jLabel51);
         jLabel51.setBounds(771, 40, 90, 23);
 
-        cmbArah.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Depan", "Axial", "Belakang" }));
+        cmbArah.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "depan", "axial", "belakang" }));
         cmbArah.setName("cmbArah"); 
         cmbArah.setPreferredSize(new java.awt.Dimension(55, 28));
         cmbArah.addKeyListener(new java.awt.event.KeyAdapter() {

@@ -332,11 +332,12 @@ public class DlgIKBBayi extends javax.swing.JDialog {
         Mikonium.setDocument(new batasInput((int)100).getKata(Mikonium));
         
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
+        String[] dataseturutnorkmmedis=Sequel.cariIsiArray("select set_urut_no_rkm_medis.urutan,set_urut_no_rkm_medis.tahun,set_urut_no_rkm_medis.bulan,set_urut_no_rkm_medis.posisi_tahun_bulan from set_urut_no_rkm_medis",4);
         
-        pengurutan=Sequel.cariIsi("select set_urut_no_rkm_medis.urutan from set_urut_no_rkm_medis");
-        tahun=Sequel.cariIsi("select set_urut_no_rkm_medis.tahun from set_urut_no_rkm_medis");
-        bulan=Sequel.cariIsi("select set_urut_no_rkm_medis.bulan from set_urut_no_rkm_medis");
-        posisitahun=Sequel.cariIsi("select set_urut_no_rkm_medis.posisi_tahun_bulan from set_urut_no_rkm_medis");
+        pengurutan=dataseturutnorkmmedis[0];
+        tahun=dataseturutnorkmmedis[1];
+        bulan=dataseturutnorkmmedis[2];
+        posisitahun=dataseturutnorkmmedis[3];
     }
     private String jkelcari="",tglcari="";
     /*

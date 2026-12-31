@@ -2182,7 +2182,7 @@
                               <StringArray count="3">
                                 <StringItem index="0" value="TAK"/>
                                 <StringItem index="1" value="Sakit Nyeri"/>
-                                <StringItem index="2" value="Rasa Kebas"/>
+                                <StringItem index="2" value="Rasa kebas"/>
                               </StringArray>
                             </Property>
                             <Property name="name" type="java.lang.String" value="SistemSarafSensorik" noResource="true"/>
@@ -3282,7 +3282,7 @@
                                 <StringItem index="1" value="Usia &gt; 65 tahun"/>
                                 <StringItem index="2" value="Obesitas"/>
                                 <StringItem index="3" value="Imobilisasi"/>
-                                <StringItem index="4" value="Paraplegi/Vegetative State "/>
+                                <StringItem index="4" value="Paraplegi/Vegetative State"/>
                                 <StringItem index="5" value="Dirawat Di HCU"/>
                                 <StringItem index="6" value="Penyakit Kronis (DM, CHF, CKD)"/>
                                 <StringItem index="7" value="Inkontinentia Uri/Alvi"/>
@@ -4181,7 +4181,7 @@
                             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                               <StringArray count="4">
                                 <StringItem index="0" value="Mandiri"/>
-                                <StringItem index="1" value="Bantuan minimal"/>
+                                <StringItem index="1" value="Bantuan Minimal"/>
                                 <StringItem index="2" value="Bantuan Sebagian"/>
                                 <StringItem index="3" value="Ketergantungan Total"/>
                               </StringArray>
@@ -4217,7 +4217,7 @@
                                 <StringItem index="2" value="Paralisis"/>
                                 <StringItem index="3" value="Sering Jatuh"/>
                                 <StringItem index="4" value="Deformitas"/>
-                                <StringItem index="5" value="Hilang keseimbangan"/>
+                                <StringItem index="5" value="Hilang Keseimbangan"/>
                                 <StringItem index="6" value="Riwayat Patah Tulang"/>
                                 <StringItem index="7" value="Lain-lain"/>
                               </StringArray>

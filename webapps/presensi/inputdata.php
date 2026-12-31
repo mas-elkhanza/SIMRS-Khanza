@@ -98,7 +98,7 @@
                     @$idvalid         = $barisvalid["id"];  
                     
                     if(!empty($idvalid)){
-                        echo"<font size='9'>Anda sudah presensi untuk tanggal ".date('Y-m-d')."</font> <html><head><title></title><meta http-equiv='refresh' content='5;URL=?page=Input'></head><body></body></html>";
+                        echo"<font size='9'>Anda sudah presensi untuk tanggal ".date('Y-m-d')."</font> <html><head><link rel='icon' href='../favicon.ico' type='image/x-icon'/><title></title><meta http-equiv='refresh' content='5;URL=?page=Input'></head><body></body></html>";
                     }elseif((!empty($idpeg))&&(!empty($shift))&&(empty($idvalid))) {
                         $img            = isset($_POST["image"])?$_POST["image"]:"";
                         $image_parts    = explode(";base64,", $img);
@@ -116,7 +116,7 @@
                         
                         if($gagalfoto){
                             echo "<font size='9'>Foto presensi gagal disimpan, silahkan ulangi</font>";
-                            echo"<html><head><title></title><meta http-equiv='refresh' content='3;URL=?page=Input'></head><body></body></html>";
+                            echo"<html><head><link rel='icon' href='../favicon.ico' type='image/x-icon'/><title></title><meta http-equiv='refresh' content='3;URL=?page=Input'></head><body></body></html>";
                         }elseif(empty($idcek)){
                             if($image_base64===""){
                                 echo "<font size='9'>Pilih shift dulu !!!!!!!</font>";
@@ -130,7 +130,7 @@
                                     @unlink($file);
                                     echo "<font size='9'>Presensi masuk gagal disimpan, silahkan ulangi</font>";
                                 }
-                                echo"<html><head><title></title><meta http-equiv='refresh' content='3;URL=?page=Input'></head><body></body></html>";
+                                echo"<html><head><link rel='icon' href='../favicon.ico' type='image/x-icon'/><title></title><meta http-equiv='refresh' content='3;URL=?page=Input'></head><body></body></html>";
                             }                            
                         }elseif(!empty($idcek)){  
                             $barisjamjaga=mysqli_fetch_array(bukaquery("select jam_jaga.jam_masuk,jam_jaga.jam_pulang from jam_jaga inner join pegawai on pegawai.departemen=jam_jaga.dep_id where jam_jaga.shift='".$bariscek["shift"]."' and pegawai.id='$idcek'"));
@@ -182,7 +182,7 @@
                                 hapusinput(" delete from temporary_presensi where id ='$idcek' ");
                                 hapusBerkasLama("",$fotomasuk,"rekap_presensi","photo");
                             }
-                            echo"<html><head><title></title><meta http-equiv='refresh' content='3;URL=?page=Input'></head><body></body></html>";
+                            echo"<html><head><link rel='icon' href='../favicon.ico' type='image/x-icon'/><title></title><meta http-equiv='refresh' content='3;URL=?page=Input'></head><body></body></html>";
                         } 
                     }elseif (empty($idpeg)||empty($shift)){
                         echo "<b>ID Pegawai atau Jam Masuk ada yang salah, Silahkan pilih berdasarkan shift departemen anda</b>";

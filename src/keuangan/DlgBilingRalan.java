@@ -5304,8 +5304,9 @@ private void MnPeriksaLabActionPerformed(java.awt.event.ActionEvent evt) {//GEN-
              file=new File("./cache/akunbankjabar.iyem");
              file.createNewFile();
              fileWriter = new FileWriter(file);
-             Host_to_Host_Bank_Jabar=Sequel.cariIsi("select set_akun_bankjabar.kd_rek from set_akun_bankjabar");
-             KodeBankJabar=Sequel.cariIsi("select set_akun_bankjabar.kode_bank from set_akun_bankjabar");
+             String[] datasetakunbankjabar=Sequel.cariIsiArray("select set_akun_bankjabar.kd_rek,set_akun_bankjabar.kode_bank from set_akun_bankjabar",2);
+             Host_to_Host_Bank_Jabar=datasetakunbankjabar[0];
+             KodeBankJabar=datasetakunbankjabar[1];
              fileWriter.write("{\"akunbankjabar\":\""+Host_to_Host_Bank_Jabar+"\",\"kodebankjabar\":\""+KodeBankJabar+"\"}");
              fileWriter.flush();
              fileWriter.close();
