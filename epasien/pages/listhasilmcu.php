@@ -670,6 +670,18 @@
                         "and periksa_lab.tgl_periksa='".$rsquerytanggalperiksalab["tgl_periksa"]."' and periksa_lab.jam='".$rsquerytanggalperiksalab["jam"]."'"
                     );
                     $s=1;
+                    //detail semua pemeriksaan pada tanggal dan jam ini diambil sekali lalu dikelompokkan per pemeriksaan
+                    $detailperiksalab      = [];
+                    $querydetailperiksalab = bukaquery(
+                        "select detail_periksa_lab.kd_jenis_prw,template_laboratorium.Pemeriksaan, detail_periksa_lab.nilai,template_laboratorium.satuan,detail_periksa_lab.nilai_rujukan,".
+                        "detail_periksa_lab.keterangan from detail_periksa_lab inner join template_laboratorium on detail_periksa_lab.id_template=template_laboratorium.id_template ".
+                        "where detail_periksa_lab.no_rawat='".$rsquerynorawat["no_rawat"]."' and ".
+                        "detail_periksa_lab.tgl_periksa='".$rsquerytanggalperiksalab["tgl_periksa"]."' and detail_periksa_lab.jam='".$rsquerytanggalperiksalab["jam"]."' ".
+                        "order by detail_periksa_lab.kd_jenis_prw,template_laboratorium.urut"
+                    );
+                    while($rsdetailperiksalab = mysqli_fetch_array($querydetailperiksalab)){
+                        $detailperiksalab[$rsdetailperiksalab["kd_jenis_prw"]][] = $rsdetailperiksalab;
+                    }
                     while($rsqueryperiksalab = mysqli_fetch_array($queryperiksalab)){
                         if($s==1){
                             echo"   <tr>
@@ -689,14 +701,8 @@
                                     </tr>";
                         }
 
-                        $querydetailperiksalab = bukaquery(
-                            "select template_laboratorium.Pemeriksaan, detail_periksa_lab.nilai,template_laboratorium.satuan,detail_periksa_lab.nilai_rujukan,".
-                            "detail_periksa_lab.keterangan from detail_periksa_lab inner join template_laboratorium on detail_periksa_lab.id_template=template_laboratorium.id_template ".
-                            "where detail_periksa_lab.no_rawat='".$rsquerynorawat["no_rawat"]."' and detail_periksa_lab.kd_jenis_prw='".$rsqueryperiksalab["kd_jenis_prw"]."' and ".
-                            "detail_periksa_lab.tgl_periksa='".$rsquerytanggalperiksalab["tgl_periksa"]."' and detail_periksa_lab.jam='".$rsquerytanggalperiksalab["jam"]."' ".
-                            "order by detail_periksa_lab.kd_jenis_prw,template_laboratorium.urut"
-                        );
-                        if(mysqli_num_rows($querydetailperiksalab)!=0) {
+                        $daftardetailperiksalab = isset($detailperiksalab[$rsqueryperiksalab["kd_jenis_prw"]])?$detailperiksalab[$rsqueryperiksalab["kd_jenis_prw"]]:[];
+                        if(count($daftardetailperiksalab)!=0) {
                             echo "  <tr>
                                         <td valign='top' align='center'></td>
                                         <td valign='top'></td>
@@ -704,7 +710,7 @@
                                         <td valign='top' align='center' bgcolor='#FCFCFC'>Hasil</td>
                                         <td valign='top' align='center' bgcolor='#FCFCFC'>Nilai Rujukan</td>
                                     </tr>";
-                            while($rsquerydetailperiksalab = mysqli_fetch_array($querydetailperiksalab)){
+                            foreach($daftardetailperiksalab as $rsquerydetailperiksalab){
                                 switch (strtolower($rsquerydetailperiksalab["keterangan"])) {
                                     case "l":
                                         echo "<tr>

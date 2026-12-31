@@ -38,6 +38,17 @@
                     "and periksa_lab.tgl_periksa='".$tglperiksa."' and periksa_lab.jam='".$jam."'"
                 );
                 $s=1;
+                //detail semua pemeriksaan pada tanggal dan jam ini diambil sekali lalu dikelompokkan per pemeriksaan
+                $detailperiksalab      = [];
+                $querydetailperiksalab = bukaquery(
+                    "select detail_periksa_labpa.kd_jenis_prw,detail_periksa_labpa.diagnosa_klinik, detail_periksa_labpa.makroskopik, detail_periksa_labpa.mikroskopik, ".
+                    "detail_periksa_labpa.kesimpulan,detail_periksa_labpa.kesan from detail_periksa_labpa where detail_periksa_labpa.no_rawat='".$norawat."' ".
+                    "and detail_periksa_labpa.tgl_periksa='".$tglperiksa."' ".
+                    "and detail_periksa_labpa.jam='".$jam."'"
+                );
+                while($rsdetailperiksalab = mysqli_fetch_array($querydetailperiksalab)){
+                    $detailperiksalab[$rsdetailperiksalab["kd_jenis_prw"]][] = $rsdetailperiksalab;
+                }
                 while($rsqueryperiksalab = mysqli_fetch_array($queryperiksalab)){
                     if($s==1){
                         echo"   <tr>
@@ -55,18 +66,13 @@
                                 </tr>"; 
                     }
 
-                    $querydetailperiksalab = bukaquery(
-                        "select detail_periksa_labpa.diagnosa_klinik, detail_periksa_labpa.makroskopik, detail_periksa_labpa.mikroskopik, ".
-                        "detail_periksa_labpa.kesimpulan,detail_periksa_labpa.kesan from detail_periksa_labpa where detail_periksa_labpa.no_rawat='".$norawat."' ".
-                        "and detail_periksa_labpa.kd_jenis_prw='".$rsqueryperiksalab["kd_jenis_prw"]."' and detail_periksa_labpa.tgl_periksa='".$tglperiksa."' ".
-                        "and detail_periksa_labpa.jam='".$jam."'"
-                    );
-                    if(mysqli_num_rows($querydetailperiksalab)!=0) {
+                    $daftardetailperiksalab = isset($detailperiksalab[$rsqueryperiksalab["kd_jenis_prw"]])?$detailperiksalab[$rsqueryperiksalab["kd_jenis_prw"]]:[];
+                    if(count($daftardetailperiksalab)!=0) {
                         echo "  <tr>
                                     <td valign='top' align='center'></td>
                                     <td valign='top' align='center' bgcolor='#FCFCFC' colspan='3'>Hasil Pemeriksaan</td>
                                 </tr>";
-                        while($rsquerydetailperiksalab = mysqli_fetch_array($querydetailperiksalab)){
+                        foreach($daftardetailperiksalab as $rsquerydetailperiksalab){
                             echo "<tr>
                                     <td valign='top' align='center'></td>
                                     <td valign='top' colspan='3'>Diagnosa Klinis : ".$rsquerydetailperiksalab["diagnosa_klinik"]."</td>

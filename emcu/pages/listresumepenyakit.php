@@ -167,15 +167,8 @@
                 
                 <?php
                     $dataPenyakit = [];
-                    $query = bukaquery(
-                           "select penyakit.nm_penyakit,count(diagnosa_pasien.no_rawat) as jumlah from pasien inner join reg_periksa on reg_periksa.no_rkm_medis=pasien.no_rkm_medis ".
-                           "inner join penilaian_mcu on reg_periksa.no_rawat=penilaian_mcu.no_rawat inner join booking_mcu_perusahaan_berhasil_registrasi on reg_periksa.no_rawat=booking_mcu_perusahaan_berhasil_registrasi.no_rawat ".
-                           "inner join booking_mcu_perusahaan on booking_mcu_perusahaan_berhasil_registrasi.no_mcu=booking_mcu_perusahaan.no_mcu inner join diagnosa_pasien on reg_periksa.no_rawat=diagnosa_pasien.no_rawat ".
-                           "inner join penyakit on diagnosa_pasien.kd_penyakit=penyakit.kd_penyakit where booking_mcu_perusahaan.kode_perusahaan='$perusahaan' and ".
-                           "booking_mcu_perusahaan.tanggal_mcu between '$thncarimcu-$blncarimcu-$tglcarimcu' and '$thncarimcu2-$blncarimcu2-$tglcarimcu2' group by penyakit.kd_penyakit order by jumlah"
-                    );
-
-                    while ($row = mysqli_fetch_array($query)) {
+                    //grafik memakai hasil query analisa penyakit di atas, tidak query ulang
+                    foreach ($data as $row) {
                         $dataPenyakit[] = [
                             'label' => $row['nm_penyakit']." (".$row['jumlah'].")",
                             'data'  => (int)$row['jumlah']

@@ -982,7 +982,7 @@ public final class DlgPilihanCetakDokumen extends javax.swing.JDialog {
                     param.put("kotars",akses.getkabupatenrs());
                     param.put("propinsirs",akses.getpropinsirs());
                     param.put("kontakrs",akses.getkontakrs());
-                    param.put("logo",Sequel.cariGambar("select gambar.bpjs from gambar")); 
+                    param.put("logo",cachelogo.getLogoBPJS()); 
                     param.put("prb",Sequel.cariIsi("select bpjs_prb.prb from bpjs_prb where bpjs_prb.no_sep=?",NoSEP));    
                     if(TglRujukan.equals("")){
                         if(JenisPelayanan.equals("ranap")){
@@ -1041,7 +1041,7 @@ public final class DlgPilihanCetakDokumen extends javax.swing.JDialog {
                     param.put("kotars",akses.getkabupatenrs());
                     param.put("propinsirs",akses.getpropinsirs());
                     param.put("kontakrs",akses.getkontakrs());
-                    param.put("logo",Sequel.cariGambar("select gambar.bpjs from gambar")); 
+                    param.put("logo",cachelogo.getLogoBPJS()); 
                     param.put("prb",Sequel.cariIsi("select bpjs_prb.prb from bpjs_prb where bpjs_prb.no_sep=?",NoSEP));
                     if(TglRujukan.equals("")){
                         if(JenisPelayanan.equals("ranap")){
@@ -1102,7 +1102,7 @@ public final class DlgPilihanCetakDokumen extends javax.swing.JDialog {
                     param.put("kontakrs",akses.getkontakrs());
                     param.put("norawat",NoRawat);
                     param.put("noreg",NoReg);
-                    param.put("logo",Sequel.cariGambar("select gambar.bpjs from gambar")); 
+                    param.put("logo",cachelogo.getLogoBPJS()); 
                     param.put("prb",Sequel.cariIsi("select bpjs_prb.prb from bpjs_prb where bpjs_prb.no_sep=?",NoSEP));
                     if(TglRujukan.equals("")){
                         if(JenisPelayanan.equals("ranap")){
@@ -1164,7 +1164,7 @@ public final class DlgPilihanCetakDokumen extends javax.swing.JDialog {
                     param.put("norawat",NoRawat);
                     param.put("noreg",NoReg);
                     param.put("dokter",NamaDokter);
-                    param.put("logo",Sequel.cariGambar("select gambar.bpjs from gambar")); 
+                    param.put("logo",cachelogo.getLogoBPJS()); 
                     param.put("prb",Sequel.cariIsi("select bpjs_prb.prb from bpjs_prb where bpjs_prb.no_sep=?",NoSEP));
                     if(TglRujukan.equals("")){
                         if(JenisPelayanan.equals("ranap")){
@@ -1237,7 +1237,7 @@ public final class DlgPilihanCetakDokumen extends javax.swing.JDialog {
                     param.put("kotars",akses.getkabupatenrs());
                     param.put("propinsirs",akses.getpropinsirs());
                     param.put("kontakrs",akses.getkontakrs());
-                    param.put("logo",Sequel.cariGambar("select gambar.bpjs from gambar")); 
+                    param.put("logo",cachelogo.getLogoBPJS()); 
                     param.put("prb",Sequel.cariIsi("select bpjs_prb.prb from bpjs_prb where bpjs_prb.no_sep=?",NoSEP));  
                     if(TglRujukan.equals("")){
                         if(JenisPelayanan.equals("ranap")){
@@ -1296,7 +1296,7 @@ public final class DlgPilihanCetakDokumen extends javax.swing.JDialog {
                     param.put("kotars",akses.getkabupatenrs());
                     param.put("propinsirs",akses.getpropinsirs());
                     param.put("kontakrs",akses.getkontakrs());
-                    param.put("logo",Sequel.cariGambar("select gambar.bpjs from gambar")); 
+                    param.put("logo",cachelogo.getLogoBPJS()); 
                     param.put("prb",Sequel.cariIsi("select bpjs_prb.prb from bpjs_prb where bpjs_prb.no_sep=?",NoSEP));
                     if(TglRujukan.equals("")){
                         if(JenisPelayanan.equals("ranap")){
@@ -1357,7 +1357,7 @@ public final class DlgPilihanCetakDokumen extends javax.swing.JDialog {
                     param.put("kontakrs",akses.getkontakrs());
                     param.put("norawat",NoRawat);
                     param.put("noreg",NoReg);
-                    param.put("logo",Sequel.cariGambar("select gambar.bpjs from gambar")); 
+                    param.put("logo",cachelogo.getLogoBPJS()); 
                     param.put("prb",Sequel.cariIsi("select bpjs_prb.prb from bpjs_prb where bpjs_prb.no_sep=?",NoSEP));
                     if(TglRujukan.equals("")){
                         if(JenisPelayanan.equals("ranap")){
@@ -1419,7 +1419,7 @@ public final class DlgPilihanCetakDokumen extends javax.swing.JDialog {
                     param.put("norawat",NoRawat);
                     param.put("noreg",NoReg);
                     param.put("dokter",NamaDokter);
-                    param.put("logo",Sequel.cariGambar("select gambar.bpjs from gambar")); 
+                    param.put("logo",cachelogo.getLogoBPJS()); 
                     param.put("prb",Sequel.cariIsi("select bpjs_prb.prb from bpjs_prb where bpjs_prb.no_sep=?",NoSEP));
                     if(TglRujukan.equals("")){
                         if(JenisPelayanan.equals("ranap")){

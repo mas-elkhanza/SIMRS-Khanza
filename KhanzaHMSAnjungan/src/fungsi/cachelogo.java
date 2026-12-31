@@ -35,13 +35,6 @@ public class cachelogo {
                 }
             }
         }
-        if(Logo==null){
-            return null;
-        }
-        return new ByteArrayInputStream(Logo);
-    }
-    
-    public static synchronized void reset() {
-        Logo=null;
+        return Logo==null?null:new ByteArrayInputStream(Logo);
     }
 }
