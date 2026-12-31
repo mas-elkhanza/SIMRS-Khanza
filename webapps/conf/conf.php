@@ -82,10 +82,11 @@
         ob_start("ob_gzhandler",1048576);
     }
     //parameter halaman modul webapps dikirim terenkripsi dan bertanda lewat iyem, parameter polos selain act dan action (dicek Khanza) tidak dipakai
-    $foldermodul=realpath(dirname((string)(isset($_SERVER["SCRIPT_FILENAME"])?$_SERVER["SCRIPT_FILENAME"]:"")));
+    $skripmodul=isset($_SERVER["SCRIPT_FILENAME"])?(string)$_SERVER["SCRIPT_FILENAME"]:"";
+    $foldermodul=($skripmodul==="")?false:realpath(dirname($skripmodul));
     $folderwebapps=realpath(dirname(__DIR__));
     if(($foldermodul!==false)&&($folderwebapps!==false)&&(strpos($foldermodul.DIRECTORY_SEPARATOR,$folderwebapps.DIRECTORY_SEPARATOR)===0)&&($foldermodul!==$folderwebapps)){
-        $berkasmodul=strtolower(basename((string)$_SERVER["SCRIPT_FILENAME"]));
+        $berkasmodul=strtolower(basename($skripmodul));
         $folderutama=strtolower(substr($foldermodul,strlen($folderwebapps)+1));
         $folderutama=substr($folderutama,0,strcspn($folderutama,"/\\"));
         if(!in_array($folderutama,array("billing","phpqrcode"),true)&&($berkasmodul!=="service.php")){
@@ -130,11 +131,11 @@
                 }
             }
             unset($inputpolos,$izinpolos,$actpolos,$isiiyem,$kunciinput,$nilaiinput);
+            ob_start("enkripsiLink");
         }
         unset($berkasmodul,$folderutama);
-        ob_start("enkripsiLink");
     }
-    unset($foldermodul,$folderwebapps);
+    unset($skripmodul,$foldermodul,$folderwebapps);
     
     function host(){
         global $db_hostname;
@@ -1308,7 +1309,7 @@
         do{
             $iv=random_bytes(16);
             $data=rtrim(strtr(base64_encode($iv.openssl_encrypt($json,"AES-256-CBC",kunciIyemWeb("enkripsi"),OPENSSL_RAW_DATA,$iv)),"+/","-_"),"=");
-            $iyem=$data.".".hash_hmac("sha256","iyemweb|".$data,kunciIyemWeb("tanda"));
+            $iyem=$data.".".substr(hash_hmac("sha256","iyemweb|".$data,kunciIyemWeb("tanda")),0,32);
             $ke++;
         }while(preg_match('/conf|pages/i',$iyem)&&($ke<50));
         return $iyem;
@@ -1324,7 +1325,7 @@
         }
         $data =substr($iyem,0,$titik);
         $tanda=strtolower(substr($iyem,$titik+1));
-        if((strlen($tanda)!==64)||(!hash_equals(hash_hmac("sha256","iyemweb|".$data,kunciIyemWeb("tanda")),$tanda))){
+        if((strlen($tanda)!==32)||(!hash_equals(substr(hash_hmac("sha256","iyemweb|".$data,kunciIyemWeb("tanda")),0,32),$tanda))){
             return null;
         }
         $biner=base64_decode(strtr($data,"-_","+/"),true);
@@ -1382,8 +1383,12 @@
                 return $isi;
             }
         }
-        return preg_replace_callback('/((?:href|action)\s*=\s*["\']?|URL=)([^"\'\s>?#]*\?[^"\'\s>#]+)/i',function($m){
-            return $m[1].iyemUrl($m[2]);
+        $linkjadi=array();
+        return preg_replace_callback('/((?:href|action)\s*=\s*["\']?|URL=)([^"\'\s>?#]*\?[^"\'\s>#]+)/i',function($m) use (&$linkjadi){
+            if(!isset($linkjadi[$m[2]])){
+                $linkjadi[$m[2]]=iyemUrl($m[2]);
+            }
+            return $m[1].$linkjadi[$m[2]];
         },$isi);
     }
 
