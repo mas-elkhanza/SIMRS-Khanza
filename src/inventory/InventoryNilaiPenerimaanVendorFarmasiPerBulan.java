@@ -1106,8 +1106,26 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
     private void tampil() {
         Valid.tabelKosong(tabMode);
         try{
+            nip="";kodeindustri="";kodejenis="";kodebarang="";
+            if(!kdptg.getText().equals("")){
+                nip=" and pemesanan.nip='"+kdptg.getText()+"' ";
+            }
+            if(!KdIF.getText().equals("")){
+                kodeindustri=" and databarang.kode_industri='"+KdIF.getText()+"' ";
+            }
+            if(!kdjenis.getText().equals("")){
+                kodejenis=" and databarang.kdjns='"+kdjenis.getText()+"' ";
+            }
+            if(!kdbar.getText().equals("")){
+                kodebarang=" and databarang.kode_brng='"+kdbar.getText()+"' ";
+            }
             ps=koneksi.prepareStatement(
-                    "select datasuplier.kode_suplier,datasuplier.nama_suplier from datasuplier "+
+                    "select datasuplier.kode_suplier,datasuplier.nama_suplier,ifnull(jumlah.januari,0) as januari,ifnull(jumlah.februari,0) as februari,ifnull(jumlah.maret,0) as maret,ifnull(jumlah.april,0) as april,ifnull(jumlah.mei,0) as mei,ifnull(jumlah.juni,0) as juni,ifnull(jumlah.juli,0) as juli,ifnull(jumlah.agustus,0) as agustus,ifnull(jumlah.september,0) as september,ifnull(jumlah.oktober,0) as oktober,ifnull(jumlah.november,0) as november,ifnull(jumlah.desember,0) as desember from datasuplier left join "+
+                    "(select pemesanan.kode_suplier,sum(if(month(pemesanan.tgl_pesan)=1,detailpesan.total,0)) as januari,sum(if(month(pemesanan.tgl_pesan)=2,detailpesan.total,0)) as februari,sum(if(month(pemesanan.tgl_pesan)=3,detailpesan.total,0)) as maret,sum(if(month(pemesanan.tgl_pesan)=4,detailpesan.total,0)) as april,sum(if(month(pemesanan.tgl_pesan)=5,detailpesan.total,0)) as mei,sum(if(month(pemesanan.tgl_pesan)=6,detailpesan.total,0)) as juni,sum(if(month(pemesanan.tgl_pesan)=7,detailpesan.total,0)) as juli,sum(if(month(pemesanan.tgl_pesan)=8,detailpesan.total,0)) as agustus,sum(if(month(pemesanan.tgl_pesan)=9,detailpesan.total,0)) as september,sum(if(month(pemesanan.tgl_pesan)=10,detailpesan.total,0)) as oktober,sum(if(month(pemesanan.tgl_pesan)=11,detailpesan.total,0)) as november,sum(if(month(pemesanan.tgl_pesan)=12,detailpesan.total,0)) as desember from pemesanan "+
+                            "inner join detailpesan on pemesanan.no_faktur=detailpesan.no_faktur "+
+                            "inner join databarang on detailpesan.kode_brng=databarang.kode_brng "+
+                            "where pemesanan.tgl_pesan between '"+ThnCari.getSelectedItem().toString()+"-01-01' and '"+ThnCari.getSelectedItem().toString()+"-12-31' "+
+                            nip+kodeindustri+kodejenis+kodebarang+"group by pemesanan.kode_suplier) jumlah on jumlah.kode_suplier=datasuplier.kode_suplier "+
                     (TCari.getText().trim().equals("")?"":"where datasuplier.kode_suplier like ? or datasuplier.nama_suplier like ? ")+
                     "order by datasuplier.nama_suplier");
             try {
@@ -1116,117 +1134,43 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     ps.setString(2,"%"+TCari.getText().trim()+"%");
                 }
                 rs=ps.executeQuery();
-                nip="";kodeindustri="";kodejenis="";kodebarang="";
-                if(!kdptg.getText().equals("")){
-                    nip=" and pemesanan.nip='"+kdptg.getText()+"' ";
-                }
-                if(!KdIF.getText().equals("")){
-                    kodeindustri=" and databarang.kode_industri='"+KdIF.getText()+"' ";
-                }
-                if(!kdjenis.getText().equals("")){
-                    kodejenis=" and databarang.kdjns='"+kdjenis.getText()+"' ";
-                }
-                if(!kdbar.getText().equals("")){
-                    kodebarang=" and databarang.kode_brng='"+kdbar.getText()+"' ";
-                }
-
                 totaltagihan=0;totaljanuari=0;totalfebruari=0;totalmaret=0;totalapril=0;totalmei=0;totaljuni=0;totaljuli=0;
                 totalagustus=0;totalseptember=0;totaloktober=0;totalnovember=0;totaldesember=0;
                 while(rs.next()){
-                    januari=Sequel.cariIsiAngka("select sum(detailpesan.total) as total from pemesanan "+
-                            "inner join detailpesan on pemesanan.no_faktur=detailpesan.no_faktur "+
-                            "inner join databarang on detailpesan.kode_brng=databarang.kode_brng "+
-                            "where pemesanan.kode_suplier='"+rs.getString("kode_suplier")+"' and "+
-                            "left(pemesanan.tgl_pesan,7)='"+ThnCari.getSelectedItem().toString()+"-01' "+
-                            nip+kodeindustri+kodejenis+kodebarang);
+                    januari=rs.getDouble("januari");
                     totaljanuari=totaljanuari+januari;
 
-                    februari=Sequel.cariIsiAngka("select sum(detailpesan.total) as total from pemesanan "+
-                            "inner join detailpesan on pemesanan.no_faktur=detailpesan.no_faktur "+
-                            "inner join databarang on detailpesan.kode_brng=databarang.kode_brng "+
-                            "where pemesanan.kode_suplier='"+rs.getString("kode_suplier")+"' and "+
-                            "left(pemesanan.tgl_pesan,7)='"+ThnCari.getSelectedItem().toString()+"-02' "+
-                            nip+kodeindustri+kodejenis+kodebarang);
+                    februari=rs.getDouble("februari");
                     totalfebruari=totalfebruari+februari;
 
-                    maret=Sequel.cariIsiAngka("select sum(detailpesan.total) as total from pemesanan "+
-                            "inner join detailpesan on pemesanan.no_faktur=detailpesan.no_faktur "+
-                            "inner join databarang on detailpesan.kode_brng=databarang.kode_brng "+
-                            "where pemesanan.kode_suplier='"+rs.getString("kode_suplier")+"' and "+
-                            "left(pemesanan.tgl_pesan,7)='"+ThnCari.getSelectedItem().toString()+"-03' "+
-                            nip+kodeindustri+kodejenis+kodebarang);
+                    maret=rs.getDouble("maret");
                     totalmaret=totalmaret+maret;
 
-                    april=Sequel.cariIsiAngka("select sum(detailpesan.total) as total from pemesanan "+
-                            "inner join detailpesan on pemesanan.no_faktur=detailpesan.no_faktur "+
-                            "inner join databarang on detailpesan.kode_brng=databarang.kode_brng "+
-                            "where pemesanan.kode_suplier='"+rs.getString("kode_suplier")+"' and "+
-                            "left(pemesanan.tgl_pesan,7)='"+ThnCari.getSelectedItem().toString()+"-04' "+
-                            nip+kodeindustri+kodejenis+kodebarang);
+                    april=rs.getDouble("april");
                     totalapril=totalapril+april;
 
-                    mei=Sequel.cariIsiAngka("select sum(detailpesan.total) as total from pemesanan "+
-                            "inner join detailpesan on pemesanan.no_faktur=detailpesan.no_faktur "+
-                            "inner join databarang on detailpesan.kode_brng=databarang.kode_brng "+
-                            "where pemesanan.kode_suplier='"+rs.getString("kode_suplier")+"' and "+
-                            "left(pemesanan.tgl_pesan,7)='"+ThnCari.getSelectedItem().toString()+"-05' "+
-                            nip+kodeindustri+kodejenis+kodebarang);
+                    mei=rs.getDouble("mei");
                     totalmei=totalmei+mei;
 
-                    juni=Sequel.cariIsiAngka("select sum(detailpesan.total) as total from pemesanan "+
-                            "inner join detailpesan on pemesanan.no_faktur=detailpesan.no_faktur "+
-                            "inner join databarang on detailpesan.kode_brng=databarang.kode_brng "+
-                            "where pemesanan.kode_suplier='"+rs.getString("kode_suplier")+"' and "+
-                            "left(pemesanan.tgl_pesan,7)='"+ThnCari.getSelectedItem().toString()+"-06' "+
-                            nip+kodeindustri+kodejenis+kodebarang);
+                    juni=rs.getDouble("juni");
                     totaljuni=totaljuni+juni;
 
-                    juli=Sequel.cariIsiAngka("select sum(detailpesan.total) as total from pemesanan "+
-                            "inner join detailpesan on pemesanan.no_faktur=detailpesan.no_faktur "+
-                            "inner join databarang on detailpesan.kode_brng=databarang.kode_brng "+
-                            "where pemesanan.kode_suplier='"+rs.getString("kode_suplier")+"' and "+
-                            "left(pemesanan.tgl_pesan,7)='"+ThnCari.getSelectedItem().toString()+"-07' "+
-                            nip+kodeindustri+kodejenis+kodebarang);
+                    juli=rs.getDouble("juli");
                     totaljuli=totaljuli+juli;
 
-                    agustus=Sequel.cariIsiAngka("select sum(detailpesan.total) as total from pemesanan "+
-                            "inner join detailpesan on pemesanan.no_faktur=detailpesan.no_faktur "+
-                            "inner join databarang on detailpesan.kode_brng=databarang.kode_brng "+
-                            "where pemesanan.kode_suplier='"+rs.getString("kode_suplier")+"' and "+
-                            "left(pemesanan.tgl_pesan,7)='"+ThnCari.getSelectedItem().toString()+"-08' "+
-                            nip+kodeindustri+kodejenis+kodebarang);
+                    agustus=rs.getDouble("agustus");
                     totalagustus=totalagustus+agustus;
 
-                    september=Sequel.cariIsiAngka("select sum(detailpesan.total) as total from pemesanan "+
-                            "inner join detailpesan on pemesanan.no_faktur=detailpesan.no_faktur "+
-                            "inner join databarang on detailpesan.kode_brng=databarang.kode_brng "+
-                            "where pemesanan.kode_suplier='"+rs.getString("kode_suplier")+"' and "+
-                            "left(pemesanan.tgl_pesan,7)='"+ThnCari.getSelectedItem().toString()+"-09' "+
-                            nip+kodeindustri+kodejenis+kodebarang);
+                    september=rs.getDouble("september");
                     totalseptember=totalseptember+september;
 
-                    oktober=Sequel.cariIsiAngka("select sum(detailpesan.total) as total from pemesanan "+
-                            "inner join detailpesan on pemesanan.no_faktur=detailpesan.no_faktur "+
-                            "inner join databarang on detailpesan.kode_brng=databarang.kode_brng "+
-                            "where pemesanan.kode_suplier='"+rs.getString("kode_suplier")+"' and "+
-                            "left(pemesanan.tgl_pesan,7)='"+ThnCari.getSelectedItem().toString()+"-10' "+
-                            nip+kodeindustri+kodejenis+kodebarang);
+                    oktober=rs.getDouble("oktober");
                     totaloktober=totaloktober+oktober;
 
-                    november=Sequel.cariIsiAngka("select sum(detailpesan.total) as total from pemesanan "+
-                            "inner join detailpesan on pemesanan.no_faktur=detailpesan.no_faktur "+
-                            "inner join databarang on detailpesan.kode_brng=databarang.kode_brng "+
-                            "where pemesanan.kode_suplier='"+rs.getString("kode_suplier")+"' and "+
-                            "left(pemesanan.tgl_pesan,7)='"+ThnCari.getSelectedItem().toString()+"-11' "+
-                            nip+kodeindustri+kodejenis+kodebarang);
+                    november=rs.getDouble("november");
                     totalnovember=totalnovember+november;
 
-                    desember=Sequel.cariIsiAngka("select sum(detailpesan.total) as total from pemesanan "+
-                            "inner join detailpesan on pemesanan.no_faktur=detailpesan.no_faktur "+
-                            "inner join databarang on detailpesan.kode_brng=databarang.kode_brng "+
-                            "where pemesanan.kode_suplier='"+rs.getString("kode_suplier")+"' and "+
-                            "left(pemesanan.tgl_pesan,7)='"+ThnCari.getSelectedItem().toString()+"-12' "+
-                            nip+kodeindustri+kodejenis+kodebarang);
+                    desember=rs.getDouble("desember");
                     totaldesember=totaldesember+desember;
 
                     tagihan=januari+februari+maret+april+mei+juni+juli+agustus+september+oktober+november+desember;

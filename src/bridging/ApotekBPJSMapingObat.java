@@ -532,9 +532,15 @@ public final class ApotekBPJSMapingObat extends javax.swing.JDialog {
 }//GEN-LAST:event_BtnBatalKeyPressed
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
-        if(Valid.hapusTabletf(tabMode,kdobat,"maping_obat_apotek_bpjs","kode_brng")==true){
-            tabMode.removeRow(tbJnsPerawatan.getSelectedRow());
-            LCount.setText(""+tabMode.getRowCount());
+        if(tbJnsPerawatan.getSelectedRow()>-1){
+            if(Sequel.meghapustf("maping_obat_apotek_bpjs","kode_brng","kode_brng_apotek_bpjs",tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),0).toString(),tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),2).toString())==true){
+                tabMode.removeRow(tbJnsPerawatan.getSelectedRow());
+                emptTeks();
+                LCount.setText(""+tabMode.getRowCount());
+            }
+        }else{
+            JOptionPane.showMessageDialog(null,"Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
+            tbJnsPerawatan.requestFocus();
         }
 }//GEN-LAST:event_BtnHapusActionPerformed
 
@@ -553,8 +559,9 @@ public final class ApotekBPJSMapingObat extends javax.swing.JDialog {
             Valid.textKosong(KdObatBPJS,"Obat Apotek BPJS");
         }else{
             if(tbJnsPerawatan.getSelectedRow()>-1){
-                if(Sequel.mengedittf("maping_obat_apotek_bpjs","kode_brng=?","kode_brng=?,kode_brng_apotek_bpjs=?,nama_brng_apotek_bpjs=?",4,new String[]{
-                        kdobat.getText(),KdObatBPJS.getText(),NmObatBPJS.getText(),tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),0).toString()
+                if(Sequel.mengedittf("maping_obat_apotek_bpjs","kode_brng=? and kode_brng_apotek_bpjs=?","kode_brng=?,kode_brng_apotek_bpjs=?,nama_brng_apotek_bpjs=?",5,new String[]{
+                        kdobat.getText(),KdObatBPJS.getText(),NmObatBPJS.getText(),tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),0).toString(),
+                        tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),2).toString()
                     })==true){
                     tabMode.setValueAt(kdobat.getText(),tbJnsPerawatan.getSelectedRow(),0);
                     tabMode.setValueAt(TObat.getText(),tbJnsPerawatan.getSelectedRow(),1);

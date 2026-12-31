@@ -13,7 +13,7 @@
         <div class="card deep-orange accent-3 white-text">
             <div class="card-content">
                 <h5>
-                <table border='0' witdh='100%'>
+                <table border='0' width='100%'>
                     <tr border='0'>
                         <td>Panggilan Validasi Resep</td><td>:</td>
                         <td>

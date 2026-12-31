@@ -19,8 +19,8 @@
 
         $response = array(
             'metadata' => array(
-                'titile' => 'Configurasi Not Found !',
-                'message' => 'Anda Belum Melakukan Configurasi !',
+                'title' => 'Konfigurasi Not Found !',
+                'message' => 'Anda Belum Melakukan Konfigurasi !',
                 'code' => 404
             )
         );

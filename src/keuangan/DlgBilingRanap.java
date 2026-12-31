@@ -355,7 +355,7 @@ public class DlgBilingRanap extends javax.swing.JDialog {
         tbPotongan.setDefaultRenderer(Object.class, new WarnaTable());
 
         //ubah lama inap
-        Object[] rowUbahLama={"Kode Kamar","Nama Kamar","Tgl.Masuk","Jam Masuk","Tgl.Keluar","Jam Keluar","Lama Inap"};
+        Object[] rowUbahLama={"Kode Kamar","Nama Kamar","Tgl.Masuk","Jam Masuk","Tgl.Keluar","Jam Keluar","Lama Inap","Tgl.Masuk Lama","Jam Masuk Lama"};
         tabModeKamIn=new DefaultTableModel(null,rowUbahLama){
              @Override public boolean isCellEditable(int rowIndex, int colIndex){
                  boolean a = false;
@@ -367,7 +367,7 @@ public class DlgBilingRanap extends javax.swing.JDialog {
               
              Class[] types = new Class[] {
                 java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, 
-                java.lang.Object.class, java.lang.Object.class, java.lang.Object.class
+                java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class
              };
              @Override
              public Class getColumnClass(int columnIndex) {
@@ -380,12 +380,15 @@ public class DlgBilingRanap extends javax.swing.JDialog {
         tbUbahLama.setPreferredScrollableViewportSize(new Dimension(800,800));
         tbUbahLama.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
         
-        for (i = 0; i < 7; i++) {
+        for (i = 0; i < 9; i++) {
             TableColumn column = tbUbahLama.getColumnModel().getColumn(i);
             if(i==0){
                 column.setPreferredWidth(90);
             }else if(i==1){
                 column.setPreferredWidth(250);
+            }else if((i==7)||(i==8)){
+                column.setMinWidth(0);
+                column.setMaxWidth(0);
             }else{
                 column.setPreferredWidth(80);
             }
@@ -3579,7 +3582,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             z=tbUbahLama.getRowCount();
             for(r=0;r<z;r++){
                 if(Valid.SetAngka(tbUbahLama.getValueAt(r,6).toString())>-1){                    
-                    Sequel.mengedit("kamar_inap","no_rawat='"+norawatubahlama.getText()+"' and kd_kamar='"+tbUbahLama.getValueAt(r,0)+"'",
+                    Sequel.mengedit("kamar_inap","no_rawat='"+norawatubahlama.getText()+"' and kd_kamar='"+tbUbahLama.getValueAt(r,0)+"' and tgl_masuk='"+tbUbahLama.getValueAt(r,7).toString()+"' and jam_masuk='"+tbUbahLama.getValueAt(r,8).toString()+"'",
                            "tgl_keluar='"+tbUbahLama.getValueAt(r,4).toString()+"',jam_keluar='"+tbUbahLama.getValueAt(r,5).toString()+"',"+
                            "tgl_masuk='"+tbUbahLama.getValueAt(r,2).toString()+"',jam_masuk='"+tbUbahLama.getValueAt(r,3).toString()+"',"+
                            "lama='"+tbUbahLama.getValueAt(r,6).toString()+"',"+
@@ -6692,7 +6695,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         rskamarin.getString("kd_kamar"),rskamarin.getString("nm_bangsal"),
                         rskamarin.getString("tgl_masuk"),rskamarin.getString("jam_masuk"),
                         rskamarin.getString("tgl_keluar"),rskamarin.getString("jam_keluar"),
-                        rskamarin.getString("lama")
+                        rskamarin.getString("lama"),rskamarin.getString("tgl_masuk"),
+                        rskamarin.getString("jam_masuk")
                     });
                 }
             } catch (Exception e) {

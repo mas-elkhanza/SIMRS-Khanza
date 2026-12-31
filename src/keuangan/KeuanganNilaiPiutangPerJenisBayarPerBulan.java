@@ -672,7 +672,9 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
         Valid.tabelKosong(tabMode);
         try{   
             ps=koneksi.prepareStatement(
-                    "select penjab.kd_pj,penjab.png_jawab from penjab "+(TCari.getText().trim().equals("")?"":"where penjab.kd_pj like ? or penjab.png_jawab like ? ")+" order by penjab.png_jawab");
+                    "select penjab.kd_pj,penjab.png_jawab,ifnull(jumlah.januari,0) as januari,ifnull(jumlah.februari,0) as februari,ifnull(jumlah.maret,0) as maret,ifnull(jumlah.april,0) as april,ifnull(jumlah.mei,0) as mei,ifnull(jumlah.juni,0) as juni,ifnull(jumlah.juli,0) as juli,ifnull(jumlah.agustus,0) as agustus,ifnull(jumlah.september,0) as september,ifnull(jumlah.oktober,0) as oktober,ifnull(jumlah.november,0) as november,ifnull(jumlah.desember,0) as desember from penjab left join "+
+                    "(select detail_piutang_pasien.kd_pj,sum(if(month(piutang_pasien.tgl_piutang)=1,detail_piutang_pasien.totalpiutang,0)) as januari,sum(if(month(piutang_pasien.tgl_piutang)=2,detail_piutang_pasien.totalpiutang,0)) as februari,sum(if(month(piutang_pasien.tgl_piutang)=3,detail_piutang_pasien.totalpiutang,0)) as maret,sum(if(month(piutang_pasien.tgl_piutang)=4,detail_piutang_pasien.totalpiutang,0)) as april,sum(if(month(piutang_pasien.tgl_piutang)=5,detail_piutang_pasien.totalpiutang,0)) as mei,sum(if(month(piutang_pasien.tgl_piutang)=6,detail_piutang_pasien.totalpiutang,0)) as juni,sum(if(month(piutang_pasien.tgl_piutang)=7,detail_piutang_pasien.totalpiutang,0)) as juli,sum(if(month(piutang_pasien.tgl_piutang)=8,detail_piutang_pasien.totalpiutang,0)) as agustus,sum(if(month(piutang_pasien.tgl_piutang)=9,detail_piutang_pasien.totalpiutang,0)) as september,sum(if(month(piutang_pasien.tgl_piutang)=10,detail_piutang_pasien.totalpiutang,0)) as oktober,sum(if(month(piutang_pasien.tgl_piutang)=11,detail_piutang_pasien.totalpiutang,0)) as november,sum(if(month(piutang_pasien.tgl_piutang)=12,detail_piutang_pasien.totalpiutang,0)) as desember from detail_piutang_pasien inner join piutang_pasien on detail_piutang_pasien.no_rawat=piutang_pasien.no_rawat where piutang_pasien.tgl_piutang between '"+ThnCari.getSelectedItem().toString()+"-01-01' and '"+ThnCari.getSelectedItem().toString()+"-12-31' group by detail_piutang_pasien.kd_pj) jumlah on jumlah.kd_pj=penjab.kd_pj "+
+                    (TCari.getText().trim().equals("")?"":"where penjab.kd_pj like ? or penjab.png_jawab like ? ")+" order by penjab.png_jawab");
             try {
                 if(!TCari.getText().trim().equals("")){
                     ps.setString(1,"%"+TCari.getText().trim()+"%");
@@ -683,40 +685,40 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                 totaltagihan=0;totaljanuari=0;totalfebruari=0;totalmaret=0;totalapril=0;totalmei=0;totaljuni=0;totaljuli=0;
                 totalagustus=0;totalseptember=0;totaloktober=0;totalnovember=0;totaldesember=0;
                 while(rs.next()){
-                    januari=Sequel.cariIsiAngka("select sum(detail_piutang_pasien.totalpiutang) as total from detail_piutang_pasien inner join piutang_pasien on detail_piutang_pasien.no_rawat=piutang_pasien.no_rawat where detail_piutang_pasien.kd_pj='"+rs.getString("kd_pj")+"' and left(piutang_pasien.tgl_piutang,7)='"+ThnCari.getSelectedItem().toString()+"-01' ");
+                    januari=rs.getDouble("januari");
                     totaljanuari=totaljanuari+januari;
                     
-                    februari=Sequel.cariIsiAngka("select sum(detail_piutang_pasien.totalpiutang) as total from detail_piutang_pasien inner join piutang_pasien on detail_piutang_pasien.no_rawat=piutang_pasien.no_rawat where detail_piutang_pasien.kd_pj='"+rs.getString("kd_pj")+"' and left(piutang_pasien.tgl_piutang,7)='"+ThnCari.getSelectedItem().toString()+"-02' ");
+                    februari=rs.getDouble("februari");
                     totalfebruari=totalfebruari+februari;
                     
-                    maret=Sequel.cariIsiAngka("select sum(detail_piutang_pasien.totalpiutang) as total from detail_piutang_pasien inner join piutang_pasien on detail_piutang_pasien.no_rawat=piutang_pasien.no_rawat where detail_piutang_pasien.kd_pj='"+rs.getString("kd_pj")+"' and left(piutang_pasien.tgl_piutang,7)='"+ThnCari.getSelectedItem().toString()+"-03' ");
+                    maret=rs.getDouble("maret");
                     totalmaret=totalmaret+maret;
                     
-                    april=Sequel.cariIsiAngka("select sum(detail_piutang_pasien.totalpiutang) as total from detail_piutang_pasien inner join piutang_pasien on detail_piutang_pasien.no_rawat=piutang_pasien.no_rawat where detail_piutang_pasien.kd_pj='"+rs.getString("kd_pj")+"' and left(piutang_pasien.tgl_piutang,7)='"+ThnCari.getSelectedItem().toString()+"-04' ");
+                    april=rs.getDouble("april");
                     totalapril=totalapril+april;
                     
-                    mei=Sequel.cariIsiAngka("select sum(detail_piutang_pasien.totalpiutang) as total from detail_piutang_pasien inner join piutang_pasien on detail_piutang_pasien.no_rawat=piutang_pasien.no_rawat where detail_piutang_pasien.kd_pj='"+rs.getString("kd_pj")+"' and left(piutang_pasien.tgl_piutang,7)='"+ThnCari.getSelectedItem().toString()+"-05' ");
+                    mei=rs.getDouble("mei");
                     totalmei=totalmei+mei;
                     
-                    juni=Sequel.cariIsiAngka("select sum(detail_piutang_pasien.totalpiutang) as total from detail_piutang_pasien inner join piutang_pasien on detail_piutang_pasien.no_rawat=piutang_pasien.no_rawat where detail_piutang_pasien.kd_pj='"+rs.getString("kd_pj")+"' and left(piutang_pasien.tgl_piutang,7)='"+ThnCari.getSelectedItem().toString()+"-06' ");
+                    juni=rs.getDouble("juni");
                     totaljuni=totaljuni+juni;
                     
-                    juli=Sequel.cariIsiAngka("select sum(detail_piutang_pasien.totalpiutang) as total from detail_piutang_pasien inner join piutang_pasien on detail_piutang_pasien.no_rawat=piutang_pasien.no_rawat where detail_piutang_pasien.kd_pj='"+rs.getString("kd_pj")+"' and left(piutang_pasien.tgl_piutang,7)='"+ThnCari.getSelectedItem().toString()+"-07' ");
+                    juli=rs.getDouble("juli");
                     totaljuli=totaljuli+juli;
                     
-                    agustus=Sequel.cariIsiAngka("select sum(detail_piutang_pasien.totalpiutang) as total from detail_piutang_pasien inner join piutang_pasien on detail_piutang_pasien.no_rawat=piutang_pasien.no_rawat where detail_piutang_pasien.kd_pj='"+rs.getString("kd_pj")+"' and left(piutang_pasien.tgl_piutang,7)='"+ThnCari.getSelectedItem().toString()+"-08' ");
+                    agustus=rs.getDouble("agustus");
                     totalagustus=totalagustus+agustus;
                     
-                    september=Sequel.cariIsiAngka("select sum(detail_piutang_pasien.totalpiutang) as total from detail_piutang_pasien inner join piutang_pasien on detail_piutang_pasien.no_rawat=piutang_pasien.no_rawat where detail_piutang_pasien.kd_pj='"+rs.getString("kd_pj")+"' and left(piutang_pasien.tgl_piutang,7)='"+ThnCari.getSelectedItem().toString()+"-09' ");
+                    september=rs.getDouble("september");
                     totalseptember=totalseptember+september;
                     
-                    oktober=Sequel.cariIsiAngka("select sum(detail_piutang_pasien.totalpiutang) as total from detail_piutang_pasien inner join piutang_pasien on detail_piutang_pasien.no_rawat=piutang_pasien.no_rawat where detail_piutang_pasien.kd_pj='"+rs.getString("kd_pj")+"' and left(piutang_pasien.tgl_piutang,7)='"+ThnCari.getSelectedItem().toString()+"-10' ");
+                    oktober=rs.getDouble("oktober");
                     totaloktober=totaloktober+oktober;
                     
-                    november=Sequel.cariIsiAngka("select sum(detail_piutang_pasien.totalpiutang) as total from detail_piutang_pasien inner join piutang_pasien on detail_piutang_pasien.no_rawat=piutang_pasien.no_rawat where detail_piutang_pasien.kd_pj='"+rs.getString("kd_pj")+"' and left(piutang_pasien.tgl_piutang,7)='"+ThnCari.getSelectedItem().toString()+"-11' ");
+                    november=rs.getDouble("november");
                     totalnovember=totalnovember+november;
                     
-                    desember=Sequel.cariIsiAngka("select sum(detail_piutang_pasien.totalpiutang) as total from detail_piutang_pasien inner join piutang_pasien on detail_piutang_pasien.no_rawat=piutang_pasien.no_rawat where detail_piutang_pasien.kd_pj='"+rs.getString("kd_pj")+"' and left(piutang_pasien.tgl_piutang,7)='"+ThnCari.getSelectedItem().toString()+"-12' ");
+                    desember=rs.getDouble("desember");
                     totaldesember=totaldesember+desember;
                     
                     tagihan=januari+februari+maret+april+mei+juni+juli+agustus+september+oktober+november+desember;

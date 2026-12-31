@@ -141,7 +141,7 @@
             </table>
             <br/>
             <h7 class="text-dark">
-                Menyatakan bahwa benar saya/pasien menolak <b><?=$nama_penolakan;?></b>, dengan alasan <b><?=$alasan_penolakan;?></b> serta sudah mendapatkan informasi mengenai resiko dari penolakan yang dilakukan yaitu <b><?=$informasi_risiko_penolakan;?></b> dan tidak akan menuntut/menggugat pernyataaan ini dikemudian hari untuk alasan apapun.
+                Menyatakan bahwa benar saya/pasien menolak <b><?=$nama_penolakan;?></b>, dengan alasan <b><?=$alasan_penolakan;?></b> serta sudah mendapatkan informasi mengenai resiko dari penolakan yang dilakukan yaitu <b><?=$informasi_risiko_penolakan;?></b> dan tidak akan menuntut/menggugat pernyataan ini dikemudian hari untuk alasan apapun.
                 <br><br>
                 Demikian pernyataan ini saya buat dengan sebenar-benarnya. Atas perhatiannya saya ucapkan terima kasih.
             </h7>

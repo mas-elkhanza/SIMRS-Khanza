@@ -35,7 +35,7 @@
                         switch($action) {
                             case "TAMBAH":
                                 try {
-                                    Tambah(" set_lemburhr   ","'$tnj' "," Set lebur hari raya ");
+                                    Tambah(" set_lemburhr   ","'$tnj' "," Set lembur hari raya ");
                                     echo"<meta http-equiv='refresh' content='1;URL=?act=InputSetLemburHR&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("tnj"=>$tnj)),"e")."'>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){

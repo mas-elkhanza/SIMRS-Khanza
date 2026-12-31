@@ -385,7 +385,7 @@ CREATE TABLE `antriapotek2` (
 
 LOCK TABLES `antriapotek2` WRITE;
 /*!40000 ALTER TABLE `antriapotek2` DISABLE KEYS */;
-INSERT INTO `antriapotek2` VALUES ('202612170004','1','2026/12/17/000001');
+INSERT INTO `antriapotek2` VALUES ('202612170004','0','2026/12/17/000001');
 /*!40000 ALTER TABLE `antriapotek2` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -564,7 +564,7 @@ CREATE TABLE `antrilabpk` (
 
 LOCK TABLES `antrilabpk` WRITE;
 /*!40000 ALTER TABLE `antrilabpk` DISABLE KEYS */;
-INSERT INTO `antrilabpk` VALUES ('1');
+INSERT INTO `antrilabpk` VALUES ('0');
 /*!40000 ALTER TABLE `antrilabpk` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -586,7 +586,7 @@ CREATE TABLE `antrilabpk2` (
 
 LOCK TABLES `antrilabpk2` WRITE;
 /*!40000 ALTER TABLE `antrilabpk2` DISABLE KEYS */;
-INSERT INTO `antrilabpk2` VALUES ('1');
+INSERT INTO `antrilabpk2` VALUES ('0');
 /*!40000 ALTER TABLE `antrilabpk2` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -1163,7 +1163,7 @@ CREATE TABLE `antriradiologi` (
 
 LOCK TABLES `antriradiologi` WRITE;
 /*!40000 ALTER TABLE `antriradiologi` DISABLE KEYS */;
-INSERT INTO `antriradiologi` VALUES ('1');
+INSERT INTO `antriradiologi` VALUES ('0');
 /*!40000 ALTER TABLE `antriradiologi` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -1185,7 +1185,7 @@ CREATE TABLE `antriradiologi2` (
 
 LOCK TABLES `antriradiologi2` WRITE;
 /*!40000 ALTER TABLE `antriradiologi2` DISABLE KEYS */;
-INSERT INTO `antriradiologi2` VALUES ('1');
+INSERT INTO `antriradiologi2` VALUES ('0');
 /*!40000 ALTER TABLE `antriradiologi2` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -51846,4 +51846,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-31 17:23:06
+-- Dump completed on 2026-12-31 17:39:56

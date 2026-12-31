@@ -196,12 +196,6 @@
         return $result;
     }
     
-    function bukainput2($sql){
-        $konektor=bukakoneksi();
-        $result=mysqli_query($konektor,$sql);
-        return $result;
-    }
-
     function hapusinput($sql){
         $konektor=bukakoneksi();
         $result=mysqli_query($konektor,$sql)
@@ -239,7 +233,7 @@
     }
     
     function Tambah4($tabelname,$attrib) {
-        $command = bukainput2("INSERT INTO ".$tabelname." VALUES (".$attrib.")");
+        $command = bukaquery2("INSERT INTO ".$tabelname." VALUES (".$attrib.")");
         return $command;
     }
 
@@ -253,11 +247,6 @@
         return $command;
     }
      
-    function EditData($tabelname,$attrib) {
-        $command = bukaquery("UPDATE ".$tabelname." SET ".$attrib." ");
-        return $command;
-    }
-
     function Ubah($tabelname,$attrib,$pesan) {
         $command = bukaquery("UPDATE ".$tabelname." SET ".$attrib." ");
         echo  "<img src='images/simpan.gif' />&nbsp;&nbsp; Data $pesan berhasil diubah";

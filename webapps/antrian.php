@@ -78,7 +78,7 @@
            <td width='100%'><div align='center'></div></td>
          </tr>
     </table>
-    <table border='0' witdh='100%' cellpadding='0' cellspacing='0'>
+    <table border='0' width='100%' cellpadding='0' cellspacing='0'>
         <tr class='head2' border='0'>
             <td width='35%' align='center'><font size='6' color='#DD0000'><b>Panggilan Poli</b></font></td><td><font size='6' color='#DD0000'><b>:</b></font></td>
             <td width='64%' align='center'>
