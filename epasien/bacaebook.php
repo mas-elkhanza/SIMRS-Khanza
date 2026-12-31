@@ -9,6 +9,7 @@
     }
     session_start();
     require_once('conf/conf.php');
+    amankanHalaman();
 
     if(!isset($_SESSION["ses_pasien"])){
         exit(header("Location:index.php"));

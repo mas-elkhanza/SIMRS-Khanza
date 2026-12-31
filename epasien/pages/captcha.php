@@ -7,6 +7,7 @@
     }
     session_start();
     require_once("../conf/conf.php");
+    amankanHalaman();
     header("Content-type: image/png");
     $_SESSION["Capcay_epasien"]     = "";
     $gbr                    = imagecreate(200, 50);

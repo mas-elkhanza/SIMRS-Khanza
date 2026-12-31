@@ -8,6 +8,7 @@
     }
     session_start();
     require_once('../conf/conf.php');
+    amankanHalaman();
     if(!isset($_SESSION["ses_pasien"],$_SESSION["kd_poli"],$_SESSION["kd_dokter"],$_SESSION["tgl_registrasi"],$_SESSION["no_reg"])){
         exit();
     }

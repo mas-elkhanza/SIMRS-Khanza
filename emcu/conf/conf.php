@@ -1,56 +1,71 @@
 <?php
-    header_remove("X-Powered-By");
-    if(!headers_sent()){
-        header("Cache-Control: no-store, no-cache, must-revalidate");
-        header("X-Content-Type-Options: nosniff");
-        header("X-Frame-Options: SAMEORIGIN");
-    }
     $db_hostname            = "localhost";
     $db_username            = "root";
     $db_password            = "";
     $db_name                = "sik";
-    
-    foreach($_GET as $kunciinput=>$nilaiinput){
-        if(is_array($nilaiinput)){
-            $_GET[$kunciinput]="";
-        }
-    }
-    foreach($_POST as $kunciinput=>$nilaiinput){
-        if(is_array($nilaiinput)){
-            $_POST[$kunciinput]=($kunciinput==="nomorrm")?array_values(array_filter($nilaiinput,"is_string")):"";
-        }
-    }
-    foreach($_REQUEST as $kunciinput=>$nilaiinput){
-        if(is_array($nilaiinput)){
-            $_REQUEST[$kunciinput]=($kunciinput==="nomorrm")?array_values(array_filter($nilaiinput,"is_string")):"";
-        }
-    }
-    foreach($_COOKIE as $kunciinput=>$nilaiinput){
-        if(is_array($nilaiinput)){
-            $_COOKIE[$kunciinput]="";
-        }
-    }
-    unset($kunciinput,$nilaiinput);
 
-    if(isset($_SERVER["HTTP_SEC_FETCH_SITE"])){
-        $lintassitus=(($_SERVER["HTTP_SEC_FETCH_SITE"]==="cross-site")&&((isset($_SERVER["HTTP_SEC_FETCH_MODE"])?$_SERVER["HTTP_SEC_FETCH_MODE"]:"")==="navigate"));
-    }else if(!empty($_SERVER["HTTP_REFERER"])){
-        $lintassitus=(strcasecmp((string)parse_url($_SERVER["HTTP_REFERER"],PHP_URL_HOST),(string)parse_url("http://".(isset($_SERVER["HTTP_HOST"])?$_SERVER["HTTP_HOST"]:""),PHP_URL_HOST))!==0);
-    }else{
-        $lintassitus=false;
-    }
-    if($lintassitus){
-        if($_SERVER["REQUEST_METHOD"]!=="GET"){
-            http_response_code(403);
-            exit("Permintaan dari situs lain ditolak");
+    //dipanggil di awal setiap halaman
+    function amankanHalaman(){
+        static $sudah=false;
+        if($sudah){
+            return;
         }
-        if(count(array_diff(array_keys($_GET),array("act")))>0){
-            header("Content-Type: text/html; charset=UTF-8");
-            exit("<!DOCTYPE html><html><head><meta charset='UTF-8'><meta name='robots' content='noindex'><title>Konfirmasi</title></head><body style='font-family:sans-serif;text-align:center;margin-top:60px'>Tautan ini dibuka dari situs lain.<br/><br/><a href='".htmlspecialchars($_SERVER["REQUEST_URI"],ENT_QUOTES)."'>Lanjutkan</a></body></html>");
+        $sudah=true;
+        if(!headers_sent()){
+            header_remove("X-Powered-By");
+            header("Cache-Control: no-store, no-cache, must-revalidate");
+            header("X-Content-Type-Options: nosniff");
+            header("X-Frame-Options: SAMEORIGIN");
+        }
+        amankanInput();
+        cekLintasSitus();
+    }
+
+    //isian berupa array dikosongkan agar tidak menimbulkan error fatal dan tidak lolos validTeks
+    function amankanInput(){
+        foreach($_GET as $kunciinput=>$nilaiinput){
+            if(is_array($nilaiinput)){
+                $_GET[$kunciinput]="";
+            }
+        }
+        foreach($_POST as $kunciinput=>$nilaiinput){
+            if(is_array($nilaiinput)){
+                $_POST[$kunciinput]=($kunciinput==="nomorrm")?array_values(array_filter($nilaiinput,"is_string")):"";
+            }
+        }
+        foreach($_REQUEST as $kunciinput=>$nilaiinput){
+            if(is_array($nilaiinput)){
+                $_REQUEST[$kunciinput]=($kunciinput==="nomorrm")?array_values(array_filter($nilaiinput,"is_string")):"";
+            }
+        }
+        foreach($_COOKIE as $kunciinput=>$nilaiinput){
+            if(is_array($nilaiinput)){
+                $_COOKIE[$kunciinput]="";
+            }
         }
     }
-    unset($lintassitus);
-    
+
+    //permintaan dari situs lain: POST ditolak, link berparameter ditahan di halaman konfirmasi
+    function cekLintasSitus(){
+        if(isset($_SERVER["HTTP_SEC_FETCH_SITE"])){
+            $lintassitus=(($_SERVER["HTTP_SEC_FETCH_SITE"]==="cross-site")&&((isset($_SERVER["HTTP_SEC_FETCH_MODE"])?$_SERVER["HTTP_SEC_FETCH_MODE"]:"")==="navigate"));
+        }else if(!empty($_SERVER["HTTP_REFERER"])){
+            $lintassitus=(strcasecmp((string)parse_url($_SERVER["HTTP_REFERER"],PHP_URL_HOST),(string)parse_url("http://".(isset($_SERVER["HTTP_HOST"])?$_SERVER["HTTP_HOST"]:""),PHP_URL_HOST))!==0);
+        }else{
+            $lintassitus=false;
+        }
+        if($lintassitus){
+            if($_SERVER["REQUEST_METHOD"]!=="GET"){
+                http_response_code(403);
+                exit("Permintaan dari situs lain ditolak");
+            }
+            if(count(array_diff(array_keys($_GET),array("act")))>0){
+                header("Content-Type: text/html; charset=UTF-8");
+                exit("<!DOCTYPE html><html><head><meta charset='UTF-8'><meta name='robots' content='noindex'><title>Konfirmasi</title></head><body style='font-family:sans-serif;text-align:center;margin-top:60px'>Tautan ini dibuka dari situs lain.<br/><br/><a href='".htmlspecialchars($_SERVER["REQUEST_URI"],ENT_QUOTES)."'>Lanjutkan</a></body></html>");
+            }
+        }
+    }
+
     function host(){
         global $db_hostname;
         return $db_hostname;
@@ -341,7 +356,6 @@
         }
     }
 
-
     function tutupkoneksi(){
         global $konektorkhanza;
 
@@ -486,8 +500,6 @@
         echo"<html><head><title></title><meta http-equiv='refresh' content='0;URL=$url'></head><body></body></html>";
     }
 
-
-
     function konversiTgl($tanggal){
         list($thn,$bln,$tgl)    = explode('-',$tanggal);
         $tmp                    = $tgl."-".$bln."-".$thn;
@@ -596,7 +608,6 @@
         }
     }
 
-
     function loadTgl2(){
         for($tgl=1; $tgl<=31; $tgl++){
             $tgl_leng=strlen($tgl);
@@ -656,7 +667,6 @@
             echo "<option value=$i>$i</option>";
         }
     }
-
 
     function loadThnnow(){
         $thnini=date('Y');

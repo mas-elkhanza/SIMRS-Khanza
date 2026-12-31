@@ -10,6 +10,7 @@
     session_cache_limiter("");
     session_start();
     require_once('conf/conf.php');
+    amankanHalaman();
 
     if(!isset($_SESSION["ses_pasien"])){
         http_response_code(403);

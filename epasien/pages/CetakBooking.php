@@ -7,6 +7,7 @@
  }
  session_start();
  include_once '../conf/conf.php';
+ amankanHalaman();
 ?>
 <html>
     <head>

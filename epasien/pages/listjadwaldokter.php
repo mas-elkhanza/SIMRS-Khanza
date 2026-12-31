@@ -1,5 +1,6 @@
 <?php 
     require_once('../conf/conf.php');
+    amankanHalaman();
     $keyword    = isset($_POST['value'])?trim($_POST['value']):NULL;
     $keyword    = cleankar($keyword);
     echo "<div class='table-responsive'>

@@ -28,6 +28,7 @@ import java.sql.ResultSet;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
@@ -83,7 +84,7 @@ public class DlgSirkulasiBerkas extends javax.swing.JDialog {
         this.setLocation(8,1);
         setSize(628,674);
 
-        Object[] row={"Peminjam","Id Ruang","Nama Ruang","No.R.M.","Nama Pasien","Tgl.Pinjam","Tgl.Kembali","Kode Petugas","Nama Petugas"};
+        Object[] row={"Peminjam","Id Ruang","Nama Ruang","No.R.M.","Nama Pasien","Tgl.Pinjam","Tgl.Kembali","Kode Petugas","Nama Petugas","Status"};
         tabMode=new DefaultTableModel(null,row){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
@@ -93,7 +94,7 @@ public class DlgSirkulasiBerkas extends javax.swing.JDialog {
         tbKamIn.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbKamIn.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (int i = 0; i < 9; i++) {
+        for (int i = 0; i < 10; i++) {
             TableColumn column = tbKamIn.getColumnModel().getColumn(i);
             if(i==0){
                 column.setPreferredWidth(150);
@@ -113,6 +114,8 @@ public class DlgSirkulasiBerkas extends javax.swing.JDialog {
                 column.setPreferredWidth(80);
             }else if(i==8){
                 column.setPreferredWidth(170);
+            }else if(i==9){
+                column.setPreferredWidth(95);
             }
         }
         tbKamIn.setDefaultRenderer(Object.class, new WarnaTable());
@@ -785,7 +788,7 @@ public class DlgSirkulasiBerkas extends javax.swing.JDialog {
             JOptionPane.showMessageDialog(null,"Maaf, Pilih dulu data peminjaman_berkas yang akan dikembalikan dengan menklik data pada tabel...!!!");
             tbKamIn.requestFocus();
         }else if(! TOut.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, Berkas sudah dikembalikan pada tanggal "+tbKamIn.getValueAt(tbKamIn.getSelectedRow(),4).toString()+"...!!!");
+            JOptionPane.showMessageDialog(null,"Maaf, Berkas sudah dikembalikan pada tanggal "+tbKamIn.getValueAt(tbKamIn.getSelectedRow(),6).toString()+"...!!!");
             tbKamIn.requestFocus();
         }else {
             NoRm.setEditable(false);
@@ -878,7 +881,7 @@ public class DlgSirkulasiBerkas extends javax.swing.JDialog {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                        append("<td valign='top' colspan='9' align='center'>").
+                                        append("<td valign='top' colspan='10' align='center'>").
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
@@ -895,6 +898,7 @@ public class DlgSirkulasiBerkas extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Kembali</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Petugas</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Petugas</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>").
                                     append("</tr>");
                         for (int i = 0; i < tbKamIn.getRowCount(); i++) {
                             htmlContent.append("<tr class='isi'>").
@@ -907,6 +911,7 @@ public class DlgSirkulasiBerkas extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbKamIn.getValueAt(i,6).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbKamIn.getValueAt(i,7).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbKamIn.getValueAt(i,8).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbKamIn.getValueAt(i,9).toString()).append("</td>").
                                         append("</tr>");
                         }
                         LoadHTML.setText(
@@ -931,7 +936,7 @@ public class DlgSirkulasiBerkas extends javax.swing.JDialog {
                     case "Laporan 2 (WPS)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                        append("<td valign='top' colspan='9' align='center'>").
+                                        append("<td valign='top' colspan='10' align='center'>").
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
@@ -948,6 +953,7 @@ public class DlgSirkulasiBerkas extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Kembali</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Petugas</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Petugas</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>").
                                     append("</tr>");
                         for (int i = 0; i < tbKamIn.getRowCount(); i++) {
                             htmlContent.append("<tr class='isi'>").
@@ -960,6 +966,7 @@ public class DlgSirkulasiBerkas extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbKamIn.getValueAt(i,6).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbKamIn.getValueAt(i,7).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbKamIn.getValueAt(i,8).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbKamIn.getValueAt(i,9).toString()).append("</td>").
                                         append("</tr>");
                         }
                         LoadHTML.setText(
@@ -984,7 +991,7 @@ public class DlgSirkulasiBerkas extends javax.swing.JDialog {
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                        append("<td valign='top' colspan='9' align='center'>").
+                                        append("<td valign='top' colspan='10' align='center'>").
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
@@ -1001,6 +1008,7 @@ public class DlgSirkulasiBerkas extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Kembali</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Petugas</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Petugas</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>").
                                     append("</tr>");
                         for (int i = 0; i < tbKamIn.getRowCount(); i++) {
                             htmlContent.append("<tr class='isi'>").
@@ -1013,6 +1021,7 @@ public class DlgSirkulasiBerkas extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tbKamIn.getValueAt(i,6).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbKamIn.getValueAt(i,7).toString()).append("</td>").
                                             append("<td valign='top'>").append(tbKamIn.getValueAt(i,8).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbKamIn.getValueAt(i,9).toString()).append("</td>").
                                         append("</tr>");
                         }
                         LoadHTML.setText(
@@ -1037,10 +1046,10 @@ public class DlgSirkulasiBerkas extends javax.swing.JDialog {
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"Peminjam\";\"Id Ruang\";\"Nama Ruang\";\"No.R.M.\";\"Nama Pasien\";\"Tgl.Pinjam\";\"Tgl.Kembali\";\"Kode Petugas\";\"Nama Petugas\"\n"
+                            "\"Peminjam\";\"Id Ruang\";\"Nama Ruang\";\"No.R.M.\";\"Nama Pasien\";\"Tgl.Pinjam\";\"Tgl.Kembali\";\"Kode Petugas\";\"Nama Petugas\";\"Status\"\n"
                         );
                         for (int i = 0; i < tbKamIn.getRowCount(); i++) {
-                            htmlContent.append("\"").append(tbKamIn.getValueAt(i,0).toString()).append("\";\"").append(tbKamIn.getValueAt(i,1).toString()).append("\";\"").append(tbKamIn.getValueAt(i,2).toString()).append("\";\"").append(tbKamIn.getValueAt(i,3).toString()).append("\";\"").append(tbKamIn.getValueAt(i,4).toString()).append("\";\"").append(tbKamIn.getValueAt(i,5).toString()).append("\";\"").append(tbKamIn.getValueAt(i,6).toString()).append("\";\"").append(tbKamIn.getValueAt(i,7).toString()).append("\";\"").append(tbKamIn.getValueAt(i,8).toString()).append("\"\n");
+                            htmlContent.append("\"").append(tbKamIn.getValueAt(i,0).toString()).append("\";\"").append(tbKamIn.getValueAt(i,1).toString()).append("\";\"").append(tbKamIn.getValueAt(i,2).toString()).append("\";\"").append(tbKamIn.getValueAt(i,3).toString()).append("\";\"").append(tbKamIn.getValueAt(i,4).toString()).append("\";\"").append(tbKamIn.getValueAt(i,5).toString()).append("\";\"").append(tbKamIn.getValueAt(i,6).toString()).append("\";\"").append(tbKamIn.getValueAt(i,7).toString()).append("\";\"").append(tbKamIn.getValueAt(i,8).toString()).append("\";\"").append(tbKamIn.getValueAt(i,9).toString()).append("\"\n");
                         }
                         f = new File("DataPeminjamanDanPengembalianBerkasRekamMedis.csv");
                         bw = new BufferedWriter(new FileWriter(f));
@@ -1705,7 +1714,7 @@ private void TanggalKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_T
                     tabMode.addRow(new Object[]{
                         rs.getString("peminjam"),rs.getString("id_ruang"),rs.getString("nama_ruang"),
                         rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),rs.getString("tgl_pinjam"),
-                        rs.getString("tgl_kembali"),rs.getString("nip"),rs.getString("nama"),rs.getString("status_pinjam")
+                        Objects.toString(rs.getString("tgl_kembali"),""),rs.getString("nip"),rs.getString("nama"),rs.getString("status_pinjam")
                     });
                 }
             } catch (Exception e) {
