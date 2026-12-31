@@ -19,6 +19,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
@@ -1248,7 +1249,7 @@ private void BtnGudangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());  
                 param.put("bangsal",nmgudang.getText());    
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                param.put("logo",cachelogo.getLogo()); 
                 Valid.MyReportjson("rptInputStokOpname.jasper","report","::[ Data Persediaan Stok Ruangan ]::",iyemcetak,param);
                 iyemcetak=null;
             }

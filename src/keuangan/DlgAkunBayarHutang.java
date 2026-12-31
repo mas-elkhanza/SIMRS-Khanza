@@ -16,6 +16,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -726,7 +727,7 @@ public class DlgAkunBayarHutang extends javax.swing.JDialog {
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                            param.put("logo",cachelogo.getLogo());
                             Valid.MyReportqry("rptAkunBayarHutang.jasper","report","::[ Akun Bayar ]::","select akun_bayar_hutang.nama_bayar,akun_bayar_hutang.kd_rek,rekening.nm_rek  "+
                                 "from akun_bayar_hutang inner join rekening on akun_bayar_hutang.kd_rek=rekening.kd_rek "+
                                 "where akun_bayar_hutang.nama_bayar like '%"+TCari.getText().trim()+"%' or "+

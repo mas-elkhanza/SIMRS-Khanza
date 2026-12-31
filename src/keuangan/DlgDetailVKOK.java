@@ -9,6 +9,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -1204,7 +1205,7 @@ public final class DlgDetailVKOK extends javax.swing.JDialog {
                                 param.put("tanggal1",Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
                                 param.put("tanggal2",Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
                                 param.put("cari","%"+TCari.getText().trim()+"%");
-                                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                param.put("logo",cachelogo.getLogo());
                                 Valid.MyReport("rptDetailTindakanOperasi.jasper",param,"::[ Detail Tindakan Operasi ]::");
 
                                 break;
@@ -1735,7 +1736,7 @@ public final class DlgDetailVKOK extends javax.swing.JDialog {
                                 param.put("tanggal1",Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
                                 param.put("tanggal2",Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
                                 param.put("cari","%"+TCari.getText().trim()+"%");
-                                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                param.put("logo",cachelogo.getLogo());
                                 Valid.MyReport("rptDetailTindakanOperasi.jasper",param,"::[ Detail Tindakan Operasi ]::");
 
                                 break;

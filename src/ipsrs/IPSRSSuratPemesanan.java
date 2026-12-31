@@ -10,6 +10,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
@@ -1241,7 +1242,7 @@ private void btnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FI
                 param.put("apoteker",Apoteker.getText()); 
                 param.put("petugas",nmptg.getText()); 
                 param.put("kabidkeu",KabidKeu.getText()); 
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                param.put("logo",cachelogo.getLogo()); 
             Valid.MyReportjson("rptSuratPemesananNonMedis.jasper","report","::[ Transaksi Pemesanan Barang ]::",iyemcetak,param);
             iyemcetak=null;
         }

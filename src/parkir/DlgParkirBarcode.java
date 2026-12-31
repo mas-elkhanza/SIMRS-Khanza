@@ -17,6 +17,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.sql.Connection;
@@ -571,7 +572,7 @@ public class DlgParkirBarcode extends javax.swing.JDialog {
                 param.put("propinsirs",var.getpropinsirs());
                 param.put("kontakrs",var.getkontakrs());
                 param.put("emailrs",var.getemailrs());
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                param.put("logo",cachelogo.getLogo());
                 Valid.MyReport("rptDokter.jasper","report","::[ Data Dokter ]::","select kd_dokter,nm_dokter,jk,tmp_lahir, "+
                     "tgl_lahir,gol_drh,agama,almt_tgl,no_telp, "+
                     "stts_nikah,nm_sps,alumni,no_ijn_praktek "+
@@ -586,7 +587,7 @@ public class DlgParkirBarcode extends javax.swing.JDialog {
                 param.put("propinsirs",var.getpropinsirs());
                 param.put("kontakrs",var.getkontakrs());
                 param.put("emailrs",var.getemailrs());
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                param.put("logo",cachelogo.getLogo());
                 String sql=" dokter.kd_sps=spesialis.kd_sps ";
                 Valid.MyReport("rptDokter.jasper","report","::[ Data Dokter ]::","select kd_dokter,nm_dokter,jk,tmp_lahir, "+
                     "tgl_lahir,gol_drh,agama,almt_tgl,no_telp, "+
@@ -639,7 +640,7 @@ public class DlgParkirBarcode extends javax.swing.JDialog {
                     param.put("propinsirs",var.getpropinsirs());
                     param.put("kontakrs",var.getkontakrs());
                     param.put("emailrs",var.getemailrs());
-                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                    param.put("logo",cachelogo.getLogo());
                     Valid.MyReport("rptDokter.jasper","report","::[ Data Dokter ]::","select kd_dokter,nm_dokter,jk,tmp_lahir, "+
                         "tgl_lahir,gol_drh,agama,almt_tgl,no_telp, "+
                         "stts_nikah,nm_sps,alumni,no_ijn_praktek "+

@@ -11,6 +11,7 @@ import fungsi.batasInput;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
+import fungsi.cachelogo;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyAdapter;
@@ -1596,7 +1597,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 param.put("emailrs",akses.getemailrs());   
                 param.put("dokter",NmDokter.getText());   
                 param.put("bulan",Tanggal.getSelectedItem().toString().substring(3,10));   
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                param.put("logo",cachelogo.getLogo()); 
                 Valid.MyReportjson("rptSlipBayarJMDokter.jasper","report","[ Slip J.M. Dokter  ]",iyemcetak,param);
                 iyemcetak=null;
                 this.setCursor(Cursor.getDefaultCursor());

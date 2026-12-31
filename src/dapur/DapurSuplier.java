@@ -5,6 +5,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -841,7 +842,7 @@ public class DapurSuplier extends javax.swing.JDialog {
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());   
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                            param.put("logo",cachelogo.getLogo()); 
                         Valid.MyReportqry("rptSuplier.jasper","report","::[ Data Suplier ]::","select dapursuplier.kode_suplier, dapursuplier.nama_suplier, "+
                                 " dapursuplier.alamat,dapursuplier.kota, dapursuplier.no_telp,dapursuplier.nama_bank,dapursuplier.rekening from dapursuplier "+
                                 " where dapursuplier.kode_suplier like '%"+TCari.getText().trim()+"%' or "+

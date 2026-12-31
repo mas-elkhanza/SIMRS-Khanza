@@ -16,6 +16,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -796,7 +797,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                 param.put("propinsirs",akses.getpropinsirs());
                                 param.put("kontakrs",akses.getkontakrs());
                                 param.put("emailrs",akses.getemailrs());
-                                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                param.put("logo",cachelogo.getLogo());
                                 Valid.MyReportjson("rptRekapPendapatanRalan.jasper","report","::[ Rekap Pendapatan Ralan ]::",iyemcetak,param);
                                 iyemcetak=null;
                                 this.setCursor(Cursor.getDefaultCursor());
@@ -1099,7 +1100,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                 param.put("propinsirs",akses.getpropinsirs());
                                 param.put("kontakrs",akses.getkontakrs());
                                 param.put("emailrs",akses.getemailrs());
-                                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                param.put("logo",cachelogo.getLogo());
                                 Valid.MyReportjson("rptRekapPendapatanRanap.jasper","report","::[ Rekap Pendapatan Ranap ]::",iyemcetak,param);
                                 iyemcetak=null;
                                 this.setCursor(Cursor.getDefaultCursor());
@@ -1304,7 +1305,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                 param.put("propinsirs",akses.getpropinsirs());
                                 param.put("kontakrs",akses.getkontakrs());
                                 param.put("emailrs",akses.getemailrs());
-                                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                param.put("logo",cachelogo.getLogo());
                                 Valid.MyReportjson("rptRekapPemasukanLain.jasper","report","::[ Rekap Pemasukan Lain ]::",iyemcetak,param);
                                 iyemcetak=null;
                                 this.setCursor(Cursor.getDefaultCursor());
@@ -1523,7 +1524,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                 param.put("propinsirs",akses.getpropinsirs());
                                 param.put("kontakrs",akses.getkontakrs());
                                 param.put("emailrs",akses.getemailrs());
-                                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                param.put("logo",cachelogo.getLogo());
                                 Valid.MyReportjson("rptRekapDeposit.jasper","report","::[ Rekap Deposit ]::",iyemcetak,param);
                                 iyemcetak=null;
                                 this.setCursor(Cursor.getDefaultCursor());
@@ -1728,7 +1729,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                 param.put("propinsirs",akses.getpropinsirs());
                                 param.put("kontakrs",akses.getkontakrs());
                                 param.put("emailrs",akses.getemailrs());
-                                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                param.put("logo",cachelogo.getLogo());
                                 Valid.MyReportjson("rptRekapPengeluaranHarian.jasper","report","::[ Rekap Pengeluaran Harian ]::",iyemcetak,param);
                                 iyemcetak=null;
                                 this.setCursor(Cursor.getDefaultCursor());

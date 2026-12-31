@@ -18,6 +18,7 @@ import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
 import fungsi.feeperujukranap;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -523,7 +524,7 @@ public final class DlgDokterAsalPasienRanap extends javax.swing.JDialog {
                             param.put("emailrs",akses.getemailrs());
                             param.put("periode",Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem());
                             param.put("tanggal",Tgl2.getDate());
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                            param.put("logo",cachelogo.getLogo());
                             StringBuilder iyemcetak = new StringBuilder();
                             for(int r=0;r<tabMode.getRowCount();r++){
                                 iyemcetak.append("{").

@@ -7,6 +7,7 @@ import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
 import fungsi.lokasidepoutama;
+import fungsi.cachelogo;
 import inventory.DlgPeresepanDokter;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
@@ -1629,7 +1630,7 @@ public class DlgBookingOperasi extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());   
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                        param.put("logo",cachelogo.getLogo()); 
             
                         StringBuilder iyemcetak = new StringBuilder();
                         for(i=0;i<tabMode.getRowCount();i++){ 

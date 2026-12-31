@@ -18,6 +18,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -1873,7 +1874,7 @@ public class DlgBarang extends javax.swing.JDialog {
                         param.put("propinsirs", akses.getpropinsirs());
                         param.put("kontakrs", akses.getkontakrs());
                         param.put("emailrs", akses.getemailrs());
-                        param.put("logo", Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo", cachelogo.getLogo());
                         if(TCari.getText().trim().equals("")){
                             Valid.MyReportqry("rptBarang.jasper", "report", "::[ Data Barang ]::", 
                                     "select databarang.kode_brng, databarang.nama_brng,databarang.kode_satbesar,satuanbesar.satuan as satuanbesar, "
@@ -2230,7 +2231,7 @@ private void stok_minimalKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:ev
             param.put("propinsirs", akses.getpropinsirs());
             param.put("kontakrs", akses.getkontakrs());
             param.put("emailrs", akses.getemailrs());
-            param.put("logo", Sequel.cariGambar("select setting.logo from setting"));
+            param.put("logo", cachelogo.getLogo());
             Valid.MyReportqry("rptBarcodeBarang.jasper", "report", "::[ Data Barang ]::", 
                    "select databarang.kode_brng, databarang.nama_brng, "
                     + " databarang.kode_sat,kodesatuan.satuan,databarang.letak_barang, databarang.h_beli,"
@@ -2291,7 +2292,7 @@ private void stok_minimalKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:ev
                 param.put("propinsirs", akses.getpropinsirs());
                 param.put("kontakrs", akses.getkontakrs());
                 param.put("emailrs", akses.getemailrs());
-                param.put("logo", Sequel.cariGambar("select setting.logo from setting"));
+                param.put("logo", cachelogo.getLogo());
                 Valid.MyReportjson("rptBarcodeItem.jasper","report","::[ Barcode Perbarang ]::",iyemcetak,param);
                 iyemcetak=null;
                 this.setCursor(Cursor.getDefaultCursor());

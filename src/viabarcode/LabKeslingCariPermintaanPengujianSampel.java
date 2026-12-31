@@ -5,6 +5,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Cursor;
 import java.awt.Desktop;
 import java.awt.Dimension;
@@ -2215,7 +2216,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     param.put("propinsirs",akses.getpropinsirs());
                     param.put("kontakrs",akses.getkontakrs());
                     param.put("emailrs",akses.getemailrs());   
-                    param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                    param.put("logo",cachelogo.getLogo()); 
                     String finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbPermintaan.getValueAt(tbPermintaan.getSelectedRow(),8).toString().trim());
                     param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbPermintaan.getValueAt(tbPermintaan.getSelectedRow(),9).toString().trim()+"\nID "+(finger.equals("")?tbPermintaan.getValueAt(tbPermintaan.getSelectedRow(),8).toString().trim():finger)+"\n"+Valid.SetTgl5(tbPermintaan.getValueAt(tbPermintaan.getSelectedRow(),0).toString().trim())); 
                     Valid.MyReportjson("rptPermintaanPengujianSampelLaboratKesling.jasper","report","::[ Permintaan Pengujian Sampel Laborat Kesehatan Lingkungan ]::",iyemcetak,param);
@@ -2295,7 +2296,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         param.put("finger","#1A");
                         if(Valid.MyReportjsonPDF2("rptPermintaanPengujianSampelLaboratKeslingTTE.jasper","report","::[ Permintaan Pengujian Sampel Laborat Kesehatan Lingkungan ]::",iyemcetak,param)){
                             File f = new File("./report/rptPermintaanPengujianSampelLaboratKeslingTTE.pdf");
@@ -2444,7 +2445,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                            param.put("logo",cachelogo.getLogo());
                             param.put("finger","#");
                             if(Valid.MyReportjsonPDF2("rptPermintaanPengujianSampelLaboratKeslingTTE.jasper","report","::[ Permintaan Pengujian Sampel Laborat Kesehatan Lingkungan ]::",iyemcetak,param)){
                                 File f = new File("./report/rptPermintaanPengujianSampelLaboratKeslingTTE.pdf");

@@ -6,6 +6,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -1049,7 +1050,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         param.put("tanggal1",Valid.SetTgl(Tanggal1.getSelectedItem()+""));  
                         param.put("tanggal2",Valid.SetTgl(Tanggal2.getSelectedItem()+""));  
                         param.put("parameter","%"+TCari.getText().trim()+"%");   
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                        param.put("logo",cachelogo.getLogo()); 
                         Valid.MyReportqry("rptRingkasanStokKeluarDapur.jasper","report","::[ Laporan Ringkasan Stok Keluar Barang Dapur ]::",
                                 "select dapurdetailpengeluaran.kode_brng,dapurbarang.nama_brng,dapurdetailpengeluaran.kode_sat,kodesatuan.satuan,dapurbarang.jenis as namajenis,"+
                                 "sum(dapurdetailpengeluaran.jumlah) as jumlah,sum(dapurdetailpengeluaran.total) as total "+

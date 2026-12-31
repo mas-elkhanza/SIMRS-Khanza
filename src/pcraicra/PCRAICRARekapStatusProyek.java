@@ -5,6 +5,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Cursor;
 import java.awt.Desktop;
 import java.awt.Dimension;
@@ -791,7 +792,7 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                             append("<table width='100%' align='center' border='0' class='tbl_form' cellspacing='0' cellpadding='0'>").
                                 append("<tr>").
                                     append("<td width='15%' border='0'>").
-                                        append("<img width='50' height='50' src='data:image/jpeg;base64,").append(Base64.getEncoder().encodeToString(Sequel.cariGambar("select setting.logo from setting").readAllBytes())).append("'/>").
+                                        append("<img width='50' height='50' src='data:image/jpeg;base64,").append(Base64.getEncoder().encodeToString(cachelogo.getLogo().readAllBytes())).append("'/>").
                                     append("</td>").
                                     append("<td width='85%' border='0'>").
                                         append("<center>").

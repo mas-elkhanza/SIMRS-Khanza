@@ -5,6 +5,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -592,7 +593,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             param.put("emailrs",akses.getemailrs());
                             param.put("dokter",nmdokter.getText());
                             param.put("periode",Tgl1.getSelectedItem()+" s/d "+Tgl2.getSelectedItem());
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                            param.put("logo",cachelogo.getLogo());
                         Valid.MyReportjson("rptFeeBacaanEkg.jasper","report","[ Rekap Fee Bacaan EKG ]",iyemcetak,param);
                         iyemcetak=null;
                         break;

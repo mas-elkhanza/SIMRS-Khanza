@@ -11,6 +11,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
@@ -2729,7 +2730,7 @@ public final class RMPenilaianFisioterapi extends javax.swing.JDialog {
             param.put("propinsirs",akses.getpropinsirs());
             param.put("kontakrs",akses.getkontakrs());
             param.put("emailrs",akses.getemailrs());
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            param.put("logo",cachelogo.getLogo());
             param.put("nyeri",Sequel.cariGambar("select gambar.nyeri from gambar"));
             try {
                 param.put("lokalis",getClass().getResource("/picture/fisiobody.png").openStream());
@@ -2774,7 +2775,7 @@ public final class RMPenilaianFisioterapi extends javax.swing.JDialog {
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                param.put("logo",cachelogo.getLogo());
                 param.put("nyeri",Sequel.cariGambar("select gambar.nyeri from gambar"));
                 try {
                     param.put("lokalis",getClass().getResource("/picture/fisiobody.png").openStream());
@@ -2897,7 +2898,7 @@ public final class RMPenilaianFisioterapi extends javax.swing.JDialog {
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                param.put("logo",cachelogo.getLogo());
                 param.put("nyeri",Sequel.cariGambar("select gambar.nyeri from gambar"));
                 try {
                     param.put("lokalis",getClass().getResource("/picture/fisiobody.png").openStream());

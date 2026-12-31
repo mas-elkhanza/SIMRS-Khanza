@@ -19,6 +19,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import javax.swing.text.Document;
@@ -1039,7 +1040,7 @@ public final class KeuanganBayarPiutangJasaPerusahaan extends javax.swing.JDialo
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptBayarPiutangJasaPerusahaan.jasper","report","::[ Bayar Piutang Jasa Perusahaan ]::",
                             "select bayar_piutang_jasa_perusahaan.tgl_bayar, bayar_piutang_jasa_perusahaan.kode_perusahaan,perusahaan_pasien.nama_perusahaan, bayar_piutang_jasa_perusahaan.besar_cicilan,"+
                             "bayar_piutang_jasa_perusahaan.keterangan, bayar_piutang_jasa_perusahaan.no_piutang,bayar_piutang_jasa_perusahaan.nama_bayar from bayar_piutang_jasa_perusahaan "+

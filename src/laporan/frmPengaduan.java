@@ -12,6 +12,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -928,7 +929,7 @@ public class frmPengaduan extends javax.swing.JFrame {
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                            param.put("logo",cachelogo.getLogo());
                             Valid.MyReportqry("rptPengaduan.jasper","report","::[ Data Pengaduan ]::",
                                     "select pengaduan.id,pengaduan.tanggal as date_time,pasien.nm_pasien as username,pengaduan.pesan as message "+
                                     "from pengaduan inner join pasien on pengaduan.no_rkm_medis=pasien.no_rkm_medis where "+

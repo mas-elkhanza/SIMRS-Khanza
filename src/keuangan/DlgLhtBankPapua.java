@@ -8,6 +8,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -557,7 +558,7 @@ public final class DlgLhtBankPapua extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptHtHBankPapua.jasper","report","::[ Data Pembayaran Bank Papua ]::",
                            "select * from tagihan_bpd_papua where tagihan_bpd_papua.tgl_closing between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
                            (TCari.getText().equals("")?"":"and (tagihan_bpd_papua.no_rkm_medis like '%"+TCari.getText().trim()+"%' or tagihan_bpd_papua.nm_pasien like '%"+TCari.getText().trim()+"%' or "+

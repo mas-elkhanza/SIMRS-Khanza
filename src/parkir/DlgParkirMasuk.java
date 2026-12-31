@@ -5,6 +5,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -893,7 +894,7 @@ public class DlgParkirMasuk extends javax.swing.JDialog {
                             param.put("propinsirs",var.getpropinsirs());
                             param.put("kontakrs",var.getkontakrs());
                             param.put("emailrs",var.getemailrs());   
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                            param.put("logo",cachelogo.getLogo()); 
                             Valid.MyReport("rptKamarInap.jasper","report","::[ Data Kamar Inap Pasien ]::",sql,param);*/
                         break;
                 }

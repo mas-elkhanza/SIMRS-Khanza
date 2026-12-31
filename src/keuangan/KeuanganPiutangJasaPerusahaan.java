@@ -9,6 +9,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
@@ -1354,7 +1355,7 @@ private void btnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FI
                 param.put("persenpph",persenpph+"");
                 param.put("totaltagihan",Valid.SetAngka(totaltagihan));
                 param.put("terbilang",Valid.terbilang(totaltagihan));
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                param.put("logo",cachelogo.getLogo());
                 String finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",KdPetugas.getText());
                 param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+NmPetugas.getText()+"\nID "+(finger.equals("")?KdPetugas.getText():finger)+"\n"+TanggalPiutang.getSelectedItem());
                 Valid.MyReportjson("rptSuratPiutangJasaPerusahaan.jasper","report","::[ Tagihan Piutang Jasa Perusahaan ]::",iyemcetak,param);
@@ -1447,7 +1448,7 @@ private void btnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FI
                     param.put("persenpph",persenpph+"");
                     param.put("totaltagihan",Valid.SetAngka(totaltagihan));
                     param.put("terbilang",Valid.terbilang(totaltagihan));
-                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                    param.put("logo",cachelogo.getLogo());
                     param.put("finger","#1A");
                     if(Valid.MyReportjsonPDF2("rptSuratPiutangJasaPerusahaanTTE.jasper","report","::[ Tagihan Piutang Jasa Perusahaan ]::",iyemcetak,param)){
                         File f = new File("./report/rptSuratPiutangJasaPerusahaanTTE.pdf");
@@ -1612,7 +1613,7 @@ private void btnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FI
                     param.put("persenpph",persenpph+"");
                     param.put("totaltagihan",Valid.SetAngka(totaltagihan));
                     param.put("terbilang",Valid.terbilang(totaltagihan));
-                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                    param.put("logo",cachelogo.getLogo());
                     param.put("finger","#");
                     if(Valid.MyReportjsonPDF2("rptSuratPiutangJasaPerusahaanTTE.jasper","report","::[ Tagihan Piutang Jasa Perusahaan ]::",iyemcetak,param)){
                         File f = new File("./report/rptSuratPiutangJasaPerusahaanTTE.pdf");

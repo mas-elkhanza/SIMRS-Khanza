@@ -13,6 +13,7 @@ import fungsi.batasInput;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
+import fungsi.cachelogo;
 import java.awt.Color;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
@@ -1405,7 +1406,7 @@ public class DlgBookingPeriksa extends javax.swing.JFrame {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());   
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                        param.put("logo",cachelogo.getLogo()); 
                         pilihtampil="";
                         if(R1.isSelected()==true){
                             pilihtampil="booking_periksa.status='Belum Dibalas'";

@@ -15,6 +15,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -1131,7 +1132,7 @@ public final class SuratKewaspadaanKesehatan extends javax.swing.JDialog {
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());   
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                            param.put("logo",cachelogo.getLogo()); 
                         tgl=" surat_kewaspadaan_kesehatan.tanggalperiksa between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' ";
                         if(TCari.getText().trim().equals("")){
                             Valid.MyReportqry("rptDataSuratKewaspadaanKesehatan.jasper","report","::[ Data Surat Keterangan Kewaspadaan Kesehatan ]::",
@@ -1248,7 +1249,7 @@ public final class SuratKewaspadaanKesehatan extends javax.swing.JDialog {
                 param.put("emailrs",akses.getemailrs());    
                 finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),6).toString());
                 param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),7).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),6).toString():finger)+"\n"+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),4).toString()));  
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                param.put("logo",cachelogo.getLogo()); 
                 Valid.MyReportqry("rptSuratKewaspadaanKesehatan.jasper","report","::[ Surat Keterangan Kewaspadaan Kesehatan ]::",
                               " select surat_kewaspadaan_kesehatan.no_surat,DATE_FORMAT(surat_kewaspadaan_kesehatan.tanggalperiksa,'%d-%m-%Y')as tanggalperiksa,surat_kewaspadaan_kesehatan.keluhan_saat_ini,dokter.nm_dokter,pasien.jk," +
                               " pasien.nm_pasien,DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y')as tgl_lahir,pasien.tmp_lahir,pasien.no_ktp,dokter.kd_dokter,"+
@@ -1293,7 +1294,7 @@ public final class SuratKewaspadaanKesehatan extends javax.swing.JDialog {
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
                 param.put("finger","#1A");
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                param.put("logo",cachelogo.getLogo());
                 if(Valid.MyReportqryPDF2("rptSuratKewaspadaanKesehatanTTE.jasper","report","::[ Surat Keterangan Kewaspadaan Kesehatan ]::",
                               " select surat_kewaspadaan_kesehatan.no_surat,DATE_FORMAT(surat_kewaspadaan_kesehatan.tanggalperiksa,'%d-%m-%Y')as tanggalperiksa,surat_kewaspadaan_kesehatan.keluhan_saat_ini,dokter.nm_dokter,pasien.jk," +
                               " pasien.nm_pasien,DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y')as tgl_lahir,pasien.tmp_lahir,pasien.no_ktp,dokter.kd_dokter,"+
@@ -1413,7 +1414,7 @@ public final class SuratKewaspadaanKesehatan extends javax.swing.JDialog {
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
                 param.put("finger","#");
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                param.put("logo",cachelogo.getLogo());
                 if(Valid.MyReportqryPDF2("rptSuratKewaspadaanKesehatanTTE.jasper","report","::[ Surat Keterangan Kewaspadaan Kesehatan ]::",
                               " select surat_kewaspadaan_kesehatan.no_surat,DATE_FORMAT(surat_kewaspadaan_kesehatan.tanggalperiksa,'%d-%m-%Y')as tanggalperiksa,surat_kewaspadaan_kesehatan.keluhan_saat_ini,dokter.nm_dokter,pasien.jk," +
                               " pasien.nm_pasien,DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y')as tgl_lahir,pasien.tmp_lahir,pasien.no_ktp,dokter.kd_dokter,"+

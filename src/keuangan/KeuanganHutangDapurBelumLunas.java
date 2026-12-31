@@ -11,6 +11,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import dapur.DapurCariSuplier;
 import java.awt.Cursor;
 import java.awt.Desktop;
@@ -1180,7 +1181,7 @@ public final class KeuanganHutangDapurBelumLunas extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportjson("rptHutangNonMedisBelumLunas.jasper","report","::[ Data Hutang Barang Dapur ]::",iyemcetak,param);
                         iyemcetak=null;
 

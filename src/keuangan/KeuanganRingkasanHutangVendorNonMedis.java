@@ -8,6 +8,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -551,7 +552,7 @@ public final class KeuanganRingkasanHutangVendorNonMedis extends javax.swing.JDi
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportjson("rptRingkasanHutangVendorNonMedis.jasper","report","::[ Ringkasan Hutang Vendor Barang Non Medis ]::",iyemcetak,param);
                         iyemcetak=null;
                         break;

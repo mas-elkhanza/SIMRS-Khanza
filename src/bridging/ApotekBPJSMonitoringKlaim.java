@@ -24,6 +24,7 @@ import javax.swing.table.TableColumn;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -584,7 +585,7 @@ public final class ApotekBPJSMonitoringKlaim extends javax.swing.JDialog {
                         param.put("jumlah",LCount.getText());
                         param.put("pengajuan",LCountPengajuan.getText());
                         param.put("disetujui",LCountDisetujui.getText());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportjson("rptApotekBPJSMonitoringKlaim.jasper","report","[ Monitoring Klaim Obat Apotek BPJS ]",iyemcetak,param);
                         iyemcetak=null;
                         this.setCursor(Cursor.getDefaultCursor());

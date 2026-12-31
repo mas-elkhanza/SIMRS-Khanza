@@ -16,6 +16,7 @@ import fungsi.WarnaTable;
 import fungsi.validasi;
 import fungsi.sekuel;
 import fungsi.koneksiDB;
+import fungsi.cachelogo;
 import java.awt.Canvas;
 import java.awt.Cursor;
 import java.awt.Dimension;
@@ -605,6 +606,7 @@ public class DlgSetAplikasi extends javax.swing.JDialog {
             Sequel.menyimpan("setting","'"+Nm.getText()+"','"+Almt.getText()+"','"+Kota.getText()+
                              "','"+Propinsi.getText()+"','"+Kontak.getText()+"','"+Email.getText()+
                              "','"+YesNo.getSelectedItem()+"','"+kdPPK.getText()+"','"+kdPPK1.getText()+"','"+kdPPK2.getText()+"'","Setting",EGb,ELogo);
+            cachelogo.reset();
             runBackground(() ->tampil());
         }else if(tabMode.getRowCount()>0){
             JOptionPane.showMessageDialog(null,"Maaf, Hanya diijinkan satu Set Aplikasi...!!!!");
@@ -638,6 +640,7 @@ public class DlgSetAplikasi extends javax.swing.JDialog {
             JOptionPane.showMessageDialog(null,"Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
         }else if(! Nm.getText().trim().equals("")){
             Sequel.queryu("delete from setting ");
+            cachelogo.reset();
             runBackground(() ->tampil());
             emptTeks();
         }
@@ -714,6 +717,7 @@ public class DlgSetAplikasi extends javax.swing.JDialog {
             Sequel.menyimpan("setting","'"+Nm.getText()+"','"+Almt.getText()+"','"+Kota.getText()+
                              "','"+Propinsi.getText()+"','"+Kontak.getText()+"','"+Email.getText()+
                              "','"+YesNo.getSelectedItem()+"','"+kdPPK.getText()+"','"+kdPPK1.getText()+"','"+kdPPK2.getText()+"'","Setting",EGb,ELogo);
+            cachelogo.reset();
             runBackground(() ->tampil());
         }
     }//GEN-LAST:event_BtnEditActionPerformed

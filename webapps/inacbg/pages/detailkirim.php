@@ -409,19 +409,18 @@
                 <td width="57%">
                     <input name="diagnosa" class="text" type=text class="inputbox" 
                            value="<?php  
-                                        $penyakit="";
-                                        $a=1;
-                                        $hasilpenyakit=bukaquery("select diagnosa_pasien.kd_penyakit from diagnosa_pasien where diagnosa_pasien.no_rawat='".$norawat."' order by diagnosa_pasien.prioritas asc");
+                                        $daftarpenyakit       = array();
+                                        $daftarpenyakitinacbg = array();
+                                        //diagnosa diambil sekali, diagnosa INACBG (penyakit.im=0) disaring dari hasil yang sama
+                                        $hasilpenyakit=bukaquery("select diagnosa_pasien.kd_penyakit,penyakit.im from diagnosa_pasien left join penyakit on diagnosa_pasien.kd_penyakit=penyakit.kd_penyakit where diagnosa_pasien.no_rawat='".$norawat."' order by diagnosa_pasien.prioritas asc");
                                         while($barispenyakit = mysqli_fetch_array($hasilpenyakit)) {
-                                            if($a==1){
-                                                $penyakit=$barispenyakit["kd_penyakit"];
-                                            }else{
-                                                $penyakit=$penyakit."#".$barispenyakit["kd_penyakit"];
-                                            }                
-                                            $a++;
+                                            $daftarpenyakit[] = $barispenyakit["kd_penyakit"];
+                                            if($barispenyakit["im"]==="0"){
+                                                $daftarpenyakitinacbg[] = $barispenyakit["kd_penyakit"];
+                                            }
                                         }
-                                        echo $penyakit;
-                                  ?>" size="60" maxlength="100">
+                                        echo implode("#",$daftarpenyakit);
+                                      ?>" size="60" maxlength="100">
                 </td>
             </tr>
             <tr class="head">
@@ -429,59 +428,32 @@
                 <td width="57%">
                     <input name="procedure" class="text" type=text class="inputbox" 
                         value="<?php  
-                                    $prosedur="";
-                                    $a=1;
-                                    $hasilprosedur=bukaquery("select prosedur_pasien.kode,prosedur_pasien.jumlah from prosedur_pasien where prosedur_pasien.no_rawat='".$norawat."' order by prosedur_pasien.prioritas asc");
+                                    $daftarprosedur      = array();
+                                    $daftarprosedurinacbg = array();
+                                    //prosedur diambil sekali, prosedur INACBG (icd9.im=0) disaring dari hasil yang sama
+                                    $hasilprosedur=bukaquery("select prosedur_pasien.kode,prosedur_pasien.jumlah,icd9.im from prosedur_pasien left join icd9 on prosedur_pasien.kode=icd9.kode where prosedur_pasien.no_rawat='".$norawat."' order by prosedur_pasien.prioritas asc");
                                     while($barisprosedur = mysqli_fetch_array($hasilprosedur)) {
-                                        if($a==1){
-                                            $prosedur=$barisprosedur["kode"].(($barisprosedur["jumlah"]=="1")?"":"+".$barisprosedur["jumlah"]);
-                                        }else{
-                                            $prosedur=$prosedur."#".$barisprosedur["kode"].(($barisprosedur["jumlah"]=="1")?"":"+".$barisprosedur["jumlah"]);
-                                        }                
-                                        $a++;
-                                    } 
-                                    echo $prosedur;
-                              ?>" size="60" maxlength="100">
+                                        $daftarprosedur[] = $barisprosedur["kode"].(($barisprosedur["jumlah"]=="1")?"":"+".$barisprosedur["jumlah"]);
+                                        if($barisprosedur["im"]==="0"){
+                                            $daftarprosedurinacbg[] = $barisprosedur["kode"].(($barisprosedur["jumlah"]=="1")?"":"+".$barisprosedur["jumlah"]);
+                                        }
+                                    }
+                                    echo implode("#",$daftarprosedur);
+                                  ?>" size="60" maxlength="100">
                 </td>
             </tr>
             <tr class="head">
                 <td width="41%" >Diagnosa INACBG</td><td width="">:</td>
                 <td width="57%">
                     <input name="diagnosainacbg" class="text" type=text class="inputbox" 
-                           value="<?php  
-                                        $penyakit="";
-                                        $a=1;
-                                        $hasilpenyakit=bukaquery("select diagnosa_pasien.kd_penyakit from diagnosa_pasien inner join penyakit on diagnosa_pasien.kd_penyakit=penyakit.kd_penyakit where penyakit.im='0' and diagnosa_pasien.no_rawat='".$norawat."' order by diagnosa_pasien.prioritas asc");
-                                        while($barispenyakit = mysqli_fetch_array($hasilpenyakit)) {
-                                            if($a==1){
-                                                $penyakit=$barispenyakit["kd_penyakit"];
-                                            }else{
-                                                $penyakit=$penyakit."#".$barispenyakit["kd_penyakit"];
-                                            }                
-                                            $a++;
-                                        }
-                                        echo $penyakit;
-                                  ?>" size="60" maxlength="100">
+                           value="<?=implode("#",$daftarpenyakitinacbg);?>" size="60" maxlength="100">
                 </td>
             </tr>
             <tr class="head">
                 <td width="41%" >Prosedur INACBG</td><td width="">:</td>
                 <td width="57%">
                     <input name="procedureinacbg" class="text" type=text class="inputbox" 
-                        value="<?php  
-                                    $prosedur="";
-                                    $a=1;
-                                    $hasilprosedur=bukaquery("select prosedur_pasien.kode,prosedur_pasien.jumlah from prosedur_pasien inner join icd9 on prosedur_pasien.kode=icd9.kode where icd9.im='0' and prosedur_pasien.no_rawat='".$norawat."' order by prosedur_pasien.prioritas asc");
-                                    while($barisprosedur = mysqli_fetch_array($hasilprosedur)) {
-                                        if($a==1){
-                                            $prosedur=$barisprosedur["kode"].(($barisprosedur["jumlah"]=="1")?"":"+".$barisprosedur["jumlah"]);
-                                        }else{
-                                            $prosedur=$prosedur."#".$barisprosedur["kode"].(($barisprosedur["jumlah"]=="1")?"":"+".$barisprosedur["jumlah"]);
-                                        }                
-                                        $a++;
-                                    } 
-                                    echo $prosedur;
-                              ?>" size="60" maxlength="100">
+                        value="<?=implode("#",$daftarprosedurinacbg);?>" size="60" maxlength="100">
                 </td>
             </tr>
             <?php 

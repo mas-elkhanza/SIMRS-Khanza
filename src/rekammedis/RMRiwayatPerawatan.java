@@ -10,6 +10,7 @@ import fungsi.batasInput;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
+import fungsi.cachelogo;
 import javax.swing.text.Document;
 import java.awt.Cursor;
 import java.awt.Desktop;
@@ -3185,7 +3186,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                     param.put("propinsirs",akses.getpropinsirs());
                                     param.put("kontakrs",akses.getkontakrs());
                                     param.put("emailrs",akses.getemailrs());
-                                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                    param.put("logo",cachelogo.getLogo());
                                     Valid.MyReportjson("rptRiwayatRegistrasi.jasper","report","::[ Riwayat Registrasi ]::",iyemcetak,param);
                                     iyemcetak=null;
                                     break;
@@ -3770,7 +3771,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                         "<table width='100%' align='center' border='0' class='tbl_form' cellspacing='0' cellpadding='0'>" +
                                             "<tr>" +
                                                 "<td width='15%' border='0'>" +
-                                                    "<img width='50' height='50' src='data:image/jpeg;base64,"+Base64.getEncoder().encodeToString(Sequel.cariGambar("select setting.logo from setting").readAllBytes())+"'/>" +
+                                                    "<img width='50' height='50' src='data:image/jpeg;base64,"+Base64.getEncoder().encodeToString(cachelogo.getLogo().readAllBytes())+"'/>" +
                                                 "</td>" +
                                                 "<td width='85%' border='0'>" +
                                                     "<center>" +
@@ -3896,7 +3897,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                             "<table width='100%' align='center' border='0' class='tbl_form' cellspacing='0' cellpadding='0'>" +
                                                 "<tr>" +
                                                     "<td width='15%' border='0'>" +
-                                                        "<img width='50' height='50' src='data:image/jpeg;base64,"+Base64.getEncoder().encodeToString(Sequel.cariGambar("select setting.logo from setting").readAllBytes())+"'/>" +
+                                                        "<img width='50' height='50' src='data:image/jpeg;base64,"+Base64.getEncoder().encodeToString(cachelogo.getLogo().readAllBytes())+"'/>" +
                                                     "</td>" +
                                                     "<td width='85%' border='0'>" +
                                                         "<center>" +
@@ -4089,7 +4090,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                             "<table width='100%' align='center' border='0' class='tbl_form' cellspacing='0' cellpadding='0'>" +
                                                 "<tr>" +
                                                     "<td width='15%' border='0'>" +
-                                                        "<img width='50' height='50' src='data:image/jpeg;base64,"+Base64.getEncoder().encodeToString(Sequel.cariGambar("select setting.logo from setting").readAllBytes())+"'/>" +
+                                                        "<img width='50' height='50' src='data:image/jpeg;base64,"+Base64.getEncoder().encodeToString(cachelogo.getLogo().readAllBytes())+"'/>" +
                                                     "</td>" +
                                                     "<td width='85%' border='0'>" +
                                                         "<center>" +
@@ -7596,7 +7597,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                     "<table width='100%' align='center' border='0' class='tbl_form' cellspacing='0' cellpadding='0'>" +
                                         "<tr>" +
                                             "<td width='15%' border='0'>" +
-                                                "<img width='50' height='50' src='data:image/jpeg;base64,"+Base64.getEncoder().encodeToString(Sequel.cariGambar("select setting.logo from setting").readAllBytes())+"'/>" +
+                                                "<img width='50' height='50' src='data:image/jpeg;base64,"+Base64.getEncoder().encodeToString(cachelogo.getLogo().readAllBytes())+"'/>" +
                                             "</td>" +
                                             "<td width='85%' border='0'>" +
                                                 "<center>" +

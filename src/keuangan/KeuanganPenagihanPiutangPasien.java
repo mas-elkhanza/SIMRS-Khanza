@@ -8,6 +8,7 @@ import fungsi.batasInput;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
+import fungsi.cachelogo;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.ItemEvent;
@@ -1394,8 +1395,9 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
                     param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+nmptg.getText()+"\nID "+(status.equals("")?kdptg.getText():status)+"\n"+Tanggal.getSelectedItem());
                     status=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",kdmenyetujui.getText());
                     param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+nmmenyetujui.getText()+"\nID "+(status.equals("")?kdmenyetujui.getText():status)+"\n"+Tanggal.getSelectedItem());
-                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                    param.put("logo",cachelogo.getLogo());
                     Valid.MyReportjson("rptSuratPenagihanPiutang.jasper","report","::[ Surat Penagihan Piutang ]::",iyemcetak,param);
+                    param.put("logo",cachelogo.getLogo());
                     Valid.MyReportjson("rptKwitansiPenagihanPiutang.jasper","report","::[ Kwitansi Penagihan Piutang ]::",iyemcetak,param);
                     iyemcetak=null;
                     this.setCursor(Cursor.getDefaultCursor());
@@ -1448,8 +1450,9 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
                     param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+nmptg.getText()+"\nID "+(status.equals("")?kdptg.getText():status)+"\n"+Tanggal.getSelectedItem());
                     status=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",kdmenyetujui.getText());
                     param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+nmmenyetujui.getText()+"\nID "+(status.equals("")?kdmenyetujui.getText():status)+"\n"+Tanggal.getSelectedItem());
-                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                    param.put("logo",cachelogo.getLogo());
                     Valid.MyReportjson("rptSuratPenagihanPiutang.jasper","report","::[ Surat Penagihan Piutang ]::",iyemcetak,param);
+                    param.put("logo",cachelogo.getLogo());
                     Valid.MyReportjson("rptKwitansiPenagihanPiutang.jasper","report","::[ Kwitansi Penagihan Piutang ]::",iyemcetak,param);
                     iyemcetak=null;
                     this.setCursor(Cursor.getDefaultCursor());
@@ -1555,7 +1558,7 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
                         param.put("finger","#1A");
                         status=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",kdmenyetujui.getText());
                         param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+nmmenyetujui.getText()+"\nID "+(status.equals("")?kdmenyetujui.getText():status)+"\n"+Tanggal.getSelectedItem());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         if(Valid.MyReportjsonPDF2("rptSuratPenagihanPiutangTTE.jasper","report","::[ Surat Penagihan Piutang ]::",iyemcetak,param)){
                             File f = new File("./report/rptSuratPenagihanPiutangTTE.pdf");
                             emailpenandatangan=Sequel.cariIsi("select dokter.email from dokter where dokter.kd_dokter=?",akses.getkode());
@@ -1651,7 +1654,7 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
                         status=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",kdptg.getText());
                         param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+nmptg.getText()+"\nID "+(status.equals("")?kdptg.getText():status)+"\n"+Tanggal.getSelectedItem());
                         param.put("finger2","#1A");
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         if(Valid.MyReportjsonPDF2("rptSuratPenagihanPiutangTTE.jasper","report","::[ Surat Penagihan Piutang ]::",iyemcetak,param)){
                             File f = new File("./report/rptSuratPenagihanPiutangTTE.pdf");
                             emailpenandatangan=Sequel.cariIsi("select dokter.email from dokter where dokter.kd_dokter=?",akses.getkode());
@@ -1697,6 +1700,7 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
                                 JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+e);
                             }
                         }
+                        param.put("logo",cachelogo.getLogo());
                         if(Valid.MyReportjsonPDF2("rptKwitansiPenagihanPiutangTTE.jasper","report","::[ Kwitansi Penagihan Piutang ]::",iyemcetak,param)){
                             File f = new File("./report/rptKwitansiPenagihanPiutangTTE.pdf");
                             emailpenandatangan=Sequel.cariIsi("select dokter.email from dokter where dokter.kd_dokter=?",akses.getkode());
@@ -1795,7 +1799,7 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
                         param.put("finger","#1A");
                         status=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",kdmenyetujui.getText());
                         param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+nmmenyetujui.getText()+"\nID "+(status.equals("")?kdmenyetujui.getText():status)+"\n"+Tanggal.getSelectedItem());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         if(Valid.MyReportjsonPDF2("rptSuratPenagihanPiutangTTE.jasper","report","::[ Surat Penagihan Piutang ]::",iyemcetak,param)){
                             File f = new File("./report/rptSuratPenagihanPiutangTTE.pdf");
                             emailpenandatangan=Sequel.cariIsi("select dokter.email from dokter where dokter.kd_dokter=?",akses.getkode());
@@ -1891,7 +1895,7 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
                         status=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",kdptg.getText());
                         param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+nmptg.getText()+"\nID "+(status.equals("")?kdptg.getText():status)+"\n"+Tanggal.getSelectedItem());
                         param.put("finger2","#1A");
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         if(Valid.MyReportjsonPDF2("rptSuratPenagihanPiutangTTE.jasper","report","::[ Surat Penagihan Piutang ]::",iyemcetak,param)){
                             File f = new File("./report/rptSuratPenagihanPiutangTTE.pdf");
                             emailpenandatangan=Sequel.cariIsi("select dokter.email from dokter where dokter.kd_dokter=?",akses.getkode());
@@ -1937,6 +1941,7 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
                                 JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+e);
                             }
                         }
+                        param.put("logo",cachelogo.getLogo());
                         if(Valid.MyReportjsonPDF2("rptKwitansiPenagihanPiutangTTE.jasper","report","::[ Kwitansi Penagihan Piutang ]::",iyemcetak,param)){
                             File f = new File("./report/rptKwitansiPenagihanPiutangTTE.pdf");
                             emailpenandatangan=Sequel.cariIsi("select dokter.email from dokter where dokter.kd_dokter=?",akses.getkode());
@@ -2106,7 +2111,7 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
                         param.put("finger","#");
                         status=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",kdmenyetujui.getText());
                         param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+nmmenyetujui.getText()+"\nID "+(status.equals("")?kdmenyetujui.getText():status)+"\n"+Tanggal.getSelectedItem());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         if(Valid.MyReportjsonPDF2("rptSuratPenagihanPiutangTTE.jasper","report","::[ Surat Penagihan Piutang ]::",iyemcetak,param)){
                             File f = new File("./report/rptSuratPenagihanPiutangTTE.pdf");
                             try {
@@ -2213,7 +2218,7 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
                         status=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",kdptg.getText());
                         param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+nmptg.getText()+"\nID "+(status.equals("")?kdptg.getText():status)+"\n"+Tanggal.getSelectedItem());
                         param.put("finger2","#");
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         if(Valid.MyReportjsonPDF2("rptSuratPenagihanPiutangTTE.jasper","report","::[ Surat Penagihan Piutang ]::",iyemcetak,param)){
                             File f = new File("./report/rptSuratPenagihanPiutangTTE.pdf");
                             try {
@@ -2270,6 +2275,7 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
                                 JOptionPane.showMessageDialog(null,""+e);
                             }
                         }
+                        param.put("logo",cachelogo.getLogo());
                         if(Valid.MyReportjsonPDF2("rptKwitansiPenagihanPiutangTTE.jasper","report","::[ Kwitansi Penagihan Piutang ]::",iyemcetak,param)){
                             File f = new File("./report/rptKwitansiPenagihanPiutangTTE.pdf");
                             try {
@@ -2377,7 +2383,7 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
                         param.put("finger","#");
                         status=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",kdmenyetujui.getText());
                         param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+nmmenyetujui.getText()+"\nID "+(status.equals("")?kdmenyetujui.getText():status)+"\n"+Tanggal.getSelectedItem());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         if(Valid.MyReportjsonPDF2("rptSuratPenagihanPiutangTTE.jasper","report","::[ Surat Penagihan Piutang ]::",iyemcetak,param)){
                             File f = new File("./report/rptSuratPenagihanPiutangTTE.pdf");
                             try {
@@ -2484,7 +2490,7 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
                         status=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",kdptg.getText());
                         param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+nmptg.getText()+"\nID "+(status.equals("")?kdptg.getText():status)+"\n"+Tanggal.getSelectedItem());
                         param.put("finger2","#");
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         if(Valid.MyReportjsonPDF2("rptSuratPenagihanPiutangTTE.jasper","report","::[ Surat Penagihan Piutang ]::",iyemcetak,param)){
                             File f = new File("./report/rptSuratPenagihanPiutangTTE.pdf");
                             try {
@@ -2541,6 +2547,7 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
                                 JOptionPane.showMessageDialog(null,""+e);
                             }
                         }
+                        param.put("logo",cachelogo.getLogo());
                         if(Valid.MyReportjsonPDF2("rptKwitansiPenagihanPiutangTTE.jasper","report","::[ Kwitansi Penagihan Piutang ]::",iyemcetak,param)){
                             File f = new File("./report/rptKwitansiPenagihanPiutangTTE.pdf");
                             try {
