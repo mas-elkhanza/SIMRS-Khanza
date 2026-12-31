@@ -871,7 +871,7 @@ public final class DlgKunjunganLabRanap extends javax.swing.JDialog {
                                 }
                             }
 
-                            Valid.MyReportjson("rptKunjunganLabRanap.jasper","report","::[ Laporan Kunjungan Laboratorium Rawat Jalan ]::",iyemcetak,param);
+                            Valid.MyReportjson("rptKunjunganLabRanap.jasper","report","::[ Laporan Kunjungan Laboratorium Rawat Inap ]::",iyemcetak,param);
                             iyemcetak=null;
 
                             break;

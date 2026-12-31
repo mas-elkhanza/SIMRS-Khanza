@@ -76,7 +76,7 @@
                     $dep_id    = validTeks(trim(isset($_POST['dep_id'])?$_POST['dep_id']:""));
                     $persen    = trim(isset($_POST['persen'])?$_POST['persen']:"");
                     $persen    = validangka($persen);
-                    if ((isset($dep_id))&&(isset($persen))) {
+                    if (($dep_id!=="")&&($persen!=="")) {
                         switch($action) {
                             case "TAMBAH":
                                 try {

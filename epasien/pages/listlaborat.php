@@ -36,7 +36,7 @@
                                   if(strlen($laborat)>20){
                                         header('Location: https://www.google.com');
                                   }else{
-                                        $querylaborat = bukaquery("select jns_perawatan_lab.kd_jenis_prw,jns_perawatan_lab.nm_perawatan,jns_perawatan_lab.total_byr,jns_perawatan_lab.kelas from jns_perawatan_lab inner join penjab on penjab.kd_pj=jns_perawatan_lab.kd_pj where jns_perawatan_lab.status='1' and penjab.png_jawab like '%umum%' ".(isset($laborat)?" and (jns_perawatan_lab.nm_perawatan like '%$laborat%' or jns_perawatan_lab.kelas like '%$laborat%')":"")." order by jns_perawatan_lab.kelas");
+                                        $querylaborat = bukaquery("select jns_perawatan_lab.kd_jenis_prw,jns_perawatan_lab.nm_perawatan,jns_perawatan_lab.total_byr,jns_perawatan_lab.kelas from jns_perawatan_lab inner join penjab on penjab.kd_pj=jns_perawatan_lab.kd_pj where jns_perawatan_lab.status='1' and penjab.png_jawab like '%umum%' ".($laborat!==""?" and (jns_perawatan_lab.nm_perawatan like '%$laborat%' or jns_perawatan_lab.kelas like '%$laborat%')":"")." order by jns_perawatan_lab.kelas");
                                         $datatemplatelab = array();
                                         $querytemplatelab = bukaquery("select template_laboratorium.kd_jenis_prw,template_laboratorium.Pemeriksaan,template_laboratorium.biaya_item from template_laboratorium where template_laboratorium.biaya_item>0 order by template_laboratorium.kd_jenis_prw,template_laboratorium.urut,template_laboratorium.id_template");
                                         while($rstemplatelab = mysqli_fetch_array($querytemplatelab)) {

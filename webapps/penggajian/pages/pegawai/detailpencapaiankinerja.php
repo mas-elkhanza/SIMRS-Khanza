@@ -103,7 +103,7 @@
                     $bulan              = $bulan;
                     $kode_pencapaian    = validTeks(trim(isset($_POST['kode_pencapaian'])?$_POST['kode_pencapaian']:""));
                     $keterangan         = validTeks(trim(isset($_POST['keterangan'])?$_POST['keterangan']:""));
-                    if ((isset($id))&&(isset($kode_pencapaian))) {
+                    if (($id!=="")&&($kode_pencapaian!=="")) {
                         switch($action) {
                             case "TAMBAH":
                                 try {

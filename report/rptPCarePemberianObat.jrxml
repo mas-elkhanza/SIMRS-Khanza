@@ -468,7 +468,7 @@
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{total}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$V{jumlahtotal}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="527" y="6" width="110" height="10" uuid="16864612-49ce-48d1-adf0-f404116b7c01"/>

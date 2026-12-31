@@ -46,7 +46,7 @@
                     $nama     = validTeks($nama);
                     $tnj      = isset($_POST['tnj'])?trim($_POST['tnj']):NULL;
                     $tnj      = validangka($tnj);
-                    if ((isset($nama))&&(isset($tnj))) {
+                    if (($nama!=="")&&($tnj!=="")) {
                         switch($action) {
                             case "TAMBAH":
                                 try {

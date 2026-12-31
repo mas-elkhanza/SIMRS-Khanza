@@ -60,7 +60,7 @@
                     $kode_kelompok    = validTeks(trim(isset($_POST['kode_kelompok'])?$_POST['kode_kelompok']:""));
                     $nama_kelompok    = validTeks(trim(isset($_POST['nama_kelompok'])?$_POST['nama_kelompok']:""));
                     $indek            = validangka(trim(isset($_POST['indek'])?$_POST['indek']:""));
-                    if ((isset($kode_kelompok))&&(isset($nama_kelompok))&&(isset($indek))) {
+                    if (($kode_kelompok!=="")&&($nama_kelompok!=="")&&($indek!=="")) {
                         switch($action) {
                             case "TAMBAH":
                                 try {

@@ -52,7 +52,7 @@
                 if (isset($BtnSimpan)) {
                     $stts   = validTeks(trim(isset($_POST['stts'])?$_POST['stts']:""));
                     $ktg    = validTeks(trim(isset($_POST['ktg'])?$_POST['ktg']:""));
-                    if ((isset($stts))&&(isset($ktg))) {
+                    if (($stts!=="")&&($ktg!=="")) {
                         switch($action) {
                             case "TAMBAH":
                                 try {

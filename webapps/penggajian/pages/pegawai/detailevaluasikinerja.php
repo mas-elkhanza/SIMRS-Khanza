@@ -105,7 +105,7 @@
                     $bulan              = $bulan;
                     $kode_evaluasi      = validTeks(trim(isset($_POST['kode_evaluasi'])?$_POST['kode_evaluasi']:""));
                     $keterangan         = validTeks(trim(isset($_POST['keterangan'])?$_POST['keterangan']:""));
-                    if ((isset($id))&&(isset($kode_evaluasi))) {
+                    if (($id!=="")&&($kode_evaluasi!=="")) {
                         switch($action) {
                             case "TAMBAH":
                                 try {

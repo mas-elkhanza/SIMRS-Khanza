@@ -60,7 +60,7 @@
                 if (isset($BtnSimpan)) {
                     $tnj     = validTeks(trim(isset($_POST['tnj'])?$_POST['tnj']:""));
                     $tnj2    = validTeks(trim(isset($_POST['tnj2'])?$_POST['tnj2']:""));
-                    if ((isset($tnj))&&(isset($tnj2))) {
+                    if (($tnj!=="")&&($tnj2!=="")) {
                         switch($action) {
                             case "TAMBAH":
                                 try {

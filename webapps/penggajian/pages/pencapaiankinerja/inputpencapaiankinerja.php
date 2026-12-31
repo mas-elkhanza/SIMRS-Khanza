@@ -60,7 +60,7 @@
                     $kode_pencapaian    = validTeks(trim(isset($_POST['kode_pencapaian'])?$_POST['kode_pencapaian']:""));
                     $nama_pencapaian    = validTeks(trim(isset($_POST['nama_pencapaian'])?$_POST['nama_pencapaian']:""));
                     $indek              = validangka(trim(isset($_POST['indek'])?$_POST['indek']:""));
-                    if ((isset($kode_pencapaian))&&(isset($nama_pencapaian))&&(isset($indek))) {
+                    if (($kode_pencapaian!=="")&&($nama_pencapaian!=="")&&($indek!=="")) {
                         switch($action) {
                             case "TAMBAH":
                                 try {

@@ -155,7 +155,7 @@
                     $tanggal2    = validTeks(trim(isset($_POST['tanggal2'])?$_POST['tanggal2']:""));
                     $tgl         = $tahun2."-".$bulan2."-".$tanggal2;
                     $ktg         = validTeks(trim(isset($_POST['ktg'])?$_POST['ktg']:""));
-                    if ((isset($tahun2))&&(isset($bulan2))&&(isset($tanggal2))) {
+                    if (($tahun2!=="")&&($bulan2!=="")&&($tanggal2!=="")) {
                         switch($action) {
                             case "TAMBAH":
                                 try {

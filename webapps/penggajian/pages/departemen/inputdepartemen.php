@@ -53,7 +53,7 @@
                     $dep_id  = validTeks($dep_id);
                     $nama    = trim(isset($_POST['nama'])?$_POST['nama']:"");
                     $nama    = validTeks($nama);
-                    if ((isset($dep_id))&&(isset($nama))) {
+                    if (($dep_id!=="")&&($nama!=="")) {
                         switch($action) {
                             case "TAMBAH":
                                 try {

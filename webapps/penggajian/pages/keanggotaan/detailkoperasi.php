@@ -41,7 +41,7 @@
                 if (isset($BtnSimpan)) {
                     $stts    = validTeks(trim(isset($_POST['stts'])?$_POST['stts']:""));
                     $wajib   = validangka(trim(isset($_POST['wajib'])?$_POST['wajib']:""));
-                    if ((isset($stts))&&(isset($wajib))) {
+                    if (($stts!=="")&&($wajib!=="")) {
                         switch($action) {
                             case "TAMBAH":
                                 try {

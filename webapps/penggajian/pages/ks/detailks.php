@@ -55,7 +55,7 @@
                     $id                 = validTeks(trim(isset($_POST['id'])?$_POST['id']:""));
                     $jmlks              = validangka(trim(isset($_POST['jmlks'])?$_POST['jmlks']:""));
                     $bsr                = validangka(trim(isset($_POST['bsr'])?$_POST['bsr']:""));
-                    if (isset($id)) {
+                    if ($id!=="") {
                         switch($action) {
                             case "TAMBAH":
                                 try {

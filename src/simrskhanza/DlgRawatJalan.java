@@ -7591,6 +7591,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
                                         "from pasien inner join reg_periksa inner join pemeriksaan_obstetri_ralan "+
                                         "on pemeriksaan_obstetri_ralan.no_rawat=reg_periksa.no_rawat and reg_periksa.no_rkm_medis=pasien.no_rkm_medis where  "+
                                         tgl+"and pemeriksaan_obstetri_ralan.no_rawat like '%"+TCari.getText().trim()+"%' or "+
+                                        tgl+"and reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or "+
                                         tgl+"and pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or  "+
                                         tgl+"and pemeriksaan_obstetri_ralan.tinggi_uteri like '%"+TCari.getText().trim()+"%' or "+
                                         tgl+"and pemeriksaan_obstetri_ralan.janin like '%"+TCari.getText().trim()+"%' or "+

@@ -77,7 +77,7 @@
                     $gapok1         = validangka(trim(isset($_POST['gapok1'])?$_POST['gapok1']:""));
                     $kenaikan       = validangka(trim(isset($_POST['kenaikan'])?$_POST['kenaikan']:""));
                     $maksimal       = validangka(trim(isset($_POST['maksimal'])?$_POST['maksimal']:""));
-                    if (isset($tingkat)&&isset($indek)&&isset($gapok1)&&isset($kenaikan)&&isset($maksimal)) {
+                    if (($tingkat!=="")&&($indek!=="")&&($gapok1!=="")&&($kenaikan!=="")&&($maksimal!=="")) {
                         switch($action) {
                             case "TAMBAH":
                                 try {

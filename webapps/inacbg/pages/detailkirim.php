@@ -852,10 +852,10 @@
                 $add_payment_pct   = validTeks(trim(isset($_POST['add_payment_pct'])?$_POST['add_payment_pct']:""));
                 $birth_weight      = validTeks(trim(isset($_POST['birth_weight'])?$_POST['birth_weight']:""));
                 $discharge_status  = validTeks(trim(isset($_POST['discharge_status'])?$_POST['discharge_status']:""));
-                $diagnosa          = validTeks9(trim(isset($_POST['diagnosa'])?$_POST['diagnosa']:""),50);
-                $procedure         = validTeks9(trim(isset($_POST['procedure'])?$_POST['procedure']:""),50);
-                $diagnosainacbg    = validTeks9(trim(isset($_POST['diagnosainacbg'])?$_POST['diagnosainacbg']:""),50);
-                $procedureinacbg   = validTeks9(trim(isset($_POST['procedureinacbg'])?$_POST['procedureinacbg']:""),50);
+                $diagnosa          = validTeks9(trim(isset($_POST['diagnosa'])?$_POST['diagnosa']:""),100);
+                $procedure         = validTeks9(trim(isset($_POST['procedure'])?$_POST['procedure']:""),100);
+                $diagnosainacbg    = validTeks9(trim(isset($_POST['diagnosainacbg'])?$_POST['diagnosainacbg']:""),100);
+                $procedureinacbg   = validTeks9(trim(isset($_POST['procedureinacbg'])?$_POST['procedureinacbg']:""),100);
                 $prosedur_non_bedah = validTeks(trim(isset($_POST['prosedur_non_bedah'])?$_POST['prosedur_non_bedah']:""));
                 $prosedur_bedah    = validTeks(trim(isset($_POST['prosedur_bedah'])?$_POST['prosedur_bedah']:""));
                 $konsultasi        = validTeks(trim(isset($_POST['konsultasi'])?$_POST['konsultasi']:""));

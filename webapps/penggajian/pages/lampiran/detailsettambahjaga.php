@@ -49,7 +49,7 @@
                 if (isset($BtnSimpan)) {
                     $tnj                = validangka(trim(isset($_POST['tnj'])?$_POST['tnj']:""));
                     $pendidikan         = validTeks(trim(isset($_POST['pendidikan'])?$_POST['pendidikan']:""));
-                    if (isset($pendidikan)) {
+                    if ($pendidikan!=="") {
                         switch($action) {
                             case "TAMBAH":
                                 try {

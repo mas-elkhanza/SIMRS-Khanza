@@ -70,7 +70,7 @@
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
                     $id_tnj   = validTeks(trim(isset($_POST['id_tnj'])?$_POST['id_tnj']:""));
-                    if ((isset($id))&&(isset($id_tnj))) {
+                    if (($id!=="")&&($id_tnj!=="")) {
                         switch($action) {
                             case "TAMBAH":
                                 try {

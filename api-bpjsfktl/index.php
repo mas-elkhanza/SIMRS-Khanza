@@ -1693,11 +1693,12 @@
                                                 );
                                                 http_response_code(201);
                                             }else{
+                                                $antrean = fetch_array(bukaquery2("select count(resep_obat.no_resep) as total,sum(resep_obat.tgl_perawatan='0000-00-00') as sisa from resep_obat where resep_obat.tgl_peresepan='".$resep['tgl_peresepan']."'"));
                                                 $response = array(
                                                     'response' => array(
                                                         'jenisresep' => (getOne("select count(resep_dokter_racikan.no_resep) from resep_dokter_racikan where resep_dokter_racikan.no_resep='".$resep['no_resep']."'")>0?"Racikan":"Non Racikan"),
-                                                        'totalantrean' => intval(getOne("select count(resep_obat.no_resep) from resep_obat where resep_obat.tgl_peresepan='".$resep['tgl_peresepan']."'")),
-                                                        'sisaantrean' => intval(getOne("select count(resep_obat.no_resep) from resep_obat where resep_obat.tgl_perawatan='0000-00-00' and resep_obat.tgl_peresepan='".$resep['tgl_peresepan']."'")),
+                                                        'totalantrean' => intval($antrean['total']),
+                                                        'sisaantrean' => intval($antrean['sisa']),
                                                         'antreanpanggil' => intval(getOne("select ifnull(CONVERT(RIGHT(antriapotek2.no_resep,4),signed),0) from antriapotek2 where left(antriapotek2.no_resep,8)='".$resep['marking']."'")),
                                                         'keterangan' => ""
                                                     ),

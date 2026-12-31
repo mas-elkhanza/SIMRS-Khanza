@@ -141,7 +141,7 @@
                     $jmlh               = isset($_POST['jmlh'])?trim($_POST['jmlh']):NULL;
                     $jmlh               = validangka($jmlh);
                     $ttljm              = $jm*$jmlh;
-                if ((isset($id))&&(isset($tgl))&&(isset($tnd))) {
+                if (($id!=="")&&($tgl!=="")&&($tnd!=="")) {
                     switch($action) {
                         case "TAMBAH":
                             try {

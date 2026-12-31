@@ -62,7 +62,7 @@
                     $nama_emergency    = trim(isset($_POST['nama_emergency'])?$_POST['nama_emergency']:"");
                     $nama_emergency    = validTeks6($nama_emergency,100);
                     $indek             = validangka(trim(isset($_POST['indek'])?$_POST['indek']:""));
-                    if ((isset($kode_emergency))&&(isset($nama_emergency))&&(isset($indek))) {
+                    if (($kode_emergency!=="")&&($nama_emergency!=="")&&($indek!=="")) {
                         switch($action) {
                             case "TAMBAH":
                                 try {

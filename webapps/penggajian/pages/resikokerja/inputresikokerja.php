@@ -60,7 +60,7 @@
                     $kode_resiko    = validTeks4(trim(isset($_POST['kode_resiko'])?$_POST['kode_resiko']:""),3);
                     $nama_resiko    = validTeks6(trim(isset($_POST['nama_resiko'])?$_POST['nama_resiko']:""),100);
                     $indek          = validangka(trim(isset($_POST['indek'])?$_POST['indek']:""));
-                    if ((isset($kode_resiko))&&(isset($nama_resiko))&&(isset($indek))) {
+                    if (($kode_resiko!=="")&&($nama_resiko!=="")&&($indek!=="")) {
                         switch($action) {
                             case "TAMBAH":
                                 try {

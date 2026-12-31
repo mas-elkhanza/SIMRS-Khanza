@@ -1014,10 +1014,19 @@ public final class DlgSetOtoRalan extends javax.swing.JDialog {
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-        if(tabMode.getRowCount()==0){
+        widget.Table tbCetak=Table1;
+        String judul="Dokter";
+        if(TabRawat.getSelectedIndex()==1){
+            tbCetak=Table2;
+            judul="Petugas";
+        }else if(TabRawat.getSelectedIndex()==2){
+            tbCetak=Table3;
+            judul="Dokter & Petugas";
+        }
+        if(tbCetak.getRowCount()==0){
             JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
-        }else if(tabMode.getRowCount()!=0){    
+        }else if(tbCetak.getRowCount()!=0){
             try{
                 File g = new File("file2.css");
                 BufferedWriter bg = new BufferedWriter(new FileWriter(g));
@@ -1046,30 +1055,24 @@ public final class DlgSetOtoRalan extends javax.swing.JDialog {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                        append("<td valign='top' colspan='6' align='center'>").
+                                        append("<td valign='top' colspan='").append(tbCetak.getColumnCount()).append("' align='center'>").
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>DATA TINDAKAN OTOMATIS DOKTER RALAN<br><br></font>").
+                                            append("<font size='2' face='Tahoma'>DATA TINDAKAN OTOMATIS ").append(judul.toUpperCase().replaceAll("&","&amp;")).append(" RALAN<br><br></font>").
                                         append("</td>").
                                     append("</tr>").
-                                    append("<tr class='isi'>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Dokter</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Tindakan</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Tindakan</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Bayar</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Bayar</b></td>").
-                                    append("</tr>");
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
-                            htmlContent.append("<tr class='isi'>").
-                                            append("<td valign='top'>").append(Table1.getValueAt(i,0).toString()).append("</td>").
-                                            append("<td valign='top'>").append(Table1.getValueAt(i,1).toString()).append("</td>").
-                                            append("<td valign='top'>").append(Table1.getValueAt(i,2).toString()).append("</td>").
-                                            append("<td valign='top'>").append(Table1.getValueAt(i,3).toString()).append("</td>").
-                                            append("<td valign='top'>").append(Table1.getValueAt(i,4).toString()).append("</td>").
-                                            append("<td valign='top'>").append(Table1.getValueAt(i,5).toString()).append("</td>").
-                                        append("</tr>");
+                                    append("<tr class='isi'>");
+                        for (int i = 0; i < tbCetak.getColumnCount(); i++) {
+                            htmlContent.append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tbCetak.getColumnName(i)).append("</b></td>");
+                        }
+                        htmlContent.append("</tr>");
+                        for (int i = 0; i < tbCetak.getRowCount(); i++) {
+                            htmlContent.append("<tr class='isi'>");
+                            for (int j = 0; j < tbCetak.getColumnCount(); j++) {
+                                htmlContent.append("<td valign='top'>").append(tbCetak.getValueAt(i,j).toString()).append("</td>");
+                            }
+                            htmlContent.append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -1080,7 +1083,7 @@ public final class DlgSetOtoRalan extends javax.swing.JDialog {
                         );
                         htmlContent=null;
 
-                        f = new File("DataTindakanOtomatisDokterRalan.html");
+                        f = new File("DataTindakanOtomatis"+judul.replaceAll(" & ","")+"Ralan.html");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                     "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
@@ -1092,30 +1095,24 @@ public final class DlgSetOtoRalan extends javax.swing.JDialog {
                     case "Laporan 2 (WPS)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                        append("<td valign='top' colspan='6' align='center'>").
+                                        append("<td valign='top' colspan='").append(tbCetak.getColumnCount()).append("' align='center'>").
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>DATA TINDAKAN OTOMATIS DOKTER RALAN<br><br></font>").
+                                            append("<font size='2' face='Tahoma'>DATA TINDAKAN OTOMATIS ").append(judul.toUpperCase().replaceAll("&","&amp;")).append(" RALAN<br><br></font>").
                                         append("</td>").
                                     append("</tr>").
-                                    append("<tr class='isi'>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Dokter</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Tindakan</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Tindakan</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Bayar</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Bayar</b></td>").
-                                    append("</tr>");
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
-                            htmlContent.append("<tr class='isi'>").
-                                            append("<td valign='top'>").append(Table1.getValueAt(i,0).toString()).append("</td>").
-                                            append("<td valign='top'>").append(Table1.getValueAt(i,1).toString()).append("</td>").
-                                            append("<td valign='top'>").append(Table1.getValueAt(i,2).toString()).append("</td>").
-                                            append("<td valign='top'>").append(Table1.getValueAt(i,3).toString()).append("</td>").
-                                            append("<td valign='top'>").append(Table1.getValueAt(i,4).toString()).append("</td>").
-                                            append("<td valign='top'>").append(Table1.getValueAt(i,5).toString()).append("</td>").
-                                        append("</tr>");
+                                    append("<tr class='isi'>");
+                        for (int i = 0; i < tbCetak.getColumnCount(); i++) {
+                            htmlContent.append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tbCetak.getColumnName(i)).append("</b></td>");
+                        }
+                        htmlContent.append("</tr>");
+                        for (int i = 0; i < tbCetak.getRowCount(); i++) {
+                            htmlContent.append("<tr class='isi'>");
+                            for (int j = 0; j < tbCetak.getColumnCount(); j++) {
+                                htmlContent.append("<td valign='top'>").append(tbCetak.getValueAt(i,j).toString()).append("</td>");
+                            }
+                            htmlContent.append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -1126,7 +1123,7 @@ public final class DlgSetOtoRalan extends javax.swing.JDialog {
                         );
                         htmlContent=null;
 
-                        f = new File("DataTindakanOtomatisDokterRalan.wps");
+                        f = new File("DataTindakanOtomatis"+judul.replaceAll(" & ","")+"Ralan.wps");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                     "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
@@ -1138,30 +1135,24 @@ public final class DlgSetOtoRalan extends javax.swing.JDialog {
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                        append("<td valign='top' colspan='6' align='center'>").
+                                        append("<td valign='top' colspan='").append(tbCetak.getColumnCount()).append("' align='center'>").
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>DATA TINDAKAN OTOMATIS DOKTER RALAN<br><br></font>").
+                                            append("<font size='2' face='Tahoma'>DATA TINDAKAN OTOMATIS ").append(judul.toUpperCase().replaceAll("&","&amp;")).append(" RALAN<br><br></font>").
                                         append("</td>").
                                     append("</tr>").
-                                    append("<tr class='isi'>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Dokter</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Tindakan</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Tindakan</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Bayar</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Bayar</b></td>").
-                                    append("</tr>");
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
-                            htmlContent.append("<tr class='isi'>").
-                                            append("<td valign='top'>").append(Table1.getValueAt(i,0).toString()).append("</td>").
-                                            append("<td valign='top'>").append(Table1.getValueAt(i,1).toString()).append("</td>").
-                                            append("<td valign='top'>").append(Table1.getValueAt(i,2).toString()).append("</td>").
-                                            append("<td valign='top'>").append(Table1.getValueAt(i,3).toString()).append("</td>").
-                                            append("<td valign='top'>").append(Table1.getValueAt(i,4).toString()).append("</td>").
-                                            append("<td valign='top'>").append(Table1.getValueAt(i,5).toString()).append("</td>").
-                                        append("</tr>");
+                                    append("<tr class='isi'>");
+                        for (int i = 0; i < tbCetak.getColumnCount(); i++) {
+                            htmlContent.append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tbCetak.getColumnName(i)).append("</b></td>");
+                        }
+                        htmlContent.append("</tr>");
+                        for (int i = 0; i < tbCetak.getRowCount(); i++) {
+                            htmlContent.append("<tr class='isi'>");
+                            for (int j = 0; j < tbCetak.getColumnCount(); j++) {
+                                htmlContent.append("<td valign='top'>").append(tbCetak.getValueAt(i,j).toString()).append("</td>");
+                            }
+                            htmlContent.append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -1172,7 +1163,7 @@ public final class DlgSetOtoRalan extends javax.swing.JDialog {
                         );
                         htmlContent=null;
 
-                        f = new File("DataTindakanOtomatisDokterRalan.xls");
+                        f = new File("DataTindakanOtomatis"+judul.replaceAll(" & ","")+"Ralan.xls");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                     "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
@@ -1183,13 +1174,17 @@ public final class DlgSetOtoRalan extends javax.swing.JDialog {
                         break;
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "\"Kode Dokter\";\"Nama Dokter\";\"Kode Tindakan\";\"Nama Tindakan\";\"Kode Bayar\";\"Nama Bayar\"\n"
-                        );
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
-                            htmlContent.append("\"").append(Table1.getValueAt(i,0).toString()).append("\";\"").append(Table1.getValueAt(i,1).toString()).append("\";\"").append(Table1.getValueAt(i,2).toString()).append("\";\"").append(Table1.getValueAt(i,3).toString()).append("\";\"").append(Table1.getValueAt(i,4).toString()).append("\";\"").append(Table1.getValueAt(i,5).toString()).append("\"\n");
+                        for (int i = 0; i < tbCetak.getColumnCount(); i++) {
+                            htmlContent.append(i==0?"\"":";\"").append(tbCetak.getColumnName(i)).append("\"");
                         }
-                        f = new File("DataTindakanOtomatisDokterRalan.csv");
+                        htmlContent.append("\n");
+                        for (int i = 0; i < tbCetak.getRowCount(); i++) {
+                            for (int j = 0; j < tbCetak.getColumnCount(); j++) {
+                                htmlContent.append(j==0?"\"":";\"").append(tbCetak.getValueAt(i,j).toString()).append("\"");
+                            }
+                            htmlContent.append("\n");
+                        }
+                        f = new File("DataTindakanOtomatis"+judul.replaceAll(" & ","")+"Ralan.csv");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(htmlContent.toString());
                         bw.close();
@@ -1197,23 +1192,54 @@ public final class DlgSetOtoRalan extends javax.swing.JDialog {
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 5 (Jasper)":
-                        Map<String, Object> param = new HashMap<>();    
-                            param.put("namars",akses.getnamars());
-                            param.put("alamatrs",akses.getalamatrs());
-                            param.put("kotars",akses.getkabupatenrs());
-                            param.put("propinsirs",akses.getpropinsirs());
-                            param.put("kontakrs",akses.getkontakrs());
-                            param.put("emailrs",akses.getemailrs());   
-                            param.put("logo",cachelogo.getLogo()); 
-                                Valid.MyReportqry("rptOtoRalan.jasper","report","::[ Data Tindakan Otomatis Dokter Ralan ]::","select set_otomatis_tindakan_ralan.kd_dokter,dokter.nm_dokter, set_otomatis_tindakan_ralan.kd_jenis_prw,jns_perawatan.nm_perawatan "+
-                               "from set_otomatis_tindakan_ralan inner join dokter inner join jns_perawatan on  "+
-                               "set_otomatis_tindakan_ralan.kd_dokter=dokter.kd_dokter and "+
-                               "set_otomatis_tindakan_ralan.kd_jenis_prw=jns_perawatan.kd_jenis_prw "+
-                               "where set_otomatis_tindakan_ralan.kd_dokter like '%"+TCari.getText().trim()+"%' or "+
-                               "dokter.nm_dokter like '%"+TCari.getText().trim()+"%' or "+
-                               "set_otomatis_tindakan_ralan.kd_jenis_prw like '%"+TCari.getText().trim()+"%' or "+
-                               "jns_perawatan.nm_perawatan like '%"+TCari.getText().trim()+"%' "+
-                               " order by dokter.nm_dokter",param);
+                        Map<String, Object> param = new HashMap<>();
+                        param.put("namars",akses.getnamars());
+                        param.put("alamatrs",akses.getalamatrs());
+                        param.put("kotars",akses.getkabupatenrs());
+                        param.put("propinsirs",akses.getpropinsirs());
+                        param.put("kontakrs",akses.getkontakrs());
+                        param.put("emailrs",akses.getemailrs());
+                        param.put("logo",cachelogo.getLogo());
+                        if(TabRawat.getSelectedIndex()==0){
+                            Valid.MyReportqry("rptOtoRalan.jasper","report","::[ Data Tindakan Otomatis Dokter Ralan ]::",
+                                "select set_otomatis_tindakan_ralan.kd_dokter,dokter.nm_dokter,set_otomatis_tindakan_ralan.kd_jenis_prw,jns_perawatan.nm_perawatan,set_otomatis_tindakan_ralan.kd_pj,penjab.png_jawab "+
+                                "from set_otomatis_tindakan_ralan "+
+                                "inner join dokter on set_otomatis_tindakan_ralan.kd_dokter=dokter.kd_dokter "+
+                                "inner join jns_perawatan on set_otomatis_tindakan_ralan.kd_jenis_prw=jns_perawatan.kd_jenis_prw "+
+                                "inner join penjab on set_otomatis_tindakan_ralan.kd_pj=penjab.kd_pj "+
+                                "where set_otomatis_tindakan_ralan.kd_dokter like '%"+TCari.getText().trim()+"%' or "+
+                                "dokter.nm_dokter like '%"+TCari.getText().trim()+"%' or "+
+                                "set_otomatis_tindakan_ralan.kd_jenis_prw like '%"+TCari.getText().trim()+"%' or "+
+                                "jns_perawatan.nm_perawatan like '%"+TCari.getText().trim()+"%' or "+
+                                "set_otomatis_tindakan_ralan.kd_pj like '%"+TCari.getText().trim()+"%' or "+
+                                "penjab.png_jawab like '%"+TCari.getText().trim()+"%' "+
+                                "order by dokter.nm_dokter",param);
+                        }else if(TabRawat.getSelectedIndex()==1){
+                            Valid.MyReportqry("rptOtoRalanPetugas.jasper","report","::[ Data Tindakan Otomatis Petugas Ralan ]::",
+                                "select set_otomatis_tindakan_ralan_petugas.kd_jenis_prw,jns_perawatan.nm_perawatan,set_otomatis_tindakan_ralan_petugas.kd_pj,penjab.png_jawab "+
+                                "from set_otomatis_tindakan_ralan_petugas "+
+                                "inner join jns_perawatan on set_otomatis_tindakan_ralan_petugas.kd_jenis_prw=jns_perawatan.kd_jenis_prw "+
+                                "inner join penjab on set_otomatis_tindakan_ralan_petugas.kd_pj=penjab.kd_pj "+
+                                "where set_otomatis_tindakan_ralan_petugas.kd_jenis_prw like '%"+TCari.getText().trim()+"%' or "+
+                                "jns_perawatan.nm_perawatan like '%"+TCari.getText().trim()+"%' or "+
+                                "set_otomatis_tindakan_ralan_petugas.kd_pj like '%"+TCari.getText().trim()+"%' or "+
+                                "penjab.png_jawab like '%"+TCari.getText().trim()+"%' "+
+                                "order by set_otomatis_tindakan_ralan_petugas.kd_jenis_prw",param);
+                        }else if(TabRawat.getSelectedIndex()==2){
+                            Valid.MyReportqry("rptOtoRalanDokterPetugas.jasper","report","::[ Data Tindakan Otomatis Dokter & Petugas Ralan ]::",
+                                "select set_otomatis_tindakan_ralan_dokterpetugas.kd_dokter,dokter.nm_dokter,set_otomatis_tindakan_ralan_dokterpetugas.kd_jenis_prw,jns_perawatan.nm_perawatan,set_otomatis_tindakan_ralan_dokterpetugas.kd_pj,penjab.png_jawab "+
+                                "from set_otomatis_tindakan_ralan_dokterpetugas "+
+                                "inner join dokter on set_otomatis_tindakan_ralan_dokterpetugas.kd_dokter=dokter.kd_dokter "+
+                                "inner join jns_perawatan on set_otomatis_tindakan_ralan_dokterpetugas.kd_jenis_prw=jns_perawatan.kd_jenis_prw "+
+                                "inner join penjab on set_otomatis_tindakan_ralan_dokterpetugas.kd_pj=penjab.kd_pj "+
+                                "where set_otomatis_tindakan_ralan_dokterpetugas.kd_dokter like '%"+TCari.getText().trim()+"%' or "+
+                                "dokter.nm_dokter like '%"+TCari.getText().trim()+"%' or "+
+                                "set_otomatis_tindakan_ralan_dokterpetugas.kd_jenis_prw like '%"+TCari.getText().trim()+"%' or "+
+                                "jns_perawatan.nm_perawatan like '%"+TCari.getText().trim()+"%' or "+
+                                "set_otomatis_tindakan_ralan_dokterpetugas.kd_pj like '%"+TCari.getText().trim()+"%' or "+
+                                "penjab.png_jawab like '%"+TCari.getText().trim()+"%' "+
+                                "order by dokter.nm_dokter",param);
+                        }
                         break;
                 }
             }catch(Exception e){

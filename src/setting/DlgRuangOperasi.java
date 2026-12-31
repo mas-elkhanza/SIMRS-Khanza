@@ -681,7 +681,7 @@ public final class DlgRuangOperasi extends javax.swing.JDialog {
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());   
                             param.put("logo",cachelogo.getLogo()); 
-                            Valid.MyReport("rptBangsal.jasper",param,"::[ Laporan Data Ruang Operasi ]::");
+                            Valid.MyReport("rptRuangOperasi.jasper",param,"::[ Laporan Data Ruang Operasi ]::");
                         break;
                 }
             }catch(Exception e){

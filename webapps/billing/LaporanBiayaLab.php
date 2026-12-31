@@ -97,16 +97,16 @@
                                            <td><font color='000000' size='1'  face='Tahoma'>&nbsp;$item[2]</font></td>
                                            <td><font color='000000' size='1'  face='Tahoma'>&nbsp;".formatDuit($item[3])."</font></td>
                                        </tr>";  
-                                 $_sql2 = "select * from temporary_lab where temp4='Detail Pemeriksaan' and temp1='$item[1]' order by no asc";   
-                                                             $hasil2=bukaquery($_sql2);
-                                                             while($item2=mysqli_fetch_array($hasil2)){
-                                                                     $z++;
-                                                                     echo "<tr class='isi'>
-                                           <td><font color='000000' size='1'  face='Tahoma'>&nbsp;$z</font></td>
-                                           <td><font color='000000' size='1'  face='Tahoma'>&nbsp;$item2[2]</font></td>
-                                           <td><font color='000000' size='1'  face='Tahoma'>&nbsp;".formatDuit($item2[3])."</font></td>
-                                       </tr>";  
-                                                             }							 
+                                 $_sql2 = "select * from temporary_lab where temp4='Detail Pemeriksaan' and temp1='$item[1]' order by no asc";
+                                 $hasil2=bukaquery($_sql2);
+                                 while($item2=mysqli_fetch_array($hasil2)){
+                                     $z++;
+                                     echo "<tr class='isi'>
+                                               <td><font color='000000' size='1'  face='Tahoma'>&nbsp;$z</font></td>
+                                               <td><font color='000000' size='1'  face='Tahoma'>&nbsp;$item2[2]</font></td>
+                                               <td><font color='000000' size='1'  face='Tahoma'>&nbsp;".formatDuit($item2[3])."</font></td>
+                                           </tr>";
+                                 }
                                  $z++;                                   
                             } 
                             echo "<tr>

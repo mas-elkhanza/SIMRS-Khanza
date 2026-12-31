@@ -103,7 +103,7 @@
                     $ktg                = validTeks(trim(isset($_POST['ktg'])?$_POST['ktg']:""));
                     $jns                = validTeks(trim(isset($_POST['jns'])?$_POST['jns']:""));
                     $jml                = validangka(trim(isset($_POST['jml'])?$_POST['jml']:""));
-                    if ((isset($id))&&(isset($tgl))&&(isset($jns))) {
+                    if (($id!=="")&&($tgl!=="")&&($jns!=="")) {
                         switch($action) {
                             case "TAMBAH":
                                 try {

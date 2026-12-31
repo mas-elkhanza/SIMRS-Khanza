@@ -44,7 +44,7 @@
                 if (isset($BtnSimpan)) {
                     $nama   = validTeks(trim(isset($_POST['nama'])?$_POST['nama']:""));
                     $tnj    = validangka(trim(isset($_POST['tnj'])?$_POST['tnj']:""));
-                    if ((isset($nama))&&(isset($tnj))) {
+                    if (($nama!=="")&&($tnj!=="")) {
                         switch($action) {
                             case "TAMBAH":
                                 try {

@@ -2421,7 +2421,7 @@ public final class RMPenilaianAwalMedisRanapJantung extends javax.swing.JDialog 
             String finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
             param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),5).toString():finger)+"\n"+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString())); 
             
-            Valid.MyReportqry("rptCetakPenilaianAwalMedisRanapJantung.jasper","report","::[ Laporan Pengkajian Awal Medis Rawat Jalan Jantung ]::",
+            Valid.MyReportqry("rptCetakPenilaianAwalMedisRanapJantung.jasper","report","::[ Laporan Pengkajian Awal Medis Rawat Inap Jantung ]::",
                 "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,if(pasien.jk='L','Laki-Laki','Perempuan') as jk,pasien.tgl_lahir,penilaian_medis_ranap_jantung.tanggal,"+
                 "penilaian_medis_ranap_jantung.kd_dokter,penilaian_medis_ranap_jantung.anamnesis,penilaian_medis_ranap_jantung.hubungan,penilaian_medis_ranap_jantung.keluhan_utama,penilaian_medis_ranap_jantung.rps,"+
                 "penilaian_medis_ranap_jantung.rpk,penilaian_medis_ranap_jantung.rpd,penilaian_medis_ranap_jantung.rpo,penilaian_medis_ranap_jantung.alergi,penilaian_medis_ranap_jantung.td,penilaian_medis_ranap_jantung.bb,"+
@@ -2461,7 +2461,7 @@ public final class RMPenilaianAwalMedisRanapJantung extends javax.swing.JDialog 
                 param.put("logo",cachelogo.getLogo());
                 param.put("finger","#1A");
 
-                if(Valid.MyReportqryPDF2("rptCetakPenilaianAwalMedisRanapJantungTTE.jasper","report","::[ Laporan Pengkajian Awal Medis Rawat Jalan Jantung ]::",
+                if(Valid.MyReportqryPDF2("rptCetakPenilaianAwalMedisRanapJantungTTE.jasper","report","::[ Laporan Pengkajian Awal Medis Rawat Inap Jantung ]::",
                     "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,if(pasien.jk='L','Laki-Laki','Perempuan') as jk,pasien.tgl_lahir,penilaian_medis_ranap_jantung.tanggal,"+
                     "penilaian_medis_ranap_jantung.kd_dokter,penilaian_medis_ranap_jantung.anamnesis,penilaian_medis_ranap_jantung.hubungan,penilaian_medis_ranap_jantung.keluhan_utama,penilaian_medis_ranap_jantung.rps,"+
                     "penilaian_medis_ranap_jantung.rpk,penilaian_medis_ranap_jantung.rpd,penilaian_medis_ranap_jantung.rpo,penilaian_medis_ranap_jantung.alergi,penilaian_medis_ranap_jantung.td,penilaian_medis_ranap_jantung.bb,"+
@@ -2580,7 +2580,7 @@ public final class RMPenilaianAwalMedisRanapJantung extends javax.swing.JDialog 
                 param.put("logo",cachelogo.getLogo());
                 param.put("finger","#");
 
-                if(Valid.MyReportqryPDF2("rptCetakPenilaianAwalMedisRanapJantungTTE.jasper","report","::[ Laporan Pengkajian Awal Medis Rawat Jalan Jantung ]::",
+                if(Valid.MyReportqryPDF2("rptCetakPenilaianAwalMedisRanapJantungTTE.jasper","report","::[ Laporan Pengkajian Awal Medis Rawat Inap Jantung ]::",
                     "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,if(pasien.jk='L','Laki-Laki','Perempuan') as jk,pasien.tgl_lahir,penilaian_medis_ranap_jantung.tanggal,"+
                     "penilaian_medis_ranap_jantung.kd_dokter,penilaian_medis_ranap_jantung.anamnesis,penilaian_medis_ranap_jantung.hubungan,penilaian_medis_ranap_jantung.keluhan_utama,penilaian_medis_ranap_jantung.rps,"+
                     "penilaian_medis_ranap_jantung.rpk,penilaian_medis_ranap_jantung.rpd,penilaian_medis_ranap_jantung.rpo,penilaian_medis_ranap_jantung.alergi,penilaian_medis_ranap_jantung.td,penilaian_medis_ranap_jantung.bb,"+

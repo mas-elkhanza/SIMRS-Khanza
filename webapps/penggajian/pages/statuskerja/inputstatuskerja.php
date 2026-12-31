@@ -72,7 +72,7 @@
                     $ktg     = validTeks(trim(isset($_POST['ktg'])?$_POST['ktg']:""));
                     $indek   = validangka(trim(isset($_POST['indek'])?$_POST['indek']:""));
                     $hakcuti = validangka(trim(isset($_POST['hakcuti'])?$_POST['hakcuti']:""));
-                    if ((isset($stts))&&(isset($ktg))&&(isset($indek))&&(isset($hakcuti))) {
+                    if (($stts!=="")&&($ktg!=="")&&($indek!=="")&&($hakcuti!=="")) {
                         switch($action) {
                             case "TAMBAH":
                                 try {

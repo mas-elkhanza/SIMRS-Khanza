@@ -38,7 +38,7 @@
                                   if(strlen($asuransi)>20){
                                         header('Location: https://www.google.com');
                                   }else{
-                                        $queryasuransi = bukaquery("select png_jawab, nama_perusahaan, alamat_asuransi, no_telp from penjab where status='1' and png_jawab <>'-' and png_jawab not like '%umum%' ".(isset($asuransi)?" and (png_jawab like '%$asuransi%' or nama_perusahaan like '%$asuransi%')":"")." order by png_jawab");
+                                        $queryasuransi = bukaquery("select png_jawab, nama_perusahaan, alamat_asuransi, no_telp from penjab where status='1' and png_jawab <>'-' and png_jawab not like '%umum%' ".($asuransi!==""?" and (png_jawab like '%$asuransi%' or nama_perusahaan like '%$asuransi%')":"")." order by png_jawab");
                                         while($rsqueryasuransi = mysqli_fetch_array($queryasuransi)) {
                                             echo "<tr>
                                                     <td align='left'>".$rsqueryasuransi["png_jawab"]."</td>

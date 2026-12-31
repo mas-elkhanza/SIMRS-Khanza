@@ -15,10 +15,11 @@
 	<parameter name="logo" class="java.io.InputStream"/>
 	<queryString>
 		<![CDATA[select set_otomatis_tindakan_ralan.kd_dokter,dokter.nm_dokter, 
-set_otomatis_tindakan_ralan.kd_jenis_prw,jns_perawatan.nm_perawatan 
-                   from set_otomatis_tindakan_ralan inner join dokter inner join jns_perawatan on  
+set_otomatis_tindakan_ralan.kd_jenis_prw,jns_perawatan.nm_perawatan,penjab.png_jawab 
+                   from set_otomatis_tindakan_ralan inner join dokter inner join jns_perawatan inner join penjab on  
                    set_otomatis_tindakan_ralan.kd_dokter=dokter.kd_dokter and 
-                   set_otomatis_tindakan_ralan.kd_jenis_prw=jns_perawatan.kd_jenis_prw order by dokter.nm_dokter]]>
+                   set_otomatis_tindakan_ralan.kd_jenis_prw=jns_perawatan.kd_jenis_prw and 
+                   set_otomatis_tindakan_ralan.kd_pj=penjab.kd_pj order by dokter.nm_dokter]]>
 	</queryString>
 	<field name="kd_dokter" class="java.lang.String">
 		<fieldDescription><![CDATA[]]></fieldDescription>
@@ -30,6 +31,9 @@ set_otomatis_tindakan_ralan.kd_jenis_prw,jns_perawatan.nm_perawatan
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
 	<field name="nm_perawatan" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="png_jawab" class="java.lang.String">
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
 	<background>
@@ -97,14 +101,14 @@ set_otomatis_tindakan_ralan.kd_jenis_prw,jns_perawatan.nm_perawatan
 				<text><![CDATA[ Kode Dokter]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Opaque" x="65" y="0" width="164" height="16" forecolor="#000000" backcolor="#F0F0DC"/>
+				<reportElement mode="Opaque" x="65" y="0" width="140" height="16" forecolor="#000000" backcolor="#F0F0DC"/>
 				<textElement verticalAlignment="Middle" lineSpacing="Single">
 					<font fontName="Tahoma" size="8" isBold="false"/>
 				</textElement>
 				<text><![CDATA[Nama Dokter]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Opaque" x="229" y="0" width="76" height="16" forecolor="#000000" backcolor="#F0F0DC"/>
+				<reportElement mode="Opaque" x="205" y="0" width="72" height="16" forecolor="#000000" backcolor="#F0F0DC"/>
 				<textElement verticalAlignment="Middle" lineSpacing="Single">
 					<font fontName="Tahoma" size="8" isBold="false"/>
 				</textElement>
@@ -117,11 +121,18 @@ set_otomatis_tindakan_ralan.kd_jenis_prw,jns_perawatan.nm_perawatan
 				</graphicElement>
 			</line>
 			<staticText>
-				<reportElement mode="Opaque" x="305" y="0" width="250" height="16" forecolor="#000000" backcolor="#F0F0DC"/>
+				<reportElement mode="Opaque" x="277" y="0" width="178" height="16" forecolor="#000000" backcolor="#F0F0DC"/>
 				<textElement verticalAlignment="Middle" lineSpacing="Single">
 					<font fontName="Tahoma" size="8" isBold="false"/>
 				</textElement>
 				<text><![CDATA[Nama Tindakan]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="455" y="0" width="100" height="16" forecolor="#000000" backcolor="#F0F0DC"/>
+				<textElement verticalAlignment="Middle" lineSpacing="Single">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Nama Bayar]]></text>
 			</staticText>
 			<line>
 				<reportElement positionType="FixRelativeToBottom" x="0" y="0" width="555" height="1"/>
@@ -141,25 +152,32 @@ set_otomatis_tindakan_ralan.kd_jenis_prw,jns_perawatan.nm_perawatan
 				<textFieldExpression class="java.lang.String"><![CDATA[$F{kd_dokter}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
-				<reportElement mode="Transparent" x="65" y="0" width="164" height="10"/>
+				<reportElement mode="Transparent" x="65" y="0" width="140" height="10"/>
 				<textElement lineSpacing="Single">
 					<font fontName="Tahoma" size="8"/>
 				</textElement>
 				<textFieldExpression class="java.lang.String"><![CDATA[$F{nm_dokter}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
-				<reportElement mode="Transparent" x="229" y="0" width="76" height="10"/>
+				<reportElement mode="Transparent" x="205" y="0" width="72" height="10"/>
 				<textElement lineSpacing="Single">
 					<font fontName="Tahoma" size="8"/>
 				</textElement>
 				<textFieldExpression class="java.lang.String"><![CDATA[$F{kd_jenis_prw}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
-				<reportElement mode="Transparent" x="305" y="0" width="250" height="10"/>
+				<reportElement mode="Transparent" x="277" y="0" width="178" height="10"/>
 				<textElement lineSpacing="Single">
 					<font fontName="Tahoma" size="8"/>
 				</textElement>
 				<textFieldExpression class="java.lang.String"><![CDATA[$F{nm_perawatan}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement mode="Transparent" x="455" y="0" width="100" height="10"/>
+				<textElement lineSpacing="Single">
+					<font fontName="Tahoma" size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{png_jawab}]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>

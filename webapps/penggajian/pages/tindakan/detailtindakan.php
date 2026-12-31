@@ -62,7 +62,7 @@
                     $nama      = validTeks(trim(isset($_POST['nama'])?$_POST['nama']:""));
                     $jm        = validangka(trim(isset($_POST['jm'])?$_POST['jm']:""));
                     $jns       = validTeks(trim(isset($_POST['jns'])?$_POST['jns']:""));
-                    if ((isset($nama))&&(isset($jm))) {
+                    if (($nama!=="")&&($jm!=="")) {
                         switch($action) {
                             case "TAMBAH":
                                 try {

@@ -103,7 +103,7 @@
                     $tgl                = $tahun."-".$bulan."-".validTeks(trim(isset($_POST['TglPres'])?$_POST['TglPres']:""));
                     $lembur             = validangka(trim(isset($_POST['lembur'])?$_POST['lembur']:""));
                     $jns                = validTeks(trim(isset($_POST['jns'])?$_POST['jns']:""));
-                    if ((isset($id))&&(isset($tgl))&&(isset($jns))) {
+                    if (($id!=="")&&($tgl!=="")&&($jns!=="")) {
                         switch($action) {
                             case "TAMBAH":
                                 try {

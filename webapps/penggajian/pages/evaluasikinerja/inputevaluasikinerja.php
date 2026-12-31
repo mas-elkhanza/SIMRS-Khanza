@@ -63,7 +63,7 @@
                     $nama_evaluasi    = trim(isset($_POST['nama_evaluasi'])?$_POST['nama_evaluasi']:"");
                     $nama_evaluasi    = validTeks($nama_evaluasi);
                     $indek            = validangka(trim(isset($_POST['indek'])?$_POST['indek']:""));
-                    if ((isset($kode_evaluasi))&&(isset($nama_evaluasi))&&(isset($indek))) {
+                    if (($kode_evaluasi!=="")&&($nama_evaluasi!=="")&&($indek!=="")) {
                         switch($action) {
                             case "TAMBAH":
                                 try {

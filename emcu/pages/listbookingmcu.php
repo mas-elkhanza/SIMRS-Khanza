@@ -69,7 +69,7 @@
                                             if(!empty($_POST["nomorrm"])){
                                                 $datarm = validTeks((array)$_POST["nomorrm"]);
                                                 foreach($datarm as $nomorrm){
-                                                    if(getOne("select count(pasien.no_rkm_medis) from pasien where pasien.no_rkm_medis='$nomorrm' and pasien.perusahaan_pasien='$perusahaan'")==0){
+                                                    if(getOne("select count(pasien.no_rkm_medis) from pasien where pasien.no_rkm_medis='$nomorrm' and pasien.perusahaan_pasien='$perusahaan' and not exists(select 1 from booking_mcu_perusahaan where booking_mcu_perusahaan.no_rkm_medis=pasien.no_rkm_medis and booking_mcu_perusahaan.status <> 'Selesai')")==0){
                                                         continue;
                                                     }
                                                     $max       = getOne2("select ifnull(MAX(CONVERT(RIGHT(booking_mcu_perusahaan.no_mcu,4),signed)),0)+1 from booking_mcu_perusahaan where booking_mcu_perusahaan.tanggal_mcu='$thnmcu-$blnmcu-$tglmcu'");

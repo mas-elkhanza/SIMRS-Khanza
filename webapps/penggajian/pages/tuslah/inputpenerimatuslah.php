@@ -75,7 +75,7 @@
                 if (isset($BtnSimpan)) {
                     $id          = validTeks(trim(isset($_POST['id'])?$_POST['id']:""));
                     $persen      = validangka(trim(isset($_POST['persen'])?$_POST['persen']:""));
-                    if ((isset($id))&&(isset($persen))) {
+                    if (($id!=="")&&($persen!=="")) {
                         switch($action) {
                             case "TAMBAH":
                                 try {
