@@ -81,6 +81,60 @@
     if(!headers_sent()&&!ini_get("zlib.output_compression")&&!ob_get_length()){
         ob_start("ob_gzhandler",1048576);
     }
+    //parameter halaman modul webapps dikirim terenkripsi dan bertanda lewat iyem, parameter polos selain act dan action (dicek Khanza) tidak dipakai
+    $foldermodul=realpath(dirname((string)(isset($_SERVER["SCRIPT_FILENAME"])?$_SERVER["SCRIPT_FILENAME"]:"")));
+    $folderwebapps=realpath(dirname(__DIR__));
+    if(($foldermodul!==false)&&($folderwebapps!==false)&&(strpos($foldermodul.DIRECTORY_SEPARATOR,$folderwebapps.DIRECTORY_SEPARATOR)===0)&&($foldermodul!==$folderwebapps)){
+        $berkasmodul=strtolower(basename((string)$_SERVER["SCRIPT_FILENAME"]));
+        $folderutama=strtolower(substr($foldermodul,strlen($folderwebapps)+1));
+        $folderutama=substr($folderutama,0,strcspn($folderutama,"/\\"));
+        if(!in_array($folderutama,array("billing","phpqrcode"),true)&&($berkasmodul!=="service.php")){
+            parse_str((string)(isset($_SERVER["QUERY_STRING"])?$_SERVER["QUERY_STRING"]:""),$inputpolos);
+            $izinpolos=array("act","action");
+            if($folderutama==="presensi"){
+                $izinpolos[]="page";
+            }
+            $actpolos=(isset($inputpolos["act"])&&is_string($inputpolos["act"]))?$inputpolos["act"]:"";
+            //halaman yang dibuka langsung dari Khanza tanpa iyemhybrid
+            if(($berkasmodul==="index.php")&&($foldermodul===realpath($folderwebapps.DIRECTORY_SEPARATOR.$folderutama))&&(
+               (($folderutama==="penggajian")&&in_array($actpolos,array("ListRiwayatPenghargaan","ListRiwayatSuratPeringatan","ListRiwayatSeminar","ListRiwayatGaji","ListRiwayatPendidikan","ListRiwayatPangkat","ListRiwayatPenelitian","ListPerpustakaanPenelitian","DetailBerkasPegawai"),true))||
+               (($folderutama==="ebook")&&in_array($actpolos,array("List","List2"),true)))){
+                $izinpolos=array_merge($izinpolos,array("keyword","nik","kategori"));
+            }
+            foreach($inputpolos as $kunciinput=>$nilaiinput){
+                if(($kunciinput!=="iyem")&&!in_array((string)$kunciinput,$izinpolos,true)){
+                    unset($_GET[$kunciinput]);
+                    if(!isset($_POST[$kunciinput])){
+                        unset($_REQUEST[$kunciinput]);
+                    }
+                }
+            }
+            if(isset($inputpolos["iyem"])){
+                $isiiyem=bukaIyemWeb(isset($_GET["iyem"])?$_GET["iyem"]:null);
+                //iyem polos hanya diterima halaman login (berisi kunci hybrid dari halaman utama webapps yang dicek sendiri oleh halaman login)
+                if(is_array($isiiyem)||(strpos($berkasmodul,"login")!==0)||!isset($_GET["iyem"])||!is_string($_GET["iyem"])){
+                    unset($_GET["iyem"]);
+                    if(!isset($_POST["iyem"])){
+                        unset($_REQUEST["iyem"]);
+                    }
+                }
+                if(is_array($isiiyem)){
+                    foreach($isiiyem as $kunciinput=>$nilaiinput){
+                        if(is_scalar($nilaiinput)&&!in_array((string)$kunciinput,array("act","action"),true)){
+                            $_GET[$kunciinput]=(string)$nilaiinput;
+                            if(!isset($_POST[$kunciinput])){
+                                $_REQUEST[$kunciinput]=(string)$nilaiinput;
+                            }
+                        }
+                    }
+                }
+            }
+            unset($inputpolos,$izinpolos,$actpolos,$isiiyem,$kunciinput,$nilaiinput);
+        }
+        unset($berkasmodul,$folderutama);
+        ob_start("enkripsiLink");
+    }
+    unset($foldermodul,$folderwebapps);
     
     function host(){
         global $db_hostname;
@@ -1237,6 +1291,102 @@
         return ($sekarang>0)&&ctype_digit((string)$berlaku)&&(intval($berlaku)>=$sekarang)&&(intval($berlaku)<=($sekarang+86400));
     }
     
+    function kunciIyemWeb($jenis){
+        static $kunci=array();
+        if(!isset($kunci[$jenis])){
+            $kunci[$jenis]=kunciHybridWeb("iyemweb|".$jenis);
+        }
+        return $kunci[$jenis];
+    }
+
+    function buatIyemWeb($isi){
+        $json=json_encode($isi);
+        if($json===false){
+            return false;
+        }
+        $ke=0;
+        do{
+            $iv=random_bytes(16);
+            $data=rtrim(strtr(base64_encode($iv.openssl_encrypt($json,"AES-256-CBC",kunciIyemWeb("enkripsi"),OPENSSL_RAW_DATA,$iv)),"+/","-_"),"=");
+            $iyem=$data.".".hash_hmac("sha256","iyemweb|".$data,kunciIyemWeb("tanda"));
+            $ke++;
+        }while(preg_match('/conf|pages/i',$iyem)&&($ke<50));
+        return $iyem;
+    }
+
+    function bukaIyemWeb($iyem){
+        if(!is_string($iyem)){
+            return null;
+        }
+        $titik=strrpos($iyem,".");
+        if($titik===false){
+            return null;
+        }
+        $data =substr($iyem,0,$titik);
+        $tanda=strtolower(substr($iyem,$titik+1));
+        if((strlen($tanda)!==64)||(!hash_equals(hash_hmac("sha256","iyemweb|".$data,kunciIyemWeb("tanda")),$tanda))){
+            return null;
+        }
+        $biner=base64_decode(strtr($data,"-_","+/"),true);
+        if(($biner===false)||(strlen($biner)<32)){
+            return null;
+        }
+        $isi=json_decode((string)openssl_decrypt(substr($biner,16),"AES-256-CBC",kunciIyemWeb("enkripsi"),OPENSSL_RAW_DATA,substr($biner,0,16)),true);
+        return is_array($isi)?$isi:null;
+    }
+
+    function iyemUrl($url){
+        $tanya=strpos($url,"?");
+        if($tanya===false){
+            return $url;
+        }
+        $alamat=substr($url,0,$tanya);
+        if(preg_match('#^([a-z]+:)?//#i',$alamat)){
+            return $url;
+        }
+        parse_str(str_replace("&amp;","&",substr($url,$tanya+1)),$isi);
+        if(isset($isi["iyemhybrid"])){
+            return $url;
+        }
+        $act=isset($isi["act"])?$isi["act"]:null;
+        $aksi=isset($isi["action"])?$isi["action"]:null;
+        unset($isi["act"],$isi["action"]);
+        foreach($isi as $nilai){
+            if(!is_scalar($nilai)){
+                return $url;
+            }
+        }
+        if(isset($isi["iyem"])){
+            $isilama=bukaIyemWeb($isi["iyem"]);
+            if(is_array($isilama)){
+                if(count($isi)==1){
+                    return $url;
+                }
+                unset($isi["iyem"]);
+                $isi=$isi+$isilama;
+            }
+        }
+        if(count($isi)==0){
+            return $url;
+        }
+        $iyem=buatIyemWeb($isi);
+        if($iyem===false){
+            return $url;
+        }
+        return $alamat."?".(is_scalar($act)?"act=".rawurlencode((string)$act)."&":"").(is_scalar($aksi)?"action=".rawurlencode((string)$aksi)."&":"")."iyem=".$iyem;
+    }
+
+    function enkripsiLink($isi){
+        foreach(headers_list() as $header){
+            if((stripos($header,"content-type:")===0)&&(stripos($header,"text/html")===false)){
+                return $isi;
+            }
+        }
+        return preg_replace_callback('/((?:href|action)\s*=\s*["\']?|URL=)([^"\'\s>?#]*\?[^"\'\s>#]+)/i',function($m){
+            return $m[1].iyemUrl($m[2]);
+        },$isi);
+    }
+
     function bukaIyemHybrid($iyem){
         $titik=strrpos($iyem,".");
         if($titik===false){

@@ -19,5 +19,5 @@
             $url = "index.php?act=Kamera";
         }
     }
-    header("Location:".$url);
+    header("Location:".iyemUrl($url));
 ?>

@@ -32,5 +32,5 @@
             $url = "index.php?act=Kontak";
         }
     }
-    header("Location:".$url);
+    header("Location:".iyemUrl($url));
 ?>

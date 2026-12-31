@@ -33,6 +33,6 @@
             $url = "index.php?act=Home";
         }
     }
-    header("Location:".$url);
+    header("Location:".iyemUrl($url));
     
 ?>

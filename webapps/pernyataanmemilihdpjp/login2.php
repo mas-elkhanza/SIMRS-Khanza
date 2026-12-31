@@ -20,5 +20,5 @@
             $url = "index.php?act=Kamera2&iyem=".encrypt_decrypt("{\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".buatPassHybrid()."\",\"nopernyataan\":\"".$nopernyataan."\"}","e");
         }
     }
-    header("Location:".$url);
+    header("Location:".iyemUrl($url));
 ?>

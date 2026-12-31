@@ -796,6 +796,7 @@ public class InventoryCariRencanaKebutuhanObat extends javax.swing.JDialog {
                 int itemmemenuhi=0,itemkurang=0,itemlebih=0,itemp=0,itempmemenuhi=0,itemu=0,itemumemenuhi=0,itemt=0,itemtmemenuhi=0;
                 String put,penilaian;
                 StringBuilder htmlContent = new StringBuilder();
+                tahunrealisasi=0;
                 realisasi(tahun);
                 myObj = new FileReader("./cache/carirencanakebutuhanobat.iyem");
                 root = mapper.readTree(myObj);
@@ -865,7 +866,6 @@ public class InventoryCariRencanaKebutuhanObat extends javax.swing.JDialog {
                     }
                 }
                 myObj.close();
-                realisasirko=null;
                 
                 htmlContent.insert(0,new StringBuilder().
                             append("<tr class='isi2'>").
@@ -931,10 +931,12 @@ public class InventoryCariRencanaKebutuhanObat extends javax.swing.JDialog {
                 Desktop.getDesktop().browse(f.toURI());
             }catch(Exception e){
                 System.out.println("Notifikasi : "+e);
+                JOptionPane.showMessageDialog(null,"Maaf, gagal menampilkan monitoring realisasi. Silahkan coba lagi...!!!!");
             }finally {
                 if (myObj != null) try { myObj.close(); } catch (Exception e) {}
                 response = null;
                 root = null;
+                realisasirko=null;
             }
             this.setCursor(Cursor.getDefaultCursor());
         }
@@ -970,6 +972,7 @@ public class InventoryCariRencanaKebutuhanObat extends javax.swing.JDialog {
                 tahun=Integer.parseInt(tbDokter.getValueAt(tbDokter.getSelectedRow(),2).toString());
                 pengajuan.isCek();
                 Valid.tabelKosong(pengajuan.tabMode());
+                boolean berhasil=false;
                 try {
                     double sisarencana,isibarang,jumlahpengajuan;
                     JsonNode tw,diproses;
@@ -1006,17 +1009,22 @@ public class InventoryCariRencanaKebutuhanObat extends javax.swing.JDialog {
                         }
                     }
                     myObj.close();
-                    realisasirko=null;
-                    pengajuanrko=null;
+                    berhasil=true;
                 } catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
                 } finally {
                     if (myObj != null) try { myObj.close(); } catch (Exception e) {}
                     response = null;
                     root = null;
+                    realisasirko=null;
+                    pengajuanrko=null;
                 }
                 this.setCursor(Cursor.getDefaultCursor());
-                if(pengajuan.tabMode().getRowCount()==0){
+                if(berhasil==false){
+                    pengajuan.dispose();
+                    pengajuan=null;
+                    JOptionPane.showMessageDialog(null,"Maaf, gagal mengambil data realisasi dan pengajuan. Silahkan coba lagi...!!!!");
+                }else if(pengajuan.tabMode().getRowCount()==0){
                     pengajuan.dispose();
                     pengajuan=null;
                     JOptionPane.showMessageDialog(null,"Rencana pengadaan pada RKO ini sudah diajukan, dipesan atau terealisasi semua...!!!!");
@@ -1058,6 +1066,7 @@ public class InventoryCariRencanaKebutuhanObat extends javax.swing.JDialog {
                 tahun=Integer.parseInt(tbDokter.getValueAt(tbDokter.getSelectedRow(),2).toString());
                 suratpemesanan.isCek();
                 Valid.tabelKosong(suratpemesanan.tabMode());
+                boolean berhasil=false;
                 try {
                     double sisarencana,isibarang,jumlahpesan;
                     JsonNode tw,diproses;
@@ -1094,17 +1103,22 @@ public class InventoryCariRencanaKebutuhanObat extends javax.swing.JDialog {
                         }
                     }
                     myObj.close();
-                    realisasirko=null;
-                    pengajuanrko=null;
+                    berhasil=true;
                 } catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
                 } finally {
                     if (myObj != null) try { myObj.close(); } catch (Exception e) {}
                     response = null;
                     root = null;
+                    realisasirko=null;
+                    pengajuanrko=null;
                 }
                 this.setCursor(Cursor.getDefaultCursor());
-                if(suratpemesanan.tabMode().getRowCount()==0){
+                if(berhasil==false){
+                    suratpemesanan.dispose();
+                    suratpemesanan=null;
+                    JOptionPane.showMessageDialog(null,"Maaf, gagal mengambil data realisasi dan pengajuan. Silahkan coba lagi...!!!!");
+                }else if(suratpemesanan.tabMode().getRowCount()==0){
                     suratpemesanan.dispose();
                     suratpemesanan=null;
                     JOptionPane.showMessageDialog(null,"Rencana pengadaan pada RKO ini sudah diajukan, dipesan atau terealisasi semua...!!!!");
@@ -1691,6 +1705,7 @@ public class InventoryCariRencanaKebutuhanObat extends javax.swing.JDialog {
             realisasirko=mapper.readTree(file).path("realisasirencanakebutuhanobat");
             return;
         }
+        tahunrealisasi=0;
         StringBuilder iyembuilder = new StringBuilder();
         ps2=koneksi.prepareStatement(
             "select riwayat_barang_medis.kode_brng,"+
@@ -1745,6 +1760,7 @@ public class InventoryCariRencanaKebutuhanObat extends javax.swing.JDialog {
             pengajuanrko=mapper.readTree(file).path("pengajuanrencanakebutuhanobat");
             return;
         }
+        tahundiajukan=0;
         StringBuilder iyembuilder = new StringBuilder();
         ps2=koneksi.prepareStatement(
             "select diproses.kode_brng,sum(diproses.jumlah) as jumlah,sum(diproses.pesan) as pesan from ( "+

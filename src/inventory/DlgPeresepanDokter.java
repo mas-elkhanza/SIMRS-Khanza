@@ -995,8 +995,6 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
                             return;
                         }    
                         aturanpakai.setVisible(true);
-                    }else if(i==2){
-                        hitungResep();
                     }
                 }else if(evt.getKeyCode()==KeyEvent.VK_ENTER){
                     pesanaktif=true;

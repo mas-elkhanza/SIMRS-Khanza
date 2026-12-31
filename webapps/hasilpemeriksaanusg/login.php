@@ -32,6 +32,6 @@
             $url = "index.php?act=HomeAdmin";
         }
     }
-    header("Location:".$url);
+    header("Location:".iyemUrl($url));
     
 ?>
