@@ -83,6 +83,7 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
     private JsonNode root;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private boolean isidata=false;
     
     /** Creates new form DlgRujuk
      * @param parent
@@ -2395,48 +2396,50 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
     }//GEN-LAST:event_SaksiKeluargaKeyPressed
 
     private void HubunganDenganPasienItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_HubunganDenganPasienItemStateChanged
-        if(this.isActive()==true){
-            if(HubunganDenganPasien.getSelectedIndex()==0){
-                try {
-                    ps=koneksi.prepareStatement("select concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab) asal,"+
-                                "TIMESTAMPDIFF(YEAR, pasien.tgl_lahir, CURDATE()) as tahun,pasien.tgl_lahir,pasien.no_tlp,pasien.umur "+
-                                "from pasien inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel "+
-                                "inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec "+
-                                "inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab "+
-                                "inner join penjab on pasien.kd_pj=penjab.kd_pj "+
-                                "where pasien.no_rkm_medis=?");
-                    try {            
-                        ps.setString(1,TNoRM.getText());
-                        rs=ps.executeQuery();
-                        while(rs.next()){
-                            PenerimaInformasi.setText(TPasien.getText());
-                            AlamatPenerima.setText(rs.getString("asal"));
-                            TglLahirPenerima.setDate(rs.getDate("tgl_lahir"));
-                            NoHPPenerima.setText(rs.getString("no_tlp"));
-                            JKPenerima.setSelectedItem(Jk.getText());
-                            UmurPenerima.setText(rs.getString("umur"));
-                        }
-                    } catch (Exception ex) {
-                        System.out.println(ex);
-                    }finally{
-                        if(rs != null ){
-                            rs.close();
-                        }
+        if((evt.getStateChange()==java.awt.event.ItemEvent.SELECTED)&&(isidata==false)){
+            if(this.isActive()==true){
+                if(HubunganDenganPasien.getSelectedIndex()==0){
+                    try {
+                        ps=koneksi.prepareStatement("select concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab) asal,"+
+                                    "TIMESTAMPDIFF(YEAR, pasien.tgl_lahir, CURDATE()) as tahun,pasien.tgl_lahir,pasien.no_tlp,pasien.umur "+
+                                    "from pasien inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel "+
+                                    "inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec "+
+                                    "inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab "+
+                                    "inner join penjab on pasien.kd_pj=penjab.kd_pj "+
+                                    "where pasien.no_rkm_medis=?");
+                        try {            
+                            ps.setString(1,TNoRM.getText());
+                            rs=ps.executeQuery();
+                            while(rs.next()){
+                                PenerimaInformasi.setText(TPasien.getText());
+                                AlamatPenerima.setText(rs.getString("asal"));
+                                TglLahirPenerima.setDate(rs.getDate("tgl_lahir"));
+                                NoHPPenerima.setText(rs.getString("no_tlp"));
+                                JKPenerima.setSelectedItem(Jk.getText());
+                                UmurPenerima.setText(rs.getString("umur"));
+                            }
+                        } catch (Exception ex) {
+                            System.out.println(ex);
+                        }finally{
+                            if(rs != null ){
+                                rs.close();
+                            }
 
-                        if(ps != null ){
-                            ps.close();
+                            if(ps != null ){
+                                ps.close();
+                            }
                         }
+                    } catch (Exception e) {
+                        System.out.println(e);
                     }
-                } catch (Exception e) {
-                    System.out.println(e);
+                }else{
+                    PenerimaInformasi.setText("");
+                    AlamatPenerima.setText("");
+                    TglLahirPenerima.setDate(new Date());
+                    NoHPPenerima.setText("");
+                    JKPenerima.setSelectedIndex(0);
+                    UmurPenerima.setText("");
                 }
-            }else{
-                PenerimaInformasi.setText("");
-                AlamatPenerima.setText("");
-                TglLahirPenerima.setDate(new Date());
-                NoHPPenerima.setText("");
-                JKPenerima.setSelectedIndex(0);
-                UmurPenerima.setText("");
             }
         }
     }//GEN-LAST:event_HubunganDenganPasienItemStateChanged
@@ -3215,6 +3218,7 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
     }
 
     public void emptTeks() {
+        isidata=true;
         HubunganDenganPasien.setSelectedIndex(0);
         TglPernyataan.setDate(new Date());
         TabRawat.setSelectedIndex(0);
@@ -3229,7 +3233,6 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
         AlternatifResiko.setText("");
         LainLain.setText("");
         Biaya.setText("0");
-        HubunganDenganPasien.setSelectedIndex(0);
         AlasanDiwakilkan.setText("");
         PenerimaInformasi.setText("");
         AlamatPenerima.setText("");
@@ -3244,10 +3247,12 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
                 "PM"+TglPernyataan.getSelectedItem().toString().substring(6,10)+TglPernyataan.getSelectedItem().toString().substring(3,5)+TglPernyataan.getSelectedItem().toString().substring(0,2),3,NoPenyataan);
         TabRawat.setSelectedIndex(0);
         NoPenyataan.requestFocus();
+        isidata=false;
     } 
 
     private void getData() {
         if(tbObat.getSelectedRow()!= -1){
+            isidata=true;
             NoPenyataan.setText(tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()); 
             TNoRw.setText(tbObat.getValueAt(tbObat.getSelectedRow(),1).toString()); 
             TNoRM.setText(tbObat.getValueAt(tbObat.getSelectedRow(),2).toString());
@@ -3281,6 +3286,7 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
             SaksiKeluarga.setText(tbObat.getValueAt(tbObat.getSelectedRow(),42).toString());
             Valid.SetTgl2(TglPernyataan,tbObat.getValueAt(tbObat.getSelectedRow(),6).toString());
             Valid.SetTgl2(TglLahirPenerima,tbObat.getValueAt(tbObat.getSelectedRow(),36).toString());
+            isidata=false;
         }
     }
 

@@ -79,6 +79,7 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
     private JsonNode root;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private boolean isidata=false;
     private DlgCariDokter dokter;
     
     /** Creates new form DlgRujuk
@@ -1721,43 +1722,45 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
     }//GEN-LAST:event_SaksiKeluargaKeyPressed
 
     private void HubunganDenganPasienItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_HubunganDenganPasienItemStateChanged
-        if(HubunganDenganPasien.getSelectedIndex()==0){
-            try {
-                ps=koneksi.prepareStatement("select concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab) asal,"+
-                            "TIMESTAMPDIFF(YEAR, pasien.tgl_lahir, CURDATE()) as tahun,pasien.tgl_lahir "+
-                            "from pasien inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel "+
-                            "inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec "+
-                            "inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab "+
-                            "inner join penjab on pasien.kd_pj=penjab.kd_pj "+
-                            "where pasien.no_rkm_medis=?");
-                try {            
-                    ps.setString(1,TNoRM.getText());
-                    rs=ps.executeQuery();
-                    while(rs.next()){
-                        PembuatPernyataan.setText(TPasien.getText());
-                        AlamatPembuatPernyataan.setText(rs.getString("asal"));
-                        TanggalLahir.setDate(rs.getDate("tgl_lahir"));
-                        JKPembuatPernyataan.setSelectedItem(Jk.getText());
-                    }
-                } catch (Exception ex) {
-                    System.out.println(ex);
-                }finally{
-                    if(rs != null ){
-                        rs.close();
-                    }
+        if((evt.getStateChange()==java.awt.event.ItemEvent.SELECTED)&&(isidata==false)){
+            if(HubunganDenganPasien.getSelectedIndex()==0){
+                try {
+                    ps=koneksi.prepareStatement("select concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab) asal,"+
+                                "TIMESTAMPDIFF(YEAR, pasien.tgl_lahir, CURDATE()) as tahun,pasien.tgl_lahir "+
+                                "from pasien inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel "+
+                                "inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec "+
+                                "inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab "+
+                                "inner join penjab on pasien.kd_pj=penjab.kd_pj "+
+                                "where pasien.no_rkm_medis=?");
+                    try {            
+                        ps.setString(1,TNoRM.getText());
+                        rs=ps.executeQuery();
+                        while(rs.next()){
+                            PembuatPernyataan.setText(TPasien.getText());
+                            AlamatPembuatPernyataan.setText(rs.getString("asal"));
+                            TanggalLahir.setDate(rs.getDate("tgl_lahir"));
+                            JKPembuatPernyataan.setSelectedItem(Jk.getText());
+                        }
+                    } catch (Exception ex) {
+                        System.out.println(ex);
+                    }finally{
+                        if(rs != null ){
+                            rs.close();
+                        }
 
-                    if(ps != null ){
-                        ps.close();
+                        if(ps != null ){
+                            ps.close();
+                        }
                     }
+                } catch (Exception e) {
+                    System.out.println(e);
                 }
-            } catch (Exception e) {
-                System.out.println(e);
+            }else{
+                PembuatPernyataan.setText("");
+                AlamatPembuatPernyataan.setText("");
+                TanggalLahir.setDate(new Date());
+                JKPembuatPernyataan.setSelectedIndex(0);
             }
-        }else{
-            PembuatPernyataan.setText("");
-            AlamatPembuatPernyataan.setText("");
-            TanggalLahir.setDate(new Date());
-            JKPembuatPernyataan.setSelectedIndex(0);
         }
     }//GEN-LAST:event_HubunganDenganPasienItemStateChanged
 
@@ -2276,9 +2279,9 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
     }
 
     public void emptTeks() {
+        isidata=true;
         HubunganDenganPasien.setSelectedIndex(0);
         TglPernyataan.setDate(new Date());
-        HubunganDenganPasien.setSelectedIndex(0);
         PembuatPernyataan.setText("");
         AlamatPembuatPernyataan.setText("");
         TanggalLahir.setDate(new Date());
@@ -2287,10 +2290,12 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
         Valid.autoNomer3("select ifnull(MAX(CONVERT(RIGHT(surat_pernyataan_memilih_dpjp.no_pernyataan,3),signed)),0) from surat_pernyataan_memilih_dpjp where surat_pernyataan_memilih_dpjp.tanggal='"+Valid.SetTgl(TglPernyataan.getSelectedItem()+"")+"' ",
                 "DPJP"+TglPernyataan.getSelectedItem().toString().substring(6,10)+TglPernyataan.getSelectedItem().toString().substring(3,5)+TglPernyataan.getSelectedItem().toString().substring(0,2),3,NoPenyataan);
         NoPenyataan.requestFocus();
+        isidata=false;
     } 
 
     private void getData() {
         if(tbObat.getSelectedRow()!= -1){
+            isidata=true;
             NoPenyataan.setText(tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()); 
             TNoRw.setText(tbObat.getValueAt(tbObat.getSelectedRow(),1).toString()); 
             TNoRM.setText(tbObat.getValueAt(tbObat.getSelectedRow(),2).toString());
@@ -2310,6 +2315,7 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
             NmDokter.setText(tbObat.getValueAt(tbObat.getSelectedRow(),14).toString());
             Valid.SetTgl2(TglPernyataan,tbObat.getValueAt(tbObat.getSelectedRow(),6).toString());
             Valid.SetTgl2(TanggalLahir,tbObat.getValueAt(tbObat.getSelectedRow(),9).toString());
+            isidata=false;
         }
     }
 

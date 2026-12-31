@@ -1585,7 +1585,9 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
     }//GEN-LAST:event_DiscKeyPressed
 
     private void JenisjualItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_JenisjualItemStateChanged
-         cariBatch();  
+        if(evt.getStateChange()==java.awt.event.ItemEvent.SELECTED){
+            cariBatch();
+        }
     }//GEN-LAST:event_JenisjualItemStateChanged
 
     private void BtnNotaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnNotaActionPerformed

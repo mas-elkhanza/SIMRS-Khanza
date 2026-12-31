@@ -80,6 +80,7 @@ public final class SuratPermintaanSecondOpinion extends javax.swing.JDialog {
     private JsonNode root;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private boolean isidata=false;
     private DlgCariDokter dokter;
     
     /** Creates new form DlgRujuk
@@ -1726,43 +1727,45 @@ public final class SuratPermintaanSecondOpinion extends javax.swing.JDialog {
     }//GEN-LAST:event_SaksiKeluargaKeyPressed
 
     private void HubunganPemohonItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_HubunganPemohonItemStateChanged
-        if(HubunganPemohon.getSelectedIndex()==0){
-            try {
-                ps=koneksi.prepareStatement("select concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab) asal,"+
-                            "TIMESTAMPDIFF(YEAR, pasien.tgl_lahir, CURDATE()) as tahun,pasien.tgl_lahir "+
-                            "from pasien inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel "+
-                            "inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec "+
-                            "inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab "+
-                            "inner join penjab on pasien.kd_pj=penjab.kd_pj "+
-                            "where pasien.no_rkm_medis=?");
-                try {            
-                    ps.setString(1,TNoRM.getText());
-                    rs=ps.executeQuery();
-                    while(rs.next()){
-                        Pemohon.setText(TPasien.getText());
-                        AlamatPemohon.setText(rs.getString("asal"));
-                        TanggalLahir.setDate(rs.getDate("tgl_lahir"));
-                        JKPemohon.setSelectedItem(Jk.getText());
-                    }
-                } catch (Exception ex) {
-                    System.out.println(ex);
-                }finally{
-                    if(rs != null ){
-                        rs.close();
-                    }
+        if((evt.getStateChange()==java.awt.event.ItemEvent.SELECTED)&&(isidata==false)){
+            if(HubunganPemohon.getSelectedIndex()==0){
+                try {
+                    ps=koneksi.prepareStatement("select concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab) asal,"+
+                                "TIMESTAMPDIFF(YEAR, pasien.tgl_lahir, CURDATE()) as tahun,pasien.tgl_lahir "+
+                                "from pasien inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel "+
+                                "inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec "+
+                                "inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab "+
+                                "inner join penjab on pasien.kd_pj=penjab.kd_pj "+
+                                "where pasien.no_rkm_medis=?");
+                    try {            
+                        ps.setString(1,TNoRM.getText());
+                        rs=ps.executeQuery();
+                        while(rs.next()){
+                            Pemohon.setText(TPasien.getText());
+                            AlamatPemohon.setText(rs.getString("asal"));
+                            TanggalLahir.setDate(rs.getDate("tgl_lahir"));
+                            JKPemohon.setSelectedItem(Jk.getText());
+                        }
+                    } catch (Exception ex) {
+                        System.out.println(ex);
+                    }finally{
+                        if(rs != null ){
+                            rs.close();
+                        }
 
-                    if(ps != null ){
-                        ps.close();
+                        if(ps != null ){
+                            ps.close();
+                        }
                     }
+                } catch (Exception e) {
+                    System.out.println(e);
                 }
-            } catch (Exception e) {
-                System.out.println(e);
+            }else{
+                Pemohon.setText("");
+                AlamatPemohon.setText("");
+                TanggalLahir.setDate(new Date());
+                JKPemohon.setSelectedIndex(0);
             }
-        }else{
-            Pemohon.setText("");
-            AlamatPemohon.setText("");
-            TanggalLahir.setDate(new Date());
-            JKPemohon.setSelectedIndex(0);
         }
     }//GEN-LAST:event_HubunganPemohonItemStateChanged
 
@@ -2284,9 +2287,9 @@ public final class SuratPermintaanSecondOpinion extends javax.swing.JDialog {
     }
 
     public void emptTeks() {
+        isidata=true;
         HubunganPemohon.setSelectedIndex(0);
         TglSurat.setDate(new Date());
-        HubunganPemohon.setSelectedIndex(0);
         Pemohon.setText("");
         AlamatPemohon.setText("");
         TanggalLahir.setDate(new Date());
@@ -2295,10 +2298,12 @@ public final class SuratPermintaanSecondOpinion extends javax.swing.JDialog {
         Valid.autoNomer3("select ifnull(MAX(CONVERT(RIGHT(surat_permintaan_second_opinion.no_pernyataan,3),signed)),0) from surat_permintaan_second_opinion where surat_permintaan_second_opinion.tanggal='"+Valid.SetTgl(TglSurat.getSelectedItem()+"")+"' ",
                 "SO"+TglSurat.getSelectedItem().toString().substring(6,10)+TglSurat.getSelectedItem().toString().substring(3,5)+TglSurat.getSelectedItem().toString().substring(0,2),3,NoSurat);
         NoSurat.requestFocus();
+        isidata=false;
     } 
 
     private void getData() {
         if(tbObat.getSelectedRow()!= -1){
+            isidata=true;
             NoSurat.setText(tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()); 
             TNoRw.setText(tbObat.getValueAt(tbObat.getSelectedRow(),1).toString()); 
             TNoRM.setText(tbObat.getValueAt(tbObat.getSelectedRow(),2).toString());
@@ -2318,6 +2323,7 @@ public final class SuratPermintaanSecondOpinion extends javax.swing.JDialog {
             NmDokter.setText(tbObat.getValueAt(tbObat.getSelectedRow(),14).toString());
             Valid.SetTgl2(TglSurat,tbObat.getValueAt(tbObat.getSelectedRow(),6).toString());
             Valid.SetTgl2(TanggalLahir,tbObat.getValueAt(tbObat.getSelectedRow(),9).toString());
+            isidata=false;
         }
     }
 
