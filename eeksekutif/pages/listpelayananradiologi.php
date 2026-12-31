@@ -73,8 +73,10 @@
                                     $no             = 1;
                                     $totalPemeriksaan  = 0;
                                     $dataPemeriksaan   = [];
-                                    $querytindakan  = bukaquery("select jns_perawatan_radiologi.nm_perawatan,count(periksa_radiologi.no_rawat) as jumlah from periksa_radiologi inner join jns_perawatan_radiologi on periksa_radiologi.kd_jenis_prw=jns_perawatan_radiologi.kd_jenis_prw where periksa_radiologi.tgl_periksa between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by jns_perawatan_radiologi.nm_perawatan order by jumlah desc");
+                                    $kumpulanTindakan = [];
+                                    $querytindakan = bukaquery("select jns_perawatan_radiologi.nm_perawatan,count(periksa_radiologi.no_rawat) as jumlah,sum(periksa_radiologi.status='Ralan') as ralan,sum(periksa_radiologi.status='Ranap') as ranap from periksa_radiologi inner join jns_perawatan_radiologi on periksa_radiologi.kd_jenis_prw=jns_perawatan_radiologi.kd_jenis_prw where periksa_radiologi.tgl_periksa between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by jns_perawatan_radiologi.nm_perawatan order by jumlah desc");
                                     while($rsquerytindakan = mysqli_fetch_array($querytindakan)) {
+                                        $kumpulanTindakan[] = $rsquerytindakan;
                                         $totalPemeriksaan += $rsquerytindakan["jumlah"];
                                         $dataPemeriksaan[] = [
                                             'label' => $rsquerytindakan["nm_perawatan"]." (".$rsquerytindakan["jumlah"].")",
@@ -123,8 +125,16 @@
                                     $no                  = 1;
                                     $totalPemeriksaanRalan  = 0;
                                     $dataPemeriksaanRalan   = [];
-                                    $querytindakanralan  = bukaquery("select jns_perawatan_radiologi.nm_perawatan,count(periksa_radiologi.no_rawat) as jumlah from periksa_radiologi inner join jns_perawatan_radiologi on periksa_radiologi.kd_jenis_prw=jns_perawatan_radiologi.kd_jenis_prw where periksa_radiologi.status='Ralan' and periksa_radiologi.tgl_periksa between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by jns_perawatan_radiologi.nm_perawatan order by jumlah desc");
-                                    while($rsquerytindakanralan = mysqli_fetch_array($querytindakanralan)) {
+                                    //diambil dari hasil query di atas, tidak query ulang
+                                    $kumpulanTindakanralan = [];
+                                    foreach($kumpulanTindakan as $rsquerytindakanralan) {
+                                        if($rsquerytindakanralan["ralan"]>0) {
+                                            $rsquerytindakanralan["jumlah"] = $rsquerytindakanralan["ralan"];
+                                            $kumpulanTindakanralan[] = $rsquerytindakanralan;
+                                        }
+                                    }
+                                    usort($kumpulanTindakanralan,function($a,$b){return $b["jumlah"]<=>$a["jumlah"];});
+                                    foreach($kumpulanTindakanralan as $rsquerytindakanralan) {
                                         $totalPemeriksaanRalan += $rsquerytindakanralan["jumlah"];
                                         $dataPemeriksaanRalan[] = [
                                             'label' => $rsquerytindakanralan["nm_perawatan"]." (".$rsquerytindakanralan["jumlah"].")",
@@ -173,8 +183,16 @@
                                     $no                  = 1;
                                     $totalPemeriksaanRanap  = 0;
                                     $dataPemeriksaanRanap   = [];
-                                    $querytindakanranap  = bukaquery("select jns_perawatan_radiologi.nm_perawatan,count(periksa_radiologi.no_rawat) as jumlah from periksa_radiologi inner join jns_perawatan_radiologi on periksa_radiologi.kd_jenis_prw=jns_perawatan_radiologi.kd_jenis_prw where periksa_radiologi.status='Ranap' and periksa_radiologi.tgl_periksa between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by jns_perawatan_radiologi.nm_perawatan order by jumlah desc");
-                                    while($rsquerytindakanranap = mysqli_fetch_array($querytindakanranap)) {
+                                    //diambil dari hasil query di atas, tidak query ulang
+                                    $kumpulanTindakanranap = [];
+                                    foreach($kumpulanTindakan as $rsquerytindakanranap) {
+                                        if($rsquerytindakanranap["ranap"]>0) {
+                                            $rsquerytindakanranap["jumlah"] = $rsquerytindakanranap["ranap"];
+                                            $kumpulanTindakanranap[] = $rsquerytindakanranap;
+                                        }
+                                    }
+                                    usort($kumpulanTindakanranap,function($a,$b){return $b["jumlah"]<=>$a["jumlah"];});
+                                    foreach($kumpulanTindakanranap as $rsquerytindakanranap) {
                                         $totalPemeriksaanRanap += $rsquerytindakanranap["jumlah"];
                                         $dataPemeriksaanRanap[] = [
                                             'label' => $rsquerytindakanranap["nm_perawatan"]." (".$rsquerytindakanranap["jumlah"].")",
@@ -223,8 +241,10 @@
                                     $no                   = 1;
                                     $totalDokterPerujuk   = 0;
                                     $dataDokterPerujuk    = [];
-                                    $querydokterperujuk   = bukaquery("select dokter.nm_dokter,count(periksa_radiologi.no_rawat) as jumlah from periksa_radiologi inner join dokter on periksa_radiologi.dokter_perujuk=dokter.kd_dokter where periksa_radiologi.tgl_periksa between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by dokter.kd_dokter order by jumlah desc");
+                                    $kumpulanDokterperujuk = [];
+                                    $querydokterperujuk = bukaquery("select dokter.nm_dokter,count(periksa_radiologi.no_rawat) as jumlah,sum(periksa_radiologi.status='Ranap') as ranap,sum(periksa_radiologi.status='Ralan') as ralan from periksa_radiologi inner join dokter on periksa_radiologi.dokter_perujuk=dokter.kd_dokter where periksa_radiologi.tgl_periksa between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by dokter.kd_dokter order by jumlah desc");
                                     while($rsquerydokterperujuk = mysqli_fetch_array($querydokterperujuk)) {
+                                        $kumpulanDokterperujuk[] = $rsquerydokterperujuk;
                                         $totalDokterPerujuk += $rsquerydokterperujuk["jumlah"];
                                         $dataDokterPerujuk[] = [
                                             'label' => $rsquerydokterperujuk["nm_dokter"]." (".$rsquerydokterperujuk["jumlah"].")",
@@ -273,8 +293,16 @@
                                     $no                        = 1;
                                     $totalDokterPerujukRanap   = 0;
                                     $dataDokterPerujukRanap    = [];
-                                    $querydokterperujukranap   = bukaquery("select dokter.nm_dokter,count(periksa_radiologi.no_rawat) as jumlah from periksa_radiologi inner join dokter on periksa_radiologi.dokter_perujuk=dokter.kd_dokter where periksa_radiologi.status='Ranap' and periksa_radiologi.tgl_periksa between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by dokter.kd_dokter order by jumlah desc");
-                                    while($rsquerydokterperujukranap = mysqli_fetch_array($querydokterperujukranap)) {
+                                    //diambil dari hasil query di atas, tidak query ulang
+                                    $kumpulanDokterperujukranap = [];
+                                    foreach($kumpulanDokterperujuk as $rsquerydokterperujukranap) {
+                                        if($rsquerydokterperujukranap["ranap"]>0) {
+                                            $rsquerydokterperujukranap["jumlah"] = $rsquerydokterperujukranap["ranap"];
+                                            $kumpulanDokterperujukranap[] = $rsquerydokterperujukranap;
+                                        }
+                                    }
+                                    usort($kumpulanDokterperujukranap,function($a,$b){return $b["jumlah"]<=>$a["jumlah"];});
+                                    foreach($kumpulanDokterperujukranap as $rsquerydokterperujukranap) {
                                         $totalDokterPerujukRanap += $rsquerydokterperujukranap["jumlah"];
                                         $dataDokterPerujukRanap[] = [
                                             'label' => $rsquerydokterperujukranap["nm_dokter"]." (".$rsquerydokterperujukranap["jumlah"].")",
@@ -323,8 +351,16 @@
                                     $no                        = 1;
                                     $totalDokterPerujukRalan   = 0;
                                     $dataDokterPerujukRalan    = [];
-                                    $querydokterperujukralan   = bukaquery("select dokter.nm_dokter,count(periksa_radiologi.no_rawat) as jumlah from periksa_radiologi inner join dokter on periksa_radiologi.dokter_perujuk=dokter.kd_dokter where periksa_radiologi.status='Ralan' and periksa_radiologi.tgl_periksa between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by dokter.kd_dokter order by jumlah desc");
-                                    while($rsquerydokterperujukralan = mysqli_fetch_array($querydokterperujukralan)) {
+                                    //diambil dari hasil query di atas, tidak query ulang
+                                    $kumpulanDokterperujukralan = [];
+                                    foreach($kumpulanDokterperujuk as $rsquerydokterperujukralan) {
+                                        if($rsquerydokterperujukralan["ralan"]>0) {
+                                            $rsquerydokterperujukralan["jumlah"] = $rsquerydokterperujukralan["ralan"];
+                                            $kumpulanDokterperujukralan[] = $rsquerydokterperujukralan;
+                                        }
+                                    }
+                                    usort($kumpulanDokterperujukralan,function($a,$b){return $b["jumlah"]<=>$a["jumlah"];});
+                                    foreach($kumpulanDokterperujukralan as $rsquerydokterperujukralan) {
                                         $totalDokterPerujukRalan += $rsquerydokterperujukralan["jumlah"];
                                         $dataDokterPerujukRalan[] = [
                                             'label' => $rsquerydokterperujukralan["nm_dokter"]." (".$rsquerydokterperujukralan["jumlah"].")",
@@ -373,8 +409,10 @@
                                     $no              = 1;
                                     $totalCaraBayar  = 0;
                                     $dataCaraBayar   = [];
-                                    $querycarabayar  = bukaquery("select penjab.png_jawab,count(periksa_radiologi.no_rawat) as jumlah from periksa_radiologi inner join reg_periksa on periksa_radiologi.no_rawat=reg_periksa.no_rawat inner join penjab on reg_periksa.kd_pj=penjab.kd_pj where periksa_radiologi.tgl_periksa between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by penjab.kd_pj order by jumlah desc");
+                                    $kumpulanCarabayar = [];
+                                    $querycarabayar = bukaquery("select penjab.png_jawab,count(periksa_radiologi.no_rawat) as jumlah,sum(periksa_radiologi.status='Ranap') as ranap,sum(periksa_radiologi.status='Ralan') as ralan from periksa_radiologi inner join reg_periksa on periksa_radiologi.no_rawat=reg_periksa.no_rawat inner join penjab on reg_periksa.kd_pj=penjab.kd_pj where periksa_radiologi.tgl_periksa between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by penjab.kd_pj order by jumlah desc");
                                     while($rsquerycarabayar = mysqli_fetch_array($querycarabayar)) {
+                                        $kumpulanCarabayar[] = $rsquerycarabayar;
                                         $totalCaraBayar += $rsquerycarabayar["jumlah"];
                                         $dataCaraBayar[] = [
                                             'label' => $rsquerycarabayar["png_jawab"]." (".$rsquerycarabayar["jumlah"].")",
@@ -423,8 +461,16 @@
                                     $no                   = 1;
                                     $totalCaraBayarRanap  = 0;
                                     $dataCaraBayarRanap   = [];
-                                    $querycarabayarranap  = bukaquery("select penjab.png_jawab,count(periksa_radiologi.no_rawat) as jumlah from periksa_radiologi inner join reg_periksa on periksa_radiologi.no_rawat=reg_periksa.no_rawat inner join penjab on reg_periksa.kd_pj=penjab.kd_pj where periksa_radiologi.status='Ranap' and periksa_radiologi.tgl_periksa between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by penjab.kd_pj order by jumlah desc");
-                                    while($rsquerycarabayarranap = mysqli_fetch_array($querycarabayarranap)) {
+                                    //diambil dari hasil query di atas, tidak query ulang
+                                    $kumpulanCarabayarranap = [];
+                                    foreach($kumpulanCarabayar as $rsquerycarabayarranap) {
+                                        if($rsquerycarabayarranap["ranap"]>0) {
+                                            $rsquerycarabayarranap["jumlah"] = $rsquerycarabayarranap["ranap"];
+                                            $kumpulanCarabayarranap[] = $rsquerycarabayarranap;
+                                        }
+                                    }
+                                    usort($kumpulanCarabayarranap,function($a,$b){return $b["jumlah"]<=>$a["jumlah"];});
+                                    foreach($kumpulanCarabayarranap as $rsquerycarabayarranap) {
                                         $totalCaraBayarRanap += $rsquerycarabayarranap["jumlah"];
                                         $dataCaraBayarRanap[] = [
                                             'label' => $rsquerycarabayarranap["png_jawab"]." (".$rsquerycarabayarranap["jumlah"].")",
@@ -473,8 +519,16 @@
                                     $no                   = 1;
                                     $totalCaraBayarRalan  = 0;
                                     $dataCaraBayarRalan   = [];
-                                    $querycarabayarralan  = bukaquery("select penjab.png_jawab,count(periksa_radiologi.no_rawat) as jumlah from periksa_radiologi inner join reg_periksa on periksa_radiologi.no_rawat=reg_periksa.no_rawat inner join penjab on reg_periksa.kd_pj=penjab.kd_pj where periksa_radiologi.status='Ralan' and periksa_radiologi.tgl_periksa between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by penjab.kd_pj order by jumlah desc");
-                                    while($rsquerycarabayarralan = mysqli_fetch_array($querycarabayarralan)) {
+                                    //diambil dari hasil query di atas, tidak query ulang
+                                    $kumpulanCarabayarralan = [];
+                                    foreach($kumpulanCarabayar as $rsquerycarabayarralan) {
+                                        if($rsquerycarabayarralan["ralan"]>0) {
+                                            $rsquerycarabayarralan["jumlah"] = $rsquerycarabayarralan["ralan"];
+                                            $kumpulanCarabayarralan[] = $rsquerycarabayarralan;
+                                        }
+                                    }
+                                    usort($kumpulanCarabayarralan,function($a,$b){return $b["jumlah"]<=>$a["jumlah"];});
+                                    foreach($kumpulanCarabayarralan as $rsquerycarabayarralan) {
                                         $totalCaraBayarRalan += $rsquerycarabayarralan["jumlah"];
                                         $dataCaraBayarRalan[] = [
                                             'label' => $rsquerycarabayarralan["png_jawab"]." (".$rsquerycarabayarralan["jumlah"].")",

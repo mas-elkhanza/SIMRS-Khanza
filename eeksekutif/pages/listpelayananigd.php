@@ -225,8 +225,10 @@
                                     $totalTanggal   = 0;
                                     $dataTanggal    = [];
                                     $tickTanggal    = [];
-                                    $querytanggal = bukaquery("select date_format(reg_periksa.tgl_registrasi,'%d-%m-%Y') as tanggal,count(reg_periksa.no_rawat) as jumlah from reg_periksa where reg_periksa.kd_poli='IGDK' and reg_periksa.tgl_registrasi between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by reg_periksa.tgl_registrasi order by reg_periksa.tgl_registrasi asc");
+                                    $kumpulanTanggal = [];
+                                    $querytanggal = bukaquery("select date_format(reg_periksa.tgl_registrasi,'%d-%m-%Y') as tanggal,count(reg_periksa.no_rawat) as jumlah,sum(reg_periksa.stts_daftar='Baru') as baru,sum(reg_periksa.stts_daftar='Lama') as lama from reg_periksa where reg_periksa.kd_poli='IGDK' and reg_periksa.tgl_registrasi between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by reg_periksa.tgl_registrasi order by reg_periksa.tgl_registrasi asc");
                                     while($rsquerytanggal = mysqli_fetch_array($querytanggal)) {
+                                        $kumpulanTanggal[] = $rsquerytanggal;
                                         $totalTanggal += $rsquerytanggal["jumlah"];
                                         $dataTanggal[] = [$indexTanggal, (int)$rsquerytanggal["jumlah"]];
                                         $tickTanggal[] = [$indexTanggal, $rsquerytanggal["tanggal"]];
@@ -278,8 +280,10 @@
                                     $totalBulan  = 0;
                                     $dataBulan   = [];
                                     $tickBulan   = [];
-                                    $querybulan = bukaquery("select date_format(reg_periksa.tgl_registrasi,'%m-%Y') as bulan,count(reg_periksa.no_rawat) as jumlah from reg_periksa where reg_periksa.kd_poli='IGDK' and reg_periksa.tgl_registrasi between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by date_format(reg_periksa.tgl_registrasi,'%Y-%m') order by date_format(reg_periksa.tgl_registrasi,'%Y-%m') asc");
+                                    $kumpulanBulan = [];
+                                    $querybulan = bukaquery("select date_format(reg_periksa.tgl_registrasi,'%m-%Y') as bulan,count(reg_periksa.no_rawat) as jumlah,sum(reg_periksa.stts_daftar='Baru') as baru,sum(reg_periksa.stts_daftar='Lama') as lama from reg_periksa where reg_periksa.kd_poli='IGDK' and reg_periksa.tgl_registrasi between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by date_format(reg_periksa.tgl_registrasi,'%Y-%m') order by date_format(reg_periksa.tgl_registrasi,'%Y-%m') asc");
                                     while($rsquerybulan = mysqli_fetch_array($querybulan)) {
+                                        $kumpulanBulan[] = $rsquerybulan;
                                         $totalBulan += $rsquerybulan["jumlah"];
                                         $dataBulan[] = [$indexBulan, (int)$rsquerybulan["jumlah"]];
                                         $tickBulan[] = [$indexBulan, $rsquerybulan["bulan"]];
@@ -331,8 +335,15 @@
                                     $totalTanggalBaru  = 0;
                                     $dataTanggalBaru   = [];
                                     $tickTanggalBaru   = [];
-                                    $querytanggalbaru = bukaquery("select date_format(reg_periksa.tgl_registrasi,'%d-%m-%Y') as tanggal,count(reg_periksa.no_rawat) as jumlah from reg_periksa where reg_periksa.kd_poli='IGDK' and reg_periksa.stts_daftar='Baru' and reg_periksa.tgl_registrasi between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by reg_periksa.tgl_registrasi order by reg_periksa.tgl_registrasi asc");
-                                    while($rsquerytanggalbaru = mysqli_fetch_array($querytanggalbaru)) {
+                                    //diambil dari hasil query di atas, tidak query ulang
+                                    $kumpulanTanggalbaru = [];
+                                    foreach($kumpulanTanggal as $rsquerytanggalbaru) {
+                                        if($rsquerytanggalbaru["baru"]>0) {
+                                            $rsquerytanggalbaru["jumlah"] = $rsquerytanggalbaru["baru"];
+                                            $kumpulanTanggalbaru[] = $rsquerytanggalbaru;
+                                        }
+                                    }
+                                    foreach($kumpulanTanggalbaru as $rsquerytanggalbaru) {
                                         $totalTanggalBaru += $rsquerytanggalbaru["jumlah"];
                                         $dataTanggalBaru[] = [$indexTanggalBaru, (int)$rsquerytanggalbaru["jumlah"]];
                                         $tickTanggalBaru[] = [$indexTanggalBaru, $rsquerytanggalbaru["tanggal"]];
@@ -384,8 +395,15 @@
                                     $totalBulanBaru  = 0;
                                     $dataBulanBaru   = [];
                                     $tickBulanBaru   = [];
-                                    $querybulanbaru = bukaquery("select date_format(reg_periksa.tgl_registrasi,'%m-%Y') as bulan,count(reg_periksa.no_rawat) as jumlah from reg_periksa where reg_periksa.kd_poli='IGDK' and reg_periksa.stts_daftar='Baru' and reg_periksa.tgl_registrasi between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by date_format(reg_periksa.tgl_registrasi,'%Y-%m') order by date_format(reg_periksa.tgl_registrasi,'%Y-%m') asc");
-                                    while($rsquerybulanbaru = mysqli_fetch_array($querybulanbaru)) {
+                                    //diambil dari hasil query di atas, tidak query ulang
+                                    $kumpulanBulanbaru = [];
+                                    foreach($kumpulanBulan as $rsquerybulanbaru) {
+                                        if($rsquerybulanbaru["baru"]>0) {
+                                            $rsquerybulanbaru["jumlah"] = $rsquerybulanbaru["baru"];
+                                            $kumpulanBulanbaru[] = $rsquerybulanbaru;
+                                        }
+                                    }
+                                    foreach($kumpulanBulanbaru as $rsquerybulanbaru) {
                                         $totalBulanBaru += $rsquerybulanbaru["jumlah"];
                                         $dataBulanBaru[] = [$indexBulanBaru, (int)$rsquerybulanbaru["jumlah"]];
                                         $tickBulanBaru[] = [$indexBulanBaru, $rsquerybulanbaru["bulan"]];
@@ -437,8 +455,15 @@
                                     $totalTanggalLama  = 0;
                                     $dataTanggalLama   = [];
                                     $tickTanggalLama   = [];
-                                    $querytanggallama = bukaquery("select date_format(reg_periksa.tgl_registrasi,'%d-%m-%Y') as tanggal,count(reg_periksa.no_rawat) as jumlah from reg_periksa where reg_periksa.kd_poli='IGDK' and reg_periksa.stts_daftar='Lama' and reg_periksa.tgl_registrasi between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by reg_periksa.tgl_registrasi order by reg_periksa.tgl_registrasi asc");
-                                    while($rsquerytanggallama = mysqli_fetch_array($querytanggallama)) {
+                                    //diambil dari hasil query di atas, tidak query ulang
+                                    $kumpulanTanggallama = [];
+                                    foreach($kumpulanTanggal as $rsquerytanggallama) {
+                                        if($rsquerytanggallama["lama"]>0) {
+                                            $rsquerytanggallama["jumlah"] = $rsquerytanggallama["lama"];
+                                            $kumpulanTanggallama[] = $rsquerytanggallama;
+                                        }
+                                    }
+                                    foreach($kumpulanTanggallama as $rsquerytanggallama) {
                                         $totalTanggalLama += $rsquerytanggallama["jumlah"];
                                         $dataTanggalLama[] = [$indexTanggalLama, (int)$rsquerytanggallama["jumlah"]];
                                         $tickTanggalLama[] = [$indexTanggalLama, $rsquerytanggallama["tanggal"]];
@@ -490,8 +515,15 @@
                                     $totalBulanLama  = 0;
                                     $dataBulanLama   = [];
                                     $tickBulanLama   = [];
-                                    $querybulanlama = bukaquery("select date_format(reg_periksa.tgl_registrasi,'%m-%Y') as bulan,count(reg_periksa.no_rawat) as jumlah from reg_periksa where reg_periksa.kd_poli='IGDK' and reg_periksa.stts_daftar='Lama' and reg_periksa.tgl_registrasi between '$thncaripelayanan-$blncaripelayanan-$tglcaripelayanan' and '$thncaripelayanan2-$blncaripelayanan2-$tglcaripelayanan2' group by date_format(reg_periksa.tgl_registrasi,'%Y-%m') order by date_format(reg_periksa.tgl_registrasi,'%Y-%m') asc");
-                                    while($rsquerybulanlama = mysqli_fetch_array($querybulanlama)) {
+                                    //diambil dari hasil query di atas, tidak query ulang
+                                    $kumpulanBulanlama = [];
+                                    foreach($kumpulanBulan as $rsquerybulanlama) {
+                                        if($rsquerybulanlama["lama"]>0) {
+                                            $rsquerybulanlama["jumlah"] = $rsquerybulanlama["lama"];
+                                            $kumpulanBulanlama[] = $rsquerybulanlama;
+                                        }
+                                    }
+                                    foreach($kumpulanBulanlama as $rsquerybulanlama) {
                                         $totalBulanLama += $rsquerybulanlama["jumlah"];
                                         $dataBulanLama[] = [$indexBulanLama, (int)$rsquerybulanlama["jumlah"]];
                                         $tickBulanLama[] = [$indexBulanLama, $rsquerybulanlama["bulan"]];

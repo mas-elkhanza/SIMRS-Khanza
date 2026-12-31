@@ -84,7 +84,7 @@ public final class MobileJKNPembatalanPendaftaran extends javax.swing.JDialog {
         setSize(628,674);
 
         tabMode=new DefaultTableModel(null,new Object[]{
-                "No.RM","Nama Pasien","No.Rawat Batal","Nomor Referensi","Tanggal Batal","Keterangan","Status Kirim"
+                "No.RM","Nama Pasien","No.Rawat Batal","Nomor Referensi","Tanggal Batal","Keterangan","Status Kirim","No.Booking"
             }){
              @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
@@ -93,7 +93,7 @@ public final class MobileJKNPembatalanPendaftaran extends javax.swing.JDialog {
         tbJnsPerawatan.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbJnsPerawatan.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 7; i++) {
+        for (i = 0; i < 8; i++) {
             TableColumn column = tbJnsPerawatan.getColumnModel().getColumn(i);
             if(i==0){
                 column.setPreferredWidth(70);
@@ -109,6 +109,8 @@ public final class MobileJKNPembatalanPendaftaran extends javax.swing.JDialog {
                 column.setPreferredWidth(300);
             }else if(i==6){
                 column.setPreferredWidth(90);
+            }else if(i==7){
+                column.setPreferredWidth(105);
             }
         }
         tbJnsPerawatan.setDefaultRenderer(Object.class, new WarnaTable());
@@ -588,7 +590,7 @@ public final class MobileJKNPembatalanPendaftaran extends javax.swing.JDialog {
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         if(tbJnsPerawatan.getSelectedRow()>-1){
-            Sequel.meghapus("referensi_mobilejkn_bpjs_batal","nomorreferensi",tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),3).toString());
+            Sequel.meghapus("referensi_mobilejkn_bpjs_batal","nobooking",tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),7).toString());
             runBackground(() ->tampil());
         }else{
             JOptionPane.showMessageDialog(null,"Silahkan pilih data yang mau dihapus..!!!");
@@ -672,14 +674,14 @@ public final class MobileJKNPembatalanPendaftaran extends javax.swing.JDialog {
             ps=koneksi.prepareStatement(
                    "SELECT referensi_mobilejkn_bpjs_batal.no_rkm_medis,pasien.nm_pasien,referensi_mobilejkn_bpjs_batal.no_rawat_batal,"+
                    "referensi_mobilejkn_bpjs_batal.nomorreferensi,referensi_mobilejkn_bpjs_batal.tanggalbatal,referensi_mobilejkn_bpjs_batal.keterangan, "+
-                   "referensi_mobilejkn_bpjs_batal.statuskirim FROM referensi_mobilejkn_bpjs_batal INNER JOIN pasien ON referensi_mobilejkn_bpjs_batal.no_rkm_medis=pasien.no_rkm_medis "+
+                   "referensi_mobilejkn_bpjs_batal.statuskirim,referensi_mobilejkn_bpjs_batal.nobooking FROM referensi_mobilejkn_bpjs_batal INNER JOIN pasien ON referensi_mobilejkn_bpjs_batal.no_rkm_medis=pasien.no_rkm_medis "+
                    "WHERE referensi_mobilejkn_bpjs_batal.tanggalbatal BETWEEN ? AND ? "+(TCari.getText().equals("")?"":
                    "AND (referensi_mobilejkn_bpjs_batal.no_rkm_medis LIKE ? OR pasien.nm_pasien LIKE ? OR referensi_mobilejkn_bpjs_batal.no_rawat_batal LIKE ? OR "+
                    "referensi_mobilejkn_bpjs_batal.nomorreferensi LIKE ? OR referensi_mobilejkn_bpjs_batal.keterangan LIKE ?) ")+
                    "ORDER BY referensi_mobilejkn_bpjs_batal.tanggalbatal");
             try {
-                ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+" 00:00:00"));
-                ps.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+" 23:59:59"));
+                ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00");
+                ps.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59");
                 if(!TCari.getText().trim().equals("")){
                     ps.setString(3,"%"+TCari.getText()+"%");
                     ps.setString(4,"%"+TCari.getText()+"%");
@@ -693,7 +695,7 @@ public final class MobileJKNPembatalanPendaftaran extends javax.swing.JDialog {
                     tabMode.addRow(new Object[]{
                         rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),rs.getString("no_rawat_batal"),
                         rs.getString("nomorreferensi"),rs.getString("tanggalbatal"),rs.getString("keterangan"),
-                        rs.getString("statuskirim")
+                        rs.getString("statuskirim"),rs.getString("nobooking")
                     });
                 }
             } catch (Exception e) {

@@ -1734,7 +1734,7 @@ public class frmUtama extends javax.swing.JFrame {
                     rscari=pscari.executeQuery();
                     if(rscari.next()){
                         TanggalPulang.setDate(rscari.getDate("tgl_keluar"));
-                        if(rscari.getString("stts_pulang").equals("Sehat")||rscari.getString("stts_pulang").equals("Sembuh")||rscari.getString("stts_pulang").equals("Membaik")||rscari.getString("stts_pulang").equals("Atas Perscarietujuan Dokter")){
+                        if(rscari.getString("stts_pulang").equals("Sehat")||rscari.getString("stts_pulang").equals("Sembuh")||rscari.getString("stts_pulang").equals("Membaik")||rscari.getString("stts_pulang").equals("Atas Persetujuan Dokter")){
                             KdStatusPulang.setText("0");
                             NmStatusPulang.setText("Sembuh");
                         }else if(rscari.getString("stts_pulang").equals("Rujuk")){

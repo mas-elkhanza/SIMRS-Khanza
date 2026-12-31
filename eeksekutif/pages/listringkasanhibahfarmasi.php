@@ -74,6 +74,7 @@
                             $totalPerGolongan   = [];
                             $totalPerJenis      = [];
                             $totalPerKategori   = [];
+                            $dataBarang = [];
                             $queryRingkasanHibah = bukaquery(
                                 "select detailhibah_obat_bhp.kode_brng,databarang.nama_brng,kodesatuan.satuan,jenis.nama as namajenis,golongan_barang.nama as namagolongan,".
                                 "kategori_barang.nama as namakategori,sum(detailhibah_obat_bhp.jumlah2) as jumlah,sum(detailhibah_obat_bhp.subtotaldiakui) as total from hibah_obat_bhp ".
@@ -84,6 +85,7 @@
                                 "group by detailhibah_obat_bhp.kode_brng order by databarang.nama_brng asc"
                             );
                             while($rsqueryRingkasanHibah = mysqli_fetch_array($queryRingkasanHibah)) {
+                                $dataBarang[] = array("nama_brng"=>$rsqueryRingkasanHibah["nama_brng"],"jumlah"=>$rsqueryRingkasanHibah["jumlah"],"total"=>$rsqueryRingkasanHibah["total"]);
                                 $totalTagihan += $rsqueryRingkasanHibah["total"];
                                 echo "<tr>
                                         <td align='left' style='white-space:nowrap;'>".$rsqueryRingkasanHibah["kode_brng"]."</td>
@@ -195,11 +197,9 @@
                                 <?php
                                     $no                    = 1;
                                     $dataTerbanyakDihibah  = [];
-                                    $queryterbanyakdihibah = bukaquery(
-                                        "select databarang.nama_brng,sum(detailhibah_obat_bhp.jumlah2) as jumlah from hibah_obat_bhp inner join detailhibah_obat_bhp on hibah_obat_bhp.no_hibah=detailhibah_obat_bhp.no_hibah inner join databarang on detailhibah_obat_bhp.kode_brng=databarang.kode_brng ".
-                                        "where hibah_obat_bhp.tgl_hibah between '$thncarihibah-$blncarihibah-$tglcarihibah' and '$thncarihibah2-$blncarihibah2-$tglcarihibah2' group by detailhibah_obat_bhp.kode_brng order by jumlah desc limit 10"
-                                    );
-                                    while($rsqueryterbanyakdihibah = mysqli_fetch_array($queryterbanyakdihibah)) {
+                                    //10 besar diambil dari hasil ringkasan di atas, tidak query ulang
+                                    usort($dataBarang,function($a,$b){return $b["jumlah"]<=>$a["jumlah"];});
+                                    foreach(array_slice($dataBarang,0,10) as $rsqueryterbanyakdihibah) {
                                         $dataTerbanyakDihibah[] = [
                                             'label' => $rsqueryterbanyakdihibah["nama_brng"]." (".number_format($rsqueryterbanyakdihibah["jumlah"],0,',','.').")",
                                             'data'  => (float)$rsqueryterbanyakdihibah["jumlah"]
@@ -240,11 +240,9 @@
                                 <?php
                                     $no                = 1;
                                     $dataNilaiHibah    = [];
-                                    $querynilaihibah   = bukaquery(
-                                        "select databarang.nama_brng,sum(detailhibah_obat_bhp.subtotaldiakui) as total from hibah_obat_bhp inner join detailhibah_obat_bhp on hibah_obat_bhp.no_hibah=detailhibah_obat_bhp.no_hibah inner join databarang on detailhibah_obat_bhp.kode_brng=databarang.kode_brng ".
-                                        "where hibah_obat_bhp.tgl_hibah between '$thncarihibah-$blncarihibah-$tglcarihibah' and '$thncarihibah2-$blncarihibah2-$tglcarihibah2' group by detailhibah_obat_bhp.kode_brng order by total desc limit 10"
-                                    );
-                                    while($rsquerynilaihibah = mysqli_fetch_array($querynilaihibah)) {
+                                    //10 besar diambil dari hasil ringkasan di atas, tidak query ulang
+                                    usort($dataBarang,function($a,$b){return $b["total"]<=>$a["total"];});
+                                    foreach(array_slice($dataBarang,0,10) as $rsquerynilaihibah) {
                                         $dataNilaiHibah[] = [
                                             'label' => $rsquerynilaihibah["nama_brng"]." (".number_format($rsquerynilaihibah["total"],0,',','.').")",
                                             'data'  => (float)$rsquerynilaihibah["total"]

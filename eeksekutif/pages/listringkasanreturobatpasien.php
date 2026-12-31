@@ -74,6 +74,7 @@
                             $totalPerGolongan      = [];
                             $totalPerJenis         = [];
                             $totalPerKategori      = [];
+                            $dataBarang = [];
                             $queryRingkasanRetur    = bukaquery(
                                 "select detreturjual.kode_brng,databarang.nama_brng,kodesatuan.satuan,jenis.nama as namajenis,golongan_barang.nama as namagolongan,".
                                 "kategori_barang.nama as namakategori,sum(detreturjual.jml_retur) as jumlah,sum(detreturjual.subtotal) as total from returjual ".
@@ -84,6 +85,7 @@
                                 "group by detreturjual.kode_brng order by databarang.nama_brng asc"
                             );
                             while($rsqueryRingkasanRetur = mysqli_fetch_array($queryRingkasanRetur)) {
+                                $dataBarang[] = array("nama_brng"=>$rsqueryRingkasanRetur["nama_brng"],"jumlah"=>$rsqueryRingkasanRetur["jumlah"],"total"=>$rsqueryRingkasanRetur["total"]);
                                 $totalTagihan += $rsqueryRingkasanRetur["total"];
                                 echo "<tr>
                                         <td align='left' style='white-space:nowrap;'>".$rsqueryRingkasanRetur["kode_brng"]."</td>
@@ -195,11 +197,9 @@
                                 <?php
                                     $no                   = 1;
                                     $dataTerbanyakRetur   = [];
-                                    $queryterbanyakretur  = bukaquery(
-                                        "select databarang.nama_brng,sum(detreturjual.jml_retur) as jumlah from returjual inner join detreturjual on returjual.no_retur_jual=detreturjual.no_retur_jual inner join databarang on detreturjual.kode_brng=databarang.kode_brng ".
-                                        "where returjual.tgl_retur between '$thncariretur-$blncariretur-$tglcariretur' and '$thncariretur2-$blncariretur2-$tglcariretur2' group by detreturjual.kode_brng order by jumlah desc limit 10"
-                                    );
-                                    while($rsqueryterbanyakretur = mysqli_fetch_array($queryterbanyakretur)) {
+                                    //10 besar diambil dari hasil ringkasan di atas, tidak query ulang
+                                    usort($dataBarang,function($a,$b){return $b["jumlah"]<=>$a["jumlah"];});
+                                    foreach(array_slice($dataBarang,0,10) as $rsqueryterbanyakretur) {
                                         $dataTerbanyakRetur[] = [
                                             'label' => $rsqueryterbanyakretur["nama_brng"]." (".number_format($rsqueryterbanyakretur["jumlah"],0,',','.').")",
                                             'data'  => (float)$rsqueryterbanyakretur["jumlah"]
@@ -240,11 +240,9 @@
                                 <?php
                                     $no              = 1;
                                     $dataNilaiRetur  = [];
-                                    $querynilairetur = bukaquery(
-                                        "select databarang.nama_brng,sum(detreturjual.subtotal) as total from returjual inner join detreturjual on returjual.no_retur_jual=detreturjual.no_retur_jual inner join databarang on detreturjual.kode_brng=databarang.kode_brng ".
-                                        "where returjual.tgl_retur between '$thncariretur-$blncariretur-$tglcariretur' and '$thncariretur2-$blncariretur2-$tglcariretur2' group by detreturjual.kode_brng order by total desc limit 10"
-                                    );
-                                    while($rsquerynilairetur = mysqli_fetch_array($querynilairetur)) {
+                                    //10 besar diambil dari hasil ringkasan di atas, tidak query ulang
+                                    usort($dataBarang,function($a,$b){return $b["total"]<=>$a["total"];});
+                                    foreach(array_slice($dataBarang,0,10) as $rsquerynilairetur) {
                                         $dataNilaiRetur[] = [
                                             'label' => $rsquerynilairetur["nama_brng"]." (".number_format($rsquerynilairetur["total"],0,',','.').")",
                                             'data'  => (float)$rsquerynilairetur["total"]

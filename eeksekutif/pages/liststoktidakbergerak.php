@@ -51,10 +51,10 @@
                         $nilaiPerKategori = [];
                         $nilaiPerGolongan = [];
                         $queryStokMati  = bukaquery(
-                            "select databarang.kode_brng,databarang.nama_brng,kodesatuan.satuan,jenis.nama as nama_jenis,kategori_barang.nama as nama_kategori,golongan_barang.nama as nama_golongan,databarang.dasar as harga,IFNULL(stok.stoksaatini,0) as stoksaatini from databarang ".
+                            "select databarang.kode_brng,databarang.nama_brng,kodesatuan.satuan,jenis.nama as nama_jenis,kategori_barang.nama as nama_kategori,golongan_barang.nama as nama_golongan,databarang.".(HPPFARMASI=="h_beli"?"h_beli":"dasar")." as harga,IFNULL(stok.stoksaatini,0) as stoksaatini from databarang ".
                             "inner join kodesatuan on databarang.kode_sat=kodesatuan.kode_sat inner join jenis on databarang.kdjns=jenis.kdjns inner join kategori_barang on databarang.kode_kategori=kategori_barang.kode inner join golongan_barang on databarang.kode_golongan=golongan_barang.kode ".
                             "left join (".
-                                "select gudangbarang.kode_brng,sum(gudangbarang.stok) as stoksaatini from gudangbarang inner join bangsal on gudangbarang.kd_bangsal=bangsal.kd_bangsal where bangsal.status='1' and gudangbarang.no_batch='' and gudangbarang.no_faktur='' group by gudangbarang.kode_brng".
+                                "select gudangbarang.kode_brng,sum(gudangbarang.stok) as stoksaatini from gudangbarang inner join bangsal on gudangbarang.kd_bangsal=bangsal.kd_bangsal where bangsal.status='1' and ".(AKTIFKANBATCHOBAT=="yes"?"gudangbarang.no_batch<>'' and gudangbarang.no_faktur<>''":"gudangbarang.no_batch='' and gudangbarang.no_faktur=''")." group by gudangbarang.kode_brng".
                             ") as stok on databarang.kode_brng=stok.kode_brng ".
                             "where databarang.status='1' and not exists (select riwayat_barang_medis.kode_brng from riwayat_barang_medis where riwayat_barang_medis.kode_brng=databarang.kode_brng and riwayat_barang_medis.posisi<>'Opname' and riwayat_barang_medis.tanggal between SUBDATE(current_date(), INTERVAL ".$periode." MONTH) and current_date()) ".
                             "and IFNULL(stok.stoksaatini,0)>0 order by databarang.nama_brng asc"

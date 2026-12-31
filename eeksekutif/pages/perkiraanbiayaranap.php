@@ -50,11 +50,12 @@
                                 "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis ".
                                 "inner join kamar on kamar_inap.kd_kamar=kamar.kd_kamar ".
                                 "inner join bangsal on kamar.kd_bangsal=bangsal.kd_bangsal ".
-                                "inner join perkiraan_biaya_ranap on kamar_inap.no_rawat=perkiraan_biaya_ranap.no_rawat ".
+                                "left join perkiraan_biaya_ranap on kamar_inap.no_rawat=perkiraan_biaya_ranap.no_rawat ".
                                 "where kamar_inap.stts_pulang='-' ".
                                 "order by bangsal.nm_bangsal"
                             );
-
+                            //total per kolom seperti baris Total di Perkiraan Biaya Ranap aplikasi desktop
+                            $ttl = array("registrasi"=>0,"tindakan"=>0,"obat"=>0,"returObat"=>0,"resepPulang"=>0,"laborat"=>0,"radiologi"=>0,"potongan"=>0,"tambahan"=>0,"kamar"=>0,"operasi"=>0,"harian"=>0,"jumlah"=>0,"deposit"=>0);
                             while($rsPBR = mysqli_fetch_array($queryPBR)){
                                 $noRawat     = $rsPBR["no_rawat"];
                                 $registrasi  = (float)$rsPBR["biaya_reg"];
@@ -130,7 +131,7 @@
 
                                 $diag           = $rsPBR["kd_penyakit"];
                                 $perkiraanTarif = (float)$rsPBR["tarif"];
-                                $status         = ($perkiraanTarif<=$jumlah)?"Tidak Aman":"Aman";
+                                $status         = (($rsPBR["tarif"]!==null)&&($perkiraanTarif<=$jumlah))?"Tidak Aman":"Aman";
                                 $labelClass     = ($status=="Aman")?"label label-success":"label label-danger";
 
                                 echo "<tr>
@@ -159,9 +160,44 @@
                                         <td align='right'>".number_format($perkiraanTarif,0,'.',',')."</td>
                                         <td align='center'><span class='".$labelClass."'>".$status."</span></td>
                                       </tr>";
+                                $ttl["registrasi"]  += $registrasi;
+                                $ttl["tindakan"]    += $tindakan;
+                                $ttl["obat"]        += $obat;
+                                $ttl["returObat"]   += $returObat;
+                                $ttl["resepPulang"] += $resepPulang;
+                                $ttl["laborat"]     += $laborat;
+                                $ttl["radiologi"]   += $radiologi;
+                                $ttl["potongan"]    += $potongan;
+                                $ttl["tambahan"]    += $tambahan;
+                                $ttl["kamar"]       += $kamar;
+                                $ttl["operasi"]     += $operasi;
+                                $ttl["harian"]      += $harian;
+                                $ttl["jumlah"]      += $jumlah;
+                                $ttl["deposit"]     += $deposit;
                             }
                         ?>
                         </tbody>
+                        <tfoot>
+                            <tr>
+                                <th colspan="5" style="text-align:right">Total :</th>
+                                <th style="text-align:right"><?=number_format($ttl["registrasi"],0,'.',',');?></th>
+                                <th style="text-align:right"><?=number_format($ttl["tindakan"],0,'.',',');?></th>
+                                <th style="text-align:right"><?=number_format($ttl["obat"],0,'.',',');?></th>
+                                <th style="text-align:right"><?=number_format($ttl["returObat"],0,'.',',');?></th>
+                                <th style="text-align:right"><?=number_format($ttl["resepPulang"],0,'.',',');?></th>
+                                <th style="text-align:right"><?=number_format($ttl["laborat"],0,'.',',');?></th>
+                                <th style="text-align:right"><?=number_format($ttl["radiologi"],0,'.',',');?></th>
+                                <th style="text-align:right"><?=number_format($ttl["potongan"],0,'.',',');?></th>
+                                <th style="text-align:right"><?=number_format($ttl["tambahan"],0,'.',',');?></th>
+                                <th style="text-align:right"><?=number_format($ttl["kamar"],0,'.',',');?></th>
+                                <th style="text-align:right"><?=number_format($ttl["operasi"],0,'.',',');?></th>
+                                <th style="text-align:right"><?=number_format($ttl["harian"],0,'.',',');?></th>
+                                <th style="text-align:right"><?=number_format($ttl["jumlah"],0,'.',',');?></th>
+                                <th style="text-align:right"><?=number_format($ttl["deposit"],0,'.',',');?></th>
+                                <th style="text-align:right"><?=number_format($ttl["deposit"]-$ttl["jumlah"],0,'.',',');?></th>
+                                <th colspan="4"></th>
+                            </tr>
+                        </tfoot>
                     </table>
                 </div>
             </div>

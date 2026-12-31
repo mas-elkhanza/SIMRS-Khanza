@@ -49,9 +49,9 @@
                             $golonganAset = [];
                             $depoAset     = [];
                             $queryStok = bukaquery(
-                                "select databarang.kode_brng,databarang.nama_brng,databarang.kode_sat,databarang.dasar,jenis.nama as nama_jenis,kategori_barang.nama as nama_kategori,golongan_barang.nama as nama_golongan".$sqlkolomstok." from databarang ".
+                                "select databarang.kode_brng,databarang.nama_brng,databarang.kode_sat,databarang.".(HPPFARMASI=="h_beli"?"h_beli":"dasar")." as dasar,jenis.nama as nama_jenis,kategori_barang.nama as nama_kategori,golongan_barang.nama as nama_golongan".$sqlkolomstok." from databarang ".
                                 "inner join jenis on databarang.kdjns=jenis.kdjns inner join golongan_barang on databarang.kode_golongan=golongan_barang.kode inner join kategori_barang on databarang.kode_kategori=kategori_barang.kode ".
-                                "left join (select gudangbarang.kode_brng,gudangbarang.kd_bangsal,sum(gudangbarang.stok) as total_stok from gudangbarang where gudangbarang.no_batch='' and gudangbarang.no_faktur='' group by gudangbarang.kode_brng,gudangbarang.kd_bangsal) g on g.kode_brng=databarang.kode_brng ".
+                                "left join (select gudangbarang.kode_brng,gudangbarang.kd_bangsal,sum(gudangbarang.stok) as total_stok from gudangbarang where ".(AKTIFKANBATCHOBAT=="yes"?"gudangbarang.no_batch<>'' and gudangbarang.no_faktur<>''":"gudangbarang.no_batch='' and gudangbarang.no_faktur=''")." group by gudangbarang.kode_brng,gudangbarang.kd_bangsal) g on g.kode_brng=databarang.kode_brng ".
                                 "where databarang.status='1' group by databarang.kode_brng,jenis.nama,kategori_barang.nama,golongan_barang.nama order by databarang.kode_brng asc"
                             );
                             while($rsqueryStok = mysqli_fetch_array($queryStok)) {

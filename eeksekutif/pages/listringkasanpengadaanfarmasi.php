@@ -74,6 +74,7 @@
                             $totalPerGolongan   = [];
                             $totalPerJenis      = [];
                             $totalPerKategori   = [];
+                            $dataBarang = [];
                             $queryRingkasanBeli = bukaquery(
                                 "select detailbeli.kode_brng,databarang.nama_brng,kodesatuan.satuan,jenis.nama as namajenis,golongan_barang.nama as namagolongan,".
                                 "kategori_barang.nama as namakategori,sum(detailbeli.jumlah2) as jumlah,sum(detailbeli.total) as total from pembelian ".
@@ -84,6 +85,7 @@
                                 "group by detailbeli.kode_brng order by databarang.nama_brng asc"
                             );
                             while($rsqueryRingkasanBeli = mysqli_fetch_array($queryRingkasanBeli)) {
+                                $dataBarang[] = array("nama_brng"=>$rsqueryRingkasanBeli["nama_brng"],"jumlah"=>$rsqueryRingkasanBeli["jumlah"],"total"=>$rsqueryRingkasanBeli["total"]);
                                 $totalTagihan += $rsqueryRingkasanBeli["total"];
                                 echo "<tr>
                                         <td align='left' style='white-space:nowrap;'>".$rsqueryRingkasanBeli["kode_brng"]."</td>
@@ -195,13 +197,9 @@
                                 <?php
                                     $no                    = 1;
                                     $dataTerbanyakDibeli   = [];
-                                    $queryterbanyakdibeli  = bukaquery(
-                                        "select databarang.nama_brng,sum(detailbeli.jumlah2) as jumlah from pembelian ".
-                                        "inner join detailbeli on pembelian.no_faktur=detailbeli.no_faktur inner join databarang on detailbeli.kode_brng=databarang.kode_brng ".
-                                        "where pembelian.tgl_beli between '$thncaribeli-$blncaribeli-$tglcaribeli' and '$thncaribeli2-$blncaribeli2-$tglcaribeli2' ".
-                                        "group by detailbeli.kode_brng order by jumlah desc limit 10"
-                                    );
-                                    while($rsqueryterbanyakdibeli = mysqli_fetch_array($queryterbanyakdibeli)) {
+                                    //10 besar diambil dari hasil ringkasan di atas, tidak query ulang
+                                    usort($dataBarang,function($a,$b){return $b["jumlah"]<=>$a["jumlah"];});
+                                    foreach(array_slice($dataBarang,0,10) as $rsqueryterbanyakdibeli) {
                                         $dataTerbanyakDibeli[] = [
                                             'label' => $rsqueryterbanyakdibeli["nama_brng"]." (".number_format($rsqueryterbanyakdibeli["jumlah"],0,',','.').")",
                                             'data'  => (float)$rsqueryterbanyakdibeli["jumlah"]
@@ -242,13 +240,9 @@
                                 <?php
                                     $no                  = 1;
                                     $dataBiayaTerbesar   = [];
-                                    $querybiayaterbesar  = bukaquery(
-                                        "select databarang.nama_brng,sum(detailbeli.total) as total from pembelian ".
-                                        "inner join detailbeli on pembelian.no_faktur=detailbeli.no_faktur inner join databarang on detailbeli.kode_brng=databarang.kode_brng ".
-                                        "where pembelian.tgl_beli between '$thncaribeli-$blncaribeli-$tglcaribeli' and '$thncaribeli2-$blncaribeli2-$tglcaribeli2' ".
-                                        "group by detailbeli.kode_brng order by total desc limit 10"
-                                    );
-                                    while($rsquerybiayaterbesar = mysqli_fetch_array($querybiayaterbesar)) {
+                                    //10 besar diambil dari hasil ringkasan di atas, tidak query ulang
+                                    usort($dataBarang,function($a,$b){return $b["total"]<=>$a["total"];});
+                                    foreach(array_slice($dataBarang,0,10) as $rsquerybiayaterbesar) {
                                         $dataBiayaTerbesar[] = [
                                             'label' => $rsquerybiayaterbesar["nama_brng"]." (".number_format($rsquerybiayaterbesar["total"],0,',','.').")",
                                             'data'  => (float)$rsquerybiayaterbesar["total"]
