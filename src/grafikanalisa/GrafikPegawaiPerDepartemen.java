@@ -746,7 +746,7 @@ public class GrafikPegawaiPerDepartemen extends javax.swing.JDialog {
         Valid.tabelKosong(tabMode);
         try{
             ps=koneksi.prepareStatement(
-               "select departemen.dep_id,count(departemen.dep_id) as jumlah,departemen.nama from pegawai inner join departemen "+
+               "select departemen.dep_id,count(departemen.dep_id) as jumlah,departemen.nama,sum(pegawai.jk='Pria') as pria,sum(pegawai.jk='Wanita') as wanita from pegawai inner join departemen "+
                "on departemen.dep_id=pegawai.departemen where pegawai.stts_aktif='AKTIF' or pegawai.stts_aktif='CUTI' group by departemen.dep_id");
             try {
                 rs=ps.executeQuery();
@@ -755,10 +755,8 @@ public class GrafikPegawaiPerDepartemen extends javax.swing.JDialog {
                 totalp=0;
                 while(rs.next()){
                     total=total+rs.getDouble(2);
-                    jmll=Sequel.cariInteger("select count(departemen.dep_id) as jumlah,departemen.nama from pegawai inner join departemen "+
-                        "on departemen.dep_id=pegawai.departemen where pegawai.jk='Pria' and (pegawai.stts_aktif='AKTIF' or pegawai.stts_aktif='CUTI') and departemen.dep_id=?",rs.getString(1));
-                    jmlp=Sequel.cariInteger("select count(departemen.dep_id) as jumlah,departemen.nama from pegawai inner join departemen "+
-                        "on departemen.dep_id=pegawai.departemen where pegawai.jk='Wanita' and (pegawai.stts_aktif='AKTIF' or pegawai.stts_aktif='CUTI') and departemen.dep_id=?",rs.getString(1));
+                    jmll=rs.getInt("pria");
+                    jmlp=rs.getInt("wanita");
                     totall=totall+jmll;
                     totalp=totalp+jmlp;
                     tabMode.addRow(new Object[]{

@@ -131,7 +131,7 @@ public class DlgUser extends javax.swing.JDialog {
                 "[E]Stok Opname Non Medis","[E]Sirkulasi Non Medis","[J]Rekap Lab Per Tahun","[J]Perujuk Lab Per Tahun","[J]Rekap Radiologi Per Tahun",
                 "[J]Perujuk Radiologi Per Tahun","[J]Rekap Bulanan Porsi Diet","[J]Rekap Bulanan Macam Diet","[I]Payment Point 2","[I]Pembayaran Per Akun Bayar 2",
                 "[I]Hapus Nota Salah","[A]Asesmen Awal Rawat Inap","[J]HAIs Per Kamar/Bangsal","[D]PPN Obat","[K]Saldo Akun Per Bulan","[U]Display Antrian Apotek",
-                "[L]Referensi Faskes Sisrute","[L]Referensi Alasan Rujuk Sisrute","[L]Referensi Diagnosa Sisrute","[L]Rujukan Masuk Sisrute","[L]Rujukan Keluar Sisrute",
+                "[L]Referensi Faskes Sisrute","[L]Referensi Alasan Rujuk Sisrute","[L]Referensi Diagnosa Sisrute","[L]Rujukan Masuk Sisrute","[L]Rujukan Berbasis Kompetensi",
                 "[L]Cek SKDP VClaim","[D]Data Batch","[J]Kunjungan Lab Ralan","[J]Kunjungan Lab Ranap","[J]Kunjungan Radiologi Ralan","[J]Kunjungan Radiologi Ranap",
                 "[L]Pemberian Obat PCare","[L]Pemberian Tindakan PCare","[I]Pembayaran Per Akun Bayar 3","[U]Password BPJS","[J]Data TB","[L]Ketersediaan Kamar SIRANAP",
                 "[O]Periode Laporan TB","[O]Rujukan TB","[O]Riwayat TB","[O]Tipe Diagnosis TB","[O]Status HIV TB","[O]Skoring Anak TB","[O]Konfirmasi Skoring 5 TB",
@@ -1084,11 +1084,23 @@ public class DlgUser extends javax.swing.JDialog {
                 case 423 -> column.setPreferredWidth(71);
                 case 424 -> column.setPreferredWidth(127);
                 case 425 -> column.setPreferredWidth(134);
-                case 426 -> column.setPreferredWidth(140);
-                case 427 -> column.setPreferredWidth(170);
-                case 428 -> column.setPreferredWidth(152);
-                case 429 -> column.setPreferredWidth(133);
-                case 430 -> column.setPreferredWidth(133);
+                case 426 -> {
+                    column.setMinWidth(0);
+                    column.setMaxWidth(0);
+                }
+                case 427 -> {
+                    column.setMinWidth(0);
+                    column.setMaxWidth(0);
+                }
+                case 428 -> {
+                    column.setMinWidth(0);
+                    column.setMaxWidth(0);
+                }
+                case 429 -> {
+                    column.setMinWidth(0);
+                    column.setMaxWidth(0);
+                }
+                case 430 -> column.setPreferredWidth(166);
                 case 431 -> column.setPreferredWidth(107);
                 case 432 -> column.setPreferredWidth(78);
                 case 433 -> column.setPreferredWidth(125);

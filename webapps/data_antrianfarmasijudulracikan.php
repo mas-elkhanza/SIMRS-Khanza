@@ -23,7 +23,7 @@
                             while ($data = mysqli_fetch_array ($hasil)){
                                 echo $data['no_resep']." ".$data['pasien'];
                                 if($data['status']=="1"){
-                                    echo "<audio autoplay='true' src='bell.wav'>";
+                                    echo "<audio autoplay='true' src='bell.wav'></audio>";
                                     bukaquery2("update antriapotek2 set antriapotek2.status='0'");
                                 }   
                             }
@@ -39,7 +39,7 @@
                             while ($data = mysqli_fetch_array ($hasil)){
                                 echo $data['no_resep']." ".$data['pasien'];
                                 if($data['status']=="1"){
-                                    echo "<audio autoplay='true' src='bell2.wav'>";
+                                    echo "<audio autoplay='true' src='bell2.wav'></audio>";
                                     bukaquery2("update antriapotek3 set antriapotek3.status='0'");
                                 }   
                             }

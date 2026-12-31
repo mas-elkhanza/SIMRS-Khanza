@@ -88,7 +88,7 @@
                 while ($data = mysqli_fetch_array ($hasil)){
                     echo "<font size='6' color='#DD0000'><b>".$data['pasien']."</b></font>";
                     if($data['status']=="1"){
-                        echo "<audio autoplay='true' src='bell.wav'>";
+                        echo "<audio autoplay='true' src='bell.wav'></audio>";
                         bukaquery2("update antripoli set antripoli.status='0' where antripoli.kd_poli='".$kd_poli."' and antripoli.kd_dokter='".$kd_dokter."'");
                     }   
                 }

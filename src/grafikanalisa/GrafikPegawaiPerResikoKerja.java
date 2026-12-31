@@ -749,7 +749,7 @@ public class GrafikPegawaiPerResikoKerja extends javax.swing.JDialog {
         Valid.tabelKosong(tabMode);
         try{
             ps=koneksi.prepareStatement(
-               "select resiko_kerja.kode_resiko,count(pegawai.kode_resiko) as jumlah,resiko_kerja.nama_resiko from pegawai inner join resiko_kerja "+
+               "select resiko_kerja.kode_resiko,count(pegawai.kode_resiko) as jumlah,resiko_kerja.nama_resiko,sum(pegawai.jk='Pria') as pria,sum(pegawai.jk='Wanita') as wanita from pegawai inner join resiko_kerja "+
                "on resiko_kerja.kode_resiko=pegawai.kode_resiko where pegawai.stts_aktif='AKTIF' or pegawai.stts_aktif='CUTI' group by resiko_kerja.kode_resiko");
             try {
                 rs=ps.executeQuery();
@@ -758,8 +758,8 @@ public class GrafikPegawaiPerResikoKerja extends javax.swing.JDialog {
                 totalp=0;
                 while(rs.next()){
                     total=total+rs.getDouble(2);
-                    jmll=Sequel.cariInteger("select count(pegawai.kode_resiko) from pegawai where pegawai.jk='Pria' and (pegawai.stts_aktif='AKTIF' or pegawai.stts_aktif='CUTI') and pegawai.kode_resiko=?",rs.getString(1));
-                    jmlp=Sequel.cariInteger("select count(pegawai.kode_resiko) from pegawai where pegawai.jk='Wanita' and (pegawai.stts_aktif='AKTIF' or pegawai.stts_aktif='CUTI') and pegawai.kode_resiko=?",rs.getString(1));
+                    jmll=rs.getInt("pria");
+                    jmlp=rs.getInt("wanita");
                     totall=totall+jmll;
                     totalp=totalp+jmlp;
                     tabMode.addRow(new Object[]{rs.getString(3)+" ("+rs.getString(1)+")",rs.getString(2),"",jmll+"","",jmlp+"",""});

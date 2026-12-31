@@ -2883,7 +2883,7 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
                                                 "{" +
                                                     "\"system\": \"http://loinc.org\"," +
                                                     "\"code\": \"59408-5\"," +
-                                                    "\"display\": \"Oxygen saturation\"" +
+                                                    "\"display\": \"Oxygen saturation in Arterial blood by Pulse oximetry\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -3312,7 +3312,7 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
                                                 "{" +
                                                     "\"system\": \"http://loinc.org\"," +
                                                     "\"code\": \"29463-7\"," +
-                                                    "\"display\": \"Body Weight\"" +
+                                                    "\"display\": \"Body weight\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -3772,7 +3772,7 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
                                                 "{" +
                                                     "\"system\": \"http://loinc.org\"," +
                                                     "\"code\": \"59408-5\"," +
-                                                    "\"display\": \"Oxygen saturation\"" +
+                                                    "\"display\": \"Oxygen saturation in Arterial blood by Pulse oximetry\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -4144,7 +4144,7 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
                                                 "{" +
                                                     "\"system\": \"http://loinc.org\"," +
                                                     "\"code\": \"29463-7\"," +
-                                                    "\"display\": \"Body Weight\"" +
+                                                    "\"display\": \"Body weight\"" +
                                                 "}" +
                                             "]" +
                                         "}," +

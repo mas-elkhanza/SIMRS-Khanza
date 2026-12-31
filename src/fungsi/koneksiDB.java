@@ -443,16 +443,6 @@ public class koneksiDB {
         return var;
     }
     
-    public static String ALARMRSISRUTE(){
-        try (FileInputStream fis = new FileInputStream("setting/database.xml")) {
-            prop.loadFromXML(fis);
-            var=prop.getProperty("ALARMRSISRUTE");
-        }catch(Exception e){
-            var=""; 
-        }
-        return var;
-    }
-    
     public static String ALARMBOOKINGPERIKSA(){
         try (FileInputStream fis = new FileInputStream("setting/database.xml")) {
             prop.loadFromXML(fis);
@@ -527,6 +517,46 @@ public class koneksiDB {
         try (FileInputStream fis = new FileInputStream("setting/database.xml")) {
             prop.loadFromXML(fis);
             var=EnkripsiAES.decrypt(prop.getProperty("USERKEYAPIBPJS"));
+        }catch(Exception e){
+            var=""; 
+        }
+        return var;
+    }
+    
+    public static String URLAPIBPJSRUJUKANSISRUTE(){
+        try (FileInputStream fis = new FileInputStream("setting/database.xml")) {
+            prop.loadFromXML(fis);
+            var=prop.getProperty("URLAPIBPJSRUJUKANSISRUTE");
+        }catch(Exception e){
+            var=""; 
+        }
+        return var;
+    }
+    
+    public static String SECRETKEYAPIBPJSRUJUKANSISRUTE(){
+        try (FileInputStream fis = new FileInputStream("setting/database.xml")) {
+            prop.loadFromXML(fis);
+            var=EnkripsiAES.decrypt(prop.getProperty("SECRETKEYAPIBPJSRUJUKANSISRUTE"));
+        }catch(Exception e){
+            var=""; 
+        }
+        return var;
+    }
+    
+    public static String CONSIDAPIBPJSRUJUKANSISRUTE(){
+        try (FileInputStream fis = new FileInputStream("setting/database.xml")) {
+            prop.loadFromXML(fis);
+            var=EnkripsiAES.decrypt(prop.getProperty("CONSIDAPIBPJSRUJUKANSISRUTE"));
+        }catch(Exception e){
+            var=""; 
+        }
+        return var;
+    }
+    
+    public static String USERKEYAPIBPJSRUJUKANSISRUTE(){
+        try (FileInputStream fis = new FileInputStream("setting/database.xml")) {
+            prop.loadFromXML(fis);
+            var=EnkripsiAES.decrypt(prop.getProperty("USERKEYAPIBPJSRUJUKANSISRUTE"));
         }catch(Exception e){
             var=""; 
         }
@@ -693,6 +723,16 @@ public class koneksiDB {
         return var;
     }
     
+    public static String URLAPIPCARERUJUKANSISRUTE(){
+        try (FileInputStream fis = new FileInputStream("setting/database.xml")) {
+            prop.loadFromXML(fis);
+            var=prop.getProperty("URLAPIPCARERUJUKANSISRUTE");
+        }catch(Exception e){
+            var="";
+        }
+        return var;
+    }
+
     public static String SECRETKEYAPIPCARE(){
         try (FileInputStream fis = new FileInputStream("setting/database.xml")) {
             prop.loadFromXML(fis);
@@ -757,36 +797,6 @@ public class koneksiDB {
         try (FileInputStream fis = new FileInputStream("setting/database.xml")) {
             prop.loadFromXML(fis);
             var=prop.getProperty("KACABPCARE");
-        }catch(Exception e){
-            var=""; 
-        }
-        return var;
-    }
-    
-    public static String URLAPISISRUTE(){
-        try (FileInputStream fis = new FileInputStream("setting/database.xml")) {
-            prop.loadFromXML(fis);
-            var=prop.getProperty("URLAPISISRUTE");
-        }catch(Exception e){
-            var=""; 
-        }
-        return var;
-    }
-    
-    public static String IDSISRUTE(){
-        try (FileInputStream fis = new FileInputStream("setting/database.xml")) {
-            prop.loadFromXML(fis);
-            var=EnkripsiAES.decrypt(prop.getProperty("IDSISRUTE"));
-        }catch(Exception e){
-            var=""; 
-        }
-        return var;
-    }
-    
-    public static String PASSSISRUTE(){
-        try (FileInputStream fis = new FileInputStream("setting/database.xml")) {
-            prop.loadFromXML(fis);
-            var=EnkripsiAES.decrypt(prop.getProperty("PASSSISRUTE"));
         }catch(Exception e){
             var=""; 
         }

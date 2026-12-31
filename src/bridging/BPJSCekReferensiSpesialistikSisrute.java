@@ -1,11 +1,11 @@
 /*
-  Dilarang keras menggandakan/mengcopy/menyebarkan/membajak/mendecompile 
+  Dilarang keras menggandakan/mengcopy/menyebarkan/membajak/mendecompile
   Software ini dalam bentuk apapun tanpa seijin pembuat software
   (Khanza.Soft Media). Bagi yang sengaja membajak softaware ini ta
   npa ijin, kami sumpahi sial 1000 turunan, miskin sampai 500 turu
   nan. Selalu mendapat kecelakaan sampai 400 turunan. Anak pertama
   nya cacat tidak punya kaki sampai 300 turunan. Susah cari jodoh
-  sampai umur 50 tahun sampai 200 turunan. Ya Alloh maafkan kami 
+  sampai umur 50 tahun sampai 200 turunan. Ya Alloh maafkan kami
   karena telah berdoa buruk, semua ini kami lakukan karena kami ti
   dak pernah rela karya kami dibajak tanpa ijin.
  */
@@ -36,34 +36,41 @@ import java.awt.Cursor;
 import java.awt.event.KeyEvent;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.RejectedExecutionException;
 import javax.swing.JOptionPane;
+import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
+import org.springframework.http.MediaType;
 
 /**
  *
  * @author dosen
  */
-public final class SisruteCekReferensiPelayanan extends javax.swing.JDialog {
+public final class BPJSCekReferensiSpesialistikSisrute extends javax.swing.JDialog {
     private final DefaultTableModel tabMode;
     private validasi Valid=new validasi();
     private sekuel Sequel=new sekuel();
     private int i=0;
-    private ApiKemenkesSisrute api=new ApiKemenkesSisrute();
-    private String URL="",link="",idrs="";
-    private HttpHeaders headers ;
+    private ApiBPJSSisrute api=new ApiBPJSSisrute();
+    private String URL="",link="",utc="";
+    private HttpHeaders headers;
     private HttpEntity requestEntity;
     private ObjectMapper mapper = new ObjectMapper();
     private JsonNode root;
     private JsonNode nameNode;
     private JsonNode response;
+    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private volatile boolean ceksukses = false;
 
     /** Creates new form DlgKamar
      * @param parent
      * @param modal */
-    public SisruteCekReferensiPelayanan(java.awt.Frame parent, boolean modal) {
+    public BPJSCekReferensiSpesialistikSisrute(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
         HTMLEditorKit kit = new HTMLEditorKit();
@@ -87,11 +94,12 @@ public final class SisruteCekReferensiPelayanan extends javax.swing.JDialog {
         this.setLocation(10,2);
         setSize(628,674);
 
-        tabMode=new DefaultTableModel(null,new String[]{"No.","Kode Pelayanan","Nama Pelayanan"}){
+        tabMode=new DefaultTableModel(null,new String[]{"No.","Kode Spesialis","Nama Spesialis"}){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
         tbKamar.setModel(tabMode);
 
+        //tbKamar.setDefaultRenderer(Object.class, new WarnaTable(panelJudul.getBackground(),tbKamar.getBackground()));
         tbKamar.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbKamar.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
@@ -100,23 +108,24 @@ public final class SisruteCekReferensiPelayanan extends javax.swing.JDialog {
             if(i==0){
                 column.setPreferredWidth(40);
             }else if(i==1){
-                column.setPreferredWidth(120);
+                column.setPreferredWidth(140);
             }else if(i==2){
-                column.setPreferredWidth(500);
+                column.setPreferredWidth(470);
             }
         }
         tbKamar.setDefaultRenderer(Object.class, new WarnaTable());
-        Pelayanan.setDocument(new batasInput((byte)100).getKata(Pelayanan));
-        
+
+        Spesialis.setDocument(new batasInput((byte)100).getKata(Spesialis));
+
         try {
-            link=koneksiDB.URLAPISISRUTE();
-            idrs=koneksiDB.IDSISRUTE();
+            link=koneksiDB.URLAPIBPJSRUJUKANSISRUTE();
         } catch (Exception e) {
             System.out.println("E : "+e);
         }
+
     }
-    
-    
+
+
 
     /** This method is called from within the constructor to
      * initialize the form.
@@ -135,7 +144,7 @@ public final class SisruteCekReferensiPelayanan extends javax.swing.JDialog {
         tbKamar = new widget.Table();
         panelGlass6 = new widget.panelisi();
         jLabel16 = new widget.Label();
-        Pelayanan = new widget.TextBox();
+        Spesialis = new widget.TextBox();
         BtnCari = new widget.Button();
         jLabel17 = new widget.Label();
         BtnPrint = new widget.Button();
@@ -152,7 +161,7 @@ public final class SisruteCekReferensiPelayanan extends javax.swing.JDialog {
             }
         });
 
-        internalFrame1.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ Pencarian Data Referensi Pelayanan ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
+        internalFrame1.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ Pencarian Data Referensi Spesialistik Sisrute ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
         internalFrame1.setName("internalFrame1"); // NOI18N
         internalFrame1.setLayout(new java.awt.BorderLayout(1, 1));
 
@@ -169,19 +178,19 @@ public final class SisruteCekReferensiPelayanan extends javax.swing.JDialog {
         panelGlass6.setPreferredSize(new java.awt.Dimension(44, 54));
         panelGlass6.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
-        jLabel16.setText("Kode/Nama Pelayanan :");
+        jLabel16.setText("Kode/Nama Spesialis :");
         jLabel16.setName("jLabel16"); // NOI18N
-        jLabel16.setPreferredSize(new java.awt.Dimension(125, 23));
+        jLabel16.setPreferredSize(new java.awt.Dimension(120, 23));
         panelGlass6.add(jLabel16);
 
-        Pelayanan.setName("Pelayanan"); // NOI18N
-        Pelayanan.setPreferredSize(new java.awt.Dimension(230, 23));
-        Pelayanan.addKeyListener(new java.awt.event.KeyAdapter() {
+        Spesialis.setName("Spesialis"); // NOI18N
+        Spesialis.setPreferredSize(new java.awt.Dimension(250, 23));
+        Spesialis.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
-                PelayananKeyPressed(evt);
+                SpesialisKeyPressed(evt);
             }
         });
-        panelGlass6.add(Pelayanan);
+        panelGlass6.add(Spesialis);
 
         BtnCari.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
         BtnCari.setMnemonic('6');
@@ -242,31 +251,6 @@ public final class SisruteCekReferensiPelayanan extends javax.swing.JDialog {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
-        if(koneksiDB.CARICEPAT().equals("aktif")){
-            Pelayanan.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){
-                @Override
-                public void insertUpdate(DocumentEvent e) {
-                    if(Pelayanan.getText().length()>2){
-                        tampil(Pelayanan.getText());
-                    }
-                }
-                @Override
-                public void removeUpdate(DocumentEvent e) {
-                    if(Pelayanan.getText().length()>2){
-                        tampil(Pelayanan.getText());
-                    }
-                }
-                @Override
-                public void changedUpdate(DocumentEvent e) {
-                    if(Pelayanan.getText().length()>2){
-                        tampil(Pelayanan.getText());
-                    }
-                }
-            });
-        }   
-    }//GEN-LAST:event_formWindowOpened
-
     private void BtnKeluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKeluarActionPerformed
         dispose();
     }//GEN-LAST:event_BtnKeluarActionPerformed
@@ -314,13 +298,13 @@ public final class SisruteCekReferensiPelayanan extends javax.swing.JDialog {
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>SISRUTE CEK REFERENSI PELAYANAN<br><br></font>").
+                                            append("<font size='2' face='Tahoma'>CEK REFERENSI SPESIALISTIK SISRUTE<br><br></font>").
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Pelayanan</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pelayanan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Spesialis</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Spesialis</b></td>").
                                     append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append("<tr class='isi'>").
@@ -338,7 +322,7 @@ public final class SisruteCekReferensiPelayanan extends javax.swing.JDialog {
                         );
                         htmlContent=null;
 
-                        f = new File("SisruteCekReferensiPelayanan.html");
+                        f = new File("CekReferensiSpesialistikSisrute.html");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                     "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
@@ -354,13 +338,13 @@ public final class SisruteCekReferensiPelayanan extends javax.swing.JDialog {
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>SISRUTE CEK REFERENSI PELAYANAN<br><br></font>").
+                                            append("<font size='2' face='Tahoma'>CEK REFERENSI SPESIALISTIK SISRUTE<br><br></font>").
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Pelayanan</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pelayanan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Spesialis</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Spesialis</b></td>").
                                     append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append("<tr class='isi'>").
@@ -378,7 +362,7 @@ public final class SisruteCekReferensiPelayanan extends javax.swing.JDialog {
                         );
                         htmlContent=null;
 
-                        f = new File("SisruteCekReferensiPelayanan.wps");
+                        f = new File("CekReferensiSpesialistikSisrute.wps");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                     "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
@@ -394,13 +378,13 @@ public final class SisruteCekReferensiPelayanan extends javax.swing.JDialog {
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>SISRUTE CEK REFERENSI PELAYANAN<br><br></font>").
+                                            append("<font size='2' face='Tahoma'>CEK REFERENSI SPESIALISTIK SISRUTE<br><br></font>").
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Pelayanan</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pelayanan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Spesialis</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Spesialis</b></td>").
                                     append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append("<tr class='isi'>").
@@ -418,7 +402,7 @@ public final class SisruteCekReferensiPelayanan extends javax.swing.JDialog {
                         );
                         htmlContent=null;
 
-                        f = new File("SisruteCekReferensiPelayanan.xls");
+                        f = new File("CekReferensiSpesialistikSisrute.xls");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                     "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
@@ -430,12 +414,12 @@ public final class SisruteCekReferensiPelayanan extends javax.swing.JDialog {
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"No.\";\"Kode Pelayanan\";\"Nama Pelayanan\"\n"
+                            "\"No.\";\"Kode Spesialis\";\"Nama Spesialis\"\n"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append("\"").append(tbKamar.getValueAt(i,0).toString()).append("\";\"").append(tbKamar.getValueAt(i,1).toString()).append("\";\"").append(tbKamar.getValueAt(i,2).toString()).append("\"\n");
                         }
-                        f = new File("SisruteCekReferensiPelayanan.csv");
+                        f = new File("CekReferensiSpesialistikSisrute.csv");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(htmlContent.toString());
                         bw.close();
@@ -449,8 +433,8 @@ public final class SisruteCekReferensiPelayanan extends javax.swing.JDialog {
                         for(int r=0;r<row;r++){
                             iyemcetak.append("{").
                                             append("\"temp1\":\"").append(Valid.teksJson(tabMode.getValueAt(r,0).toString())).append("\",").
-                                            append("\"temp2\":\"").append(Valid.teksJson(tabMode.getValueAt(r,1).toString().replaceAll("'","`"))).append("\",").
-                                            append("\"temp3\":\"").append(Valid.teksJson(tabMode.getValueAt(r,2).toString().replaceAll("'","`"))).append("\"").
+                                            append("\"temp2\":\"").append(Valid.teksJson(tabMode.getValueAt(r,1).toString())).append("\",").
+                                            append("\"temp3\":\"").append(Valid.teksJson(tabMode.getValueAt(r,2).toString())).append("\"").
                                         append("},");
                         }
 
@@ -463,7 +447,7 @@ public final class SisruteCekReferensiPelayanan extends javax.swing.JDialog {
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
                         param.put("logo",cachelogo.getLogo());
-                        Valid.MyReportjson("rptCariSisruteReferensiPelayanan.jasper","report","[ Pencarian Referensi Pelayanan ]",iyemcetak,param);
+                        Valid.MyReportjson("rptCariBPJSReferensiSpesialistikSisrute.jasper","report","[ Pencarian Referensi Spesialistik Sisrute ]",iyemcetak,param);
                         iyemcetak=null;
                         this.setCursor(Cursor.getDefaultCursor());
                         break;
@@ -474,39 +458,62 @@ public final class SisruteCekReferensiPelayanan extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_BtnPrintActionPerformed
 
-    private void PelayananKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_PelayananKeyPressed
+    private void SpesialisKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_SpesialisKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_ENTER){
-            tampil(Pelayanan.getText());
+            runBackground(() ->tampil(Spesialis.getText()));
             BtnPrint.requestFocus();
         }else if(evt.getKeyCode()==KeyEvent.VK_PAGE_DOWN){
-            tampil(Pelayanan.getText());
+            runBackground(() ->tampil(Spesialis.getText()));
         }else if(evt.getKeyCode()==KeyEvent.VK_PAGE_UP){
             BtnKeluar.requestFocus();
         }else if(evt.getKeyCode()==KeyEvent.VK_UP){
             BtnCariActionPerformed(null);
         }
-    }//GEN-LAST:event_PelayananKeyPressed
+    }//GEN-LAST:event_SpesialisKeyPressed
 
     private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCariActionPerformed
-        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-        tampil(Pelayanan.getText());
-        this.setCursor(Cursor.getDefaultCursor());
+        runBackground(() ->tampil(Spesialis.getText()));
     }//GEN-LAST:event_BtnCariActionPerformed
 
     private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnCariKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
             BtnCariActionPerformed(null);
         }else{
-            Valid.pindah(evt,Pelayanan,BtnPrint);
+            Valid.pindah(evt,Spesialis,BtnPrint);
         }
     }//GEN-LAST:event_BtnCariKeyPressed
+
+    private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
+        if(koneksiDB.CARICEPAT().equals("aktif")){
+            Spesialis.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){
+                @Override
+                public void insertUpdate(DocumentEvent e) {
+                    if(Spesialis.getText().length()>2){
+                        runBackground(() ->tampil(Spesialis.getText()));
+                    }
+                }
+                @Override
+                public void removeUpdate(DocumentEvent e) {
+                    if(Spesialis.getText().length()>2){
+                        runBackground(() ->tampil(Spesialis.getText()));
+                    }
+                }
+                @Override
+                public void changedUpdate(DocumentEvent e) {
+                    if(Spesialis.getText().length()>2){
+                        runBackground(() ->tampil(Spesialis.getText()));
+                    }
+                }
+            });
+        }
+    }//GEN-LAST:event_formWindowOpened
 
     /**
     * @param args the command line arguments
     */
     public static void main(String args[]) {
         java.awt.EventQueue.invokeLater(() -> {
-            SisruteCekReferensiPelayanan dialog = new SisruteCekReferensiPelayanan(new javax.swing.JFrame(), true);
+            BPJSCekReferensiSpesialistikSisrute dialog = new BPJSCekReferensiSpesialistikSisrute(new javax.swing.JFrame(), true);
             dialog.addWindowListener(new java.awt.event.WindowAdapter() {
                 @Override
                 public void windowClosing(java.awt.event.WindowEvent e) {
@@ -522,7 +529,7 @@ public final class SisruteCekReferensiPelayanan extends javax.swing.JDialog {
     private widget.Button BtnCari;
     private widget.Button BtnKeluar;
     private widget.Button BtnPrint;
-    private widget.TextBox Pelayanan;
+    private widget.TextBox Spesialis;
     private widget.ScrollPane Scroll;
     private widget.InternalFrame internalFrame1;
     private widget.Label jLabel16;
@@ -531,51 +538,81 @@ public final class SisruteCekReferensiPelayanan extends javax.swing.JDialog {
     private widget.Table tbKamar;
     // End of variables declaration//GEN-END:variables
 
-    public void tampil(String faskes) {
+    public void tampil(String cari) {
         try {
-            URL = link+"/rsonline/referensi/pelayanan?start=0&limit=5000";
             headers = new HttpHeaders();
-	   headers.add("X-cons-id",idrs);
-	   headers.add("X-Timestamp",String.valueOf(api.GetUTCdatetimeAsString())); 
-	   headers.add("X-signature",api.getHmac()); 
-	   headers.add("Content-type","application/json");             
-	   headers.add("Content-length",null); 
-	   requestEntity = new HttpEntity(headers);
-            root = mapper.readTree(api.getRest().exchange(URL, HttpMethod.GET, requestEntity, String.class).getBody());
-            nameNode = root.path("status");
-            System.out.println("Result : "+root.path("status").asText());
-            if(nameNode.asText().equals("200")){
+            headers.setContentType(MediaType.APPLICATION_JSON);
+            headers.add("X-Cons-ID",koneksiDB.CONSIDAPIBPJSRUJUKANSISRUTE());
+            utc=String.valueOf(api.GetUTCdatetimeAsString());
+            headers.add("X-Timestamp",utc);
+            headers.add("X-Signature",api.getHmac(utc));
+            headers.add("user_key",koneksiDB.USERKEYAPIBPJSRUJUKANSISRUTE());
+            requestEntity = new HttpEntity(headers);
+            URL = link+"/Rujukan/GetSpesialistik";
+            System.out.println("URL : "+URL);
+            root = mapper.readTree(api.bacaRespon(api.getRest().exchange(URL, HttpMethod.GET, requestEntity, byte[].class).getBody()));
+            nameNode = root.path("metaData");
+            if(nameNode.path("code").asText().equals("200")){
                 Valid.tabelKosong(tabMode);
-                response = root.path("data");
+                response = root.path("response");
+                if(response.isTextual()){
+                    response = mapper.readTree(api.Decrypt(response.asText(),utc));
+                }
                 if(response.isArray()){
                     i=1;
                     for(JsonNode list:response){
-                        if(list.path("kode").asText().toLowerCase().contains(faskes.toLowerCase())||
-                                list.path("pelayanan").asText().toLowerCase().contains(faskes.toLowerCase())){
+                        if(list.path("kodeSpesialis").asText().toLowerCase().contains(cari.trim().toLowerCase())||list.path("namaSpesialis").asText().toLowerCase().contains(cari.trim().toLowerCase())){
                             tabMode.addRow(new Object[]{
-                                i+".",list.path("kode").asText(),list.path("pelayanan").asText()
-                            });                        
+                                i+".",list.path("kodeSpesialis").asText(),list.path("namaSpesialis").asText()
+                            });
                             i++;
                         }
                     }
                 }
             }else {
-                JOptionPane.showMessageDialog(null,root.path("detail").asText());                
-            }   
+                JOptionPane.showMessageDialog(null,nameNode.path("message").asText());
+            }
         } catch (Exception ex) {
             System.out.println("Notifikasi : "+ex);
             if(ex.toString().contains("UnknownHostException")){
-                JOptionPane.showMessageDialog(rootPane,"Koneksi ke server Kemenkes terputus....!");
-            }else if(ex.toString().contains("404")){
-                JOptionPane.showMessageDialog(rootPane,"Tidak ditemukan....!");
-            }else if(ex.toString().contains("500")){
-                JOptionPane.showMessageDialog(rootPane,"Server interenal error....!");
+                JOptionPane.showMessageDialog(rootPane,"Koneksi ke server BPJS terputus...!");
             }
         }
-    }    
-    
- 
+    }
+
     public JTable getTable(){
         return tbKamar;
+    }
+
+    private void runBackground(Runnable task) {
+        if (ceksukses) return;
+        if (executor.isShutdown() || executor.isTerminated()) return;
+        if (!isDisplayable()) return;
+
+        ceksukses = true;
+        setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+
+        try {
+            executor.submit(() -> {
+                try {
+                    task.run();
+                } finally {
+                    ceksukses = false;
+                    SwingUtilities.invokeLater(() -> {
+                        if (isDisplayable()) {
+                            setCursor(Cursor.getDefaultCursor());
+                        }
+                    });
+                }
+            });
+        } catch (RejectedExecutionException ex) {
+            ceksukses = false;
+        }
+    }
+
+    @Override
+    public void dispose() {
+        executor.shutdownNow();
+        super.dispose();
     }
 }

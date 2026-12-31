@@ -31,7 +31,6 @@
     <entry key="ALARMRADIOLOGI">yes</entry>
     <entry key="FORMALARMRADIOLOGI">ralan + ranap</entry>
     <entry key="TAMPILTARIFOPERASI">yes</entry>
-    <entry key="ALARMRSISRUTE">yes</entry>
     <entry key="ALARMBOOKINGPERIKSA">yes</entry>
     <entry key="ALARMPENGADUANPASIEN">yes</entry>
     <entry key="ALARMPERMINTAANRANAP">yes</entry>
@@ -41,6 +40,10 @@
     <entry key="SECRETKEYAPIBPJS">l4nh5eVYrLAER/I2A4b3Tw==</entry>
     <entry key="CONSIDAPIBPJS">l4nh5eVYrLAER/I2A4b3Tw==</entry>
     <entry key="USERKEYAPIBPJS">l4nh5eVYrLAER/I2A4b3Tw==</entry>
+    <entry key="URLAPIBPJSRUJUKANSISRUTE">https://apijkn-dev.bpjs-kesehatan.go.id/vclaim-sisrute-rest/api/v1.0</entry>
+    <entry key="SECRETKEYAPIBPJSRUJUKANSISRUTE">l4nh5eVYrLAER/I2A4b3Tw==</entry>
+    <entry key="CONSIDAPIBPJSRUJUKANSISRUTE">l4nh5eVYrLAER/I2A4b3Tw==</entry>
+    <entry key="USERKEYAPIBPJSRUJUKANSISRUTE">l4nh5eVYrLAER/I2A4b3Tw==</entry>
     <entry key="DIAGNOSARUJUKANMASUKAPIBPJS">no</entry>
     <entry key="JADIKANBOOKINGSURATKONTROL">yes</entry>
     <entry key="JADIKANBOOKINGSURATKONTROLAPIBPJS">no</entry>
@@ -69,6 +72,7 @@
     <entry key="CONSIDAPISMARTCLAIM">l4nh5eVYrLAER/I2A4b3Tw==</entry>
     <entry key="USERKEYAPISMARTCLAIM">l4nh5eVYrLAER/I2A4b3Tw==</entry>
     <entry key="URLAPIPCARE">https://apijkn-dev.bpjs-kesehatan.go.id/pcare-rest-dev</entry>
+    <entry key="URLAPIPCARERUJUKANSISRUTE">https://apijkn-dev.bpjs-kesehatan.go.id/pcare-sisrute-rest/api/v1.0</entry>
     <entry key="SECRETKEYAPIPCARE">l4nh5eVYrLAER/I2A4b3Tw==</entry>
     <entry key="CONSIDAPIPCARE">l4nh5eVYrLAER/I2A4b3Tw==</entry>
     <entry key="USERKEYAPIPCARE">l4nh5eVYrLAER/I2A4b3Tw==</entry>
@@ -83,9 +87,6 @@
     <entry key="ADDANTRIANAPIMOBILEJKNFKTP">yes</entry>
     <entry key="DIVREGPCARE">REGIONAL V-JAWA TENGAH</entry>
     <entry key="KACABPCARE">SURAKARTA</entry>
-    <entry key="URLAPISISRUTE">https://api.sisrute.kemkes.go.id</entry>
-    <entry key="IDSISRUTE">l4nh5eVYrLAER/I2A4b3Tw==</entry>
-    <entry key="PASSSISRUTE">l4nh5eVYrLAER/I2A4b3Tw==</entry>
     <entry key="URLAPISIRS">https://tanyakemkes/fo/index.php/Fasyankes</entry>
     <entry key="IDSIRS">jhPSu1xlQkh+stLFrcin5w==</entry>
     <entry key="PASSSIRS">BYptJvsq544HinWKjX8VTA==</entry>

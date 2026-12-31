@@ -1237,13 +1237,31 @@ private void BtnPerusahaanActionPerformed(java.awt.event.ActionEvent evt) {//GEN
         if(NoPiutang.getText().trim().equals("")){
             Valid.textKosong(NoPiutang,"No.Nota");
         }else{
-            if(Sequel.cariInteger("select count(piutang_jasa_perusahaan.no_piutang) from piutang_jasa_perusahaan where piutang_jasa_perusahaan.no_piutang=?",NoPiutang.getText())>0){
-                KdPerusahaan.setText(Sequel.cariIsi("select piutang_jasa_perusahaan.kode_perusahaan from piutang_jasa_perusahaan where piutang_jasa_perusahaan.no_piutang=?",NoPiutang.getText()));
-                NmPerusahaan.setText(Sequel.cariIsi("select perusahaan_pasien.nama_perusahaan from perusahaan_pasien where perusahaan_pasien.kode_perusahaan=?",KdPerusahaan.getText()));
-                sisapiutang=Sequel.cariIsiAngka("SELECT piutang_jasa_perusahaan.sisapiutang FROM piutang_jasa_perusahaan where piutang_jasa_perusahaan.no_piutang=?",NoPiutang.getText());
-                Sisa.setText(Valid.SetAngka(Valid.roundUp(sisapiutang,100)));
-            }else{
-                JOptionPane.showMessageDialog(null,"No.Piutang tidak ditemukan......!!!");
+            try {
+                ps=koneksi.prepareStatement("select piutang_jasa_perusahaan.kode_perusahaan,perusahaan_pasien.nama_perusahaan,piutang_jasa_perusahaan.sisapiutang from piutang_jasa_perusahaan inner join perusahaan_pasien on piutang_jasa_perusahaan.kode_perusahaan=perusahaan_pasien.kode_perusahaan where piutang_jasa_perusahaan.no_piutang=?");
+                try {
+                    ps.setString(1,NoPiutang.getText());
+                    rs=ps.executeQuery();
+                    if(rs.next()){
+                        KdPerusahaan.setText(rs.getString("kode_perusahaan"));
+                        NmPerusahaan.setText(rs.getString("nama_perusahaan"));
+                        sisapiutang=rs.getDouble("sisapiutang");
+                        Sisa.setText(Valid.SetAngka(Valid.roundUp(sisapiutang,100)));
+                    }else{
+                        JOptionPane.showMessageDialog(null,"No.Piutang tidak ditemukan......!!!");
+                    }
+                } catch (Exception e) {
+                    System.out.println("Notif : "+e);
+                } finally{
+                    if(rs!=null){
+                        rs.close();
+                    }
+                    if(ps!=null){
+                        ps.close();
+                    }
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
             }
         }
     }//GEN-LAST:event_BtnCari1ActionPerformed

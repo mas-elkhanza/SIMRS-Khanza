@@ -749,7 +749,7 @@ public class GrafikPegawaiPerEmergencyIndex extends javax.swing.JDialog {
         Valid.tabelKosong(tabMode);
         try{
             ps=koneksi.prepareStatement(
-               "select emergency_index.kode_emergency,count(pegawai.kode_emergency) as jumlah,emergency_index.nama_emergency from pegawai inner join emergency_index "+
+               "select emergency_index.kode_emergency,count(pegawai.kode_emergency) as jumlah,emergency_index.nama_emergency,sum(pegawai.jk='Pria') as pria,sum(pegawai.jk='Wanita') as wanita from pegawai inner join emergency_index "+
                "on emergency_index.kode_emergency=pegawai.kode_emergency where pegawai.stts_aktif='AKTIF' or pegawai.stts_aktif='CUTI' group by emergency_index.kode_emergency");
             try {
                 rs=ps.executeQuery();
@@ -758,8 +758,8 @@ public class GrafikPegawaiPerEmergencyIndex extends javax.swing.JDialog {
                 totalp=0;
                 while(rs.next()){
                     total=total+rs.getDouble(2);
-                    jmll=Sequel.cariInteger("select count(pegawai.kode_emergency) from pegawai where pegawai.jk='Pria' and (pegawai.stts_aktif='AKTIF' or pegawai.stts_aktif='CUTI') and pegawai.kode_emergency=?",rs.getString(1));
-                    jmlp=Sequel.cariInteger("select count(pegawai.kode_emergency) from pegawai where pegawai.jk='Wanita' and (pegawai.stts_aktif='AKTIF' or pegawai.stts_aktif='CUTI') and pegawai.kode_emergency=?",rs.getString(1));
+                    jmll=rs.getInt("pria");
+                    jmlp=rs.getInt("wanita");
                     totall=totall+jmll;
                     totalp=totalp+jmlp;
                     tabMode.addRow(new Object[]{rs.getString(3)+" ("+rs.getString(1)+")",rs.getString(2),"",jmll+"","",jmlp+"",""});

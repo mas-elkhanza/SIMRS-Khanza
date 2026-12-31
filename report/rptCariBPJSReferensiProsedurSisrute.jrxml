@@ -14,7 +14,7 @@
 	<parameter name="emailrs" class="java.lang.String"/>
 	<parameter name="logo" class="java.io.InputStream"/>
 	<queryString language="json">
-		<![CDATA[carisisrutereferensifaskescetak]]>
+		<![CDATA[rptcaribpjsreferensiprosedursisrutecetak]]>
 	</queryString>
 	<field name="temp1" class="java.lang.String">
 		<fieldDescription><![CDATA[temp1]]></fieldDescription>
@@ -31,25 +31,25 @@
 	<title>
 		<band height="100">
 			<staticText>
-				<reportElement mode="Opaque" x="116" y="83" width="439" height="16" forecolor="#000000" backcolor="#F0F0DC"/>
+				<reportElement mode="Opaque" x="126" y="84" width="429" height="16" forecolor="#000000" backcolor="#F0F0DC"/>
 				<textElement verticalAlignment="Middle" lineSpacing="Single">
 					<font fontName="Tahoma" size="8" isBold="false"/>
 				</textElement>
-				<text><![CDATA[Nama Faskes]]></text>
+				<text><![CDATA[Nama Prosedur]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Opaque" x="30" y="83" width="86" height="16" forecolor="#000000" backcolor="#F0F0DC"/>
+				<reportElement mode="Opaque" x="30" y="84" width="96" height="16" forecolor="#000000" backcolor="#F0F0DC"/>
 				<textElement verticalAlignment="Middle" lineSpacing="Single">
 					<font fontName="Tahoma" size="8" isBold="false"/>
 				</textElement>
-				<text><![CDATA[Kode Faskes]]></text>
+				<text><![CDATA[Kode Prosedur]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="1" y="56" width="554" height="23"/>
 				<textElement textAlignment="Center" lineSpacing="Single">
 					<font fontName="Tahoma" size="11" isBold="false"/>
 				</textElement>
-				<text><![CDATA[Pencarian Referensi Faskes]]></text>
+				<text><![CDATA[Pencarian Referensi Prosedur Sisrute]]></text>
 			</staticText>
 			<line>
 				<reportElement x="0" y="48" width="555" height="1"/>
@@ -90,20 +90,20 @@
 				<imageExpression class="java.io.InputStream"><![CDATA[$P{logo}]]></imageExpression>
 			</image>
 			<staticText>
-				<reportElement mode="Opaque" x="0" y="83" width="30" height="16" forecolor="#000000" backcolor="#F0F0DC"/>
+				<reportElement mode="Opaque" x="0" y="84" width="30" height="16" forecolor="#000000" backcolor="#F0F0DC"/>
 				<textElement verticalAlignment="Middle" lineSpacing="Single">
 					<font fontName="Tahoma" size="8" isBold="false"/>
 				</textElement>
 				<text><![CDATA[No.]]></text>
 			</staticText>
 			<line>
-				<reportElement x="0" y="98" width="555" height="1"/>
+				<reportElement x="0" y="99" width="555" height="1"/>
 				<graphicElement>
 					<pen lineWidth="0.5"/>
 				</graphicElement>
 			</line>
 			<line>
-				<reportElement x="0" y="83" width="555" height="1"/>
+				<reportElement x="0" y="84" width="555" height="1"/>
 				<graphicElement>
 					<pen lineWidth="0.5"/>
 				</graphicElement>
@@ -123,7 +123,7 @@
 				<textFieldExpression class="java.lang.String"><![CDATA[$F{temp1}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToBandHeight" x="30" y="0" width="86" height="14">
+				<reportElement stretchType="RelativeToBandHeight" x="30" y="0" width="96" height="14">
 					<printWhenExpression><![CDATA[(!$F{temp1}.toLowerCase().equals("No.") ? 
   Boolean.TRUE:Boolean.FALSE)]]></printWhenExpression>
 				</reportElement>
@@ -133,7 +133,7 @@
 				<textFieldExpression class="java.lang.String"><![CDATA[$F{temp2}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToBandHeight" x="116" y="0" width="439" height="14">
+				<reportElement stretchType="RelativeToBandHeight" x="126" y="0" width="425" height="14">
 					<printWhenExpression><![CDATA[(!$F{temp1}.toLowerCase().equals("No.") ? 
   Boolean.TRUE:Boolean.FALSE)]]></printWhenExpression>
 				</reportElement>

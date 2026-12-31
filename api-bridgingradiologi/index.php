@@ -94,7 +94,7 @@
                                     )
                                 );  
                                 http_response_code(201);
-                            }else if((strpos($decode['keyword'],"'")!==false)||(strpos($decode['keyword'],"\\")!==false)){
+                            }else if((strpos((string)($decode['keyword']??""),"'")!==false)||(strpos((string)($decode['keyword']??""),"\\")!==false)){
                                 $response = array(
                                     'metadata' => array(
                                         'message' => 'Format keyword salah',
@@ -103,17 +103,18 @@
                                 );
                                 http_response_code(201);
                             }else{
+                                $keyword = validTeks4((string)($decode['keyword']??""),20);
                                 $sql2 = "SELECT order_out.tanggal_order,order_out.no_rm,order_out.no_rontgen,order_out.no_register,order_out.nama_pasien,
                                         order_out.expertise_finding,order_out.expertise_conclusion,order_out.expertise_bookmark,order_out.dokter_radiolog,
                                         order_out.link_ris,order_out.link_synapse,order_out.link_mobility,order_out.kode_tindakan,order_out.tindakan_radiologi,
                                         order_out.proyeksi,order_out.kV,order_out.mAS,order_out.FFD,order_out.BSF,order_out.inak,order_out.jml_penyinaran,
                                         order_out.dosis,order_out.statusupdate FROM order_out 
                                         WHERE order_out.tanggal_order between '".validTeks4($decode['periodeawal'],20)." 00:00:00' and '".validTeks4($decode['periodeakhir'],20)." 23:59:59' 
-                                        and (order_out.no_rm like '%".validTeks4($decode['keyword'],20)."%' or order_out.no_rontgen like '%".validTeks4($decode['keyword'],20)."%' or 
-                                        order_out.no_register like '%".validTeks4($decode['keyword'],20)."%' or order_out.nama_pasien like '%".validTeks4($decode['keyword'],20)."%' or 
-                                        order_out.expertise_finding like '%".validTeks4($decode['keyword'],20)."%' or order_out.expertise_conclusion like '%".validTeks4($decode['keyword'],20)."%' or 
-                                        order_out.dokter_radiolog like '%".validTeks4($decode['keyword'],20)."%' or order_out.kode_tindakan like '%".validTeks4($decode['keyword'],20)."%' or 
-                                        order_out.tindakan_radiologi like '%".validTeks4($decode['keyword'],20)."%') order by order_out.tanggal_order";
+                                        ".($keyword!==""?"and (order_out.no_rm like '%".$keyword."%' or order_out.no_rontgen like '%".$keyword."%' or 
+                                        order_out.no_register like '%".$keyword."%' or order_out.nama_pasien like '%".$keyword."%' or 
+                                        order_out.expertise_finding like '%".$keyword."%' or order_out.expertise_conclusion like '%".$keyword."%' or 
+                                        order_out.dokter_radiolog like '%".$keyword."%' or order_out.kode_tindakan like '%".$keyword."%' or 
+                                        order_out.tindakan_radiologi like '%".$keyword."%')":"")." order by order_out.tanggal_order";
                                 $result2 = bukaquery($sql2);
                                 if (mysqli_num_rows($result2) !== 0) {
                                     while ($data = fetch_array($result2)) {
@@ -1028,14 +1029,14 @@
                                 );
                                 http_response_code(201);
                             }else{
-                                if(getOne2("select count(order_out.no_rontgen) from order_out where order_out.no_rontgen='".validTeks($decode['no_rontgen'])."'")>0){
+                                if(getOne2("select count(order_out.no_rontgen) from order_out where order_out.no_rontgen='".validTeks($decode['no_rontgen'])."' and order_out.kode_tindakan='".validTeks($decode['kode_tindakan'])."'")>0){
                                     $query = bukaquery2("update order_out set tanggal_order='".validTeks4($decode['tanggal_order'],19)."',no_rm='".validTeks($decode['no_rm'])."',no_register='".validTeks($decode['no_register'])."',
                                             nama_pasien='".validTeks($decode['nama_pasien'])."',expertise_finding='".str_replace(array("'","\\"),"",$decode['expertise_finding'])."',expertise_conclusion='".str_replace(array("'","\\"),"",$decode['expertise_conclusion'])."',
                                             expertise_bookmark='".str_replace(array("'","\\"),"",$decode['expertise_bookmark'])."',dokter_radiolog='".validTeks($decode['dokter_radiolog'])."',link_ris='".str_replace(array("'","\\"),"",$decode['link_ris'])."',
-                                            link_synapse='".str_replace(array("'","\\"),"",$decode['link_synapse'])."',link_mobility='".str_replace(array("'","\\"),"",$decode['link_mobility'])."',kode_tindakan='".validTeks($decode['kode_tindakan'])."',
+                                            link_synapse='".str_replace(array("'","\\"),"",$decode['link_synapse'])."',link_mobility='".str_replace(array("'","\\"),"",$decode['link_mobility'])."',
                                             tindakan_radiologi='".validTeks($decode['tindakan_radiologi'])."',proyeksi='".validTeks($decode['proyeksi'])."',kV='".validTeks($decode['kV'])."',mAS='".validTeks($decode['mAS'])."',FFD='".validTeks($decode['FFD'])."',
                                             BSF='".validTeks($decode['BSF'])."',inak='".validTeks($decode['inak'])."',jml_penyinaran='".validTeks($decode['jml_penyinaran'])."',dosis='".validTeks($decode['dosis'])."',statusupdate='1' 
-                                            where no_rontgen='".validTeks($decode['no_rontgen'])."'");
+                                            where no_rontgen='".validTeks($decode['no_rontgen'])."' and kode_tindakan='".validTeks($decode['kode_tindakan'])."'");
                                     if ($query) {
                                         $response = array(
                                             'response' => array(
@@ -1080,7 +1081,7 @@
                                 }else {
                                     $response = array(
                                         'metadata' => array(
-                                            'message' => 'Nomor rontgen tidak ditemukan',
+                                            'message' => 'Nomor rontgen dan kode tindakan tidak ditemukan',
                                             'code' => '201'
                                         )   
                                     );

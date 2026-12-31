@@ -21,9 +21,8 @@
                         <?php 
                            echo getOne("select concat(permintaan_radiologi.no_rawat,' ',pasien.nm_pasien) from permintaan_radiologi inner join reg_periksa on permintaan_radiologi.no_rawat=reg_periksa.no_rawat inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis where permintaan_radiologi.status='ralan' and permintaan_radiologi.tgl_sampel='".date("Y-m-d", $tanggal)."' order by permintaan_radiologi.jam_sampel desc limit 1"); 
                            if(getOne("select antriradiologi.status from antriradiologi")=="1"){
-                                echo "<audio autoplay='true' src='bell.wav'>";
-                                bukaquery2("delete from antriradiologi");
-                                bukaquery2("insert into antriradiologi values('0')");
+                                echo "<audio autoplay='true' src='bell.wav'></audio>";
+                                bukaquery2("update antriradiologi set antriradiologi.status='0'");
                             }
                         ?>
                         </td>
@@ -34,9 +33,8 @@
                         <?php
                            echo getOne("select concat(permintaan_radiologi.no_rawat,' ',pasien.nm_pasien) from permintaan_radiologi inner join reg_periksa on permintaan_radiologi.no_rawat=reg_periksa.no_rawat inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis where permintaan_radiologi.status='ralan' and permintaan_radiologi.tgl_hasil='".date("Y-m-d", $tanggal)."' order by permintaan_radiologi.jam_hasil desc limit 1"); 
                            if(getOne("select antriradiologi2.status from antriradiologi2")=="1"){
-                                echo "<audio autoplay='true' src='bell2.wav'>";
-                                bukaquery2("delete from antriradiologi2");
-                                bukaquery2("insert into antriradiologi2 values('0')");
+                                echo "<audio autoplay='true' src='bell2.wav'></audio>";
+                                bukaquery2("update antriradiologi2 set antriradiologi2.status='0'");
                             }
                         ?>
                         </td>

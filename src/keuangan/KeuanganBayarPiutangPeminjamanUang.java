@@ -1290,13 +1290,31 @@ private void BtnPeminjamActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
         if(NoNota.getText().trim().equals("")){
             Valid.textKosong(NoNota,"No.Nota");
         }else{
-            if(Sequel.cariInteger("select count(nota_piutang) from piutang_lainlain where nota_piutang=?",NoNota.getText())>0){
-                KdPeminjam.setText(Sequel.cariIsi("select kode_peminjam from piutang_lainlain where nota_piutang=?",NoNota.getText()));
-                NmPeminjam.setText(Sequel.cariIsi("select nama_peminjam from peminjampiutang where kode_peminjam=?",KdPeminjam.getText()));
-                sisapiutang=Sequel.cariIsiAngka("SELECT sisapiutang FROM piutang_lainlain where nota_piutang=?",NoNota.getText());
-                Sisa.setText(Valid.SetAngka(Valid.roundUp(sisapiutang,100)));
-            }else{
-                JOptionPane.showMessageDialog(null,"No.Nota Piutang tidak ditemukan......!!!");
+            try {
+                ps=koneksi.prepareStatement("select piutang_lainlain.kode_peminjam,peminjampiutang.nama_peminjam,piutang_lainlain.sisapiutang from piutang_lainlain inner join peminjampiutang on piutang_lainlain.kode_peminjam=peminjampiutang.kode_peminjam where piutang_lainlain.nota_piutang=?");
+                try {
+                    ps.setString(1,NoNota.getText());
+                    rs=ps.executeQuery();
+                    if(rs.next()){
+                        KdPeminjam.setText(rs.getString("kode_peminjam"));
+                        NmPeminjam.setText(rs.getString("nama_peminjam"));
+                        sisapiutang=rs.getDouble("sisapiutang");
+                        Sisa.setText(Valid.SetAngka(Valid.roundUp(sisapiutang,100)));
+                    }else{
+                        JOptionPane.showMessageDialog(null,"No.Nota Piutang tidak ditemukan......!!!");
+                    }
+                } catch (Exception e) {
+                    System.out.println("Notif : "+e);
+                } finally{
+                    if(rs!=null){
+                        rs.close();
+                    }
+                    if(ps!=null){
+                        ps.close();
+                    }
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
             }
         }
     }//GEN-LAST:event_BtnCari1ActionPerformed

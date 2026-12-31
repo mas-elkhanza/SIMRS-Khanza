@@ -737,7 +737,7 @@ public class GrafikPegawaiPerBidang extends javax.swing.JDialog {
         Valid.tabelKosong(tabMode);
         try{
             ps=koneksi.prepareStatement(
-               "select pegawai.bidang,count(pegawai.bidang) as jumlah from pegawai where pegawai.stts_aktif='AKTIF' or pegawai.stts_aktif='CUTI' group by pegawai.bidang");
+               "select pegawai.bidang,count(pegawai.bidang) as jumlah,sum(pegawai.jk='Pria') as pria,sum(pegawai.jk='Wanita') as wanita from pegawai where pegawai.stts_aktif='AKTIF' or pegawai.stts_aktif='CUTI' group by pegawai.bidang");
             try {
                 rs=ps.executeQuery();
                 total=0;
@@ -745,8 +745,8 @@ public class GrafikPegawaiPerBidang extends javax.swing.JDialog {
                 totalp=0;
                 while(rs.next()){
                     total=total+rs.getDouble(2);
-                    jmll=Sequel.cariInteger("select count(bidang) from pegawai where pegawai.jk='Pria' and (pegawai.stts_aktif='AKTIF' or pegawai.stts_aktif='CUTI') and bidang=?",rs.getString(1));
-                    jmlp=Sequel.cariInteger("select count(bidang) from pegawai where pegawai.jk='Wanita' and (pegawai.stts_aktif='AKTIF' or pegawai.stts_aktif='CUTI') and bidang=?",rs.getString(1));
+                    jmll=rs.getInt("pria");
+                    jmlp=rs.getInt("wanita");
                     totall=totall+jmll;
                     totalp=totalp+jmlp;
                     tabMode.addRow(new Object[]{

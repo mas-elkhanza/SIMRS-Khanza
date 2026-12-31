@@ -12,6 +12,7 @@
 
 package simrskhanza;
 
+import bridging.BPJSRujukanKompetensi;
 import bridging.AkunRekeningBankJabar;
 import bridging.AkunRekeningBankJateng;
 import bridging.AkunRekeningBankMandiri;
@@ -273,11 +274,6 @@ import keuangan.DlgRekeningTahun;
 import bridging.ReklasifikasiRalan;
 import bridging.ReklasifikasiRanap;
 import bridging.SiranapKetersediaanKamar;
-import bridging.SisruteCekReferensiAlasanRujuk;
-import bridging.SisruteCekReferensiDiagnosa;
-import bridging.SisruteCekReferensiFaskes;
-import bridging.SisruteRujukanKeluar;
-import bridging.SisruteRujukanMasukan;
 import grafikanalisa.GrafikDemografiRegistrasi;
 import grafikanalisa.GrafikKejadianIKPPerBulan;
 import grafikanalisa.GrafikKejadianIKPPerDampak;
@@ -1858,11 +1854,7 @@ public class frmUtama extends javax.swing.JFrame {
         btnPPNObat = new widget.ButtonBig();
         btnSaldoAkunPerBulan = new widget.ButtonBig();
         btnDisplayApotek = new widget.ButtonBig();
-        btnCekSisruteFaskes = new widget.ButtonBig();
-        btnCekSisruteAlasanRujuk = new widget.ButtonBig();
-        btnCekSisruteDiagnosa = new widget.ButtonBig();
-        btnRujukanMasukSisrute = new widget.ButtonBig();
-        btnRujukanKeluarSisrute = new widget.ButtonBig();
+        btnRujukanKompetensi = new widget.ButtonBig();
         btnCekBPJSSKDP = new widget.ButtonBig();
         btnDataBatch = new widget.ButtonBig();
         btnKunjunganLabRalan = new widget.ButtonBig();
@@ -6796,58 +6788,14 @@ public class frmUtama extends javax.swing.JFrame {
             }
         });
 
-        btnCekSisruteFaskes.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/industry.png"))); // NOI18N
-        btnCekSisruteFaskes.setText("Referensi Faskes Sisrute");
-        btnCekSisruteFaskes.setIconTextGap(0);
-        btnCekSisruteFaskes.setName("btnCekSisruteFaskes"); // NOI18N
-        btnCekSisruteFaskes.setPreferredSize(new java.awt.Dimension(200, 90));
-        btnCekSisruteFaskes.addActionListener(new java.awt.event.ActionListener() {
+        btnRujukanKompetensi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/1485357758_Doctor.png"))); // NOI18N
+        btnRujukanKompetensi.setText("Rujukan Berbasis Kompetensi");
+        btnRujukanKompetensi.setIconTextGap(0);
+        btnRujukanKompetensi.setName("btnRujukanKompetensi"); // NOI18N
+        btnRujukanKompetensi.setPreferredSize(new java.awt.Dimension(200, 90));
+        btnRujukanKompetensi.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnCekSisruteFaskesActionPerformed(evt);
-            }
-        });
-
-        btnCekSisruteAlasanRujuk.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/if_todo_list_add_17451.png"))); // NOI18N
-        btnCekSisruteAlasanRujuk.setText("Referensi Alasan Rujuk Sisrute");
-        btnCekSisruteAlasanRujuk.setIconTextGap(0);
-        btnCekSisruteAlasanRujuk.setName("btnCekSisruteAlasanRujuk"); // NOI18N
-        btnCekSisruteAlasanRujuk.setPreferredSize(new java.awt.Dimension(200, 90));
-        btnCekSisruteAlasanRujuk.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnCekSisruteAlasanRujukActionPerformed(evt);
-            }
-        });
-
-        btnCekSisruteDiagnosa.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/Gnome-X-Office-Address-Book-48.png"))); // NOI18N
-        btnCekSisruteDiagnosa.setText("Referensi Diagnosa Sisrute");
-        btnCekSisruteDiagnosa.setIconTextGap(0);
-        btnCekSisruteDiagnosa.setName("btnCekSisruteDiagnosa"); // NOI18N
-        btnCekSisruteDiagnosa.setPreferredSize(new java.awt.Dimension(200, 90));
-        btnCekSisruteDiagnosa.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnCekSisruteDiagnosaActionPerformed(evt);
-            }
-        });
-
-        btnRujukanMasukSisrute.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/iconfinder_analysis_60159.png"))); // NOI18N
-        btnRujukanMasukSisrute.setText("Rujukan Masuk Sisrute");
-        btnRujukanMasukSisrute.setIconTextGap(0);
-        btnRujukanMasukSisrute.setName("btnRujukanMasukSisrute"); // NOI18N
-        btnRujukanMasukSisrute.setPreferredSize(new java.awt.Dimension(200, 90));
-        btnRujukanMasukSisrute.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnRujukanMasukSisruteActionPerformed(evt);
-            }
-        });
-
-        btnRujukanKeluarSisrute.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/1485357758_Doctor.png"))); // NOI18N
-        btnRujukanKeluarSisrute.setText("Rujukan Keluar Sisrute");
-        btnRujukanKeluarSisrute.setIconTextGap(0);
-        btnRujukanKeluarSisrute.setName("btnRujukanKeluarSisrute"); // NOI18N
-        btnRujukanKeluarSisrute.setPreferredSize(new java.awt.Dimension(200, 90));
-        btnRujukanKeluarSisrute.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnRujukanKeluarSisruteActionPerformed(evt);
+                btnRujukanKompetensiActionPerformed(evt);
             }
         });
 
@@ -14075,63 +14023,18 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         this.setCursor(Cursor.getDefaultCursor());
     }//GEN-LAST:event_btnDisplayApotekActionPerformed
 
-    private void btnCekSisruteFaskesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCekSisruteFaskesActionPerformed
+    private void btnRujukanKompetensiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRujukanKompetensiActionPerformed
         isTutup();
         DlgHome.dispose();
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-        SisruteCekReferensiFaskes form=new SisruteCekReferensiFaskes(this,false);
-        form.setSize(PanelUtama.getWidth(), PanelUtama.getHeight());
-        form.setLocationRelativeTo(PanelUtama);
-        form.setVisible(true);
-        this.setCursor(Cursor.getDefaultCursor());
-    }//GEN-LAST:event_btnCekSisruteFaskesActionPerformed
-
-    private void btnCekSisruteAlasanRujukActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCekSisruteAlasanRujukActionPerformed
-        isTutup();
-        DlgHome.dispose();
-        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-        SisruteCekReferensiAlasanRujuk form=new SisruteCekReferensiAlasanRujuk(this,false);
-        form.setSize(PanelUtama.getWidth(), PanelUtama.getHeight());
-        form.setLocationRelativeTo(PanelUtama);
-        form.setVisible(true);
-        this.setCursor(Cursor.getDefaultCursor());
-    }//GEN-LAST:event_btnCekSisruteAlasanRujukActionPerformed
-
-    private void btnCekSisruteDiagnosaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCekSisruteDiagnosaActionPerformed
-        isTutup();
-        DlgHome.dispose();
-        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-        SisruteCekReferensiDiagnosa form=new SisruteCekReferensiDiagnosa(this,false);
-        form.setSize(PanelUtama.getWidth(), PanelUtama.getHeight());
-        form.setLocationRelativeTo(PanelUtama);
-        form.setVisible(true);
-        this.setCursor(Cursor.getDefaultCursor());
-    }//GEN-LAST:event_btnCekSisruteDiagnosaActionPerformed
-
-    private void btnRujukanMasukSisruteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRujukanMasukSisruteActionPerformed
-        isTutup();
-        DlgHome.dispose();
-        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-        SisruteRujukanMasukan form=new SisruteRujukanMasukan(this,false);
-        form.isCek();
-        form.setSize(PanelUtama.getWidth(), PanelUtama.getHeight());
-        form.setLocationRelativeTo(PanelUtama);
-        form.setVisible(true);
-        this.setCursor(Cursor.getDefaultCursor());
-    }//GEN-LAST:event_btnRujukanMasukSisruteActionPerformed
-
-    private void btnRujukanKeluarSisruteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRujukanKeluarSisruteActionPerformed
-        isTutup();
-        DlgHome.dispose();
-        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-        SisruteRujukanKeluar form=new SisruteRujukanKeluar(this,false);
+        BPJSRujukanKompetensi form=new BPJSRujukanKompetensi(this,false);
         form.isCek();
         form.tutupInput();
         form.setSize(PanelUtama.getWidth(), PanelUtama.getHeight());
         form.setLocationRelativeTo(PanelUtama);
         form.setVisible(true);
         this.setCursor(Cursor.getDefaultCursor());
-    }//GEN-LAST:event_btnRujukanKeluarSisruteActionPerformed
+    }//GEN-LAST:event_btnRujukanKompetensiActionPerformed
 
     private void btnCekBPJSSKDPActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCekBPJSSKDPActionPerformed
         isTutup();
@@ -24608,9 +24511,6 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
     private widget.ButtonBig btnCekReferensiRuangRawatBPJS;
     private widget.ButtonBig btnCekReferensiSpesialistikBPJS;
     private widget.ButtonBig btnCekSEP;
-    private widget.ButtonBig btnCekSisruteAlasanRujuk;
-    private widget.ButtonBig btnCekSisruteDiagnosa;
-    private widget.ButtonBig btnCekSisruteFaskes;
     private widget.ButtonBig btnClosingKasir;
     private widget.ButtonBig btnDaftarPermintaanResep;
     private widget.ButtonBig btnDaruratStok;
@@ -24919,8 +24819,7 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
     private widget.ButtonBig btnRujukMasuk;
     private widget.ButtonBig btnRujukPasien;
     private widget.ButtonBig btnRujukanKeluarBPJS;
-    private widget.ButtonBig btnRujukanKeluarSisrute;
-    private widget.ButtonBig btnRujukanMasukSisrute;
+    private widget.ButtonBig btnRujukanKompetensi;
     private widget.ButtonBig btnSKDPBPJS;
     private widget.ButtonBig btnSMS;
     private widget.ButtonBig btnSaldoAkunPerBulan;
@@ -28540,28 +28439,8 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
                 jmlmenu++;
             }
             
-            if(akses.getsisrute_referensi_faskes()==true){
-                Panelmenu.add(btnCekSisruteFaskes);
-                jmlmenu++;
-            }
-            
-            if(akses.getsisrute_referensi_alasanrujuk()==true){
-                Panelmenu.add(btnCekSisruteAlasanRujuk);
-                jmlmenu++;
-            }
-            
-            if(akses.getsisrute_referensi_diagnosa()==true){
-                Panelmenu.add(btnCekSisruteDiagnosa);
-                jmlmenu++;
-            }
-            
-            if(akses.getsisrute_rujukan_masuk()==true){
-                Panelmenu.add(btnRujukanMasukSisrute);
-                jmlmenu++;
-            }
-            
             if(akses.getsisrute_rujukan_keluar()==true){
-                Panelmenu.add(btnRujukanKeluarSisrute);
+                Panelmenu.add(btnRujukanKompetensi);
                 jmlmenu++;
             }
             
@@ -34884,28 +34763,8 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
             jmlmenu++;
         }
         
-        if(akses.getsisrute_referensi_faskes()==true){
-            Panelmenu.add(btnCekSisruteFaskes);
-            jmlmenu++;
-        }
-        
-        if(akses.getsisrute_referensi_alasanrujuk()==true){
-            Panelmenu.add(btnCekSisruteAlasanRujuk);
-            jmlmenu++;
-        }
-
-        if(akses.getsisrute_referensi_diagnosa()==true){
-            Panelmenu.add(btnCekSisruteDiagnosa);
-            jmlmenu++;
-        }
-        
-        if(akses.getsisrute_rujukan_masuk()==true){
-            Panelmenu.add(btnRujukanMasukSisrute);
-            jmlmenu++;
-        }
-        
         if(akses.getsisrute_rujukan_keluar()==true){
-            Panelmenu.add(btnRujukanKeluarSisrute);
+            Panelmenu.add(btnRujukanKompetensi);
             jmlmenu++;
         }
 
@@ -42498,37 +42357,9 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
             }                
         }
         
-        if(akses.getsisrute_referensi_faskes()==true){
-            if(btnCekSisruteFaskes.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
-                Panelmenu.add(btnCekSisruteFaskes);
-                jmlmenu++;
-            }                
-        }
-        
-        if(akses.getsisrute_referensi_alasanrujuk()==true){
-            if(btnCekSisruteAlasanRujuk.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
-                Panelmenu.add(btnCekSisruteAlasanRujuk);
-                jmlmenu++;
-            }                
-        }
-        
-        if(akses.getsisrute_referensi_diagnosa()==true){
-            if(btnCekSisruteDiagnosa.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
-                Panelmenu.add(btnCekSisruteDiagnosa);
-                jmlmenu++;
-            }                
-        }
-        
-        if(akses.getsisrute_rujukan_masuk()==true){
-            if(btnRujukanMasukSisrute.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
-                Panelmenu.add(btnRujukanMasukSisrute);
-                jmlmenu++;
-            }                
-        }
-        
         if(akses.getsisrute_rujukan_keluar()==true){
-            if(btnRujukanKeluarSisrute.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
-                Panelmenu.add(btnRujukanKeluarSisrute);
+            if(btnRujukanKompetensi.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
+                Panelmenu.add(btnRujukanKompetensi);
                 jmlmenu++;
             }                
         }

@@ -21,9 +21,8 @@
                         <?php 
                            echo getOne("select concat(permintaan_labmb.no_rawat,' ',pasien.nm_pasien) from permintaan_labmb inner join reg_periksa on permintaan_labmb.no_rawat=reg_periksa.no_rawat inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis where permintaan_labmb.status='ralan' and permintaan_labmb.tgl_sampel='".date("Y-m-d", $tanggal)."' order by permintaan_labmb.jam_sampel desc limit 1"); 
                            if(getOne("select antrilabmb.status from antrilabmb")=="1"){
-                                echo "<audio autoplay='true' src='bell.wav'>";
-                                bukaquery2("delete from antrilabmb");
-                                bukaquery2("insert into antrilabmb values('0')");
+                                echo "<audio autoplay='true' src='bell.wav'></audio>";
+                                bukaquery2("update antrilabmb set antrilabmb.status='0'");
                             }
                         ?>
                         </td>
@@ -34,9 +33,8 @@
                         <?php
                            echo getOne("select concat(permintaan_labmb.no_rawat,' ',pasien.nm_pasien) from permintaan_labmb inner join reg_periksa on permintaan_labmb.no_rawat=reg_periksa.no_rawat inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis where permintaan_labmb.status='ralan' and permintaan_labmb.tgl_hasil='".date("Y-m-d", $tanggal)."' order by permintaan_labmb.jam_hasil desc limit 1"); 
                            if(getOne("select antrilabmb2.status from antrilabmb2")=="1"){
-                                echo "<audio autoplay='true' src='bell2.wav'>";
-                                bukaquery2("delete from antrilabmb2");
-                                bukaquery2("insert into antrilabmb2 values('0')");
+                                echo "<audio autoplay='true' src='bell2.wav'></audio>";
+                                bukaquery2("update antrilabmb2 set antrilabmb2.status='0'");
                             }
                         ?>
                         </td>
