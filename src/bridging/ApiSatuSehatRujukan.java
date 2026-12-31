@@ -19,6 +19,7 @@ import org.apache.http.client.methods.HttpPatch;
 import org.apache.http.client.methods.HttpPost;
 import org.apache.http.client.methods.HttpUriRequest;
 import org.apache.http.entity.StringEntity;
+import org.apache.http.params.HttpConnectionParams;
 import org.apache.http.util.EntityUtils;
 import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
 
@@ -34,10 +35,14 @@ public class ApiSatuSehatRujukan {
     private final ObjectMapper mapper=new ObjectMapper();
     private String link="",pesan="";
     private int kode=0;
+    private boolean terputus=false;
 
     public ApiSatuSehatRujukan(){
         try {
             link=koneksiDB.URLFHIRSATUSEHAT();
+            //permintaan yang menggantung dihentikan supaya form tidak terus menunggu
+            HttpConnectionParams.setConnectionTimeout(((HttpComponentsClientHttpRequestFactory)api.getRest().getRequestFactory()).getHttpClient().getParams(),30000);
+            HttpConnectionParams.setSoTimeout(((HttpComponentsClientHttpRequestFactory)api.getRest().getRequestFactory()).getHttpClient().getParams(),90000);
         } catch (Exception e) {
             System.out.println("Notifikasi : "+e);
         }
@@ -61,6 +66,7 @@ public class ApiSatuSehatRujukan {
         String isi="";
         kode=0;
         pesan="";
+        terputus=false;
         long mulai;
         String kunci=getToken();
         if(kunci.equals("")){
@@ -94,7 +100,8 @@ public class ApiSatuSehatRujukan {
         } catch (Exception e) {
             root=null;
             System.out.println("Notifikasi : "+e);
-            pesan=(e.toString().contains("UnknownHostException")?"Koneksi ke server Satu Sehat terputus":"Respon dari server Satu Sehat tidak bisa dibaca");
+            terputus=(!e.toString().contains("UnknownHostException"))&&(!e.toString().contains("ConnectException"))&&(!e.toString().contains("ConnectTimeout"));
+            pesan=(terputus==false?"Koneksi ke server Satu Sehat terputus":"Respon dari server Satu Sehat tidak bisa dibaca");
             if(isi.equals("")){
                 isi=e.toString();
             }
@@ -139,8 +146,9 @@ public class ApiSatuSehatRujukan {
         return pesan;
     }
 
-    public int getKode() {
-        return kode;
+    //permintaan sudah dikirim tetapi responnya tidak diterima, misalnya koneksi terputus di tengah jalan
+    public boolean isTerputus() {
+        return terputus;
     }
 
     public String tampilIDPasien(String nik) {

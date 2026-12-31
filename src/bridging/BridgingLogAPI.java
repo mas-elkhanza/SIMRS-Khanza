@@ -15,11 +15,11 @@ import java.sql.PreparedStatement;
  * @author perpustakaan
  */
 public class BridgingLogAPI {
-    private static final Connection koneksi=koneksiDB.condb();
-
     //header tidak ikut dicatat karena berisi token, user key dan password
     public static void catat(String sistem,String method,String url,String kode,boolean berhasil,long mulai,String request,String response) {
         try {
+            //koneksi diambil setiap mencatat karena koneksi lama bisa sudah terputus
+            Connection koneksi=koneksiDB.condb();
             PreparedStatement ps=koneksi.prepareStatement(
                     "insert into bridging_log_api(waktu,sistem,method,url,kode,status,durasi,request,response,nip) values(now(),?,?,?,?,?,?,?,?,?)");
             try {

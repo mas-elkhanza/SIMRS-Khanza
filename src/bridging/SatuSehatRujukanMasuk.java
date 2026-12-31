@@ -26,11 +26,12 @@ import java.sql.ResultSet;
 import java.time.OffsetDateTime;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
@@ -809,7 +810,9 @@ public final class SatuSehatRujukanMasuk extends javax.swing.JDialog {
         String awal=Valid.SetTgl(DTPCari1.getSelectedItem()+""),akhir=Valid.SetTgl(DTPCari2.getSelectedItem()+""),
                alamat="/Task?owner="+idorganisasi+"&code=referral-approval-request&_include=Task:based-on&_count=100";
         Map<String,JsonNode> rencana=new HashMap<>();
-        Map<String,JsonNode> tugas=new LinkedHashMap<>();
+        //diurutkan dari rujukan terbaru
+        Map<String,JsonNode> tugas=new TreeMap<>(Collections.reverseOrder());
+        Map<String,String> terhubung=new HashMap<>();
         Set<String> halaman=new HashSet<>();
         while((!alamat.equals(""))&&halaman.add(alamat)&&(halaman.size()<=50)){
             root=api.get(alamat);
@@ -821,7 +824,7 @@ public final class SatuSehatRujukanMasuk extends javax.swing.JDialog {
                 if(list.path("resource").path("resourceType").asText().equals("CarePlan")){
                     rencana.put(list.path("resource").path("id").asText(),list.path("resource"));
                 }else if(list.path("resource").path("resourceType").asText().equals("Task")){
-                    tugas.put(list.path("resource").path("id").asText(),list.path("resource"));
+                    tugas.put(getTanggal(list.path("resource").path("authoredOn").asText())+list.path("resource").path("id").asText(),list.path("resource"));
                 }
             }
             alamat="";
@@ -839,6 +842,27 @@ public final class SatuSehatRujukanMasuk extends javax.swing.JDialog {
                 }
             }
         }
+        try {
+            ps=koneksi.prepareStatement("select satu_sehat_rujukan_masuk.id_task,satu_sehat_rujukan_masuk.no_rawat from satu_sehat_rujukan_masuk where satu_sehat_rujukan_masuk.tanggal>=?");
+            try {
+                ps.setString(1,awal+" 00:00:00");
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    terhubung.put(rs.getString("id_task"),rs.getString("no_rawat"));
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+        }catch(Exception e){
+            System.out.println("Notifikasi : "+e);
+        }
         for(JsonNode task:tugas.values()){
             String tanggal=getTanggal(task.path("authoredOn").asText()),jawaban=getJawaban(task),idcareplan=getID(task.path("basedOn").path(0));
             if((!tanggal.equals(""))&&(tanggal.substring(0,10).compareTo(awal)>=0)&&(tanggal.substring(0,10).compareTo(akhir)<=0)&&(CmbJawaban.getSelectedIndex()==0||jawaban.equals(CmbJawaban.getSelectedItem().toString()))){
@@ -852,7 +876,7 @@ public final class SatuSehatRujukanMasuk extends javax.swing.JDialog {
                     jenis=careplan.path("category").toString().contains("736353004")?"Ranap":(careplan.path("category").toString().contains("TK000068")?"IGD":"");
                 }
                 tabMode.addRow(new Object[]{
-                    tanggal,nama,getID(task.path("for")),getNamaFaskes(task.path("requester")),jenis,keterangan,jawaban,"",getNoRawat("id_task",task.path("id").asText()),"",
+                    tanggal,nama,getID(task.path("for")),getNamaFaskes(task.path("requester")),jenis,keterangan,jawaban,"",(terhubung.containsKey(task.path("id").asText())?terhubung.get(task.path("id").asText()):""),"",
                     task.path("id").asText(),idcareplan,getID(task.path("encounter")),getID(task.path("requester"))
                 });
             }
@@ -874,11 +898,11 @@ public final class SatuSehatRujukanMasuk extends javax.swing.JDialog {
                     }
                     for(JsonNode list:root.path("entry")){
                         JsonNode rujukan=list.path("resource");
-                        if(rujukan.path("resourceType").asText().equals("ServiceRequest")&&rujukan.path("category").toString().contains("3457005")){
+                        if(rujukan.path("resourceType").asText().equals("ServiceRequest")&&rujukan.path("category").toString().contains("3457005")&&getID(rujukan.path("performer").path(0)).equals(idorganisasi)){
                             tabMode.addRow(new Object[]{
                                 getTanggal(rujukan.path("authoredOn").asText().equals("")?rujukan.path("occurrenceDateTime").asText():rujukan.path("authoredOn").asText()),rujukan.path("subject").path("display").asText(),
                                 getID(rujukan.path("subject")),getNamaFaskes(rujukan.path("requester")),getJenis(rujukan),rujukan.path("code").path("text").asText(),"",getNomorRujukan(rujukan),
-                                getNoRawat("id_servicerequest",rujukan.path("id").asText()),rujukan.path("id").asText(),"",getID(rujukan.path("basedOn").path(0)),getID(rujukan.path("encounter")),getID(rujukan.path("requester"))
+                                Sequel.cariIsi("select satu_sehat_rujukan_masuk.no_rawat from satu_sehat_rujukan_masuk where satu_sehat_rujukan_masuk.id_servicerequest=?",rujukan.path("id").asText()),rujukan.path("id").asText(),"",getID(rujukan.path("basedOn").path(0)),getID(rujukan.path("encounter")),getID(rujukan.path("requester"))
                             });
                         }
                     }
@@ -889,7 +913,7 @@ public final class SatuSehatRujukanMasuk extends javax.swing.JDialog {
         }
         LCount.setText(""+tabMode.getRowCount());
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Nomor rujukan tidak ditemukan di Satu Sehat..!!");
+            JOptionPane.showMessageDialog(null,"Nomor rujukan tidak ditemukan atau tidak ditujukan ke faskes ini..!!");
         }
     }
 
@@ -1073,10 +1097,6 @@ public final class SatuSehatRujukanMasuk extends javax.swing.JDialog {
         }else{
             JOptionPane.showMessageDialog(null,"Maaf, rujukan gagal dihubungkan..!!");
         }
-    }
-
-    private String getNoRawat(String kolom,String id) {
-        return Sequel.cariIsi("select satu_sehat_rujukan_masuk.no_rawat from satu_sehat_rujukan_masuk where satu_sehat_rujukan_masuk."+kolom+"=?",id);
     }
 
     private String getJawaban(JsonNode task) {

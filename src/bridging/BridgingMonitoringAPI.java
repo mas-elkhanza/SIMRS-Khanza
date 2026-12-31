@@ -426,7 +426,7 @@ public final class BridgingMonitoringAPI extends javax.swing.JDialog {
                                 append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                 append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                 append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                append("<font size='2' face='Tahoma'>MONITORING API BPJS & SATU SEHAT<br><br></font>").
+                                append("<font size='2' face='Tahoma'>MONITORING API BPJS DAN SATU SEHAT<br><br></font>").
                             append("</td>").
                         append("</tr>").
                         append("<tr class='isi'>").
@@ -506,7 +506,7 @@ public final class BridgingMonitoringAPI extends javax.swing.JDialog {
                                             "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                             akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                             akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                            "<font size='2' face='Tahoma'>MONITORING API BPJS & SATU SEHAT<br><br></font>"+
+                                            "<font size='2' face='Tahoma'>MONITORING API BPJS DAN SATU SEHAT<br><br></font>"+
                                         "</td>"+
                                    "</tr>"+
                                 "</table>")
@@ -526,7 +526,7 @@ public final class BridgingMonitoringAPI extends javax.swing.JDialog {
                                             "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                             akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                             akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                            "<font size='2' face='Tahoma'>MONITORING API BPJS & SATU SEHAT<br><br></font>"+
+                                            "<font size='2' face='Tahoma'>MONITORING API BPJS DAN SATU SEHAT<br><br></font>"+
                                         "</td>"+
                                    "</tr>"+
                                 "</table>")

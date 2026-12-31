@@ -602,7 +602,7 @@ where rujukan_resume_klinis.no_rawat=$P{norawat} and rujukan_resume_klinis.jenis
 				<textElement textAlignment="Left">
 					<font fontName="Tahoma" size="9"/>
 				</textElement>
-				<textFieldExpression><![CDATA[": "+($F{alergi}.trim().equals("")?"Tidak Ada":$F{alergi})]]></textFieldExpression>
+				<textFieldExpression><![CDATA[": "+($F{alergi}.trim().equals("")?"-":$F{alergi})]]></textFieldExpression>
 			</textField>
 		</band>
 		<band height="18" splitType="Prevent">

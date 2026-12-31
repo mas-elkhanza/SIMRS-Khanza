@@ -672,7 +672,10 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         try { 
             Valid.tabelKosong(tabMode);  
             ps=koneksi.prepareStatement(
-                "select paket_operasi.nm_perawatan,count(paket_operasi.nm_perawatan) from operasi inner join paket_operasi on paket_operasi.kode_paket=operasi.kode_paket "+
+                "select paket_operasi.nm_perawatan,count(paket_operasi.nm_perawatan),sum(left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-01'),sum(left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-02'),sum(left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-03'),sum(left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-04'),"+
+                "sum(left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-05'),sum(left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-06'),sum(left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-07'),sum(left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-08'),"+
+                "sum(left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-09'),sum(left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-10'),sum(left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-11'),sum(left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-12') "+
+                "from operasi inner join paket_operasi on paket_operasi.kode_paket=operasi.kode_paket "+
                 "where left(operasi.tgl_operasi,4)=? "+(TCari.getText().trim().equals("")?"":"and paket_operasi.nm_perawatan like ? ")+
                 "group by paket_operasi.nm_perawatan order by paket_operasi.nm_perawatan");
             try {
@@ -683,21 +686,20 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 rs=ps.executeQuery();
                 i=1;
                 while(rs.next()){
-                    String[] datajumlah=Sequel.cariIsiArray("select ifnull(sum(left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-01' and paket_operasi.nm_perawatan is not null),0),ifnull(sum(left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-02' and paket_operasi.nm_perawatan is not null),0),ifnull(sum(left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-03' and paket_operasi.nm_perawatan is not null),0),ifnull(sum(left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-04' and paket_operasi.nm_perawatan is not null),0),ifnull(sum(left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-05' and paket_operasi.nm_perawatan is not null),0),ifnull(sum(left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-06' and paket_operasi.nm_perawatan is not null),0),ifnull(sum(left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-07' and paket_operasi.nm_perawatan is not null),0),ifnull(sum(left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-08' and paket_operasi.nm_perawatan is not null),0),ifnull(sum(left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-09' and paket_operasi.nm_perawatan is not null),0),ifnull(sum(left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-10' and paket_operasi.nm_perawatan is not null),0),ifnull(sum(left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-11' and paket_operasi.nm_perawatan is not null),0),ifnull(sum(left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-12' and paket_operasi.nm_perawatan is not null),0) from operasi inner join paket_operasi on paket_operasi.kode_paket=operasi.kode_paket where operasi.tgl_operasi between '"+ThnCari.getSelectedItem()+"-01-01' and '"+ThnCari.getSelectedItem()+"-12-31 23:59:59' and paket_operasi.nm_perawatan=? ",12,rs.getString(1));
                     tabMode.addRow(new Object[]{
                         i+"",rs.getString(1),
-                        datajumlah[0],
-                        datajumlah[1],
-                        datajumlah[2],
-                        datajumlah[3],
-                        datajumlah[4],
-                        datajumlah[5],
-                        datajumlah[6],
-                        datajumlah[7],
-                        datajumlah[8],
-                        datajumlah[9],
-                        datajumlah[10],
-                        datajumlah[11],
+                        rs.getString(3),
+                        rs.getString(4),
+                        rs.getString(5),
+                        rs.getString(6),
+                        rs.getString(7),
+                        rs.getString(8),
+                        rs.getString(9),
+                        rs.getString(10),
+                        rs.getString(11),
+                        rs.getString(12),
+                        rs.getString(13),
+                        rs.getString(14),
                         rs.getString(2)
                     });
                     i++;

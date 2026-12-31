@@ -730,7 +730,12 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
-        if(TNoRw.getText().trim().equals("")||TPasien.getText().trim().equals("")){
+        if((!TNoRM.getText().equals(""))&&IDPasien.getText().trim().equals("")){
+            tampilIDPasien();
+        }
+        if(ceksukses==true){
+            JOptionPane.showMessageDialog(null,"Maaf, proses ke Satu Sehat masih berjalan. Silahkan tunggu sampai selesai..!!");
+        }else if(TNoRw.getText().trim().equals("")||TPasien.getText().trim().equals("")){
             Valid.textKosong(TNoRw,"Pasien");
         }else if(IDEncounter.getText().trim().equals("")){
             Valid.textKosong(IDEncounter,"ID Encounter Satu Sehat");
@@ -757,7 +762,11 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnSimpanActionPerformed
 
     private void BtnBatalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnBatalActionPerformed
-        emptTeks();
+        if(ceksukses==true){
+            JOptionPane.showMessageDialog(null,"Maaf, proses ke Satu Sehat masih berjalan. Silahkan tunggu sampai selesai..!!");
+        }else{
+            emptTeks();
+        }
     }//GEN-LAST:event_BtnBatalActionPerformed
 
     private void BtnAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAllActionPerformed
@@ -1447,7 +1456,7 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
              "}";
         root=api.post("/ServiceRequest",json);
         if(root==null){
-            JOptionPane.showMessageDialog(null,"Rujuk balik gagal dikirim. "+api.getPesan()+"..!!");
+            JOptionPane.showMessageDialog(null,"Rujuk balik gagal dikirim. "+api.getPesan()+(api.isTerputus()==true?". Rujuk balik mungkin sudah diterima, silahkan cek dulu di Satu Sehat sebelum mengirim ulang":"")+"..!!");
             return;
         }
         String idrujukan=root.path("id").asText();
@@ -1500,8 +1509,8 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
 
     //rujuk balik mengacu ke Condition diagnosa, dikirim dulu bila belum ada
     private boolean cekCondition() {
-        String status=(Status.getText().equals("Ranap")?"Ranap":"Ralan");
-        idcondition=Sequel.cariIsi("select satu_sehat_condition.id_condition from satu_sehat_condition where satu_sehat_condition.status='"+status+"' and satu_sehat_condition.kd_penyakit='"+KdPenyakit.getText()+"' and satu_sehat_condition.no_rawat=?",TNoRw.getText());
+        String status=Status.getText();
+        idcondition=Sequel.cariIsi("select satu_sehat_condition.id_condition from satu_sehat_condition where satu_sehat_condition.no_rawat='"+TNoRw.getText()+"' and satu_sehat_condition.status='"+status+"' and satu_sehat_condition.kd_penyakit=?",KdPenyakit.getText());
         if((idcondition!=null)&&(!idcondition.equals(""))){
             return true;
         }

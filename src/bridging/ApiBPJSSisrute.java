@@ -108,7 +108,6 @@ public class ApiBPJSSisrute {
         return data;
     }
 
-    //koneksi dipakai ulang, sebelumnya setiap permintaan membuat HttpClient baru yang tidak pernah ditutup
     public synchronized RestTemplate getRest() throws NoSuchAlgorithmException, KeyManagementException {
         if(rest==null){
             sslContext = SSLContext.getInstance("SSL");
@@ -122,7 +121,6 @@ public class ApiBPJSSisrute {
             sslContext.init(null,trustManagers , new SecureRandom());
             sslFactory=new SSLSocketFactory(sslContext,SSLSocketFactory.ALLOW_ALL_HOSTNAME_VERIFIER);
             scheme=new Scheme("https",443,sslFactory);
-            //hapus rujukan mengirim data JSON, method DELETE bawaan tidak bisa membawa isi
             factory=new HttpComponentsClientHttpRequestFactory(){
                 @Override
                 protected HttpUriRequest createHttpUriRequest(HttpMethod httpMethod, URI uri) {
@@ -135,7 +133,6 @@ public class ApiBPJSSisrute {
             factory.getHttpClient().getConnectionManager().getSchemeRegistry().register(scheme);
             factory.getHttpClient().getParams().setParameter("http.protocol.cookie-policy","ignoreCookies");
             rest=new RestTemplate(factory);
-            //pesan penolakan dari BPJS ada di isi respon, jadi respon selain 200 tetap dibaca
             rest.setErrorHandler(new DefaultResponseErrorHandler(){
                 @Override
                 public boolean hasError(ClientHttpResponse respon) throws IOException {
@@ -146,7 +143,6 @@ public class ApiBPJSSisrute {
         return rest;
     }
 
-    //semua permintaan dicatat ke monitoring API, isi respon dicatat setelah didekripsi
     public JsonNode kirim(HttpMethod method,String url,HttpEntity permintaan,String utc) throws Exception {
         long mulai=System.currentTimeMillis();
         String request=(permintaan.getBody()==null?"":permintaan.getBody().toString()),isi="",kode="0";
@@ -176,7 +172,6 @@ public class ApiBPJSSisrute {
         }
     }
 
-    //respon bisa terkompres gzip, isinya dikembalikan dalam byte karena bisa UTF-8 atau UTF-16
     public byte[] bacaRespon(byte[] data) throws IOException {
         if(data==null){
             return new byte[0];
