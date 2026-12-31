@@ -866,10 +866,15 @@ public class DlgJumlahMacamDiet extends javax.swing.JDialog {
         Valid.tabelKosong(tabMode);
         try{
             ps=koneksi.prepareStatement(
-                    "select diet.kd_diet,diet.nama_diet from diet "+(TCari.getText().trim().equals("")?"":"where diet.nama_diet like ? ")+" order by diet.nama_diet");
+                    "select diet.kd_diet,diet.nama_diet,ifnull(jumlah.h1,0) as h1,ifnull(jumlah.h2,0) as h2,ifnull(jumlah.h3,0) as h3,ifnull(jumlah.h4,0) as h4,ifnull(jumlah.h5,0) as h5,ifnull(jumlah.h6,0) as h6,ifnull(jumlah.h7,0) as h7,ifnull(jumlah.h8,0) as h8,ifnull(jumlah.h9,0) as h9,ifnull(jumlah.h10,0) as h10,ifnull(jumlah.h11,0) as h11,ifnull(jumlah.h12,0) as h12,ifnull(jumlah.h13,0) as h13,ifnull(jumlah.h14,0) as h14,ifnull(jumlah.h15,0) as h15,ifnull(jumlah.h16,0) as h16,ifnull(jumlah.h17,0) as h17,ifnull(jumlah.h18,0) as h18,ifnull(jumlah.h19,0) as h19,ifnull(jumlah.h20,0) as h20,ifnull(jumlah.h21,0) as h21,ifnull(jumlah.h22,0) as h22,ifnull(jumlah.h23,0) as h23,ifnull(jumlah.h24,0) as h24,ifnull(jumlah.h25,0) as h25,ifnull(jumlah.h26,0) as h26,ifnull(jumlah.h27,0) as h27,ifnull(jumlah.h28,0) as h28,ifnull(jumlah.h29,0) as h29,ifnull(jumlah.h30,0) as h30,ifnull(jumlah.h31,0) as h31 from diet left join "+
+                    "(select detail_beri_diet.kd_diet,sum(day(detail_beri_diet.tanggal)=1) as h1,sum(day(detail_beri_diet.tanggal)=2) as h2,sum(day(detail_beri_diet.tanggal)=3) as h3,sum(day(detail_beri_diet.tanggal)=4) as h4,sum(day(detail_beri_diet.tanggal)=5) as h5,sum(day(detail_beri_diet.tanggal)=6) as h6,sum(day(detail_beri_diet.tanggal)=7) as h7,sum(day(detail_beri_diet.tanggal)=8) as h8,sum(day(detail_beri_diet.tanggal)=9) as h9,sum(day(detail_beri_diet.tanggal)=10) as h10,sum(day(detail_beri_diet.tanggal)=11) as h11,sum(day(detail_beri_diet.tanggal)=12) as h12,sum(day(detail_beri_diet.tanggal)=13) as h13,sum(day(detail_beri_diet.tanggal)=14) as h14,sum(day(detail_beri_diet.tanggal)=15) as h15,sum(day(detail_beri_diet.tanggal)=16) as h16,sum(day(detail_beri_diet.tanggal)=17) as h17,sum(day(detail_beri_diet.tanggal)=18) as h18,sum(day(detail_beri_diet.tanggal)=19) as h19,sum(day(detail_beri_diet.tanggal)=20) as h20,sum(day(detail_beri_diet.tanggal)=21) as h21,sum(day(detail_beri_diet.tanggal)=22) as h22,sum(day(detail_beri_diet.tanggal)=23) as h23,sum(day(detail_beri_diet.tanggal)=24) as h24,sum(day(detail_beri_diet.tanggal)=25) as h25,sum(day(detail_beri_diet.tanggal)=26) as h26,sum(day(detail_beri_diet.tanggal)=27) as h27,sum(day(detail_beri_diet.tanggal)=28) as h28,sum(day(detail_beri_diet.tanggal)=29) as h29,sum(day(detail_beri_diet.tanggal)=30) as h30,sum(day(detail_beri_diet.tanggal)=31) as h31 from detail_beri_diet "+
+                    "where detail_beri_diet.tanggal between ? and last_day(?) group by detail_beri_diet.kd_diet) jumlah on jumlah.kd_diet=diet.kd_diet "+
+                    (TCari.getText().trim().equals("")?"":"where diet.nama_diet like ? ")+" order by diet.nama_diet");
             try {
+                ps.setString(1,ThnCari.getSelectedItem()+"-"+BlnCari.getSelectedItem()+"-01");
+                ps.setString(2,ThnCari.getSelectedItem()+"-"+BlnCari.getSelectedItem()+"-01");
                 if(!TCari.getText().trim().equals("")){
-                    ps.setString(1,"%"+TCari.getText().trim()+"%");
+                    ps.setString(3,"%"+TCari.getText().trim()+"%");
                 }
                 rs=ps.executeQuery();
                 i=1;
@@ -878,37 +883,37 @@ public class DlgJumlahMacamDiet extends javax.swing.JDialog {
                 jmlh20=0;jmlh21=0;jmlh22=0;jmlh23=0;jmlh24=0;jmlh25=0;jmlh26=0;jmlh27=0;jmlh28=0;
                 jmlh29=0;jmlh30=0;jmlh31=0;
                 while(rs.next()){
-                    h1=Sequel.cariInteger("select count(detail_beri_diet.kd_diet) from detail_beri_diet inner join diet on detail_beri_diet.kd_diet=diet.kd_diet where detail_beri_diet.tanggal=? and diet.kd_diet=?",ThnCari.getSelectedItem()+"-"+BlnCari.getSelectedItem()+"-01",rs.getString("kd_diet"));
-                    h2=Sequel.cariInteger("select count(detail_beri_diet.kd_diet) from detail_beri_diet inner join diet on detail_beri_diet.kd_diet=diet.kd_diet where detail_beri_diet.tanggal=? and diet.kd_diet=?",ThnCari.getSelectedItem()+"-"+BlnCari.getSelectedItem()+"-02",rs.getString("kd_diet"));
-                    h3=Sequel.cariInteger("select count(detail_beri_diet.kd_diet) from detail_beri_diet inner join diet on detail_beri_diet.kd_diet=diet.kd_diet where detail_beri_diet.tanggal=? and diet.kd_diet=?",ThnCari.getSelectedItem()+"-"+BlnCari.getSelectedItem()+"-03",rs.getString("kd_diet"));
-                    h4=Sequel.cariInteger("select count(detail_beri_diet.kd_diet) from detail_beri_diet inner join diet on detail_beri_diet.kd_diet=diet.kd_diet where detail_beri_diet.tanggal=? and diet.kd_diet=?",ThnCari.getSelectedItem()+"-"+BlnCari.getSelectedItem()+"-04",rs.getString("kd_diet"));
-                    h5=Sequel.cariInteger("select count(detail_beri_diet.kd_diet) from detail_beri_diet inner join diet on detail_beri_diet.kd_diet=diet.kd_diet where detail_beri_diet.tanggal=? and diet.kd_diet=?",ThnCari.getSelectedItem()+"-"+BlnCari.getSelectedItem()+"-05",rs.getString("kd_diet"));
-                    h6=Sequel.cariInteger("select count(detail_beri_diet.kd_diet) from detail_beri_diet inner join diet on detail_beri_diet.kd_diet=diet.kd_diet where detail_beri_diet.tanggal=? and diet.kd_diet=?",ThnCari.getSelectedItem()+"-"+BlnCari.getSelectedItem()+"-06",rs.getString("kd_diet"));
-                    h7=Sequel.cariInteger("select count(detail_beri_diet.kd_diet) from detail_beri_diet inner join diet on detail_beri_diet.kd_diet=diet.kd_diet where detail_beri_diet.tanggal=? and diet.kd_diet=?",ThnCari.getSelectedItem()+"-"+BlnCari.getSelectedItem()+"-07",rs.getString("kd_diet"));
-                    h8=Sequel.cariInteger("select count(detail_beri_diet.kd_diet) from detail_beri_diet inner join diet on detail_beri_diet.kd_diet=diet.kd_diet where detail_beri_diet.tanggal=? and diet.kd_diet=?",ThnCari.getSelectedItem()+"-"+BlnCari.getSelectedItem()+"-08",rs.getString("kd_diet"));
-                    h9=Sequel.cariInteger("select count(detail_beri_diet.kd_diet) from detail_beri_diet inner join diet on detail_beri_diet.kd_diet=diet.kd_diet where detail_beri_diet.tanggal=? and diet.kd_diet=?",ThnCari.getSelectedItem()+"-"+BlnCari.getSelectedItem()+"-09",rs.getString("kd_diet"));
-                    h10=Sequel.cariInteger("select count(detail_beri_diet.kd_diet) from detail_beri_diet inner join diet on detail_beri_diet.kd_diet=diet.kd_diet where detail_beri_diet.tanggal=? and diet.kd_diet=?",ThnCari.getSelectedItem()+"-"+BlnCari.getSelectedItem()+"-10",rs.getString("kd_diet"));
-                    h11=Sequel.cariInteger("select count(detail_beri_diet.kd_diet) from detail_beri_diet inner join diet on detail_beri_diet.kd_diet=diet.kd_diet where detail_beri_diet.tanggal=? and diet.kd_diet=?",ThnCari.getSelectedItem()+"-"+BlnCari.getSelectedItem()+"-11",rs.getString("kd_diet"));
-                    h12=Sequel.cariInteger("select count(detail_beri_diet.kd_diet) from detail_beri_diet inner join diet on detail_beri_diet.kd_diet=diet.kd_diet where detail_beri_diet.tanggal=? and diet.kd_diet=?",ThnCari.getSelectedItem()+"-"+BlnCari.getSelectedItem()+"-12",rs.getString("kd_diet"));
-                    h13=Sequel.cariInteger("select count(detail_beri_diet.kd_diet) from detail_beri_diet inner join diet on detail_beri_diet.kd_diet=diet.kd_diet where detail_beri_diet.tanggal=? and diet.kd_diet=?",ThnCari.getSelectedItem()+"-"+BlnCari.getSelectedItem()+"-13",rs.getString("kd_diet"));
-                    h14=Sequel.cariInteger("select count(detail_beri_diet.kd_diet) from detail_beri_diet inner join diet on detail_beri_diet.kd_diet=diet.kd_diet where detail_beri_diet.tanggal=? and diet.kd_diet=?",ThnCari.getSelectedItem()+"-"+BlnCari.getSelectedItem()+"-14",rs.getString("kd_diet"));
-                    h15=Sequel.cariInteger("select count(detail_beri_diet.kd_diet) from detail_beri_diet inner join diet on detail_beri_diet.kd_diet=diet.kd_diet where detail_beri_diet.tanggal=? and diet.kd_diet=?",ThnCari.getSelectedItem()+"-"+BlnCari.getSelectedItem()+"-15",rs.getString("kd_diet"));
-                    h16=Sequel.cariInteger("select count(detail_beri_diet.kd_diet) from detail_beri_diet inner join diet on detail_beri_diet.kd_diet=diet.kd_diet where detail_beri_diet.tanggal=? and diet.kd_diet=?",ThnCari.getSelectedItem()+"-"+BlnCari.getSelectedItem()+"-16",rs.getString("kd_diet"));
-                    h17=Sequel.cariInteger("select count(detail_beri_diet.kd_diet) from detail_beri_diet inner join diet on detail_beri_diet.kd_diet=diet.kd_diet where detail_beri_diet.tanggal=? and diet.kd_diet=?",ThnCari.getSelectedItem()+"-"+BlnCari.getSelectedItem()+"-17",rs.getString("kd_diet"));
-                    h18=Sequel.cariInteger("select count(detail_beri_diet.kd_diet) from detail_beri_diet inner join diet on detail_beri_diet.kd_diet=diet.kd_diet where detail_beri_diet.tanggal=? and diet.kd_diet=?",ThnCari.getSelectedItem()+"-"+BlnCari.getSelectedItem()+"-18",rs.getString("kd_diet"));
-                    h19=Sequel.cariInteger("select count(detail_beri_diet.kd_diet) from detail_beri_diet inner join diet on detail_beri_diet.kd_diet=diet.kd_diet where detail_beri_diet.tanggal=? and diet.kd_diet=?",ThnCari.getSelectedItem()+"-"+BlnCari.getSelectedItem()+"-19",rs.getString("kd_diet"));
-                    h20=Sequel.cariInteger("select count(detail_beri_diet.kd_diet) from detail_beri_diet inner join diet on detail_beri_diet.kd_diet=diet.kd_diet where detail_beri_diet.tanggal=? and diet.kd_diet=?",ThnCari.getSelectedItem()+"-"+BlnCari.getSelectedItem()+"-20",rs.getString("kd_diet"));
-                    h21=Sequel.cariInteger("select count(detail_beri_diet.kd_diet) from detail_beri_diet inner join diet on detail_beri_diet.kd_diet=diet.kd_diet where detail_beri_diet.tanggal=? and diet.kd_diet=?",ThnCari.getSelectedItem()+"-"+BlnCari.getSelectedItem()+"-21",rs.getString("kd_diet"));
-                    h22=Sequel.cariInteger("select count(detail_beri_diet.kd_diet) from detail_beri_diet inner join diet on detail_beri_diet.kd_diet=diet.kd_diet where detail_beri_diet.tanggal=? and diet.kd_diet=?",ThnCari.getSelectedItem()+"-"+BlnCari.getSelectedItem()+"-22",rs.getString("kd_diet"));
-                    h23=Sequel.cariInteger("select count(detail_beri_diet.kd_diet) from detail_beri_diet inner join diet on detail_beri_diet.kd_diet=diet.kd_diet where detail_beri_diet.tanggal=? and diet.kd_diet=?",ThnCari.getSelectedItem()+"-"+BlnCari.getSelectedItem()+"-23",rs.getString("kd_diet"));
-                    h24=Sequel.cariInteger("select count(detail_beri_diet.kd_diet) from detail_beri_diet inner join diet on detail_beri_diet.kd_diet=diet.kd_diet where detail_beri_diet.tanggal=? and diet.kd_diet=?",ThnCari.getSelectedItem()+"-"+BlnCari.getSelectedItem()+"-24",rs.getString("kd_diet"));
-                    h25=Sequel.cariInteger("select count(detail_beri_diet.kd_diet) from detail_beri_diet inner join diet on detail_beri_diet.kd_diet=diet.kd_diet where detail_beri_diet.tanggal=? and diet.kd_diet=?",ThnCari.getSelectedItem()+"-"+BlnCari.getSelectedItem()+"-25",rs.getString("kd_diet"));
-                    h26=Sequel.cariInteger("select count(detail_beri_diet.kd_diet) from detail_beri_diet inner join diet on detail_beri_diet.kd_diet=diet.kd_diet where detail_beri_diet.tanggal=? and diet.kd_diet=?",ThnCari.getSelectedItem()+"-"+BlnCari.getSelectedItem()+"-26",rs.getString("kd_diet"));
-                    h27=Sequel.cariInteger("select count(detail_beri_diet.kd_diet) from detail_beri_diet inner join diet on detail_beri_diet.kd_diet=diet.kd_diet where detail_beri_diet.tanggal=? and diet.kd_diet=?",ThnCari.getSelectedItem()+"-"+BlnCari.getSelectedItem()+"-27",rs.getString("kd_diet"));
-                    h28=Sequel.cariInteger("select count(detail_beri_diet.kd_diet) from detail_beri_diet inner join diet on detail_beri_diet.kd_diet=diet.kd_diet where detail_beri_diet.tanggal=? and diet.kd_diet=?",ThnCari.getSelectedItem()+"-"+BlnCari.getSelectedItem()+"-28",rs.getString("kd_diet"));
-                    h29=Sequel.cariInteger("select count(detail_beri_diet.kd_diet) from detail_beri_diet inner join diet on detail_beri_diet.kd_diet=diet.kd_diet where detail_beri_diet.tanggal=? and diet.kd_diet=?",ThnCari.getSelectedItem()+"-"+BlnCari.getSelectedItem()+"-29",rs.getString("kd_diet"));
-                    h30=Sequel.cariInteger("select count(detail_beri_diet.kd_diet) from detail_beri_diet inner join diet on detail_beri_diet.kd_diet=diet.kd_diet where detail_beri_diet.tanggal=? and diet.kd_diet=?",ThnCari.getSelectedItem()+"-"+BlnCari.getSelectedItem()+"-30",rs.getString("kd_diet"));
-                    h31=Sequel.cariInteger("select count(detail_beri_diet.kd_diet) from detail_beri_diet inner join diet on detail_beri_diet.kd_diet=diet.kd_diet where detail_beri_diet.tanggal=? and diet.kd_diet=?",ThnCari.getSelectedItem()+"-"+BlnCari.getSelectedItem()+"-31",rs.getString("kd_diet"));
+                    h1=rs.getInt("h1");
+                    h2=rs.getInt("h2");
+                    h3=rs.getInt("h3");
+                    h4=rs.getInt("h4");
+                    h5=rs.getInt("h5");
+                    h6=rs.getInt("h6");
+                    h7=rs.getInt("h7");
+                    h8=rs.getInt("h8");
+                    h9=rs.getInt("h9");
+                    h10=rs.getInt("h10");
+                    h11=rs.getInt("h11");
+                    h12=rs.getInt("h12");
+                    h13=rs.getInt("h13");
+                    h14=rs.getInt("h14");
+                    h15=rs.getInt("h15");
+                    h16=rs.getInt("h16");
+                    h17=rs.getInt("h17");
+                    h18=rs.getInt("h18");
+                    h19=rs.getInt("h19");
+                    h20=rs.getInt("h20");
+                    h21=rs.getInt("h21");
+                    h22=rs.getInt("h22");
+                    h23=rs.getInt("h23");
+                    h24=rs.getInt("h24");
+                    h25=rs.getInt("h25");
+                    h26=rs.getInt("h26");
+                    h27=rs.getInt("h27");
+                    h28=rs.getInt("h28");
+                    h29=rs.getInt("h29");
+                    h30=rs.getInt("h30");
+                    h31=rs.getInt("h31");
                     jmlh1=jmlh1+h1;
                     jmlh2=jmlh2+h2;
                     jmlh3=jmlh3+h3;

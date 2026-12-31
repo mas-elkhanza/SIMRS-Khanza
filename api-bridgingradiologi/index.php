@@ -1220,7 +1220,7 @@
         echo '          "code": "200"'."\n";
         echo '      }'."\n";
         echo '  }'."\n\n";
-        echo "4. Menghapus hasilpemeriksaan, methode POST\n";
+        echo "4. Menghapus hasil pemeriksaan, methode POST\n";
         echo "   gunakan URL http://ipserverws:port/api-bridgingradiologi/hapushasilpemeriksaan \n";
         echo "   Header gunakan x-token:token yang diambil sebelumnya, x-username:user yang diberikan RS\n";
         echo "   Body berisi : \n";
@@ -1296,7 +1296,7 @@
         echo '          "code": "200"'."\n";
         echo '      }'."\n";
         echo '  }'."\n\n";
-        echo "6. Menambahkan hasil pemeriksaan, methode POST\n";
+        echo "6. Mengubah hasil pemeriksaan, methode POST\n";
         echo "   gunakan URL http://ipserverws:port/api-bridgingradiologi/ubahhasilpemeriksaan \n";
         echo "   Header gunakan x-token:token yang diambil sebelumnya, x-username:user yang diberikan RS\n";
         echo "   Body berisi : \n";

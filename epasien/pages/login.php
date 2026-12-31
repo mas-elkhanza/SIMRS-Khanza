@@ -28,7 +28,7 @@
                                     if(empty($capcay)||($capcay!==preg_replace('/[^0-9]/','',(string)(isset($_POST["inputcaptcha"])?$_POST["inputcaptcha"]:"")))){
                                         echo "<form id=\"appointment-form\" role=\"form\" onsubmit=\"return validasiIsi();\" method=\"post\" action=\"\" enctype=multipart/form-data>
                                                     <div class=\"col-md-12 col-sm-12\">
-                                                        <label for=\"norme\">Nomer Rekam Medis</label>
+                                                        <label for=\"norme\">Nomor Rekam Medis</label>
                                                         <input type=\"password\" class=\"form-control\" name=\"norme\" pattern=\"[A-Z0-9-]{1,65}\" title=\" A-Z0-9- (Maksimal 65 karakter)\" required placeholder=\"Masukkan Nomor Rekam Medis\" onkeydown=\"setDefault(this, document.getElementById('MsgIsi1'));\" id=\"TxtIsi1\" autocomplete=\"off\" autofocus/>
                                                         <span id=\"MsgIsi1\" style=\"color:#CC0000; font-size:10px;\"></span>
                                                     </div>
@@ -71,7 +71,7 @@
                                             }else{
                                                 echo "<form id=\"appointment-form\" role=\"form\" onsubmit=\"return validasiIsi();\" method=\"post\" action=\"\" enctype=multipart/form-data>
                                                             <div class=\"col-md-12 col-sm-12\">
-                                                                <label for=\"norme\">Nomer Rekam Medis</label>
+                                                                <label for=\"norme\">Nomor Rekam Medis</label>
                                                                 <input type=\"password\" class=\"form-control\" name=\"norme\" pattern=\"[A-Z0-9-]{1,65}\" title=\" A-Z0-9- (Maksimal 65 karakter)\" required placeholder=\"Masukkan Nomor Rekam Medis\" onkeydown=\"setDefault(this, document.getElementById('MsgIsi1'));\" id=\"TxtIsi1\" autocomplete=\"off\" autofocus/>
                                                                 <span id=\"MsgIsi1\" style=\"color:#CC0000; font-size:10px;\"></span>
                                                             </div>
@@ -107,7 +107,7 @@
                                 }else{
                                     echo "<form id=\"appointment-form\" role=\"form\" onsubmit=\"return validasiIsi();\" method=\"post\" action=\"\" enctype=multipart/form-data>
                                                 <div class=\"col-md-12 col-sm-12\">
-                                                    <label for=\"norme\">Nomer Rekam Medis</label>
+                                                    <label for=\"norme\">Nomor Rekam Medis</label>
                                                     <input type=\"password\" class=\"form-control\" name=\"norme\" pattern=\"[A-Z0-9-]{1,65}\" title=\" A-Z0-9- (Maksimal 65 karakter)\" required placeholder=\"Masukkan Nomor Rekam Medis\" onkeydown=\"setDefault(this, document.getElementById('MsgIsi1'));\" id=\"TxtIsi1\" autocomplete=\"off\" autofocus/>
                                                     <span id=\"MsgIsi1\" style=\"color:#CC0000; font-size:10px;\"></span>
                                                 </div>

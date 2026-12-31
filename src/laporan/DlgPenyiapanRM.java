@@ -676,7 +676,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             ps=koneksi.prepareStatement(
                 "select reg_periksa.no_rkm_medis,pasien.nm_pasien,dokter.nm_dokter,poliklinik.nm_poli," +
                 "reg_periksa.tgl_registrasi,reg_periksa.jam_reg,mutasi_berkas.dikirim," +
-                "round((TIME_TO_SEC(concat(mutasi_berkas.dikirim))-TIME_TO_SEC(concat(reg_periksa.tgl_registrasi,' ',reg_periksa.jam_reg)))/60,2) as durasi " +
+                "round(TIMESTAMPDIFF(SECOND,concat(reg_periksa.tgl_registrasi,' ',reg_periksa.jam_reg),mutasi_berkas.dikirim)/60,2) as durasi " +
                 "from reg_periksa inner join dokter inner join pasien inner join poliklinik inner join mutasi_berkas " +
                 "on reg_periksa.kd_dokter=dokter.kd_dokter " +
                 "and reg_periksa.no_rkm_medis=pasien.no_rkm_medis " +

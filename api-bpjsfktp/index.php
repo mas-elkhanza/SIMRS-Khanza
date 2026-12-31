@@ -1158,7 +1158,7 @@
         echo '         "code": 200'."\n";
         echo '      }'."\n";
         echo '   }'."\n\n";
-        echo "2. Menampilkan status atrian poli, methode GET\n";
+        echo "2. Menampilkan status antrean poli, methode GET\n";
         echo "   gunakan URL http://ipserverws:port/api-bpjsfktp/antrean/status/KodePoliPCare/TanggalRegistrasi \n";
         echo "   Header gunakan x-token:token yang diambil sebelumnya, TanggalRegistrasi gunakan format yyyy-mm-dd,\n";
         echo "   x-username:user yang diberikan RS yang diberikan RS\n";
@@ -1247,7 +1247,7 @@
         echo '      }'."\n";
         echo '   }'."\n\n";
         echo "6. Pasien Baru, methode POST\n";
-        echo "   gunakan URL http://ipserverws:port/api-bpjsfktl/peserta \n";
+        echo "   gunakan URL http://ipserverws:port/api-bpjsfktp/peserta \n";
         echo "   Header gunakan x-token:token yang diambil sebelumnya, x-username:user yang diberikan RS";
         echo "   Body berisi : \n";
         echo '   {'."\n";

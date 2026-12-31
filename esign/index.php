@@ -333,8 +333,8 @@
     function tampil(){
         echo "Selamat Datang di Web Service E-Sign";
         echo "\n\n";
-        echo "Cara Menggunakan Web Service Antrean BPJS Mobile JKN FKTL : \n";
-        echo "Malakukan proses tanda tangan digital status atrean poli, methode POST\n";
+        echo "Cara Menggunakan Web Service E-Sign : \n";
+        echo "Melakukan proses tanda tangan digital, methode POST\n";
         echo "gunakan URL http://ipserverws:port/esign/jadikanpdf \n";
         echo "Header gunakan username : username dari esign, password : password dari esign, url : url dari esign";
         echo "Body berisi : \n";

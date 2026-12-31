@@ -157,7 +157,7 @@
         echo '       "bayar": "325000",'."\n";
         echo '       "tgl_id": "2022-11-21"'."\n";
         echo '   }'."\n";
-        echo "2. Megupdate pembayaran, methode GET\n";
+        echo "2. Mengupdate pembayaran, methode GET\n";
         echo "   gunakan URL http://ipserverws:port/bjb/referensi_id/referensi_number \n";
         echo "   referensi_id 16 karakter angka, referensi_number 15 karakter angka";
         echo "   Hasilnya : \n";

@@ -312,7 +312,7 @@ public class GrafikHemodialisaPerTanggal extends javax.swing.JDialog {
         DefaultCategoryDataset dcd = new DefaultCategoryDataset();
         try {                
             rs = koneksi.prepareStatement("select DATE_FORMAT(hemodialisa.tanggal, '%Y-%m-%d'),count(DATE_FORMAT(hemodialisa.tanggal, '%Y-%m-%d')) as jumlah "+
-                "from hemodialisa where tanggal between '"+Valid.SetTgl(Tanggal1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tanggal2.getSelectedItem()+"")+"' group by DATE_FORMAT(hemodialisa.tanggal, '%Y-%m-%d')").executeQuery();
+                "from hemodialisa where hemodialisa.tanggal between '"+Valid.SetTgl(Tanggal1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(Tanggal2.getSelectedItem()+"")+" 23:59:59' group by DATE_FORMAT(hemodialisa.tanggal, '%Y-%m-%d')").executeQuery();
             while(rs.next()) {
                 dcd.setValue(rs.getDouble(2),rs.getString(1)+"("+rs.getString(2)+")",rs.getString(1));
             }
@@ -348,7 +348,7 @@ public class GrafikHemodialisaPerTanggal extends javax.swing.JDialog {
     private void BtnPrint4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrint4ActionPerformed
        grafiksql2 kas=new grafiksql2("Grafik Hemodialisa Per Tanggal Periode "+Valid.SetTgl(Tanggal1.getSelectedItem()+"")+" s.d. "+Valid.SetTgl(Tanggal2.getSelectedItem()+""),
                "select DATE_FORMAT(hemodialisa.tanggal, '%Y-%m-%d'),count(DATE_FORMAT(hemodialisa.tanggal, '%Y-%m-%d')) as jumlah from hemodialisa "+
-               "where tanggal between '"+Valid.SetTgl(Tanggal1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tanggal2.getSelectedItem()+"")+"' "+
+               "where hemodialisa.tanggal between '"+Valid.SetTgl(Tanggal1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(Tanggal2.getSelectedItem()+"")+" 23:59:59' "+
                "group by DATE_FORMAT(hemodialisa.tanggal, '%Y-%m-%d')","Tanggal");
        kas.setSize(Scroll.getWidth(),Scroll.getHeight());  
        kas.setModal(true);
@@ -365,7 +365,7 @@ public class GrafikHemodialisaPerTanggal extends javax.swing.JDialog {
         DefaultPieDataset dpd = new DefaultPieDataset();
         try {                
             rs = koneksi.prepareStatement("select DATE_FORMAT(hemodialisa.tanggal, '%Y-%m-%d'),count(DATE_FORMAT(hemodialisa.tanggal, '%Y-%m-%d')) as jumlah "+
-                "from hemodialisa where tanggal between '"+Valid.SetTgl(Tanggal1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tanggal2.getSelectedItem()+"")+"' group by DATE_FORMAT(hemodialisa.tanggal, '%Y-%m-%d')").executeQuery();
+                "from hemodialisa where hemodialisa.tanggal between '"+Valid.SetTgl(Tanggal1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(Tanggal2.getSelectedItem()+"")+" 23:59:59' group by DATE_FORMAT(hemodialisa.tanggal, '%Y-%m-%d')").executeQuery();
             while(rs.next()) {
                 dpd.setValue(rs.getString(1)+"("+rs.getString(2)+")",rs.getDouble(2));
             }
@@ -631,7 +631,7 @@ public class GrafikHemodialisaPerTanggal extends javax.swing.JDialog {
         Valid.tabelKosong(tabMode);
         try{
             ps=koneksi.prepareStatement("select DATE_FORMAT(hemodialisa.tanggal, '%Y-%m-%d'),count(DATE_FORMAT(hemodialisa.tanggal, '%Y-%m-%d')) as jumlah "+
-                "from hemodialisa where tanggal between '"+Valid.SetTgl(Tanggal1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tanggal2.getSelectedItem()+"")+"' group by DATE_FORMAT(hemodialisa.tanggal, '%Y-%m-%d')");
+                "from hemodialisa where hemodialisa.tanggal between '"+Valid.SetTgl(Tanggal1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(Tanggal2.getSelectedItem()+"")+" 23:59:59' group by DATE_FORMAT(hemodialisa.tanggal, '%Y-%m-%d')");
             try {
                 rs=ps.executeQuery();
                 total=0;

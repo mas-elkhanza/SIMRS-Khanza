@@ -721,9 +721,9 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 "select reg_periksa.no_rkm_medis,pasien.nm_pasien,dokter.nm_dokter,permintaan_labpa.noorder," +
                 "permintaan_labpa.tgl_permintaan,permintaan_labpa.jam_permintaan,permintaan_labpa.tgl_sampel,"+
                 "permintaan_labpa.jam_sampel,permintaan_labpa.tgl_hasil,permintaan_labpa.jam_hasil," +
-                "round((TIME_TO_SEC(concat(permintaan_labpa.tgl_sampel,' ',permintaan_labpa.jam_sampel))-TIME_TO_SEC(concat(permintaan_labpa.tgl_permintaan,' ',permintaan_labpa.jam_permintaan)))/60,2) as permintaansampel, " +
-                "round((TIME_TO_SEC(concat(permintaan_labpa.tgl_hasil,' ',permintaan_labpa.jam_hasil))-TIME_TO_SEC(concat(permintaan_labpa.tgl_sampel,' ',permintaan_labpa.jam_sampel)))/60,2) as sampelhasil, " +
-                "round((TIME_TO_SEC(concat(permintaan_labpa.tgl_hasil,' ',permintaan_labpa.jam_hasil))-TIME_TO_SEC(concat(permintaan_labpa.tgl_permintaan,' ',permintaan_labpa.jam_permintaan)))/60,2) as permintaanhasil " +
+                "round(TIMESTAMPDIFF(SECOND,concat(permintaan_labpa.tgl_permintaan,' ',permintaan_labpa.jam_permintaan),concat(permintaan_labpa.tgl_sampel,' ',permintaan_labpa.jam_sampel))/60,2) as permintaansampel, " +
+                "round(TIMESTAMPDIFF(SECOND,concat(permintaan_labpa.tgl_sampel,' ',permintaan_labpa.jam_sampel),concat(permintaan_labpa.tgl_hasil,' ',permintaan_labpa.jam_hasil))/60,2) as sampelhasil, " +
+                "round(TIMESTAMPDIFF(SECOND,concat(permintaan_labpa.tgl_permintaan,' ',permintaan_labpa.jam_permintaan),concat(permintaan_labpa.tgl_hasil,' ',permintaan_labpa.jam_hasil))/60,2) as permintaanhasil " +
                 "from reg_periksa inner join dokter inner join pasien inner join permintaan_labpa on reg_periksa.kd_dokter=dokter.kd_dokter " +
                 "and reg_periksa.no_rkm_medis=pasien.no_rkm_medis and reg_periksa.no_rawat=permintaan_labpa.no_rawat where "+
                 "permintaan_labpa.tgl_sampel<>'0000-00-00' and permintaan_labpa.tgl_hasil<>'0000-00-00' and permintaan_labpa.tgl_permintaan between ? and ? and "+

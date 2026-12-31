@@ -785,9 +785,9 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 "select reg_periksa.no_rkm_medis,pasien.nm_pasien,dokter.nm_dokter,poliklinik.nm_poli," +
                 "resep_obat.tgl_peresepan,resep_obat.jam_peresepan,resep_obat.tgl_perawatan,resep_obat.jam," +
                 "resep_obat.tgl_penyerahan,resep_obat.jam_penyerahan," +
-                "round((TIME_TO_SEC(concat(resep_obat.tgl_perawatan,' ',resep_obat.jam))-TIME_TO_SEC(concat(resep_obat.tgl_peresepan,' ',resep_obat.jam_peresepan)))/60,2) as durasivalidasi," +
-                "round((TIME_TO_SEC(concat(resep_obat.tgl_penyerahan,' ',resep_obat.jam_penyerahan))-TIME_TO_SEC(concat(resep_obat.tgl_perawatan,' ',resep_obat.jam)))/60,2) as durasipenyerahan," +
-                "round((TIME_TO_SEC(concat(resep_obat.tgl_penyerahan,' ',resep_obat.jam_penyerahan))-TIME_TO_SEC(concat(resep_obat.tgl_peresepan,' ',resep_obat.jam_peresepan)))/60,2) as durasipelayanan " +
+                "round(TIMESTAMPDIFF(SECOND,concat(resep_obat.tgl_peresepan,' ',resep_obat.jam_peresepan),concat(resep_obat.tgl_perawatan,' ',resep_obat.jam))/60,2) as durasivalidasi," +
+                "round(TIMESTAMPDIFF(SECOND,concat(resep_obat.tgl_perawatan,' ',resep_obat.jam),concat(resep_obat.tgl_penyerahan,' ',resep_obat.jam_penyerahan))/60,2) as durasipenyerahan," +
+                "round(TIMESTAMPDIFF(SECOND,concat(resep_obat.tgl_peresepan,' ',resep_obat.jam_peresepan),concat(resep_obat.tgl_penyerahan,' ',resep_obat.jam_penyerahan))/60,2) as durasipelayanan " +
                 "from reg_periksa inner join dokter inner join pasien inner join poliklinik inner join resep_obat " +
                 "on reg_periksa.kd_dokter=dokter.kd_dokter " +
                 "and reg_periksa.no_rkm_medis=pasien.no_rkm_medis " +

@@ -69,7 +69,7 @@
                                             echo "<b style='color:red'>Pengaturan tahun/bulan gaji sebelumnya masih ada, hapus dulu..!!!</b>";
                                             break;
                                         }
-                                        Tambah(" set_tahun "," '$tahun','$bulan','$jumHari','$sum','$selisihhari' "," Seting Tahun & Bulan gaji ");
+                                        Tambah(" set_tahun "," '$tahun','$bulan','$jumHari','$sum','$selisihhari' "," Setting Tahun & Bulan gaji ");
                                         echo"<meta http-equiv='refresh' content='1;URL=?act=InputTahun&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("bulan"=>$bulan,"tahun"=>$tahun)),"e")."'>";
                                     } catch(mysqli_sql_exception $e) {
                                         if($e->getCode()==1062){

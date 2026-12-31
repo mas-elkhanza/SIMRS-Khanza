@@ -1762,7 +1762,7 @@
         echo '         "code": 200'."\n";
         echo '      }'."\n";
         echo '   }'."\n\n";
-        echo "2. Menampilkan status atrean poli, methode POST\n";
+        echo "2. Menampilkan status antrean poli, methode POST\n";
         echo "   gunakan URL http://ipserverws:port/api-bpjsfktl/statusantrean \n";
         echo "   Header gunakan x-token:token yang diambil sebelumnya, x-username:user yang diberikan RS";
         echo "   Body berisi : \n";
@@ -1791,7 +1791,7 @@
         echo '          "code": 200'."\n";
         echo '      }'."\n";
         echo '   }'."\n\n";
-        echo "3. Mengambil atrean poli, methode POST\n";
+        echo "3. Mengambil antrean poli, methode POST\n";
         echo "   gunakan URL http://ipserverws:port/api-bpjsfktl/ambilantrean \n";
         echo "   Header gunakan x-token:token yang diambil sebelumnya, x-username:user yang diberikan RS";
         echo "   Body berisi : \n";

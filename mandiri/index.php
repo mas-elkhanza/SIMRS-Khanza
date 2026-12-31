@@ -1259,7 +1259,7 @@
         echo json_encode($response);
     } else {
         $instansi=fetch_assoc(bukaquery("select setting.nama_instansi from setting"));
-        echo "Selamat Datang di Web Service H2h Bank Mandiri ".$instansi['nama_instansi']." ".date('Y');
+        echo "Selamat Datang di Web Service H2H Bank Mandiri ".$instansi['nama_instansi']." ".date('Y');
         echo "\n\n";
         echo "Cara Menggunakan Web Service H2H Bank Mandiri : \n";
         echo "1. Mengambil token, methode POST\n";
