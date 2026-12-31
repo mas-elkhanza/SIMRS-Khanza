@@ -35,9 +35,9 @@
                 $next = $prev;
             }
             echo "<div align='center' class='link'>
-                      <a href=?act=InputRiwayatPendidikan&action=TAMBAH&id=$prev><<--</a>
+                      <a href=".iyemUrl("?act=InputRiwayatPendidikan&action=TAMBAH&id=$prev")."><<--</a>
                       <a href=?act=ListRiwayatPendidikan&action=LIHAT>| List Riwayat Pendidikan |</a>
-                      <a href=?act=InputRiwayatPendidikan&action=TAMBAH&id=$next>-->></a>
+                      <a href=".iyemUrl("?act=InputRiwayatPendidikan&action=TAMBAH&id=$next").">-->></a>
                   </div>";
         ?>
         <table width="100%" align="center" border="0" cellpadding="0" cellspacing="0" class="tbl_form">
@@ -155,7 +155,7 @@
                                                     echo "<b style='color:red'>Gagal menyimpan berkas, silahkan ulangi</b>";
                                                 }
                                             }
-                                            echo"<meta http-equiv='refresh' content='1;URL=?act=InputRiwayatPendidikan&action=TAMBAH&id=$id'>";
+                                            echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=InputRiwayatPendidikan&action=TAMBAH&id=$id")."'>";
                                         } catch(mysqli_sql_exception $e) {
                                             if($e->getCode()==1062){
                                                 echo "<b style='color:red'>Data riwayat pendidikan sudah ada..!!!</b>";
@@ -204,7 +204,7 @@
                     echo "<tr class='isi'>
                             <td width='70'>
                                 <center>
-                                   <a href=?act=InputRiwayatPendidikan&action=HAPUS&pendidikan=".urlencode($baris[0])."&sekolah=".urlencode($baris[1])."&id=".$id.">[hapus]</a>
+                                   <a href=".iyemUrl("?act=InputRiwayatPendidikan&action=HAPUS&pendidikan=".urlencode($baris[0])."&sekolah=".urlencode($baris[1])."&id=".$id."").">[hapus]</a>
                                 </center>
                             </td>
                             <td>$baris[0]</td>

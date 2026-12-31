@@ -73,7 +73,7 @@
                                                     echo "<b style='color:red'>Gagal menyimpan berkas, silahkan ulangi</b>";
                                                 }
                                             }
-                                            echo"<meta http-equiv='refresh' content='1;URL=?act=DetailBerkasPegawai&action=TAMBAH&nik=".str_replace(" ","_",$nik)."&kategori=".str_replace(" ","_",$kategori)."'>";
+                                            echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=DetailBerkasPegawai&action=TAMBAH&nik=".str_replace(" ","_",$nik)."&kategori=".str_replace(" ","_",$kategori)."")."'>";
                                         } catch(mysqli_sql_exception $e) {
                                             if($e->getCode()==1062){
                                                 echo "<b style='color:red'>Data berkas sudah ada..!!!</b>";
@@ -132,7 +132,7 @@
                     echo "<tr class='isi'>
                             <td valign='top'>
                                 <center>
-                                <a href='?act=DetailBerkasPegawai&action=HAPUS&nik=".str_replace(" ","_",$baris["nik"])."&kode=".str_replace(" ","_",$baris["kode_berkas"])."&berkas=".urlencode(basename($baris["berkas"]))."&kategori=".str_replace(" ","_",$kategori)."'>[hapus]</a>
+                                <a href='".iyemUrl("?act=DetailBerkasPegawai&action=HAPUS&nik=".str_replace(" ","_",$baris["nik"])."&kode=".str_replace(" ","_",$baris["kode_berkas"])."&berkas=".urlencode(basename($baris["berkas"]))."&kategori=".str_replace(" ","_",$kategori)."")."'>[hapus]</a>
                                </center>
                             </td>
                             <td valign='top'>".$i."</td>

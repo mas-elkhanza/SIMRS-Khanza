@@ -1,5 +1,6 @@
 <?php
     require_once('conf/conf.php');
+    amankanHalaman();
     if(!$GLOBALS["hybridsah"]){
         exit();
     }

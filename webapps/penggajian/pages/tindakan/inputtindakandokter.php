@@ -52,10 +52,10 @@
                     $prev=$next;
                 }
                 echo "<div align='center' class='link'>
-                        <a href=?act=InputTindakanDokter&action=TAMBAH&id=$prev><<--</a>
+                        <a href=".iyemUrl("?act=InputTindakanDokter&action=TAMBAH&id=$prev")."><<--</a>
                         <a href=?act=ListTindakanDokter>| Tindakan Dokter |</a>
                         <a href=?act=HomeAdmin>| Menu Utama |</a>
-                        <a href=?act=InputTindakanDokter&action=TAMBAH&id=$next>-->></a>
+                        <a href=".iyemUrl("?act=InputTindakanDokter&action=TAMBAH&id=$next").">-->></a>
                       </div>";
             ?>
             <table width="100%" align="center">
@@ -119,7 +119,7 @@
                             case "TAMBAH":
                                 try {
                                     Tambah(" tindakan "," '$tgl','$id','$tnd','$ttljm','-','-','-','$jmlh' "," detail tindakan ");
-                                    echo"<meta http-equiv='refresh' content='1;URL=?act=InputTindakanDokter&action=TAMBAH&id=$id'>";
+                                    echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=InputTindakanDokter&action=TAMBAH&id=$id")."'>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Data tindakan sudah ada..!!!</b>";
@@ -153,7 +153,7 @@
                         echo "<tr class='isi'>
                                 <td width='70'>
                                     <center>
-                                      <a href='?act=InputTindakanDokter&action=HAPUS&tgl=".urlencode($baris[0])."&tnd=".$baris[2]."&id=".$baris[1]."&nm_pasien=".urlencode($baris[5])."'>[hapus]</a>
+                                      <a href='".iyemUrl("?act=InputTindakanDokter&action=HAPUS&tgl=".urlencode($baris[0])."&tnd=".$baris[2]."&id=".$baris[1]."&nm_pasien=".urlencode($baris[5])."")."'>[hapus]</a>
                                     </center>
                                 </td>
                                 <td>$baris[3]</td>
@@ -185,7 +185,7 @@
             }
             echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
-                        <td><div align='left'>Data : $jumlah, Ttl.JM : ".formatDuit($ttljm)." <a target=_blank href=../penggajian/pages/tindakan/laporandetailtindakan.php?&id=$id>| Laporan |</a></div></td>                        
+                        <td><div align='left'>Data : $jumlah, Ttl.JM : ".formatDuit($ttljm)." <a target=_blank href=".iyemUrl("../penggajian/pages/tindakan/laporandetailtindakan.php?&id=$id").">| Laporan |</a></div></td>                        
                     </tr>     
                  </table>");
         ?>

@@ -93,30 +93,31 @@
                     while($baris = mysqli_fetch_array($hasil)) {
                         $ttl=$baris[7]+$baris[8]+$baris[9]+$baris[10]+$baris[11]+$baris[12]+$baris[13]+$baris[14]+$baris[15]+$baris[16];
                         $jml=$jml+$ttl;
+                        $linkinputpotongan=iyemUrl("?act=InputPotongan&action=UBAH&id=$baris[0]");
                         echo "<tr class='isi' title='$baris[1] $baris[2]'>
                                 <td>
                                    <center>
-                                       <a href=?act=InputPotongan&action=UBAH&id=$baris[0]>[Update]</a>
+                                       <a href=$linkinputpotongan>[Update]</a>
                                    </center>
                                </td>
-                               <td><a href=?act=InputPotongan&action=UBAH&id=$baris[0]>$baris[1]</a></td>
-                               <td><a href=?act=InputPotongan&action=UBAH&id=$baris[0]>$baris[2]</a></td>
-                               <td><a href=?act=InputPotongan&action=UBAH&id=$baris[0]>$baris[3]</a></td>
-                               <td><a href=?act=InputPotongan&action=UBAH&id=$baris[0]>$baris[4]</a></td>
-                               <td><a href=?act=InputPotongan&action=UBAH&id=$baris[0]>$baris[5]</a></td>
-                               <td><a href=?act=InputPotongan&action=UBAH&id=$baris[0]>$baris[6]</a></td>
-                               <td><a href=?act=InputPotongan&action=UBAH&id=$baris[0]>".formatDuit($baris[7])."</a></td>
-                               <td><a href=?act=InputPotongan&action=UBAH&id=$baris[0]>".formatDuit($baris[8])."</a></td>
-                               <td><a href=?act=InputPotongan&action=UBAH&id=$baris[0]>".formatDuit($baris[9])."</a></td>
-                               <td><a href=?act=InputPotongan&action=UBAH&id=$baris[0]>".formatDuit($baris[10])."</a></td>
-                               <td><a href=?act=InputPotongan&action=UBAH&id=$baris[0]>".formatDuit($baris[11])."</a></td>
-                               <td><a href=?act=InputPotongan&action=UBAH&id=$baris[0]>".formatDuit($baris[12])."</a></td>
-                               <td><a href=?act=InputPotongan&action=UBAH&id=$baris[0]>".formatDuit($baris[13])."</a></td>
-                               <td><a href=?act=InputPotongan&action=UBAH&id=$baris[0]>".formatDuit($baris[14])."</a></td>
-                               <td><a href=?act=InputPotongan&action=UBAH&id=$baris[0]>".formatDuit($baris[15])."</a></td>
-                               <td><a href=?act=InputPotongan&action=UBAH&id=$baris[0]>".formatDuit($baris[16])."</a></td>
-                               <td><a href=?act=InputPotongan&action=UBAH&id=$baris[0]>".formatDuit($ttl)."</a></td>
-                               <td><a href=?act=InputPotongan&action=UBAH&id=$baris[0]>$baris[17]</a></td>
+                               <td><a href=$linkinputpotongan>$baris[1]</a></td>
+                               <td><a href=$linkinputpotongan>$baris[2]</a></td>
+                               <td><a href=$linkinputpotongan>$baris[3]</a></td>
+                               <td><a href=$linkinputpotongan>$baris[4]</a></td>
+                               <td><a href=$linkinputpotongan>$baris[5]</a></td>
+                               <td><a href=$linkinputpotongan>$baris[6]</a></td>
+                               <td><a href=$linkinputpotongan>".formatDuit($baris[7])."</a></td>
+                               <td><a href=$linkinputpotongan>".formatDuit($baris[8])."</a></td>
+                               <td><a href=$linkinputpotongan>".formatDuit($baris[9])."</a></td>
+                               <td><a href=$linkinputpotongan>".formatDuit($baris[10])."</a></td>
+                               <td><a href=$linkinputpotongan>".formatDuit($baris[11])."</a></td>
+                               <td><a href=$linkinputpotongan>".formatDuit($baris[12])."</a></td>
+                               <td><a href=$linkinputpotongan>".formatDuit($baris[13])."</a></td>
+                               <td><a href=$linkinputpotongan>".formatDuit($baris[14])."</a></td>
+                               <td><a href=$linkinputpotongan>".formatDuit($baris[15])."</a></td>
+                               <td><a href=$linkinputpotongan>".formatDuit($baris[16])."</a></td>
+                               <td><a href=$linkinputpotongan>".formatDuit($ttl)."</a></td>
+                               <td><a href=$linkinputpotongan>$baris[17]</a></td>
                             </tr>";
                     }
                     echo "</table>";
@@ -151,7 +152,7 @@
         <?php
             echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
-                        <td><div align='left'>Data : $jumlah, Jml.Ptg : ".formatDuit($jml)." <a target=_blank href=../penggajian/pages/potongan/LaporanPotongan.php?&keyword=".urlencode($keyword).">| Laporan |</a> </div></td>
+                        <td><div align='left'>Data : $jumlah, Jml.Ptg : ".formatDuit($jml)." <a target=_blank href=".iyemUrl("../penggajian/pages/potongan/LaporanPotongan.php?&keyword=".urlencode($keyword)."").">| Laporan |</a> </div></td>
                     </tr>
                  </table>");
         ?>

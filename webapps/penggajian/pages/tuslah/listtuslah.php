@@ -39,7 +39,7 @@
                         <td>
                             <center>
                             <a href=?act=InputTuslah&action=UBAH>[edit]</a>
-                            <a href=?act=ListTuslah&action=HAPUSAKTE&bagian_kry=".$baris[0].">[hapus]</a>
+                            <a href=".iyemUrl("?act=ListTuslah&action=HAPUSAKTE&bagian_kry=".$baris[0]."").">[hapus]</a>
                             </center>
                         </td>
                         <td>".formatDuit($baris[0])."</td>
@@ -106,8 +106,8 @@
                 echo "<tr class='isi'>
                         <td>
                             <center>
-                                <a href=?act=InputPenerimaTuslah&action=UBAH&id=".str_replace(" ","_",$baris[0]).">[edit]</a>
-                                <a href=?act=ListTuslah&action=HAPUSPENERIMA&id=".str_replace(" ","_",$baris[0]).">[hapus]</a>
+                                <a href=".iyemUrl("?act=InputPenerimaTuslah&action=UBAH&id=".str_replace(" ","_",$baris[0])."").">[edit]</a>
+                                <a href=".iyemUrl("?act=ListTuslah&action=HAPUSPENERIMA&id=".str_replace(" ","_",$baris[0])."").">[hapus]</a>
                             </center>
                         </td>
                         <td>$baris[1]</td>
@@ -146,7 +146,7 @@
         }
         echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                 <tr class='head'>
-                    <td><div align='left'>Data : $jumlah, Ttl Prosen : ".$prosen."%, Ttl Bagian : ".formatDuit($ttl)." | <a target=_blank href=../penggajian/pages/tuslah/LaporanTuslah.php?&keyword=".urlencode($keyword).">Laporan</a> | <a target=_blank href=../penggajian/pages/tuslah/LaporanTuslahExel.php?&keyword=".urlencode($keyword).">Excel</a> |</div></td>                        
+                    <td><div align='left'>Data : $jumlah, Ttl Prosen : ".$prosen."%, Ttl Bagian : ".formatDuit($ttl)." | <a target=_blank href=".iyemUrl("../penggajian/pages/tuslah/LaporanTuslah.php?&keyword=".urlencode($keyword)."").">Laporan</a> | <a target=_blank href=".iyemUrl("../penggajian/pages/tuslah/LaporanTuslahExel.php?&keyword=".urlencode($keyword)."").">Excel</a> |</div></td>                        
                 </tr>     
              </table>");
     ?>

@@ -293,7 +293,7 @@ public class DlgUser extends javax.swing.JDialog {
                 "[L]Bridging TTE Satu Sehat","[L]Kirim Composition Satu Sehat","[K]Ringkasan Hutang Vendor Aset/Inventaris","[K]Ringkasan Beban Hutang Lain","[U]Set Resep Per Cara Bayar",
                 "[M]Skrining TOLAC","[M]Admisi & Skoring TOLAC","[M]Monitoring Selama TOLAC","[M]Resume Hasil Persalinan TOLAC","[M]Laporan Reaksi Tranfusi","[M]Penilaian GRACE Score",
                 "[M]Penilaian BISHOP Score","[M]Profil Ringkas Rawat Jalan","[M]Hasil USG Testis","[M]Hasil USG Kepala","[M]Hasil USG Mammae","[M]Hasil Pemeriksaan Spirometri",
-                "[P]Surat Pernyataan Bersedia Dirujuk","[P]Surat Pernyataan Bersedia Menunggu Di IGD/UGD","[M]Pengkajian Awal Medis Ralan Gigi","Laporan Monitoring Efek Samping Obat",
+                "[P]Surat Pernyataan Bersedia Dirujuk","[P]Surat Pernyataan Bersedia Menunggu Di IGD/UGD","[M]Pengkajian Awal Medis Ralan Gigi","[M]Laporan Monitoring Efek Samping Obat",
                 "[R]Kelas Kewaspadaan ICRA","[R]Matriks Kelas Kewaspadaan ICRA","[R]Pengkajian Risiko Pengendalian Infeksi/ICRA","[R]Item Monitoring ICRA","[R]Monitoring Pengendalian Infeksi/ICRA",
                 "[R]Item Evaluasi Akhir ICRA","[R]Evaluasi Akhir Pengendalian Infeksi/ICRA","[R]Item Monitoring PCRA","[R]Monitoring Risiko Pra Konstruksi/PCRA","[R]Item Evaluasi Akhir PCRA",
                 "[R]Evaluasi Akhir Risiko Pra Konstruksi/PCRA","[R]Rekap Status Proyek PCRA/ICRA","[R]Jadwal Monitoring PCRA","[R]Jadwal Monitoring ICRA","[R]Pengingat Monitoring PCRA",
@@ -677,7 +677,7 @@ public class DlgUser extends javax.swing.JDialog {
                 case 19 -> column.setPreferredWidth(110);
                 case 20 -> column.setPreferredWidth(82);
                 case 21 -> column.setPreferredWidth(93);
-                case 22 -> column.setPreferredWidth(82);
+                case 22 -> column.setPreferredWidth(92);
                 case 23 -> column.setPreferredWidth(107);
                 case 24 -> column.setPreferredWidth(81);
                 case 25 -> column.setPreferredWidth(95);
@@ -691,7 +691,7 @@ public class DlgUser extends javax.swing.JDialog {
                 case 33 -> column.setPreferredWidth(136);
                 case 34 -> column.setPreferredWidth(98);
                 case 35 -> column.setPreferredWidth(105);
-                case 36 -> column.setPreferredWidth(87);
+                case 36 -> column.setPreferredWidth(125);
                 case 37 -> column.setPreferredWidth(114);
                 case 38 -> column.setPreferredWidth(127);
                 case 39 -> column.setPreferredWidth(110);
@@ -702,6 +702,37 @@ public class DlgUser extends javax.swing.JDialog {
                 case 44 -> column.setPreferredWidth(101);
                 case 45 -> column.setPreferredWidth(115);
                 case 46 -> column.setPreferredWidth(178);
+                case 49 -> column.setPreferredWidth(196);
+                case 50 -> column.setPreferredWidth(157);
+                case 52 -> column.setPreferredWidth(164);
+                case 54 -> column.setPreferredWidth(160);
+                case 55 -> column.setPreferredWidth(162);
+                case 56 -> column.setPreferredWidth(156);
+                case 82 -> column.setPreferredWidth(142);
+                case 83 -> column.setPreferredWidth(146);
+                case 89 -> column.setPreferredWidth(142);
+                case 90 -> column.setPreferredWidth(145);
+                case 109 -> column.setPreferredWidth(180);
+                case 159 -> column.setPreferredWidth(159);
+                case 164 -> column.setPreferredWidth(181);
+                case 169 -> column.setPreferredWidth(178);
+                case 175 -> column.setPreferredWidth(166);
+                case 177 -> column.setPreferredWidth(153);
+                case 182 -> column.setPreferredWidth(160);
+                case 183 -> column.setPreferredWidth(168);
+                case 186 -> column.setPreferredWidth(146);
+                case 192 -> column.setPreferredWidth(159);
+                case 196 -> column.setPreferredWidth(151);
+                case 203 -> column.setPreferredWidth(205);
+                case 208 -> column.setPreferredWidth(154);
+                case 210 -> column.setPreferredWidth(170);
+                case 211 -> column.setPreferredWidth(143);
+                case 212 -> column.setPreferredWidth(161);
+                case 213 -> column.setPreferredWidth(161);
+                case 214 -> column.setPreferredWidth(151);
+                case 223 -> column.setPreferredWidth(178);
+                case 225 -> column.setPreferredWidth(147);
+                case 226 -> column.setPreferredWidth(151);
                 case 230 -> column.setPreferredWidth(125);
                 case 231 -> column.setPreferredWidth(100);
                 case 232 -> column.setPreferredWidth(165);
@@ -757,16 +788,16 @@ public class DlgUser extends javax.swing.JDialog {
                 case 282 -> column.setPreferredWidth(94);
                 case 283 -> column.setPreferredWidth(156);
                 case 284 -> column.setPreferredWidth(134);
-                case 285 -> column.setPreferredWidth(166);
+                case 285 -> column.setPreferredWidth(190);
                 case 286 -> column.setPreferredWidth(164);
                 case 287 -> column.setPreferredWidth(163);
-                case 288 -> column.setPreferredWidth(196);
+                case 288 -> column.setPreferredWidth(220);
                 case 289 -> column.setPreferredWidth(192);
                 case 290 -> column.setPreferredWidth(131);
                 case 291 -> column.setPreferredWidth(146);
                 case 292 -> column.setPreferredWidth(162);
                 case 293 -> column.setPreferredWidth(134);
-                case 294 -> column.setPreferredWidth(154);
+                case 294 -> column.setPreferredWidth(163);
                 case 295 -> column.setPreferredWidth(168);
                 case 296 -> column.setPreferredWidth(158);
                 case 297 -> column.setPreferredWidth(166);
@@ -829,7 +860,7 @@ public class DlgUser extends javax.swing.JDialog {
                 case 354 -> column.setPreferredWidth(130);
                 case 355 -> column.setPreferredWidth(167);
                 case 356 -> column.setPreferredWidth(83);
-                case 357 -> column.setPreferredWidth(71);
+                case 357 -> column.setPreferredWidth(86);
                 case 358 -> column.setPreferredWidth(109);
                 case 359 -> column.setPreferredWidth(140);
                 case 360 -> column.setPreferredWidth(155);
@@ -998,7 +1029,7 @@ public class DlgUser extends javax.swing.JDialog {
                 case 523 -> column.setPreferredWidth(104);
                 case 524 -> column.setPreferredWidth(101);
                 case 525 -> column.setPreferredWidth(162);
-                case 526 -> column.setPreferredWidth(97);
+                case 526 -> column.setPreferredWidth(100);
                 case 527 -> column.setPreferredWidth(123);
                 case 528 -> column.setPreferredWidth(123);
                 case 529 -> column.setPreferredWidth(123);
@@ -1056,7 +1087,7 @@ public class DlgUser extends javax.swing.JDialog {
                 case 581 -> column.setPreferredWidth(220);
                 case 582 -> column.setPreferredWidth(103);
                 case 583 -> column.setPreferredWidth(135);
-                case 584 -> column.setPreferredWidth(190);
+                case 584 -> column.setPreferredWidth(234);
                 case 585 -> column.setPreferredWidth(101);
                 case 586 -> column.setPreferredWidth(163);
                 case 587 -> column.setPreferredWidth(96);
@@ -1087,13 +1118,13 @@ public class DlgUser extends javax.swing.JDialog {
                 case 612 -> column.setPreferredWidth(142);
                 case 613 -> column.setPreferredWidth(139);
                 case 614 -> column.setPreferredWidth(146);
-                case 615 -> column.setPreferredWidth(181);
+                case 615 -> column.setPreferredWidth(190);
                 case 616 -> column.setPreferredWidth(185);
                 case 617 -> column.setPreferredWidth(116);
                 case 618 -> column.setPreferredWidth(121);
                 case 619 -> column.setPreferredWidth(132);
                 case 620 -> column.setPreferredWidth(118);
-                case 621 -> column.setPreferredWidth(177);
+                case 621 -> column.setPreferredWidth(253);
                 case 622 -> column.setPreferredWidth(134);
                 case 623 -> column.setPreferredWidth(79);
                 case 624 -> column.setPreferredWidth(97);
@@ -1117,7 +1148,7 @@ public class DlgUser extends javax.swing.JDialog {
                 case 642 -> column.setPreferredWidth(157);
                 case 643 -> column.setPreferredWidth(142);
                 case 644 -> column.setPreferredWidth(185);
-                case 645 -> column.setPreferredWidth(174);
+                case 645 -> column.setPreferredWidth(250);
                 case 646 -> column.setPreferredWidth(181);
                 case 647 -> column.setPreferredWidth(214);
                 case 648 -> column.setPreferredWidth(102);
@@ -1165,7 +1196,7 @@ public class DlgUser extends javax.swing.JDialog {
                 case 690 -> column.setPreferredWidth(189);
                 case 691 -> column.setPreferredWidth(198);
                 case 692 -> column.setPreferredWidth(203);
-                case 693 -> column.setPreferredWidth(180);
+                case 693 -> column.setPreferredWidth(257);
                 case 694 -> column.setPreferredWidth(178);
                 case 695 -> column.setPreferredWidth(183);
                 case 696 -> column.setPreferredWidth(181);
@@ -1225,14 +1256,14 @@ public class DlgUser extends javax.swing.JDialog {
                 case 750 -> column.setPreferredWidth(190);
                 case 751 -> column.setPreferredWidth(217);
                 case 752 -> column.setPreferredWidth(192);
-                case 753 -> column.setPreferredWidth(214);
+                case 753 -> column.setPreferredWidth(223);
                 case 754 -> column.setPreferredWidth(211);
                 case 755 -> column.setPreferredWidth(145);
                 case 756 -> column.setPreferredWidth(205);
                 case 757 -> column.setPreferredWidth(115);
                 case 758 -> column.setPreferredWidth(129);
                 case 759 -> column.setPreferredWidth(131);
-                case 760 -> column.setPreferredWidth(147);
+                case 760 -> column.setPreferredWidth(157);
                 case 761 -> column.setPreferredWidth(135);
                 case 762 -> column.setPreferredWidth(173);
                 case 763 -> column.setPreferredWidth(170);
@@ -1245,13 +1276,13 @@ public class DlgUser extends javax.swing.JDialog {
                 case 770 -> column.setPreferredWidth(171);
                 case 771 -> column.setPreferredWidth(174);
                 case 772 -> column.setPreferredWidth(237);
-                case 773 -> column.setPreferredWidth(90);
+                case 773 -> column.setPreferredWidth(100);
                 case 774 -> column.setPreferredWidth(108);
-                case 775 -> column.setPreferredWidth(102);
+                case 775 -> column.setPreferredWidth(149);
                 case 776 -> column.setPreferredWidth(153);
                 case 777 -> column.setPreferredWidth(126);
                 case 778 -> column.setPreferredWidth(113);
-                case 779 -> column.setPreferredWidth(132);
+                case 779 -> column.setPreferredWidth(179);
                 case 780 -> column.setPreferredWidth(167);
                 case 781 -> column.setPreferredWidth(174);
                 case 782 -> column.setPreferredWidth(127);
@@ -1261,7 +1292,7 @@ public class DlgUser extends javax.swing.JDialog {
                 case 786 -> column.setPreferredWidth(164);
                 case 787 -> column.setPreferredWidth(167);
                 case 788 -> column.setPreferredWidth(92);
-                case 789 -> column.setPreferredWidth(125);
+                case 789 -> column.setPreferredWidth(144);
                 case 790 -> column.setPreferredWidth(126);
                 case 791 -> column.setPreferredWidth(147);
                 case 792 -> column.setPreferredWidth(103);
@@ -1273,14 +1304,14 @@ public class DlgUser extends javax.swing.JDialog {
                 case 798 -> column.setPreferredWidth(119);
                 case 799 -> column.setPreferredWidth(224);
                 case 800 -> column.setPreferredWidth(185);
-                case 801 -> column.setPreferredWidth(181);
+                case 801 -> column.setPreferredWidth(190);
                 case 802 -> column.setPreferredWidth(163);
                 case 803 -> column.setPreferredWidth(153);
                 case 804 -> column.setPreferredWidth(98);
                 case 805 -> column.setPreferredWidth(168);
                 case 806 -> column.setPreferredWidth(189);
                 case 807 -> column.setPreferredWidth(114);
-                case 808 -> column.setPreferredWidth(228);
+                case 808 -> column.setPreferredWidth(237);
                 case 809 -> column.setPreferredWidth(234);
                 case 810 -> column.setPreferredWidth(112);
                 case 811 -> column.setPreferredWidth(165);
@@ -1301,7 +1332,7 @@ public class DlgUser extends javax.swing.JDialog {
                 case 826 -> column.setPreferredWidth(198);
                 case 827 -> column.setPreferredWidth(207);
                 case 828 -> column.setPreferredWidth(177);
-                case 829 -> column.setPreferredWidth(111);
+                case 829 -> column.setPreferredWidth(121);
                 case 830 -> column.setPreferredWidth(142);
                 case 831 -> column.setPreferredWidth(153);
                 case 832 -> column.setPreferredWidth(162);
@@ -1340,7 +1371,7 @@ public class DlgUser extends javax.swing.JDialog {
                 case 865 -> column.setPreferredWidth(188);
                 case 866 -> column.setPreferredWidth(205);
                 case 867 -> column.setPreferredWidth(207);
-                case 868 -> column.setPreferredWidth(232);
+                case 868 -> column.setPreferredWidth(241);
                 case 869 -> column.setPreferredWidth(175);
                 case 870 -> column.setPreferredWidth(177);
                 case 871 -> column.setPreferredWidth(179);
@@ -1348,13 +1379,13 @@ public class DlgUser extends javax.swing.JDialog {
                 case 873 -> column.setPreferredWidth(168);
                 case 874 -> column.setPreferredWidth(95);
                 case 875 -> column.setPreferredWidth(126);
-                case 876 -> column.setPreferredWidth(125);
-                case 877 -> column.setPreferredWidth(129);
+                case 876 -> column.setPreferredWidth(134);
+                case 877 -> column.setPreferredWidth(139);
                 case 878 -> column.setPreferredWidth(146);
-                case 879 -> column.setPreferredWidth(213);
+                case 879 -> column.setPreferredWidth(220);
                 case 880 -> column.setPreferredWidth(200);
                 case 881 -> column.setPreferredWidth(194);
-                case 882 -> column.setPreferredWidth(194);
+                case 882 -> column.setPreferredWidth(204);
                 case 883 -> column.setPreferredWidth(170);
                 case 884 -> column.setPreferredWidth(163);
                 case 885 -> column.setPreferredWidth(133);
@@ -1707,7 +1738,7 @@ public class DlgUser extends javax.swing.JDialog {
                 case 1232 -> column.setPreferredWidth(188);
                 case 1233 -> column.setPreferredWidth(262);
                 case 1234 -> column.setPreferredWidth(187);
-                case 1235 -> column.setPreferredWidth(197);
+                case 1235 -> column.setPreferredWidth(213);
                 case 1236 -> column.setPreferredWidth(145);
                 case 1237 -> column.setPreferredWidth(184);
                 case 1238 -> column.setPreferredWidth(240);

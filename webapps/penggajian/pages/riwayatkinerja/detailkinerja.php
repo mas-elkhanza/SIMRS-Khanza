@@ -31,10 +31,10 @@
                     $prev=$next;
                 }
                 echo "<div align='center' class='link'>
-                        <a href=?act=InputRiwayatKinerja&action=TAMBAH&id=$prev><<--</a>
+                        <a href=".iyemUrl("?act=InputRiwayatKinerja&action=TAMBAH&id=$prev")."><<--</a>
                         <a href=?act=ListCariRiwayatKinerja&action=LIHAT>| List Riwayat Kinerja |</a>
                         <a href=?act=HomeAdmin>| Menu Utama |</a>
-                        <a href=?act=InputRiwayatKinerja&action=TAMBAH&id=$next>-->></a>
+                        <a href=".iyemUrl("?act=InputRiwayatKinerja&action=TAMBAH&id=$next").">-->></a>
                       </div>";
             ?>
             <table width="100%" align="center">
@@ -104,7 +104,7 @@
                             case "TAMBAH":
                                 try {
                                     Tambah(" evaluasi_kinerja_pegawai "," '$id','$kode_evaluasi','$tahun','$bulan','$keterangan' "," Evaluasi Kinerja ");
-                                    echo"<meta http-equiv='refresh' content='1;URL=?act=InputRiwayatKinerja&action=TAMBAH&id=$id'>";
+                                    echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=InputRiwayatKinerja&action=TAMBAH&id=$id")."'>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Data evaluasi kinerja sudah ada..!!!</b>";
@@ -140,7 +140,7 @@
                       echo "<tr class='isi'>
                                 <td>
                                     <center>
-                                        <a href=?act=InputRiwayatKinerja&action=HAPUS&id=".$baris["id"]."&kode_evaluasi=".$baris["kode_evaluasi"]."&tahun=".$baris["tahun"]."&bulan=".$baris["bulan"].">[hapus]</a>
+                                        <a href=".iyemUrl("?act=InputRiwayatKinerja&action=HAPUS&id=".$baris["id"]."&kode_evaluasi=".$baris["kode_evaluasi"]."&tahun=".$baris["tahun"]."&bulan=".$baris["bulan"]."").">[hapus]</a>
                                     </center>
                                 </td>
                                 <td align='center'>".$baris["tahun"]."</td>

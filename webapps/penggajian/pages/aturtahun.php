@@ -68,7 +68,7 @@
                                             break;
                                         }
                                         Tambah(" set_tahun "," '$tahun','$bulan','$jumHari','$sum','$selisihhari' "," Seting Tahun & Bulan gaji ");
-                                        echo"<meta http-equiv='refresh' content='1;URL=?act=InputTahun&action=TAMBAH&bulan=$bulan&tahun=$tahun'>";
+                                        echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=InputTahun&action=TAMBAH&bulan=$bulan&tahun=$tahun")."'>";
                                     } catch(mysqli_sql_exception $e) {
                                         if($e->getCode()==1062){
                                             echo "<b style='color:red'>Data tahun/bulan sudah ada..!!!</b>";
@@ -104,7 +104,7 @@
                         echo "<tr class='isi'>
                                 <td width='120'>
                                     <center>"; ?>
-                                        <a href="?act=InputTahun&action=HAPUS&tahun=<?php print $baris[0] ?>&bulan=<?php print $baris[1] ?>" >hapus</a>
+                                        <a href="<?php echo iyemUrl("?act=InputTahun&action=HAPUS&tahun=".$baris[0]."&bulan=".$baris[1]); ?>" >hapus</a>
                                 <?php
                         echo "      </center>
                                 </td>
@@ -158,7 +158,7 @@
                             case "TAMBAH":
                                 try {
                                     Tambah(" set_hari_libur  "," '$tgl','$ktg' "," hari libur nasional ");
-                                    echo"<meta http-equiv='refresh' content='1;URL=?act=InputTahun&action=TAMBAH&bulan=$bulan&tahun=$tahun'>";
+                                    echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=InputTahun&action=TAMBAH&bulan=$bulan&tahun=$tahun")."'>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Data hari libur sudah ada..!!!</b>";
@@ -190,7 +190,7 @@
                         echo "<tr class='isi'>
                                 <td width='70'>
                                     <center>"; ?>
-                                    <a href="?act=InputTahun&action=HAPUS2&tanggal3=<?php print $baris3[0] ?>" >hapus</a>
+                                    <a href="<?php echo iyemUrl("?act=InputTahun&action=HAPUS2&tanggal3=".$baris3[0]); ?>" >hapus</a>
                             <?php
                                 echo "</center>
                                 </td>

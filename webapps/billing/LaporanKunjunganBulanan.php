@@ -1,5 +1,6 @@
 <?php
     include '../conf/conf.php';
+    amankanHalaman();
     header("Content-type: application/x-msdownload");
     header("Content-Disposition: attachment; filename=LaporanRL51.xls");
     header("Pragma: no-cache");

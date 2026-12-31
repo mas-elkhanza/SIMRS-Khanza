@@ -119,11 +119,11 @@
                         echo "<tr class='isi'>
                                <td valign='midle'>
                                     <center>
-                                        <a href=?act=DetailNonHapus&action=TAMBAH&iyem=".encrypt_decrypt("{\"no_rawat\":\"".$baris["no_rawat"]."\"}","e").">[Detail Berkas]</a>
+                                        <a href=".iyemUrl("?act=DetailNonHapus&action=TAMBAH&iyem=".encrypt_decrypt("{\"no_rawat\":\"".$baris["no_rawat"]."\"}","e")."").">[Detail Berkas]</a>
                                     </center>
                                     <br>
                                     <center>
-                                        <a href=?act=ListNonHapus&iyem=".encrypt_decrypt("{\"keyword\":\"".str_replace(" ","_",$keyword)."\",\"carabayar\":\"".str_replace(" ","_",$carabayar)."\",\"poli\":\"".str_replace(" ","_",$poli)."\",\"tahunawal\":\"".$tahunawal."\",\"bulanawal\":\"".$bulanawal."\",\"tanggalawal\":\"".$tanggalawal."\",\"tahunakhir\":\"".$tahunakhir."\",\"bulanakhir\":\"".$bulanakhir."\",\"tanggalakhir\":\"".$tanggalakhir."\",\"no_rawat\":\"".$baris["no_rawat"]."\"}","e")."&action=GABUNG>[Gabung PDF]</a>
+                                        <a href=".iyemUrl("?act=ListNonHapus&iyem=".encrypt_decrypt("{\"keyword\":\"".str_replace(" ","_",$keyword)."\",\"carabayar\":\"".str_replace(" ","_",$carabayar)."\",\"poli\":\"".str_replace(" ","_",$poli)."\",\"tahunawal\":\"".$tahunawal."\",\"bulanawal\":\"".$bulanawal."\",\"tanggalawal\":\"".$tanggalawal."\",\"tahunakhir\":\"".$tahunakhir."\",\"bulanakhir\":\"".$bulanakhir."\",\"tanggalakhir\":\"".$tanggalakhir."\",\"no_rawat\":\"".$baris["no_rawat"]."\"}","e")."&action=GABUNG").">[Gabung PDF]</a>
                                     </center>
                                </td>
                                <td bgcolor='#FF0040' valign='top'>
@@ -193,7 +193,7 @@
             try {
                 HapusAll("temppanggilnorawat");
                 Tambah3(" temppanggilnorawat "," '$no_rawat'");
-                echo "<meta http-equiv='refresh' content='1;URL=?act=ListNonHapus&iyem=".encrypt_decrypt("{\"keyword\":\"".str_replace(" ","_",$keyword)."\",\"carabayar\":\"".str_replace(" ","_",$carabayar)."\",\"poli\":\"".str_replace(" ","_",$poli)."\",\"tahunawal\":\"".$tahunawal."\",\"bulanawal\":\"".$bulanawal."\",\"tanggalawal\":\"".$tanggalawal."\",\"tahunakhir\":\"".$tahunakhir."\",\"bulanakhir\":\"".$bulanakhir."\",\"tanggalakhir\":\"".$tanggalakhir."\"}","e")."&action=no'>";
+                echo "<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=ListNonHapus&iyem=".encrypt_decrypt("{\"keyword\":\"".str_replace(" ","_",$keyword)."\",\"carabayar\":\"".str_replace(" ","_",$carabayar)."\",\"poli\":\"".str_replace(" ","_",$poli)."\",\"tahunawal\":\"".$tahunawal."\",\"bulanawal\":\"".$bulanawal."\",\"tanggalawal\":\"".$tanggalawal."\",\"tahunakhir\":\"".$tahunakhir."\",\"bulanakhir\":\"".$bulanakhir."\",\"tanggalakhir\":\"".$tanggalakhir."\"}","e")."&action=no")."'>";
             } catch(mysqli_sql_exception $e) {
                 if($e->getCode()==1062)
                     echo "<b style='color:red'>Data sudah ada..!!!</b>";

@@ -1,5 +1,6 @@
 <?php
     require_once('conf/conf.php');
+    amankanHalaman();
     if(isset($_GET["json"])||(!$GLOBALS["hybridsah"])){
         exit();
     }

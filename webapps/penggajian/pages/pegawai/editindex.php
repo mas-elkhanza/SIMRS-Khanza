@@ -68,9 +68,9 @@
                 }
 
                 echo "<div align='center' class='link'>
-                      <a href=?act=EditIndexPegawai&action=UBAH&id=$prev><<--</a>
+                      <a href=".iyemUrl("?act=EditIndexPegawai&action=UBAH&id=$prev")."><<--</a>
                       <a href=?act=ListIndexPegawai>| Index Pegawai |</a>
-                      <a href=?act=EditIndexPegawai&action=UBAH&id=$next>-->></a>
+                      <a href=".iyemUrl("?act=EditIndexPegawai&action=UBAH&id=$next").">-->></a>
                       </div>";
             ?>
             <table width="100%" align="center">
@@ -127,7 +127,7 @@
                             case "UBAH":
                                 try {
                                     Ubah(" pegawai "," pengurang='$pengurang',indek='$indek',cuti_diambil='$cuti_diambil',dankes='$dankes' WHERE id='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' "," Index Pegawai ");
-                                    echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=?act=EditIndexPegawai&action=UBAH&id=$id'></head><body></body></html>";
+                                    echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=".iyemUrl("?act=EditIndexPegawai&action=UBAH&id=$id")."'></head><body></body></html>";
                                 } catch(mysqli_sql_exception $e) {
                                     echo "<b style='color:red'>Gagal mengubah</b>";
                                 }

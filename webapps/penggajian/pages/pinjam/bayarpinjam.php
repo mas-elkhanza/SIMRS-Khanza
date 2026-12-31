@@ -31,7 +31,7 @@
             @$sisa_pinjam   = $pinjaman-($jml_sdh_angsur*$pokok);
         ?>
         <div align='center' class='link'>                          
-            <a href=?act=DetailPinjam&action=TAMBAH&id=<?=$id;?>>| List History Pinjam |</a>
+            <a href=<?php echo iyemUrl("?act=DetailPinjam&action=TAMBAH&id=".$id); ?>>| List History Pinjam |</a>
             <a href=?act=HomeAdmin>| Menu Utama |</a>
         </div>
         <table width="100%" align="center">
@@ -133,7 +133,7 @@
                 }
             }
             EditData(" peminjaman_koperasi "," status=if(pinjaman<=(select ifnull(sum(angsuran_koperasi.pokok),0) from angsuran_koperasi where angsuran_koperasi.id='$id' and angsuran_koperasi.tanggal_pinjam='$tanggal'),'Lunas','Belum Lunas') WHERE id='$id' and tanggal='$tanggal' ");
-            echo "<html><head><title></title><meta http-equiv='refresh' content='2;URL=?act=BayarPinjam&action=TAMBAH&id=$id&tanggal=$tanggal'></head><body></body></html>";
+            echo "<html><head><title></title><meta http-equiv='refresh' content='2;URL=".iyemUrl("?act=BayarPinjam&action=TAMBAH&id=$id&tanggal=$tanggal")."'></head><body></body></html>";
          }
     ?>
     <div style="width: 100%; height: 29%; overflow: auto;">  
@@ -156,7 +156,7 @@
               echo "<tr class='isi' title='$baris[2], $baris[3], $baris[4]'>
                         <td>
                             <center>";?>
-                            <a href="?act=BayarPinjam&action=HAPUS&pinjaman=<?php print $pinjaman ?>&id=<?php print $baris[0] ?>&tanggal_pinjam=<?php print $baris[1] ?>&tanggal_angsur=<?php print $baris[2] ?>" >[hapus]</a>
+                            <a href="<?php echo iyemUrl("?act=BayarPinjam&action=HAPUS&pinjaman=".$pinjaman."&id=".$baris[0]."&tanggal_pinjam=".$baris[1]."&tanggal_angsur=".$baris[2]); ?>" >[hapus]</a>
                     <?php
                     echo "</center>
                         </td>
@@ -195,7 +195,7 @@
                 }else{
                     Ubah(" peminjaman_koperasi "," status='Belum Lunas' WHERE id ='$idhapus' and tanggal='$tanggalpinjam' "," Potongan ");
                 }
-                echo "<html><head><title></title><meta http-equiv='refresh' content='2;URL=?act=BayarPinjam&action=TAMBAH&id=$idhapus&tanggal=$tanggalpinjam'></head><body></body></html>";
+                echo "<html><head><title></title><meta http-equiv='refresh' content='2;URL=".iyemUrl("?act=BayarPinjam&action=TAMBAH&id=$idhapus&tanggal=$tanggalpinjam")."'></head><body></body></html>";
             } catch(mysqli_sql_exception $e) {
                 echo "<b style='color:red'>Gagal menghapus</b>";
             }
@@ -203,7 +203,7 @@
 
         echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                 <tr class='head'>
-                    <td><div align='left'>Data : $jumlah <a target=_blank href=../penggajian/pages/pinjam/LaporanBayarPinjam.php?id=$id&tanggal=$tanggal>| Laporan |</a> </div></td>                        
+                    <td><div align='left'>Data : $jumlah <a target=_blank href=".iyemUrl("../penggajian/pages/pinjam/LaporanBayarPinjam.php?id=$id&tanggal=$tanggal").">| Laporan |</a> </div></td>                        
                 </tr>     
              </table>");
     ?>

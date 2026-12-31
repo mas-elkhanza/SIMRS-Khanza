@@ -35,9 +35,9 @@
                 $next = $prev;
             }
             echo "<div align='center' class='link'>
-                    <a href=?act=InputRiwayatSuratPeringatan&action=TAMBAH&id=$prev><<--</a>
+                    <a href=".iyemUrl("?act=InputRiwayatSuratPeringatan&action=TAMBAH&id=$prev")."><<--</a>
                     <a href=?act=ListRiwayatSuratPeringatan&action=LIHAT>| List Riwayat Surat Peringatan |</a>
-                    <a href=?act=InputRiwayatSuratPeringatan&action=TAMBAH&id=$next>-->></a>
+                    <a href=".iyemUrl("?act=InputRiwayatSuratPeringatan&action=TAMBAH&id=$next").">-->></a>
                   </div>";
         ?>
         <table width="100%" align="center" border="0" cellpadding="0" cellspacing="0" class="tbl_form">
@@ -109,7 +109,7 @@
                                                     echo "<b style='color:red'>Gagal menyimpan berkas, silahkan ulangi</b>";
                                                 }
                                             }
-                                            echo"<meta http-equiv='refresh' content='1;URL=?act=InputRiwayatSuratPeringatan&action=TAMBAH&id=$id'>";
+                                            echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=InputRiwayatSuratPeringatan&action=TAMBAH&id=$id")."'>";
                                         } catch(mysqli_sql_exception $e) {
                                             if($e->getCode()==1062){
                                                 echo "<b style='color:red'>Data riwayat surat peringatan sudah ada..!!!</b>";
@@ -154,7 +154,7 @@
                     echo "<tr class='isi'>
                             <td width='70'>
                                 <center>
-                                    <a href=?act=InputRiwayatSuratPeringatan&action=HAPUS&tanggal=".urlencode($baris["tanggal"])."&nama_peringatan=".urlencode($baris["nama_peringatan"])."&id=".$id.">[hapus]</a>
+                                    <a href=".iyemUrl("?act=InputRiwayatSuratPeringatan&action=HAPUS&tanggal=".urlencode($baris["tanggal"])."&nama_peringatan=".urlencode($baris["nama_peringatan"])."&id=".$id."").">[hapus]</a>
                                 </center>
                             </td>
                             <td>$baris[0]</td>

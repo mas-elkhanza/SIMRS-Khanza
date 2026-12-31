@@ -10,6 +10,8 @@
      exit(header("Location:../../index.php"));
  }
     include '../../../conf/conf.php';
+    amankanHalaman();
+    bukaIyemHalaman();
 ?>
 <html>
     <head>

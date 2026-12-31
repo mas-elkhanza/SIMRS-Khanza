@@ -1,5 +1,7 @@
 <?php
      require_once("../../conf/conf.php");
+     amankanHalaman();
+     bukaIyemHalaman();
      ini_set("session.cookie_httponly","1");
      ini_set("session.cookie_samesite","Lax");
      ini_set("session.use_strict_mode","1");

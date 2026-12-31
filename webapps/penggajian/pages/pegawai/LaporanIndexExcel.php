@@ -10,6 +10,8 @@
      exit(header("Location:../../index.php"));
  }
     include '../../../conf/conf.php';
+    amankanHalaman();
+    bukaIyemHalaman();
     header("Content-type: application/x-msdownload");
     header("Content-Disposition: attachment; filename=LaporanIndex.xls");
     header("Pragma: no-cache");

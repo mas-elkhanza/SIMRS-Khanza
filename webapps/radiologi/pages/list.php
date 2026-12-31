@@ -63,7 +63,7 @@
                                                 echo "<b style='color:red'>Gagal menyimpan berkas, silahkan ulangi</b>";
                                             }
                                         }
-                                        echo"<meta http-equiv='refresh' content='1;URL=?act=List&no_rawat=$no_rawat&tanggal=$tanggal&jam=$jam'>";
+                                        echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=List&no_rawat=$no_rawat&tanggal=$tanggal&jam=$jam")."'>";
                                     } catch(mysqli_sql_exception $e) {
                                         if($e->getCode()==1062){
                                             echo "<b style='color:red'>Data gambar sudah ada..!!!</b>";
@@ -101,7 +101,7 @@
                       echo "<tr class='isi'>
                                 <td valign='Top' align='center'>
                                     <center>"; ?>
-                                    <a href="?act=List&action=HAPUS&no_rawat=<?php print $baris[0] ?>&tanggal=<?php print $baris[1] ?>&jam=<?php print $baris[2] ?>&gambar=<?php print $baris[3] ?>" >[hapus]</a>
+                                    <a href="<?php echo iyemUrl("?act=List&action=HAPUS&no_rawat=".$baris[0]."&tanggal=".$baris[1]."&jam=".$baris[2]."&gambar=".$baris[3]); ?>" >[hapus]</a>
                             <?php
                             echo "</center>
                                 </td>

@@ -132,10 +132,10 @@
                     $next=$prev;
                 }
                 echo "<div align='center' class='link'>
-                          <a href=?act=InputPotongan&action=$action&id=$prev><<--</a>
+                          <a href=".iyemUrl("?act=InputPotongan&action=$action&id=$prev")."><<--</a>
                           <a href=?act=ListPotongan>| List Potongan |</a>
                           <a href=?act=HomeAdmin>| Menu Utama |</a>
-                          <a href=?act=InputPotongan&action=$action&id=$next>-->></a>
+                          <a href=".iyemUrl("?act=InputPotongan&action=$action&id=$next").">-->></a>
                       </div>";
             ?>
             <div style="width: 100%; height: 75%; overflow: auto;"> 
@@ -253,7 +253,7 @@
                                             EditData(" peminjaman_koperasi "," status='Belum Lunas' WHERE id='$id' and tanggal='$tanggal_pinjam' ");
                                         }
                                     }
-                                    echo"<html><head><title></title><meta http-equiv='refresh' content='1;URL=?act=InputPotongan&id=$id'></head><body></body></html>";
+                                    echo"<html><head><title></title><meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=InputPotongan&id=$id")."'></head><body></body></html>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Data potongan sudah ada..!!!</b>";
@@ -279,7 +279,7 @@
                                             EditData(" peminjaman_koperasi "," status='Belum Lunas' WHERE id='$id' and tanggal='$tanggal_pinjam' ");
                                         }
                                     }
-                                    echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=?act=InputPotongan&id=$id'></head><body></body></html>";
+                                    echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=".iyemUrl("?act=InputPotongan&id=$id")."'></head><body></body></html>";
                                 } catch(mysqli_sql_exception $e) {
                                     echo "<b style='color:red'>Gagal mengubah: ".$e->getMessage()."</b>";
                                 }

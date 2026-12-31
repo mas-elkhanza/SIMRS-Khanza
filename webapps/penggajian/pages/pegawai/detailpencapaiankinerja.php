@@ -47,9 +47,9 @@
                 }
 
                 echo "<div align='center' class='link'>
-                      <a href=?act=DetailPencapaianKinerja&action=TAMBAH&id=$prev><<--</a>
+                      <a href=".iyemUrl("?act=DetailPencapaianKinerja&action=TAMBAH&id=$prev")."><<--</a>
                       <a href=?act=ListIndexPegawai>| Index Pegawai |</a>
-                      <a href=?act=DetailPencapaianKinerja&action=TAMBAH&id=$next>-->></a>
+                      <a href=".iyemUrl("?act=DetailPencapaianKinerja&action=TAMBAH&id=$next").">-->></a>
                       </div>";
             ?>
             <table width="100%" align="center">
@@ -107,7 +107,7 @@
                             case "TAMBAH":
                                 try {
                                     Tambah(" pencapaian_kinerja_pegawai "," '$id','$kode_pencapaian','$tahun','$bulan','$keterangan' "," Pencapaian Kinerja ");
-                                    echo"<meta http-equiv='refresh' content='1;URL=?act=DetailPencapaianKinerja&action=TAMBAH&id=$id'>";
+                                    echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=DetailPencapaianKinerja&action=TAMBAH&id=$id")."'>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Data pencapaian kinerja sudah ada..!!!</b>";
@@ -145,7 +145,7 @@
                       echo "<tr class='isi'>
                                 <td>
                                     <center>"; ?>
-                                    <a href="?act=DetailPencapaianKinerja&action=HAPUS&id=<?php print $baris["id"] ?>&kode_pencapaian=<?php print $baris["kode_pencapaian"] ?>" >[hapus]</a>
+                                    <a href="<?php echo iyemUrl("?act=DetailPencapaianKinerja&action=HAPUS&id=".$baris["id"]."&kode_pencapaian=".$baris["kode_pencapaian"]); ?>" >[hapus]</a>
                             <?php
                             echo "</center>
                                 </td>

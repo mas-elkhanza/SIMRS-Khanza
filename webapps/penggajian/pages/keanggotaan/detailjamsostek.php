@@ -44,7 +44,7 @@
                             case "TAMBAH":
                                 try {
                                     Tambah(" jamsostek "," '$stts','$biaya' "," Status Keanggotaan Jamsostek ");
-                                    echo"<meta http-equiv='refresh' content='1;URL=?act=DetailJamsostek&action=TAMBAH&stts=".str_replace(" ","_",$stts)."'>";
+                                    echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=DetailJamsostek&action=TAMBAH&stts=".str_replace(" ","_",$stts)."")."'>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Status keanggotaan sudah ada..!!!</b>";
@@ -56,7 +56,7 @@
 			    case "UBAH":
                                 try {
                                     Ubah(" jamsostek ","biaya='$biaya' WHERE stts='$stts'  "," Status Keanggotaan Jamsostek ");
-                                    echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=?act=DetailJamsostek&action=TAMBAH&stts=".str_replace(" ","_",$stts)."'></head><body></body></html>";
+                                    echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=".iyemUrl("?act=DetailJamsostek&action=TAMBAH&stts=".str_replace(" ","_",$stts)."")."'></head><body></body></html>";
                                 } catch(mysqli_sql_exception $e) {
                                     echo "<b style='color:red'>Gagal mengubah</b>";
                                 }
@@ -83,8 +83,8 @@
                       echo "<tr class='isi'>
                                 <td>
                                     <center>
-			    <a href=?act=DetailJamsostek&action=UBAH&stts=".urlencode(str_replace(" ","_",$baris[0]))."&biaya=".$baris[1].">[edit]</a>";?>
-                                    <a href="?act=DetailJamsostek&action=HAPUS&stts=<?php print urlencode($baris[0]) ?>" >[hapus]</a>
+			    <a href=".iyemUrl("?act=DetailJamsostek&action=UBAH&stts=".urlencode(str_replace(" ","_",$baris[0]))."&biaya=".$baris[1]."").">[edit]</a>";?>
+                                    <a href="<?php echo iyemUrl("?act=DetailJamsostek&action=HAPUS&stts=".(urlencode($baris[0]))); ?>" >[hapus]</a>
                             <?php
                             echo "</center>
                                 </td>

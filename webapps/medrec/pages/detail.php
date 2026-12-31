@@ -111,7 +111,7 @@
                                                         echo "<b style='color:red'>Gagal menyimpan berkas, silahkan ulangi</b>";
                                                     }
                                                 }
-                                                echo"<meta http-equiv='refresh' content='1;URL=?act=Detail&action=TAMBAH&id=$id'>";
+                                                echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=Detail&action=TAMBAH&id=$id")."'>";
                                             } catch(mysqli_sql_exception $e) {
                                                 if($e->getCode()==1062){
                                                     echo "<b style='color:red'>Data retensi sudah ada..!!!</b>";
@@ -153,7 +153,7 @@
                       echo "<tr class='isi'>
                                 <td width='70'>
                                     <center>"; ?>
-                                    <a href="?act=Detail&action=HAPUS&tgl_retensi=<?php print $baris[2] ?>&id=<?php echo $id ?>" >[hapus]</a>
+                                    <a href="<?php echo iyemUrl("?act=Detail&action=HAPUS&tgl_retensi=".$baris[2]."&id=".$id); ?>" >[hapus]</a>
                             <?php
                             echo "</center>
                                 </td>

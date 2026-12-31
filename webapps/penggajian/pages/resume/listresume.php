@@ -38,7 +38,7 @@
 				<td>
                                  <center>
 				   <a href=?act=InputResume&action=UBAH>[edit]</a>
-                                   <a href=?act=ListResume&action=HAPUSAKTE&pendapatan_resume=".$baris[0]." >[hapus]</a>
+                                   <a href=".iyemUrl("?act=ListResume&action=HAPUSAKTE&pendapatan_resume=".$baris[0]."")." >[hapus]</a>
                                  </center>
                                 </td>
                                 <td>".formatDuit($baris[0])."</td>
@@ -104,8 +104,8 @@
                 echo "<tr class='isi'>
                         <td>
                             <center>
-                             <a href=?act=InputPenerimaResume&action=UBAH&id=".str_replace(" ","_",$baris[0]).">[edit]</a>
-                             <a href=?act=ListResume&action=HAPUSPENERIMA&id=".str_replace(" ","_",$baris[0]).">[hapus]</a>
+                             <a href=".iyemUrl("?act=InputPenerimaResume&action=UBAH&id=".str_replace(" ","_",$baris[0])."").">[edit]</a>
+                             <a href=".iyemUrl("?act=ListResume&action=HAPUSPENERIMA&id=".str_replace(" ","_",$baris[0])."").">[hapus]</a>
                             </center>
                         </td>
                         <td>$baris[1]</td>
@@ -144,7 +144,7 @@
         }
         echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                 <tr class='head'>
-                    <td><div align='left'>Data : $jumlah, Ttl Prosen : ".$prosen."%, Ttl Bagian : ".formatDuit($ttl)." | <a target=_blank href=../penggajian/pages/resume/LaporanResume.php?&keyword=".urlencode($keyword).">Laporan</a> | <a target=_blank href=../penggajian/pages/resume/LaporanResumeExel.php?&keyword=".urlencode($keyword).">Excel</a> |</div></td>                        
+                    <td><div align='left'>Data : $jumlah, Ttl Prosen : ".$prosen."%, Ttl Bagian : ".formatDuit($ttl)." | <a target=_blank href=".iyemUrl("../penggajian/pages/resume/LaporanResume.php?&keyword=".urlencode($keyword)."").">Laporan</a> | <a target=_blank href=".iyemUrl("../penggajian/pages/resume/LaporanResumeExel.php?&keyword=".urlencode($keyword)."").">Excel</a> |</div></td>                        
                 </tr>     
              </table>");
     ?>

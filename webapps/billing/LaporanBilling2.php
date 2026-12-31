@@ -1,5 +1,6 @@
 <?php
  include '../conf/conf.php';
+ amankanHalaman();
  include '../phpqrcode/qrlib.php'; 
 ?>
 <html>

@@ -38,10 +38,10 @@
                 }
 
                 echo "<div align='center' class='link'>
-                        <a href=?act=DetailPinjam&action=TAMBAH&id=$prev><<--</a>
+                        <a href=".iyemUrl("?act=DetailPinjam&action=TAMBAH&id=$prev")."><<--</a>
                         <a href=?act=ListPinjam>| List Pinjam |</a>
                         <a href=?act=HomeAdmin>| Menu Utama |</a>
-                        <a href=?act=DetailPinjam&action=TAMBAH&id=$next>-->></a>
+                        <a href=".iyemUrl("?act=DetailPinjam&action=TAMBAH&id=$next").">-->></a>
                       </div>";
             ?>
             <table width="100%" align="center">
@@ -109,7 +109,7 @@
                             case "TAMBAH":
                                 try {
                                     Tambah(" peminjaman_koperasi "," '$id','$tgl_pinjam','$pinjaman','$banyak_angsur','$pokok','$jasa','$status' "," peminjaman ");
-                                    echo"<meta http-equiv='refresh' content='1;URL=?act=DetailPinjam&action=TAMBAH&id=$id'>";
+                                    echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=DetailPinjam&action=TAMBAH&id=$id")."'>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Data peminjaman sudah ada..!!!</b>";
@@ -145,8 +145,8 @@
                       echo "<tr class='isi' title='$baris[1], $baris[2], $baris[3], $baris[4], $baris[5], $baris[6]'>
                                 <td>
                                   <center>
-                                    <a href=?act=BayarPinjam&action=TAMBAH&id=".str_replace(" ","_",$baris[0])."&tanggal=".str_replace(" ","_",$baris[1]).">[Detail]</a>";?>
-                                    <a href="?act=DetailPinjam&action=HAPUS&id=<?php print $baris[0] ?>&tanggal=<?php print $baris[1] ?>" >[hapus]</a>
+                                    <a href=".iyemUrl("?act=BayarPinjam&action=TAMBAH&id=".str_replace(" ","_",$baris[0])."&tanggal=".str_replace(" ","_",$baris[1])."").">[Detail]</a>";?>
+                                    <a href="<?php echo iyemUrl("?act=DetailPinjam&action=HAPUS&id=".$baris[0]."&tanggal=".$baris[1]); ?>" >[hapus]</a>
                             <?php
                             echo "</center>
                                 </td>
@@ -197,7 +197,7 @@
             if(mysqli_num_rows($hasil)!=0) {
                 echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                         <tr class='head'>
-                            <td><div align='left'>Data : $jumlah <a target=_blank href=../penggajian/pages/pinjam/LaporanDetailPinjam.php?&id=$id>| Laporan |</a></div></td>                        
+                            <td><div align='left'>Data : $jumlah <a target=_blank href=".iyemUrl("../penggajian/pages/pinjam/LaporanDetailPinjam.php?&id=$id").">| Laporan |</a></div></td>                        
                         </tr>     
                      </table>");
             }

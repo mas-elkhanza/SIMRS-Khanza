@@ -109,7 +109,7 @@
               $Thnawal= validTeks(trim(isset($_POST['Thnawal'])?$_POST['Thnawal']:""));
               $Blnawal= validTeks(trim(isset($_POST['Blnawal'])?$_POST['Blnawal']:""));           
               
-              echo "<meta http-equiv='refresh' content='1;URL=?page=Cari&Thnawal=$Thnawal&Blnawal=$Blnawal&keyword=".urlencode($keyword)."'>";
+              echo "<meta http-equiv='refresh' content='1;URL=".iyemUrl("?page=Cari&Thnawal=$Thnawal&Blnawal=$Blnawal&keyword=".urlencode($keyword)."")."'>";
         }
         $tglawal    = sprintf("%04d-%02d-01",intval($Thnawal),intval($Blnawal));
         $say        = " rekap_presensi.jam_datang between '$tglawal 00:00:00' and '".date("Y-m-t",strtotime($tglawal))." 23:59:59'";
@@ -136,14 +136,14 @@
             echo "<table width='1600px' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
                         <td width='20px'><div align='center'><font size='2' face='Comic Sans Ms'><strong>No</strong></font></div></td>
-                        <td width='100px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='$urlcari&order=1'> < </a> NIK<a href='$urlcari&order=2'> > </a> </strong></font></div></td>
-                        <td width='200px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='$urlcari&order=3'> < </a> Nama <a href='$urlcari&order=4'> > </a> </strong></font></div></td>
-                        <td width='70px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='$urlcari&order=5'> < </a> Shift <a href='$urlcari&order=6'> > </a> </strong></font></div></td>
-                        <td width='100px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='$urlcari&order=7'> < </a> Jam Datang <a href='$urlcari&order=8'> > </a> </strong></font></div></td>
-                        <td width='100px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='$urlcari&order=9'> < </a> Jam Pulang <a href='$urlcari&order=10'> > </a> </strong></font></div></td>
-                        <td width='100px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='$urlcari&order=11'> < </a> Status <a href='$urlcari&order=12'> > </a> </strong></font></div></td>
-                        <td width='100px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='$urlcari&order=13'> < </a> Keterlambatan<a href='$urlcari&order=14'> > </a> </strong></font></div></td>
-                        <td width='100px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='$urlcari&order=15'> < </a> Durasi <a href='$urlcari&order=16'> > </a> </strong></font></div></td>
+                        <td width='100px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='".iyemUrl($urlcari."&order=1")."'> < </a> NIK<a href='".iyemUrl($urlcari."&order=2")."'> > </a> </strong></font></div></td>
+                        <td width='200px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='".iyemUrl($urlcari."&order=3")."'> < </a> Nama <a href='".iyemUrl($urlcari."&order=4")."'> > </a> </strong></font></div></td>
+                        <td width='70px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='".iyemUrl($urlcari."&order=5")."'> < </a> Shift <a href='".iyemUrl($urlcari."&order=6")."'> > </a> </strong></font></div></td>
+                        <td width='100px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='".iyemUrl($urlcari."&order=7")."'> < </a> Jam Datang <a href='".iyemUrl($urlcari."&order=8")."'> > </a> </strong></font></div></td>
+                        <td width='100px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='".iyemUrl($urlcari."&order=9")."'> < </a> Jam Pulang <a href='".iyemUrl($urlcari."&order=10")."'> > </a> </strong></font></div></td>
+                        <td width='100px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='".iyemUrl($urlcari."&order=11")."'> < </a> Status <a href='".iyemUrl($urlcari."&order=12")."'> > </a> </strong></font></div></td>
+                        <td width='100px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='".iyemUrl($urlcari."&order=13")."'> < </a> Keterlambatan<a href='".iyemUrl($urlcari."&order=14")."'> > </a> </strong></font></div></td>
+                        <td width='100px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='".iyemUrl($urlcari."&order=15")."'> < </a> Durasi <a href='".iyemUrl($urlcari."&order=16")."'> > </a> </strong></font></div></td>
                         <td width='100px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> Keterangan </strong></font></div></td>
                         <td width='100px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> Photo </strong></font></div></td>
                     </tr>";
@@ -165,7 +165,7 @@
                                 <td valign='Top'>$baris[7]</td>         
                                 <td valign='Top'>$baris[8]</td>        
                                 <td valign='Top'>$baris[9]<br/>
-                                    <a href=?page=GantiKeterangan&action=UBAH&id=".str_replace(" ","_",$baris[0])."&jam_datang=".str_replace(" ","_",$baris[4]).">[Ubah]</a>
+                                    <a href=".iyemUrl("?page=GantiKeterangan&action=UBAH&id=".str_replace(" ","_",$baris[0])."&jam_datang=".str_replace(" ","_",$baris[4])."").">[Ubah]</a>
                                 </td>       
                                 <td valign='Top' align='center'>$gb</td>                          
                              </tr>";$i++;

@@ -4,6 +4,8 @@
     header("Pragma: no-cache");
     header("Expires: 0");
     include '../../../conf/conf.php';
+    amankanHalaman();
+    bukaIyemHalaman();
 ?>
 <html>
     <head>

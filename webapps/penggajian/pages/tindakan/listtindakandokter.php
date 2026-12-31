@@ -71,21 +71,22 @@
                             }
                             while($baris = mysqli_fetch_array($hasil)) {
                                 $ttljm=$ttljm+$baris[5];
+                                $linkinputtindakandokter=iyemUrl("?act=InputTindakanDokter&action=TAMBAH&id=$baris[0]");
                                 echo "<tr class='isi' title='$baris[1] $baris[2]'>
                                         <td>
                                             <center>
-                                                <a href=?act=InputTindakanDokter&action=TAMBAH&id=$baris[0]>[Detail]</a>
+                                                <a href=$linkinputtindakandokter>[Detail]</a>
                                             </center>
                                         </td>
-                                        <td><a href=?act=InputTindakanDokter&action=TAMBAH&id=$baris[0]>$baris[1]</a></td>
-                                        <td><a href=?act=InputTindakanDokter&action=TAMBAH&id=$baris[0]>$baris[2]</a></td>
-                                        <td><a href=?act=InputTindakanDokter&action=TAMBAH&id=$baris[0]>";
+                                        <td><a href=$linkinputtindakandokter>$baris[1]</a></td>
+                                        <td><a href=$linkinputtindakandokter>$baris[2]</a></td>
+                                        <td><a href=$linkinputtindakandokter>";
                                 foreach((isset($tindakanpegawai[$baris[0]])?$tindakanpegawai[$baris[0]]:array()) as $baris2) {
                                       echo "<table width='300px'><tr class='isi3'><td width='200px'>$baris2[0]</td><td>: $baris2[1]</td></tr></table>";
                                  }
                                 echo"&nbsp;</a>
                                         </td>
-                                        <td><a href=?act=InputTindakanDokter&action=TAMBAH&id=$baris[0]>".formatDuit($baris[5])."</a></td>
+                                        <td><a href=".iyemUrl("?act=InputTindakanDokter&action=TAMBAH&id=$baris[0]").">".formatDuit($baris[5])."</a></td>
                                      </tr>";
                             }
                     echo "</table>";           
@@ -106,7 +107,7 @@
         <?php
             echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
-                        <td><div align='left'>Data : $jumlah, Ttl.JM : ".formatDuit($ttljm)."  <a target=_blank href=../penggajian/pages/tindakan/laporantindakandokter.php?&keyword=".urlencode($keyword).">| Laporan |</a></div></td>                        
+                        <td><div align='left'>Data : $jumlah, Ttl.JM : ".formatDuit($ttljm)."  <a target=_blank href=".iyemUrl("../penggajian/pages/tindakan/laporantindakandokter.php?&keyword=".urlencode($keyword)."").">| Laporan |</a></div></td>                        
                     </tr>     
                  </table>");
         ?>

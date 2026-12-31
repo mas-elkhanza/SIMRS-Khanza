@@ -52,10 +52,10 @@
                 }
 
                 echo "<div align='center' class='link'>
-                      <a href=?act=InputTidakHadir&action=TAMBAH&id=$prev><<--</a>
+                      <a href=".iyemUrl("?act=InputTidakHadir&action=TAMBAH&id=$prev")."><<--</a>
                       <a href=?act=ListLampiran&action=LIHAT>| List Lampiran |</a>
                       <a href=?act=HomeAdmin>| Menu Utama |</a>
-                      <a href=?act=InputTidakHadir&action=TAMBAH&id=$next>-->></a>
+                      <a href=".iyemUrl("?act=InputTidakHadir&action=TAMBAH&id=$next").">-->></a>
                       </div>";
             ?>
             <table width="100%" align="center">
@@ -107,7 +107,7 @@
                             case "TAMBAH":
                                 try {
                                     Tambah(" ketidakhadiran "," '$tgl','$id','$jns','$ktg','$jml' "," ketidakhadiran ");
-                                    echo"<meta http-equiv='refresh' content='1;URL=?act=InputTidakHadir&action=TAMBAH&id=$id'>";
+                                    echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=InputTidakHadir&action=TAMBAH&id=$id")."'>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Data ketidakhadiran sudah ada..!!!</b>";
@@ -158,7 +158,7 @@
                   echo "<tr class='isi'>
                             <td width='70'>
                                 <center>"; ?>
-                                <a href="?act=InputTidakHadir&action=HAPUS&tgl=<?php print $baris[0] ?>&id=<?php print $baris[1] ?>&jns=<?php print $baris[2] ?>" >[hapus]</a>
+                                <a href="<?php echo iyemUrl("?act=InputTidakHadir&action=HAPUS&tgl=".$baris[0]."&id=".$baris[1]."&jns=".$baris[2]); ?>" >[hapus]</a>
                         <?php
                         echo "</center>
                             </td>

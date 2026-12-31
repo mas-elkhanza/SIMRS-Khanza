@@ -1,5 +1,6 @@
 <?php
     require_once('../../../conf/conf.php');
+    amankanHalaman();
     header("X-Robots-Tag: noindex", true);
     header("Access-Control-Allow-Origin: *");
     header("Content-Type: application/json");

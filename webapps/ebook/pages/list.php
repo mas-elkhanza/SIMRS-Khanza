@@ -288,8 +288,8 @@
               echo "<tr class='isi'>
                         <td valign='top'>
                             <center>
-                            <a href='?act=List&action=UBAH&kode_ebook=".str_replace(" ","_",$baris[0])."'>[edit]</a>
-                            <a href='?act=List&action=HAPUS&kode_ebook=".str_replace(" ","_",$baris[0])."'>[hapus]</a>
+                            <a href='".iyemUrl("?act=List&action=UBAH&kode_ebook=".str_replace(" ","_",$baris[0])."")."'>[edit]</a>
+                            <a href='".iyemUrl("?act=List&action=HAPUS&kode_ebook=".str_replace(" ","_",$baris[0])."")."'>[hapus]</a>
                             <a target=_blank href=../ebook/pages/upload/".$baris["berkas"].">[File]</a>
                             </center>
                         </td>

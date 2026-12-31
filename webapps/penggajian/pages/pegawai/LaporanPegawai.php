@@ -10,6 +10,8 @@
      exit(header("Location:../../index.php"));
  }
    include '../../../conf/conf.php';
+   amankanHalaman();
+   bukaIyemHalaman();
    $_sql      = "SELECT * FROM set_tahun";
    $hasil     = bukaquery($_sql);
    $baristhn  = mysqli_fetch_row($hasil);

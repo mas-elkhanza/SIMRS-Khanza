@@ -51,10 +51,10 @@
                 $prev=$next;
             }
             echo "<div align='center' class='link'>
-                    <a href=?act=InputTindakanSpesialis&action=TAMBAH&id=$prev><<--</a>
+                    <a href=".iyemUrl("?act=InputTindakanSpesialis&action=TAMBAH&id=$prev")."><<--</a>
                     <a href=?act=ListTindakanSpesialis>| Tindakan Spesialis |</a>
                     <a href=?act=HomeAdmin>| Menu Utama |</a>
-                    <a href=?act=InputTindakanSpesialis&action=TAMBAH&id=$next>-->></a>
+                    <a href=".iyemUrl("?act=InputTindakanSpesialis&action=TAMBAH&id=$next").">-->></a>
                   </div>";
         ?>
         <table width="100%" align="center">
@@ -145,7 +145,7 @@
                         case "TAMBAH":
                             try {
                                 Tambah(" tindakan "," '$tgl','$id','$tnd','$ttljm','$nm_pasien','$kamar','-','$jmlh' "," detail tindakan ");
-                                echo"<meta http-equiv='refresh' content='1;URL=?act=InputTindakanSpesialis&action=TAMBAH&id=$id'>";
+                                echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=InputTindakanSpesialis&action=TAMBAH&id=$id")."'>";
                             } catch(mysqli_sql_exception $e) {
                                 if($e->getCode()==1062){
                                     echo "<b style='color:red'>Data tindakan sudah ada..!!!</b>";
@@ -157,7 +157,7 @@
                         case "UBAH":
                             try {
                                 Ubah(" tindakan ","jmlh='$jmlh',jm='$ttljm' WHERE id ='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' and tgl ='".preg_replace('/[^0-9: \-]/','',(isset($_GET['tgl'])?$_GET['tgl']:""))."' and tnd ='".validTeks(isset($_GET['tnd'])?$_GET['tnd']:"")."' and nm_pasien ='".validTeks(str_replace("_"," ",(isset($_GET['nm_pasien'])?$_GET['nm_pasien']:"")))."' "," detail tindakan ");
-                                echo"<meta http-equiv='refresh' content='1;URL=?act=InputTindakanSpesialis&action=TAMBAH&id=$id'>";
+                                echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=InputTindakanSpesialis&action=TAMBAH&id=$id")."'>";
                             } catch(mysqli_sql_exception $e) {
                                 echo "<b style='color:red'>Gagal mengubah</b>";
                             }
@@ -189,8 +189,8 @@
                     echo "<tr class='isi' title='$baris[3], $baris[4], $baris[5]'>
                             <td width='70'>
                                 <center>
-                                <a href=?act=InputTindakanSpesialis&action=UBAH&nm_pasien=".urlencode(str_replace(" ","_",$baris[5]))."&tgl=".substr($baris[0],0,10)."&id=".$baris[1]."&tnd=".$baris[2]."&jmlh=".$baris[8].">[edit]</a>";?>
-                                <a href="?act=InputTindakanSpesialis&action=HAPUS&nm_pasien=<?php print urlencode(str_replace(" ","_",$baris[5]))?>&tgl=<?php print $baris[0] ?>&tnd=<?php print $baris[2] ?>&id=<?php print $baris[1] ?>" >[hapus]</a>
+                                <a href=".iyemUrl("?act=InputTindakanSpesialis&action=UBAH&nm_pasien=".urlencode(str_replace(" ","_",$baris[5]))."&tgl=".substr($baris[0],0,10)."&id=".$baris[1]."&tnd=".$baris[2]."&jmlh=".$baris[8]."").">[edit]</a>";?>
+                                <a href="<?php echo iyemUrl("?act=InputTindakanSpesialis&action=HAPUS&nm_pasien=".(urlencode(str_replace(" ","_",$baris[5])))."&tgl=".$baris[0]."&tnd=".$baris[2]."&id=".$baris[1]); ?>" >[hapus]</a>
                         <?php
                         echo "</center>
                             </td>
@@ -226,7 +226,7 @@
 
         echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                 <tr class='head'>
-                    <td><div align='left'>Data : $jumlah, Ttl.JM : ".formatDuit($ttljms)." <a target=_blank href=../penggajian/pages/tindakan/laporandetailtindakandokter.php?&id=$id>| Laporan |</a></div></td>                        
+                    <td><div align='left'>Data : $jumlah, Ttl.JM : ".formatDuit($ttljms)." <a target=_blank href=".iyemUrl("../penggajian/pages/tindakan/laporandetailtindakandokter.php?&id=$id").">| Laporan |</a></div></td>                        
                 </tr>     
              </table>");
     ?>

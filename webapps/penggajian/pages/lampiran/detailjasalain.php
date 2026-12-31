@@ -47,10 +47,10 @@
                 }
 
                 echo "<div align='center' class='link'>
-                      <a href=?act=InputJasaLain&action=TAMBAH&id=$prev><<--</a>
+                      <a href=".iyemUrl("?act=InputJasaLain&action=TAMBAH&id=$prev")."><<--</a>
                       <a href=?act=ListLampiran&action=LIHAT>| List Lampiran |</a>
                       <a href=?act=HomeAdmin>| Menu Utama |</a>
-                      <a href=?act=InputJasaLain&action=TAMBAH&id=$next>-->></a>
+                      <a href=".iyemUrl("?act=InputJasaLain&action=TAMBAH&id=$next").">-->></a>
                       </div>";
             ?>
             <table width="100%" align="center">
@@ -89,7 +89,7 @@
                             case "TAMBAH":
                                 try {
                                     Tambah(" jasa_lain "," '$thn','$bln','$id','$bsr_jasa','$ktg' "," Tambahan Jaga ");
-                                    echo"<meta http-equiv='refresh' content='1;URL=?act=InputJasaLain&action=TAMBAH&id=$id'>";
+                                    echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=InputJasaLain&action=TAMBAH&id=$id")."'>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Data jasa lain sudah ada..!!!</b>";
@@ -123,7 +123,7 @@
                       echo "<tr class='isi'>
                                 <td width='70'>
                                     <center>"; ?>
-                                    <a href="?act=InputJasaLain&action=HAPUS&thn=<?php print $baris[0] ?>&bln=<?php print $baris[1] ?>&id=<?php print $baris[2] ?>&bsr_jasa=<?php print $baris[3] ?>&ktg=<?php print urlencode($baris[4]) ?>" >[hapus]</a>
+                                    <a href="<?php echo iyemUrl("?act=InputJasaLain&action=HAPUS&thn=".$baris[0]."&bln=".$baris[1]."&id=".$baris[2]."&bsr_jasa=".$baris[3]."&ktg=".(urlencode($baris[4]))); ?>" >[hapus]</a>
                             <?php
                             echo "</center>
                                 </td>

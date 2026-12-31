@@ -1,5 +1,6 @@
 <?php
  include '../conf/conf.php';
+ amankanHalaman();
     /*$line1="ID\tProduct\tColor\tSales\t";
     $line2="1\tPrinter\tGrey\t13\t";
     $line3="2\tCD\tBlue\t15\t";

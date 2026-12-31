@@ -58,7 +58,7 @@
                             case "TAMBAH":
                                 try {
                                     Tambah(" kasift "," '$id','$jmlks','$bsr' "," Daftar Kasift ");
-                                    echo"<meta http-equiv='refresh' content='1;URL=?act=ListKS&action=TAMBAH&id=$id'>";
+                                    echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=ListKS&action=TAMBAH&id=$id")."'>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Data kasift sudah ada..!!!</b>";
@@ -97,7 +97,7 @@
                         echo "<tr class='isi'>
                                 <td>
                                     <center>";?>
-                                    <a href="?act=ListKS&action=HAPUS&id=<?php print $baris[0] ?>" >[hapus]</a>
+                                    <a href="<?php echo iyemUrl("?act=ListKS&action=HAPUS&id=".$baris[0]); ?>" >[hapus]</a>
                             <?php
                             echo "</center>
                                 </td>

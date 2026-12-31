@@ -32,10 +32,10 @@
                     $next=$prev;
                 }
                 echo "<div align='center' class='link'>
-                          <a href=?act=DetailPenerimaTunjanganHarian&action=TAMBAH&id=$prev><<--</a>
+                          <a href=".iyemUrl("?act=DetailPenerimaTunjanganHarian&action=TAMBAH&id=$prev")."><<--</a>
                           <a href=?act=ListTunjangan>| List Penerima |</a>
                           <a href=?act=HomeAdmin>| Menu Utama |</a>
-                          <a href=?act=DetailPenerimaTunjanganHarian&action=TAMBAH&id=$next>-->></a>
+                          <a href=".iyemUrl("?act=DetailPenerimaTunjanganHarian&action=TAMBAH&id=$next").">-->></a>
                       </div>";
             ?>
             <table width="100%" align="center">
@@ -74,7 +74,7 @@
                             case "TAMBAH":
                                 try {
                                     Tambah(" pnm_tnj_harian ","'$id','$id_tnj' "," Detail tunjangan harian diterima ");
-                                    echo"<meta http-equiv='refresh' content='1;URL=?act=DetailPenerimaTunjanganHarian&action=TAMBAH&id=$id'>";
+                                    echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=DetailPenerimaTunjanganHarian&action=TAMBAH&id=$id")."'>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Data tunjangan sudah ada..!!!</b>";
@@ -105,7 +105,7 @@
                         echo "<tr class='isi'>
                                 <td>
                                     <center>
-                                       <a href=?act=DetailPenerimaTunjanganHarian&action=HAPUS&id=".$baris[0]."&id_tnj=".$baris[1].">[hapus]</a>
+                                       <a href=".iyemUrl("?act=DetailPenerimaTunjanganHarian&action=HAPUS&id=".$baris[0]."&id_tnj=".$baris[1]."").">[hapus]</a>
                                     </center>
                                 </td>
                                 <td>$baris[2]</td>

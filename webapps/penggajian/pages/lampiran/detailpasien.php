@@ -44,10 +44,10 @@
                 }
 
                 echo "<div align='center' class='link'>
-                      <a href=?act=InputPasien&action=TAMBAH&id=$prev><<--</a>
+                      <a href=".iyemUrl("?act=InputPasien&action=TAMBAH&id=$prev")."><<--</a>
                       <a href=?act=ListLampiran&action=LIHAT>| List Lampiran |</a>
                       <a href=?act=HomeAdmin>| Menu Utama |</a>
-                      <a href=?act=InputPasien&action=TAMBAH&id=$next>-->></a>
+                      <a href=".iyemUrl("?act=InputPasien&action=TAMBAH&id=$next").">-->></a>
                       </div>";
             ?>
             <table width="100%" align="center">
@@ -77,7 +77,7 @@
                             case "TAMBAH":
                                 try {
                                     Tambah("jumpasien "," '$tahun','$bulan','$id','$jml' "," Jumlah Pasien ");
-                                    echo"<meta http-equiv='refresh' content='1;URL=?act=InputPasien&action=TAMBAH&id=$id'>";
+                                    echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=InputPasien&action=TAMBAH&id=$id")."'>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Data jumlah pasien sudah ada..!!!</b>";
@@ -110,7 +110,7 @@
                       echo "<tr class='isi'>
                                 <td width='70'>
                                     <center>"; ?>
-                                    <a href="?act=InputPasien&action=HAPUS&thn=<?php print $baris[0] ?>&bln=<?php print $baris[1] ?>&id=<?php print $baris[2] ?>" >[hapus]</a>
+                                    <a href="<?php echo iyemUrl("?act=InputPasien&action=HAPUS&thn=".$baris[0]."&bln=".$baris[1]."&id=".$baris[2]); ?>" >[hapus]</a>
                             <?php
                             echo "</center>
                                 </td>

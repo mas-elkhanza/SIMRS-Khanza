@@ -96,7 +96,7 @@
                         echo "<tr class='isi'>
                                 <td>
                                     <center>
-                                      <a href=?act=DetailHarianBulanan&action=HAPUS&tnj=".$baris[2]."&tnj2=".$baris[3].">[hapus]</a>
+                                      <a href=".iyemUrl("?act=DetailHarianBulanan&action=HAPUS&tnj=".$baris[2]."&tnj2=".$baris[3]."").">[hapus]</a>
                                     </center>
                                 </td>
                                 <td>$baris[0]</td>

@@ -34,7 +34,7 @@
                             case "TAMBAH":
                                 try {
                                     Tambah(" set_hadir  ","'$tnj' "," Set tunjangan hadir ");
-                                    echo"<meta http-equiv='refresh' content='1;URL=?act=InputSetTunjanganHadir&action=TAMBAH&tnj=$tnj'>";
+                                    echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=InputSetTunjanganHadir&action=TAMBAH&tnj=$tnj")."'>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Data tunjangan hadir sudah ada..!!!</b>";
@@ -63,7 +63,7 @@
                       echo "<tr class='isi'>
                                 <td>
                                    <center>";?>
-                                    <a href="?act=InputSetTunjanganHadir&action=HAPUS&tnj=<?php print $baris[0] ?>" >[hapus]</a>
+                                    <a href="<?php echo iyemUrl("?act=InputSetTunjanganHadir&action=HAPUS&tnj=".$baris[0]); ?>" >[hapus]</a>
                             <?php
                             echo "</center>
                                 </td>

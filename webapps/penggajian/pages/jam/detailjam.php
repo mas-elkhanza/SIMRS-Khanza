@@ -187,7 +187,7 @@
                       echo "<tr class='isi'>
                                 <td>
                                     <center>";?>
-                                    <a href="?act=ListJam&action=HAPUS&no_id=<?php print $baris[0] ?>" >[hapus]</a>
+                                    <a href="<?php echo iyemUrl("?act=ListJam&action=HAPUS&no_id=".$baris[0]); ?>" >[hapus]</a>
                             <?php
                             echo "</center>
                                 </td>

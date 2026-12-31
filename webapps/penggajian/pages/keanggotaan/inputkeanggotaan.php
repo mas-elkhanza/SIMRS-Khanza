@@ -49,10 +49,10 @@
                 }
 
                 echo "<div align='center' class='link'>
-                      <a href=?act=InputKeanggotaan&action=$action&id=$prev><<--</a>
+                      <a href=".iyemUrl("?act=InputKeanggotaan&action=$action&id=$prev")."><<--</a>
                       <a href=?act=ListKeanggotaan>| List Keanggotaan |</a>
                       <a href=?act=HomeAdmin>| Menu Utama |</a>
-                      <a href=?act=InputKeanggotaan&action=$action&id=$next>-->></a>
+                      <a href=".iyemUrl("?act=InputKeanggotaan&action=$action&id=$next").">-->></a>
                       </div>";
             ?>
             <table width="100%" align="center">
@@ -126,7 +126,7 @@
                             case "TAMBAH":
                                 try {
                                     Tambah(" keanggotaan "," '$id','$koperasi','$jamsostek','$bpjs' "," Keanggotaan ");
-                                    echo"<html><head><title></title><meta http-equiv='refresh' content='1;URL=?act=InputKeanggotaan&id=$id'></head><body></body></html>";
+                                    echo"<html><head><title></title><meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=InputKeanggotaan&id=$id")."'></head><body></body></html>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Data keanggotaan sudah ada..!!!</b>";
@@ -138,7 +138,7 @@
                             case "UBAH":
                                 try {
                                     Ubah(" keanggotaan "," koperasi='$koperasi',jamsostek='$jamsostek',bpjs='$bpjs' WHERE id='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' "," Keanggotaan ");
-                                    echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=?act=InputKeanggotaan&id=$id'></head><body></body></html>";
+                                    echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=".iyemUrl("?act=InputKeanggotaan&id=$id")."'></head><body></body></html>";
                                 } catch(mysqli_sql_exception $e) {
                                     echo "<b style='color:red'>Gagal mengubah</b>";
                                 }

@@ -71,7 +71,7 @@
                                                 echo "<b style='color:red'>Gagal menyimpan berkas, silahkan ulangi</b>";
                                             }
                                         }
-                                        echo"<meta http-equiv='refresh' content='1;URL=?act=List&no_rawat=$no_rawat&tanggal=$tanggal&jam=$jam&kd_jenis_prw=$kd_jenis_prw'>";
+                                        echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=List&no_rawat=$no_rawat&tanggal=$tanggal&jam=$jam&kd_jenis_prw=$kd_jenis_prw")."'>";
                                     } catch(mysqli_sql_exception $e) {
                                         if($e->getCode()==1062){
                                             echo "<b style='color:red'>Data gambar sudah ada..!!!</b>";
@@ -109,7 +109,7 @@
                       echo "<tr class='isi'>
                                 <td valign='Top' align='center'>
                                     <center>"; ?>
-                                    <a href="?act=List&action=HAPUS&no_rawat=<?php print $baris["no_rawat"] ?>&tanggal=<?php print $baris["tgl_periksa"] ?>&jam=<?php print $baris["jam"] ?>&gambar=<?php print $baris["photo"] ?>&kd_jenis_prw=<?php print $baris["kd_jenis_prw"] ?>" >[hapus]</a>
+                                    <a href="<?php echo iyemUrl("?act=List&action=HAPUS&no_rawat=".$baris["no_rawat"]."&tanggal=".$baris["tgl_periksa"]."&jam=".$baris["jam"]."&gambar=".$baris["photo"]."&kd_jenis_prw=".$baris["kd_jenis_prw"]); ?>" >[hapus]</a>
                             <?php
                             echo "</center>
                                 </td>

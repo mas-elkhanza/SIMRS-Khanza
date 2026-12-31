@@ -167,42 +167,43 @@
                              }else{
                                 $gb="<img src='".$baris["photo"]."' width='120px' height='120px'>";
                              }
+                            $linkinputpegawai=iyemUrl("?act=InputPegawai&action=UBAH&id=$baris[0]");
                             echo "<tr class='isi' title='$baris[1] $baris[2]'>
                                     <td valign='top'>
                                             <center>
-                                            <a href='?act=InputPegawai&action=UBAH&id=$baris[0]'>[edit]</a>"; ?>
-                                            <a href="?act=ListCariPegawai&action=HAPUS&id=<?php print $baris[0] ?>" >[hapus]</a>
+                                            <a href='$linkinputpegawai'>[edit]</a>"; ?>
+                                            <a href="<?php echo iyemUrl("?act=ListCariPegawai&action=HAPUS&id=".$baris[0]); ?>" >[hapus]</a>
                                 <?php
                                echo "       </center>
                                     </td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&id=$baris[0]>".$baris["nik"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&id=$baris[0]>".$baris["nama"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&id=$baris[0]>".$baris["jk"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&id=$baris[0]>".$baris["jbtn"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&id=$baris[0]>".$baris["jnj_jabatan"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&id=$baris[0]>".$baris["nama_kelompok"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&id=$baris[0]>".$baris["departemen"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&id=$baris[0]>".$baris["bidang"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&id=$baris[0]>".$baris["nama_resiko"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&id=$baris[0]>".$baris["nama_emergency"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&id=$baris[0]>".$baris["stts_wp"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&id=$baris[0]>".$baris["stts_kerja"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&id=$baris[0]>".$baris["npwp"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&id=$baris[0]>".$baris["pendidikan"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&id=$baris[0]>".$baris["tmp_lahir"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&id=$baris[0]>".$baris["tgl_lahir"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&id=$baris[0]>".$baris["alamat"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&id=$baris[0]>".$baris["kota"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&id=$baris[0]>".$baris["mulai_kerja"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&id=$baris[0]>".$baris["ms_kerja"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&id=$baris[0]>".$baris["indexins"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&id=$baris[0]>".$baris["bpd"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&id=$baris[0]>".$baris["rekening"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&id=$baris[0]>".$baris["stts_aktif"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&id=$baris[0]>$jmlmsk</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&id=$baris[0]>".$baris["mulai_kontrak"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&id=$baris[0]>$gb</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&id=$baris[0]>".$baris["no_ktp"]."</a></td>
+                                     <td valign='top'><a href=$linkinputpegawai>".$baris["nik"]."</a></td>
+                                     <td valign='top'><a href=$linkinputpegawai>".$baris["nama"]."</a></td>
+                                     <td valign='top'><a href=$linkinputpegawai>".$baris["jk"]."</a></td>
+                                     <td valign='top'><a href=$linkinputpegawai>".$baris["jbtn"]."</a></td>
+                                     <td valign='top'><a href=$linkinputpegawai>".$baris["jnj_jabatan"]."</a></td>
+                                     <td valign='top'><a href=$linkinputpegawai>".$baris["nama_kelompok"]."</a></td>
+                                     <td valign='top'><a href=$linkinputpegawai>".$baris["departemen"]."</a></td>
+                                     <td valign='top'><a href=$linkinputpegawai>".$baris["bidang"]."</a></td>
+                                     <td valign='top'><a href=$linkinputpegawai>".$baris["nama_resiko"]."</a></td>
+                                     <td valign='top'><a href=$linkinputpegawai>".$baris["nama_emergency"]."</a></td>
+                                     <td valign='top'><a href=$linkinputpegawai>".$baris["stts_wp"]."</a></td>
+                                     <td valign='top'><a href=$linkinputpegawai>".$baris["stts_kerja"]."</a></td>
+                                     <td valign='top'><a href=$linkinputpegawai>".$baris["npwp"]."</a></td>
+                                     <td valign='top'><a href=$linkinputpegawai>".$baris["pendidikan"]."</a></td>
+                                     <td valign='top'><a href=$linkinputpegawai>".$baris["tmp_lahir"]."</a></td>
+                                     <td valign='top'><a href=$linkinputpegawai>".$baris["tgl_lahir"]."</a></td>
+                                     <td valign='top'><a href=$linkinputpegawai>".$baris["alamat"]."</a></td>
+                                     <td valign='top'><a href=$linkinputpegawai>".$baris["kota"]."</a></td>
+                                     <td valign='top'><a href=$linkinputpegawai>".$baris["mulai_kerja"]."</a></td>
+                                     <td valign='top'><a href=$linkinputpegawai>".$baris["ms_kerja"]."</a></td>
+                                     <td valign='top'><a href=$linkinputpegawai>".$baris["indexins"]."</a></td>
+                                     <td valign='top'><a href=$linkinputpegawai>".$baris["bpd"]."</a></td>
+                                     <td valign='top'><a href=$linkinputpegawai>".$baris["rekening"]."</a></td>
+                                     <td valign='top'><a href=$linkinputpegawai>".$baris["stts_aktif"]."</a></td>
+                                     <td valign='top'><a href=$linkinputpegawai>$jmlmsk</a></td>
+                                     <td valign='top'><a href=$linkinputpegawai>".$baris["mulai_kontrak"]."</a></td>
+                                     <td valign='top'><a href=$linkinputpegawai>$gb</a></td>
+                                     <td valign='top'><a href=$linkinputpegawai>".$baris["no_ktp"]."</a></td>
                                    </tr>";
                         }
                 echo "</table>";
@@ -267,7 +268,7 @@
         if($jumlah>0) {
             echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
-                        <td><div align='left'>Data : $jumlah | <a target=_blank href=../penggajian/pages/pegawai/LaporanPegawai.php?status=".urlencode($status)."&keyword=".urlencode($keyword)."> Laporan </a> | <a target=_blank href=../penggajian/pages/pegawai/LaporanPegawaiExcel.php?status=".urlencode($status)."&keyword=".urlencode($keyword).">Excel</a> |</div></td>
+                        <td><div align='left'>Data : $jumlah | <a target=_blank href=".iyemUrl("../penggajian/pages/pegawai/LaporanPegawai.php?status=".urlencode($status)."&keyword=".urlencode($keyword)."")."> Laporan </a> | <a target=_blank href=".iyemUrl("../penggajian/pages/pegawai/LaporanPegawaiExcel.php?status=".urlencode($status)."&keyword=".urlencode($keyword)."").">Excel</a> |</div></td>
                     </tr>
                   </table>");
          }

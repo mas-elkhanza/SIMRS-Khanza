@@ -49,9 +49,9 @@
                 }
 
                 echo "<div align='center' class='link'>
-                      <a href=?act=DetailEvaluasiKinerja&action=TAMBAH&id=$prev><<--</a>
+                      <a href=".iyemUrl("?act=DetailEvaluasiKinerja&action=TAMBAH&id=$prev")."><<--</a>
                       <a href=?act=ListIndexPegawai>| Index Pegawai |</a>
-                      <a href=?act=DetailEvaluasiKinerja&action=TAMBAH&id=$next>-->></a>
+                      <a href=".iyemUrl("?act=DetailEvaluasiKinerja&action=TAMBAH&id=$next").">-->></a>
                       </div>";
             ?>
             <table width="100%" align="center">
@@ -109,7 +109,7 @@
                             case "TAMBAH":
                                 try {
                                     Tambah(" evaluasi_kinerja_pegawai "," '$id','$kode_evaluasi','$tahun','$bulan','$keterangan' "," Evaluasi Kinerja ");
-                                    echo"<meta http-equiv='refresh' content='1;URL=?act=DetailEvaluasiKinerja&action=TAMBAH&id=$id'>";
+                                    echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=DetailEvaluasiKinerja&action=TAMBAH&id=$id")."'>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Data evaluasi kinerja sudah ada..!!!</b>";
@@ -147,7 +147,7 @@
                       echo "<tr class='isi'>
                                 <td>
                                     <center>"; ?>
-                                    <a href="?act=DetailEvaluasiKinerja&action=HAPUS&id=<?php print $baris["id"] ?>&kode_evaluasi=<?php print $baris["kode_evaluasi"] ?>" >[hapus]</a>
+                                    <a href="<?php echo iyemUrl("?act=DetailEvaluasiKinerja&action=HAPUS&id=".$baris["id"]."&kode_evaluasi=".$baris["kode_evaluasi"]); ?>" >[hapus]</a>
                             <?php
                             echo "</center>
                                 </td>

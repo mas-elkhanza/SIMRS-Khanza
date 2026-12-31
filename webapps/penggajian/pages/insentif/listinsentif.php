@@ -36,7 +36,7 @@
                                 <td>
                                  <center>
 			    <a href=?act=InputInsentif&action=UBAH>[edit]</a>";?>
-                                    <a href="?act=ListInsentif&action=HAPUSINSENTIF&pendapatan=<?php print $baris[0] ?>" >[hapus]</a>
+                                    <a href="<?php echo iyemUrl("?act=ListInsentif&action=HAPUSINSENTIF&pendapatan=".$baris[0]); ?>" >[hapus]</a>
                             <?php
                             echo "</center>
                                 </td>
@@ -99,8 +99,8 @@
                         echo "<tr class='isi'>
                                 <td>
                                     <center>
-			        <a href=?act=InputIndex&action=UBAH&dep_id=".str_replace(" ","_",$baris[0]).">[edit]</a>";?>
-                                        <a href="?act=ListInsentif&action=HAPUSINDEX&dep_id=<?php print $baris[0] ?>" >[hapus]</a>
+			        <a href=".iyemUrl("?act=InputIndex&action=UBAH&dep_id=".str_replace(" ","_",$baris[0])."").">[edit]</a>";?>
+                                        <a href="<?php echo iyemUrl("?act=ListInsentif&action=HAPUSINDEX&dep_id=".$baris[0]); ?>" >[hapus]</a>
                             <?php
                             echo "  </center>
                                 </td>
@@ -144,7 +144,7 @@
             $iyemlaporan = encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".buatPassHybrid()."\"}","e");
             echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
-                        <td><div align='left'>Data : $jumlah, Ttl Prosen : ".$prosen."%, Ttl Insentif : ".formatDuit($ttl)." | <a target=_blank href=../penggajian/pages/insentif/LaporanInsentif.php?iyem=".$iyemlaporan.">Laporan</a> | <a target=_blank href=../penggajian/pages/insentif/LaporanInsentifExel.php?iyem=".$iyemlaporan.">Excel</a> |</div></td>                        
+                        <td><div align='left'>Data : $jumlah, Ttl Prosen : ".$prosen."%, Ttl Insentif : ".formatDuit($ttl)." | <a target=_blank href=".iyemUrl("../penggajian/pages/insentif/LaporanInsentif.php?iyem=".$iyemlaporan."").">Laporan</a> | <a target=_blank href=".iyemUrl("../penggajian/pages/insentif/LaporanInsentifExel.php?iyem=".$iyemlaporan."").">Excel</a> |</div></td>                        
                     </tr>     
                  </table>");
         }

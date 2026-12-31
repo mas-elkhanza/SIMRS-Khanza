@@ -53,7 +53,7 @@
                             echo "<tr class='isi'>
                                     <td>
                                         <center>
-                                            <a href=?act=DetailPresensi&action=TAMBAH&id=$baris[0]>[Detail]</a>&nbsp;
+                                            <a href=".iyemUrl("?act=DetailPresensi&action=TAMBAH&id=$baris[0]").">[Detail]</a>&nbsp;
                                         </center>
                                     </td>
                                     <td>".@$baris[1]."&nbsp;</td>
@@ -84,7 +84,7 @@
     <?php
         echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                 <tr class='head'>
-                    <td><div align='left'>Data : $jumlah <a target=_blank href=../penggajian/pages/presensi/LaporanPresensi.php?&keyword=".urlencode($keyword).">| Laporan |</a></div></td>                        
+                    <td><div align='left'>Data : $jumlah <a target=_blank href=".iyemUrl("../penggajian/pages/presensi/LaporanPresensi.php?&keyword=".urlencode($keyword)."").">| Laporan |</a></div></td>                        
                 </tr>     
               </table>");
     ?>

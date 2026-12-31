@@ -101,12 +101,12 @@
                     }
 
                     echo "<div align='center' class='link'>
-                          <a href=?act=InputPegawai&action=UBAH&id=$prev><<--</a>
+                          <a href=".iyemUrl("?act=InputPegawai&action=UBAH&id=$prev")."><<--</a>
                           <a href=?act=InputPegawai&action=TAMBAH>| Input Data |</a>
                           <a href=?act=ListCariPegawai>| List Data |</a>
                           <a href=?act=ListIndexPegawai>| Index Pegawai |</a>
                           <a href=?act=HomeAdmin>| Menu Utama |</a>
-                          <a href=?act=InputPegawai&action=UBAH&id=$next>-->></a>
+                          <a href=".iyemUrl("?act=InputPegawai&action=UBAH&id=$next").">-->></a>
                           </div>";
             ?>
             <div style="width: 100%; height: 88%; overflow: auto;">
@@ -665,7 +665,7 @@
                                                     }
                                                 }
                                                 if(empty($gagalphoto)){
-                                                    echo"<html><head><title></title><meta http-equiv='refresh' content='1;URL=?act=InputPegawai&action=UBAH&id=$id'></head><body></body></html>";
+                                                    echo"<html><head><title></title><meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=InputPegawai&action=UBAH&id=$id")."'></head><body></body></html>";
                                                 }
                                             } catch(mysqli_sql_exception $e) {
                                                 echo "<b style='color:red'>Gagal mengubah</b>";

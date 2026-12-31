@@ -39,7 +39,7 @@
                         <td>
                             <center>
                             <a href=?act=InputWarung&action=UBAH>[edit]</a>
-                            <a href=?act=ListWarung&action=HAPUSAKTE&pendapatan_warung=".$baris[0].">[hapus]</a>
+                            <a href=".iyemUrl("?act=ListWarung&action=HAPUSAKTE&pendapatan_warung=".$baris[0]."").">[hapus]</a>
                             </center>
                         </td>
                         <td>".formatDuit($baris[0])."</td>
@@ -87,7 +87,7 @@
                 echo "<tr class='isi'>
                         <td>
                             <center>
-                            <a href=?act=ListWarung&action=HAPUSPENERIMA&id=".$baris[0].">[hapus]</a>
+                            <a href=".iyemUrl("?act=ListWarung&action=HAPUSPENERIMA&id=".$baris[0]."").">[hapus]</a>
                             </center>
                        </td>
                         <td>$baris[1]</td>

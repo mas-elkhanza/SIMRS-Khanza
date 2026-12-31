@@ -1,5 +1,6 @@
 <?php
    include '../conf/conf.php';
+   amankanHalaman();
 ?>
 <html>
     <head>

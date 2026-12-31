@@ -89,14 +89,14 @@
             echo "<table width='1500px' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
                         <td width='20px'><div align='center'><font size='2' face='Comic Sans Ms'><strong>No</strong></font></div></td>
-                        <td width='100px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='?page=TampilDatang&order=1'> < </a> NIK<a href='?page=TampilDatang&order=2'> > </a> </strong></font></div></td>
-                        <td width='200px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='?page=TampilDatang&order=3'> < </a> Nama <a href='?page=TampilDatang&order=4'> > </a> </strong></font></div></td>
-                        <td width='70px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='?page=TampilDatang&order=5'> < </a> Shift <a href='?page=TampilDatang&order=6'> > </a> </strong></font></div></td>
-                        <td width='100px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='?page=TampilDatang&order=7'> < </a> Jam Datang <a href='?page=TampilDatang&order=8'> > </a> </strong></font></div></td>
-                        <td width='100px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='?page=TampilDatang&order=9'> < </a> Jam Pulang <a href='?page=TampilDatang&order=10'> > </a> </strong></font></div></td>
-                        <td width='100px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='?page=TampilDatang&order=11'> < </a> Status <a href='?page=TampilDatang&order=12'> > </a> </strong></font></div></td>
-                        <td width='100px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='?page=TampilDatang&order=13'> < </a> Keterlambatan<a href='?page=TampilDatang&order=14'> > </a> </strong></font></div></td>
-                        <td width='100px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='?page=TampilDatang&order=15'> < </a> Durasi <a href='?page=TampilDatang&order=16'> > </a> </strong></font></div></td>
+                        <td width='100px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='".iyemUrl("?page=TampilDatang&order=1")."'> < </a> NIK<a href='".iyemUrl("?page=TampilDatang&order=2")."'> > </a> </strong></font></div></td>
+                        <td width='200px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='".iyemUrl("?page=TampilDatang&order=3")."'> < </a> Nama <a href='".iyemUrl("?page=TampilDatang&order=4")."'> > </a> </strong></font></div></td>
+                        <td width='70px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='".iyemUrl("?page=TampilDatang&order=5")."'> < </a> Shift <a href='".iyemUrl("?page=TampilDatang&order=6")."'> > </a> </strong></font></div></td>
+                        <td width='100px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='".iyemUrl("?page=TampilDatang&order=7")."'> < </a> Jam Datang <a href='".iyemUrl("?page=TampilDatang&order=8")."'> > </a> </strong></font></div></td>
+                        <td width='100px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='".iyemUrl("?page=TampilDatang&order=9")."'> < </a> Jam Pulang <a href='".iyemUrl("?page=TampilDatang&order=10")."'> > </a> </strong></font></div></td>
+                        <td width='100px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='".iyemUrl("?page=TampilDatang&order=11")."'> < </a> Status <a href='".iyemUrl("?page=TampilDatang&order=12")."'> > </a> </strong></font></div></td>
+                        <td width='100px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='".iyemUrl("?page=TampilDatang&order=13")."'> < </a> Keterlambatan<a href='".iyemUrl("?page=TampilDatang&order=14")."'> > </a> </strong></font></div></td>
+                        <td width='100px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='".iyemUrl("?page=TampilDatang&order=15")."'> < </a> Durasi <a href='".iyemUrl("?page=TampilDatang&order=16")."'> > </a> </strong></font></div></td>
                         <td width='100px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> Photo </strong></font></div></td>
                     </tr>";
                     while($baris = mysqli_fetch_array($hasil)) {            

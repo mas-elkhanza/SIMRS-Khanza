@@ -52,10 +52,10 @@
                 }
 
                 echo "<div align='center' class='link'>
-                      <a href=?act=InputTambahJaga&action=TAMBAH&id=$prev><<--</a>
+                      <a href=".iyemUrl("?act=InputTambahJaga&action=TAMBAH&id=$prev")."><<--</a>
                       <a href=?act=ListLampiran&action=LIHAT>| List Lampiran |</a>
                       <a href=?act=HomeAdmin>| Menu Utama |</a>
-                      <a href=?act=InputTambahJaga&action=TAMBAH&id=$next>-->></a>
+                      <a href=".iyemUrl("?act=InputTambahJaga&action=TAMBAH&id=$next").">-->></a>
                       </div>";
             ?>
             <table width="100%" align="center">
@@ -86,7 +86,7 @@
                             case "TAMBAH":
                                 try {
                                     Tambah(" tambahjaga "," '$tgl','$id','$jml' "," Tambahan Jaga ");
-                                    echo"<meta http-equiv='refresh' content='1;URL=?act=InputTambahJaga&action=TAMBAH&id=$id'>";
+                                    echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=InputTambahJaga&action=TAMBAH&id=$id")."'>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Data tambahan jaga sudah ada..!!!</b>";
@@ -116,7 +116,7 @@
                   echo "<tr class='isi'>
                             <td width='70'>
                                 <center>"; ?>
-                                <a href="?act=InputTambahJaga&action=HAPUS&tgl=<?php print $baris[0] ?>&id=<?php print $baris[1] ?>" >[hapus]</a>
+                                <a href="<?php echo iyemUrl("?act=InputTambahJaga&action=HAPUS&tgl=".$baris[0]."&id=".$baris[1]); ?>" >[hapus]</a>
                         <?php
                         echo "</center>
                             </td>
@@ -138,7 +138,7 @@
             }
             echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
-                        <td><div align='left'>Data : $jumlah <a target=_blank href=pages/lampiran/LaporanTambahJaga.php?id=$id&tahun=$tahun&bulan=$bulan>| Laporan |</a></div></td>                        
+                        <td><div align='left'>Data : $jumlah <a target=_blank href=".iyemUrl("pages/lampiran/LaporanTambahJaga.php?id=$id&tahun=$tahun&bulan=$bulan").">| Laporan |</a></div></td>                        
                     </tr>     
                  </table>");
         ?>

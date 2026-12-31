@@ -47,17 +47,18 @@
                             }
                             mysqli_data_seek($hasil,0);
                             while($baris = mysqli_fetch_array($hasil)) {
+                                $linkdetail=iyemUrl("?act=Detail&action=TAMBAH&id=$baris[0]");
                                 echo "<tr class='isi' title='$baris[0] $baris[1]'>
                                         <td valign='top'>
                                             <center>
-                                                <a href=?act=Detail&action=TAMBAH&id=$baris[0]>[Detail]</a>
+                                                <a href=$linkdetail>[Detail]</a>
                                             </center>
                                        </td>
-                                        <td valign='top'><a href=?act=Detail&action=TAMBAH&id=$baris[0]>$baris[0]</a></td>
-                                        <td valign='top'><a href=?act=Detail&action=TAMBAH&id=$baris[0]>$baris[1]</a></td>
-                                        <td valign='top'><a href=?act=Detail&action=TAMBAH&id=$baris[0]>$baris[2]</a></td>
-                                        <td valign='top'><a href=?act=Detail&action=TAMBAH&id=$baris[0]>$baris[3]</a></td>
-                                        <td valign='top'><a href=?act=Detail&action=TAMBAH&id=$baris[0]>$baris[4]</a></td>
+                                        <td valign='top'><a href=$linkdetail>$baris[0]</a></td>
+                                        <td valign='top'><a href=$linkdetail>$baris[1]</a></td>
+                                        <td valign='top'><a href=$linkdetail>$baris[2]</a></td>
+                                        <td valign='top'><a href=$linkdetail>$baris[3]</a></td>
+                                        <td valign='top'><a href=$linkdetail>$baris[4]</a></td>
                                         <td  valign='top'>
                                            <table width='100%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>";
                                                 $barisdetail = isset($dataretensi[$baris[0]])?$dataretensi[$baris[0]]:array();

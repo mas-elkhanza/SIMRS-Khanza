@@ -26,14 +26,15 @@
             $datariwayat[$barisprefetch["idpegawai"]][] = $barisprefetch;
         }
         while($baris = mysqli_fetch_array($hasil)) {
+            $linkinputriwayatpangkat=iyemUrl("?act=InputRiwayatPangkat&action=TAMBAH&id=$baris[0]");
             echo "<tr class='isi' title='$baris[1] $baris[2]'>
                     <td valign='top'>
                         <center>
-                            <a href=?act=InputRiwayatPangkat&action=TAMBAH&id=$baris[0]>[Detail]</a>
+                            <a href=$linkinputriwayatpangkat>[Detail]</a>
                         </center>
                     </td>
-                    <td valign='top'><a href=?act=InputRiwayatPangkat&action=TAMBAH&id=$baris[0]>$baris[1]</a></td>
-                    <td valign='top'><a href=?act=InputRiwayatPangkat&action=TAMBAH&id=$baris[0]>$baris[2]</a></td>
+                    <td valign='top'><a href=$linkinputriwayatpangkat>$baris[1]</a></td>
+                    <td valign='top'><a href=$linkinputriwayatpangkat>$baris[2]</a></td>
                     <td valign='top'>
                        <table width='99.8%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>";
             $barisriwayat = isset($datariwayat[$baris[0]])?$datariwayat[$baris[0]]:array();

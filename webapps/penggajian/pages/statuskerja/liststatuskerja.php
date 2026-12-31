@@ -45,8 +45,8 @@
                             echo "<tr class='isi'>
                                     <td>
                                         <center>
-                                            <a href=?act=InputSttskerja&action=UBAH&stts=".urlencode(str_replace(" ","_",$baris[0])).">[edit]</a>
-                                            <a href=?act=ListSttskerja&action=HAPUS&stts=".urlencode(str_replace(" ","_",$baris[0])).">[hapus]</a>
+                                            <a href=".iyemUrl("?act=InputSttskerja&action=UBAH&stts=".urlencode(str_replace(" ","_",$baris[0]))."").">[edit]</a>
+                                            <a href=".iyemUrl("?act=ListSttskerja&action=HAPUS&stts=".urlencode(str_replace(" ","_",$baris[0]))."").">[hapus]</a>
                                     </center>
                                     </td>
                                     <td>$baris[0]</td>
@@ -81,7 +81,7 @@
         <?php
             echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
-                        <td><div align='left'>Data : $jumlah | <a target=_blank href=../penggajian/pages/statuskerja/LaporanStatusKerja.php?&keyword=".urlencode($keyword).">Laporan</a> | <a target=_blank href=../penggajian/pages/statuskerja/LaporanStatusKerjaExel.php?&keyword=".urlencode($keyword).">Excel</a> |</div></td>                        
+                        <td><div align='left'>Data : $jumlah | <a target=_blank href=".iyemUrl("../penggajian/pages/statuskerja/LaporanStatusKerja.php?&keyword=".urlencode($keyword)."").">Laporan</a> | <a target=_blank href=".iyemUrl("../penggajian/pages/statuskerja/LaporanStatusKerjaExel.php?&keyword=".urlencode($keyword)."").">Excel</a> |</div></td>                        
                     </tr>     
                  </table>");
         ?>

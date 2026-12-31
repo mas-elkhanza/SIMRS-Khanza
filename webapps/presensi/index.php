@@ -8,6 +8,8 @@
  session_start();
  require_once('conf/command.php');
  require_once('../conf/conf.php');
+ amankanHalaman();
+ bukaIyemHalaman(array("page"));
  header("Expires: Mon, 26 Jul 1997 05:00:00 GMT"); // date in the past
  header("Last-Modified: " . gmdate("D, d M Y H:i:s") . " GMT"); // always modified
  header("Cache-Control: no-store, no-cache, must-revalidate"); // HTTP/1.1

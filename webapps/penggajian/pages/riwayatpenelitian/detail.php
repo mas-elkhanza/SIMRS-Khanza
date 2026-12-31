@@ -35,9 +35,9 @@
                 $next = $prev;
             }
             echo "<div align='center' class='link'>
-                    <a href=?act=InputRiwayatPenelitian&action=TAMBAH&id=$prev><<--</a>
+                    <a href=".iyemUrl("?act=InputRiwayatPenelitian&action=TAMBAH&id=$prev")."><<--</a>
                     <a href=?act=ListRiwayatPenelitian&action=LIHAT>| List Riwayat Penelitian |</a>
-                    <a href=?act=InputRiwayatPenelitian&action=TAMBAH&id=$next>-->></a>
+                    <a href=".iyemUrl("?act=InputRiwayatPenelitian&action=TAMBAH&id=$next").">-->></a>
                   </div>";
         ?>
         <table width="100%" align="center" border="0" cellpadding="0" cellspacing="0" class="tbl_form">
@@ -127,7 +127,7 @@
                                                     echo "<b style='color:red'>Gagal menyimpan berkas, silahkan ulangi</b>";
                                                 }
                                             }
-                                            echo"<meta http-equiv='refresh' content='1;URL=?act=InputRiwayatPenelitian&action=TAMBAH&id=$id'>";
+                                            echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=InputRiwayatPenelitian&action=TAMBAH&id=$id")."'>";
                                         } catch(mysqli_sql_exception $e) {
                                             if($e->getCode()==1062){
                                                 echo "<b style='color:red'>Data riwayat penelitian sudah ada..!!!</b>";
@@ -171,7 +171,7 @@
                     echo "<tr class='isi'>
                             <td width='70' valign='top'>
                                 <center>
-                                    <a href=?act=InputRiwayatPenelitian&action=HAPUS&tahun=".urlencode($baris["tahun"])."&judul_penelitian=".urlencode($baris["judul_penelitian"])."&id=".$id.">[hapus]</a>
+                                    <a href=".iyemUrl("?act=InputRiwayatPenelitian&action=HAPUS&tahun=".urlencode($baris["tahun"])."&judul_penelitian=".urlencode($baris["judul_penelitian"])."&id=".$id."").">[hapus]</a>
                                 </center>
                             </td>
                             <td valign='top'>$baris[0]</td>

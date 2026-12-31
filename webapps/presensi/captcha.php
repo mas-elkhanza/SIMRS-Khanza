@@ -7,6 +7,8 @@
     }
     session_start();
     require_once("../conf/conf.php");
+    amankanHalaman();
+    bukaIyemHalaman(array("page"));
     header("Content-type: image/png");
     $_SESSION["Capcay_presensi"] = "";
     $gbr                         = imagecreate(200, 50);

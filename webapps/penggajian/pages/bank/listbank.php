@@ -44,7 +44,7 @@
                         echo "<tr class='isi'>
 			        <td width='120'>
                                     <center>";?>
-                                        <a href="?act=ListBank&action=HAPUS&namabank=<?php print urlencode($baris[0]) ?>" >[hapus]</a>
+                                        <a href="<?php echo iyemUrl("?act=ListBank&action=HAPUS&namabank=".(urlencode($baris[0]))); ?>" >[hapus]</a>
                             <?php
                             echo "</center>
                                 </td>
@@ -77,7 +77,7 @@
             $iyemlaporan = encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".buatPassHybrid()."\"}","e");
             echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
-                        <td><div align='left'>Data : $jumlah | <a target=_blank href=../penggajian/pages/bank/LaporanBank.php?iyem=".$iyemlaporan.">Laporan</a> | <a target=_blank href=../penggajian/pages/bank/LaporanBankExel.php?iyem=".$iyemlaporan.">Excel</a> |</div></td>                        
+                        <td><div align='left'>Data : $jumlah | <a target=_blank href=".iyemUrl("../penggajian/pages/bank/LaporanBank.php?iyem=".$iyemlaporan."").">Laporan</a> | <a target=_blank href=".iyemUrl("../penggajian/pages/bank/LaporanBankExel.php?iyem=".$iyemlaporan."").">Excel</a> |</div></td>                        
                     </tr>     
                  </table>");
         }

@@ -48,10 +48,10 @@
                     $prev=$next;
                 }
                 echo "<div align='center' class='link'>
-                          <a href=?act=DetailPresensi&action=TAMBAH&id=$prev><<--</a>
+                          <a href=".iyemUrl("?act=DetailPresensi&action=TAMBAH&id=$prev")."><<--</a>
                           <a href=?act=ListPresensi>| List Lembur |</a>
                           <a href=?act=HomeAdmin>| Menu Utama |</a>
-                          <a href=?act=DetailPresensi&action=TAMBAH&id=$next>-->></a>
+                          <a href=".iyemUrl("?act=DetailPresensi&action=TAMBAH&id=$next").">-->></a>
                       </div>";
             ?>
             <table width="100%" align="center">
@@ -107,7 +107,7 @@
                             case "TAMBAH":
                                 try {
                                     Tambah(" presensi "," '$tgl','$id','$jns','$lembur' "," lembur ");
-                                    echo"<meta http-equiv='refresh' content='1;URL=?act=DetailPresensi&action=TAMBAH&id=$id'>";
+                                    echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=DetailPresensi&action=TAMBAH&id=$id")."'>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Data lembur sudah ada..!!!</b>";
@@ -147,7 +147,7 @@
                         echo "  <tr class='isi'>
                                     <td width='70'>
                                         <center>"; ?>
-                                        <a href="?act=DetailPresensi&action=HAPUS&tgl=<?php print $baris[0] ?>&id=<?php print $baris[1] ?>" >[hapus]</a>
+                                        <a href="<?php echo iyemUrl("?act=DetailPresensi&action=HAPUS&tgl=".$baris[0]."&id=".$baris[1]); ?>" >[hapus]</a>
                             <?php
                         echo "          </center>
                                     </td>
@@ -180,7 +180,7 @@
             }
             echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                 <tr class='head'>
-                    <td><div align='left'>Data : $jumlah, Ttl.Lembur HB : ".$ttllembur." , Ttl.Lembur HR : ".$ttlhr." <a target=_blank href=../penggajian/pages/presensi/LaporanPresensiDetail.php?&id=$id>| Laporan |</a></div></td>                        
+                    <td><div align='left'>Data : $jumlah, Ttl.Lembur HB : ".$ttllembur." , Ttl.Lembur HR : ".$ttlhr." <a target=_blank href=".iyemUrl("../penggajian/pages/presensi/LaporanPresensiDetail.php?&id=$id").">| Laporan |</a></div></td>                        
                 </tr>     
              </table>");
         ?>

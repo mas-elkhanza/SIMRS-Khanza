@@ -55,16 +55,17 @@
                     </tr>";
                     while($baris = mysqli_fetch_array($hasil)) {
                         $ttljm=$ttljm+$baris[4];
+                        $linkinputjasla=iyemUrl("?act=InputJasLa&action=TAMBAH&id=$baris[0]");
                         echo "<tr class='isi' title='$baris[1] $baris[2]'>
                                 <td>
                                     <center>
-                                        <a href=?act=InputJasLa&action=TAMBAH&id=$baris[0]>[Detail]</a>
+                                        <a href=$linkinputjasla>[Detail]</a>
                                     </center>
                                </td>
-                                <td><a href=?act=InputJasLa&action=TAMBAH&id=$baris[0]>$baris[1]</a></td>
-                                <td><a href=?act=InputJasLa&action=TAMBAH&id=$baris[0]>$baris[2]</a></td>
-                                <td><a href=?act=InputJasLa&action=TAMBAH&id=$baris[0]>$baris[3]</a></td>
-                                <td><a href=?act=InputJasLa&action=TAMBAH&id=$baris[0]>".formatDuit($baris[4])."</a></td>
+                                <td><a href=$linkinputjasla>$baris[1]</a></td>
+                                <td><a href=$linkinputjasla>$baris[2]</a></td>
+                                <td><a href=$linkinputjasla>$baris[3]</a></td>
+                                <td><a href=$linkinputjasla>".formatDuit($baris[4])."</a></td>
                              </tr>";
                     }
             echo "</table>";           

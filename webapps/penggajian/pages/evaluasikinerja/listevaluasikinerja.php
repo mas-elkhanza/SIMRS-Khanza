@@ -46,8 +46,8 @@
                         echo "<tr class='isi'>
 			<td>
                                   <center>
-                                        <a href=?act=InputEvaluasiKinerja&action=UBAH&kode_evaluasi=".str_replace(" ","_",$baris[0]).">[edit]</a>";?>
-                                        <a href="?act=ListEvaluasiKinerja&action=HAPUS&kode_evaluasi=<?php print $baris[0] ?>" >[hapus]</a>
+                                        <a href=".iyemUrl("?act=InputEvaluasiKinerja&action=UBAH&kode_evaluasi=".str_replace(" ","_",$baris[0])."").">[edit]</a>";?>
+                                        <a href="<?php echo iyemUrl("?act=ListEvaluasiKinerja&action=HAPUS&kode_evaluasi=".$baris[0]); ?>" >[hapus]</a>
                             <?php
                             echo "</center>
                                 </td>
@@ -83,7 +83,7 @@
             $iyemlaporan = encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".buatPassHybrid()."\"}","e");
             echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
-                        <td><div align='left'>Data : $jumlah | <a target=_blank href=../penggajian/pages/evaluasikinerja/LaporanEvaluasiKinerja.php?iyem=".$iyemlaporan.">Laporan</a> | <a target=_blank href=../penggajian/pages/evaluasikinerja/LaporanEvaluasiKinerjaExel.php?iyem=".$iyemlaporan.">Excel</a> |</div></td>                        
+                        <td><div align='left'>Data : $jumlah | <a target=_blank href=".iyemUrl("../penggajian/pages/evaluasikinerja/LaporanEvaluasiKinerja.php?iyem=".$iyemlaporan."").">Laporan</a> | <a target=_blank href=".iyemUrl("../penggajian/pages/evaluasikinerja/LaporanEvaluasiKinerjaExel.php?iyem=".$iyemlaporan."").">Excel</a> |</div></td>                        
                     </tr>     
                  </table>");
         }

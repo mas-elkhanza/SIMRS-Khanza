@@ -60,7 +60,7 @@
                             case "TAMBAH":
                                 try {
                                     Tambah(" master_tindakan ","'0','$nama','$jm','$jns' "," Master Tindakan ");
-                                    echo"<meta http-equiv='refresh' content='1;URL=?act=DetailTindakanRj&action=TAMBAH&nama=".str_replace(" ","_",$nama)."'>";
+                                    echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=DetailTindakanRj&action=TAMBAH&nama=".str_replace(" ","_",$nama)."")."'>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Data tindakan sudah ada..!!!</b>";
@@ -72,7 +72,7 @@
                             case "UBAH":
                                 try {
                                     Ubah(" master_tindakan ","nama='$nama',jm='$jm',jns='$jns' WHERE id='$id'  "," Master Tindakan ");
-                                    echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=?act=DetailTindakanRj&action=TAMBAH&nama=".str_replace(" ","_",$nama)."'></head><body></body></html>";
+                                    echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=".iyemUrl("?act=DetailTindakanRj&action=TAMBAH&nama=".str_replace(" ","_",$nama)."")."'></head><body></body></html>";
                                 } catch(mysqli_sql_exception $e) {
                                     echo "<b style='color:red'>Gagal mengubah</b>";
                                 }
@@ -100,8 +100,8 @@
                         echo "<tr class='isi'>
                                 <td>
                                     <center>
-			            <a href=?act=DetailTindakanRj&action=UBAH&id=".$baris[0]."&nama=".urlencode(str_replace(" ","_",$baris[1]))."&jm=".$baris[2]."&jns=".str_replace(" ","_",$baris[3]).">[edit]</a>";?>
-                                    <a href="?act=DetailTindakanRj&action=HAPUS&id=<?php print $baris[0] ?>" >[hapus]</a>
+			            <a href=".iyemUrl("?act=DetailTindakanRj&action=UBAH&id=".$baris[0]."&nama=".urlencode(str_replace(" ","_",$baris[1]))."&jm=".$baris[2]."&jns=".str_replace(" ","_",$baris[3])."").">[edit]</a>";?>
+                                    <a href="<?php echo iyemUrl("?act=DetailTindakanRj&action=HAPUS&id=".$baris[0]); ?>" >[hapus]</a>
                             <?php
                             echo "</center>
                                 </td>
