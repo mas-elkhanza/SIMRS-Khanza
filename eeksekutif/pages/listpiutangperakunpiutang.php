@@ -62,8 +62,13 @@
         if(!isset($bulanKategori[$blnP])) {
             $bulanKategori[$blnP] = $kategoriKosong;
         }
+        $piutangAkunList = [];
+        $queryPiutangAkun = bukaquery("select akun_piutang.nama_bayar,sum(detail_piutang_pasien.totalpiutang) from detail_piutang_pasien inner join akun_piutang on detail_piutang_pasien.nama_bayar=akun_piutang.nama_bayar where detail_piutang_pasien.no_rawat='".$rsjalan["no_rawat"]."' group by akun_piutang.nama_bayar");
+        while($rspiutangakun = mysqli_fetch_row($queryPiutangAkun)) {
+            $piutangAkunList[$rspiutangakun[0]] = (float) $rspiutangakun[1];
+        }
         foreach($akunList as $idx => $akun) {
-            $bayar = (float) getOne("select sum(detail_piutang_pasien.totalpiutang) from detail_piutang_pasien where detail_piutang_pasien.no_rawat='".$rsjalan["no_rawat"]."' and detail_piutang_pasien.nama_bayar='".$akun["label"]."'");
+            $bayar = isset($piutangAkunList[$akun["label"]])?$piutangAkunList[$akun["label"]]:0;
             $akunList[$idx]["rawatjalan"] += $bayar;
             $akunList[$idx]["total"]      += $bayar;
             $tanggalAkun[$tglP][$idx]     += $bayar;
@@ -94,8 +99,13 @@
         if(!isset($bulanKategori[$blnP])) {
             $bulanKategori[$blnP] = $kategoriKosong;
         }
+        $piutangAkunList = [];
+        $queryPiutangAkun = bukaquery("select akun_piutang.nama_bayar,sum(detail_piutang_pasien.totalpiutang) from detail_piutang_pasien inner join akun_piutang on detail_piutang_pasien.nama_bayar=akun_piutang.nama_bayar where detail_piutang_pasien.no_rawat='".$rsinap["no_rawat"]."' group by akun_piutang.nama_bayar");
+        while($rspiutangakun = mysqli_fetch_row($queryPiutangAkun)) {
+            $piutangAkunList[$rspiutangakun[0]] = (float) $rspiutangakun[1];
+        }
         foreach($akunList as $idx => $akun) {
-            $bayar = (float) getOne("select sum(detail_piutang_pasien.totalpiutang) from detail_piutang_pasien where detail_piutang_pasien.no_rawat='".$rsinap["no_rawat"]."' and detail_piutang_pasien.nama_bayar='".$akun["label"]."'");
+            $bayar = isset($piutangAkunList[$akun["label"]])?$piutangAkunList[$akun["label"]]:0;
             $akunList[$idx]["rawatinap"] += $bayar;
             $akunList[$idx]["total"]     += $bayar;
             $tanggalAkun[$tglP][$idx]    += $bayar;

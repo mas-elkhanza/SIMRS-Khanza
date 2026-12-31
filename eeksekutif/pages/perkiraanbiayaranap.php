@@ -3,17 +3,6 @@
         exit(header("Location:../index.php"));
     }
 ?>
-<?php
-    if(!function_exists('pbrAngka')){
-        function pbrAngka($sql){
-            $rs = bukaquery($sql);
-            if($rs && ($row = mysqli_fetch_row($rs))){
-                return $row[0]===null?0:$row[0];
-            }
-            return 0;
-        }
-    }
-?>
 <div class="block-header">
     <h2><center>PERKIRAAN BIAYA RANAP</center></h2>
 </div>
@@ -67,97 +56,74 @@
                             );
 
                             while($rsPBR = mysqli_fetch_array($queryPBR)){
-                                $noRawat = $rsPBR["no_rawat"];
-
-                                $registrasi = (float)$rsPBR["biaya_reg"];
-
-                                $laborat = pbrAngka("select sum(periksa_lab.biaya) from periksa_lab where periksa_lab.no_rawat='$noRawat'")
-                                         + pbrAngka("select sum(detail_periksa_lab.biaya_item) from detail_periksa_lab where detail_periksa_lab.no_rawat='$noRawat'");
-
-                                $radiologi = pbrAngka("select sum(periksa_radiologi.biaya) from periksa_radiologi where periksa_radiologi.no_rawat='$noRawat'");
-
-                                $operasi = pbrAngka(
-                                    "select sum(operasi.biayaoperator1+operasi.biayaoperator2+operasi.biayaoperator3+operasi.biayaasisten_operator1+".
-                                    "operasi.biayaasisten_operator2+operasi.biayaasisten_operator3+operasi.biayainstrumen+operasi.biayadokter_anak+".
-                                    "operasi.biayaperawaat_resusitas+operasi.biayadokter_anestesi+operasi.biayaasisten_anestesi+operasi.biayaasisten_anestesi2+".
-                                    "operasi.biayabidan+operasi.biayabidan2+operasi.biayabidan3+operasi.biayaperawat_luar+operasi.biayaalat+operasi.biayasewaok+".
-                                    "operasi.akomodasi+operasi.bagian_rs+operasi.biaya_omloop+operasi.biaya_omloop2+operasi.biaya_omloop3+operasi.biaya_omloop4+".
-                                    "operasi.biaya_omloop5+operasi.biayasarpras+operasi.biaya_dokter_pjanak+operasi.biaya_dokter_umum) from operasi where operasi.no_rawat='$noRawat'"
-                                );
-
-                                $obat = pbrAngka("select sum(detail_pemberian_obat.total) from detail_pemberian_obat where detail_pemberian_obat.no_rawat='$noRawat'")
-                                      + pbrAngka("select sum(tagihan_obat_langsung.besar_tagihan) from tagihan_obat_langsung where tagihan_obat_langsung.no_rawat='$noRawat'")
-                                      + pbrAngka("select sum(beri_obat_operasi.hargasatuan*beri_obat_operasi.jumlah) from beri_obat_operasi where beri_obat_operasi.no_rawat='$noRawat'");
-
-                                $tindakan = pbrAngka("select sum(rawat_inap_dr.biaya_rawat) from rawat_inap_dr where rawat_inap_dr.no_rawat='$noRawat'")
-                                          + pbrAngka("select sum(rawat_inap_drpr.biaya_rawat) from rawat_inap_drpr where rawat_inap_drpr.no_rawat='$noRawat'")
-                                          + pbrAngka("select sum(rawat_inap_pr.biaya_rawat) from rawat_inap_pr where rawat_inap_pr.no_rawat='$noRawat'")
-                                          + pbrAngka("select sum(rawat_jl_dr.biaya_rawat) from rawat_jl_dr where rawat_jl_dr.no_rawat='$noRawat'")
-                                          + pbrAngka("select sum(rawat_jl_drpr.biaya_rawat) from rawat_jl_drpr where rawat_jl_drpr.no_rawat='$noRawat'")
-                                          + pbrAngka("select sum(rawat_jl_pr.biaya_rawat) from rawat_jl_pr where rawat_jl_pr.no_rawat='$noRawat'");
-
-                                $tambahan = pbrAngka("select sum(tambahan_biaya.besar_biaya) from tambahan_biaya where tambahan_biaya.no_rawat='$noRawat'");
-
-                                $potongan = pbrAngka("select sum(pengurangan_biaya.besar_pengurangan) from pengurangan_biaya where pengurangan_biaya.no_rawat='$noRawat'");
-
-                                $kamar = pbrAngka("select sum(kamar_inap.ttl_biaya) from kamar_inap where kamar_inap.no_rawat='$noRawat'")
-                                       + pbrAngka("select sum(biaya_sekali.besar_biaya) from biaya_sekali inner join kamar_inap on kamar_inap.kd_kamar=biaya_sekali.kd_kamar where kamar_inap.no_rawat='$noRawat'");
-
-                                $harian = pbrAngka(
-                                    "select sum(biaya_harian.jml*biaya_harian.besar_biaya*kamar_inap.lama) from kamar_inap ".
-                                    "inner join biaya_harian on kamar_inap.kd_kamar=biaya_harian.kd_kamar where kamar_inap.no_rawat='$noRawat'"
-                                );
-
-                                $returObat = (-1)*pbrAngka("select sum(detreturjual.subtotal) from detreturjual where detreturjual.no_retur_jual like '%$noRawat%'");
-
-                                $resepPulang = pbrAngka("select sum(resep_pulang.total) from resep_pulang where resep_pulang.no_rawat='$noRawat'");
-
-                                $deposit = pbrAngka("select sum(deposit.besar_deposit) from deposit where deposit.no_rawat='$noRawat'");
-
-                                $queryGabung = bukaquery("select ranap_gabung.no_rawat2 from ranap_gabung where ranap_gabung.no_rawat='$noRawat'");
-                                if($queryGabung && ($rsGabung = mysqli_fetch_array($queryGabung))){
-                                    $noRawat2 = $rsGabung["no_rawat2"];
-
-                                    $laborat += pbrAngka("select sum(periksa_lab.biaya) from periksa_lab where periksa_lab.no_rawat='$noRawat2'")
-                                              + pbrAngka("select sum(detail_periksa_lab.biaya_item) from detail_periksa_lab where detail_periksa_lab.no_rawat='$noRawat2'");
-
-                                    $radiologi += pbrAngka("select sum(periksa_radiologi.biaya) from periksa_radiologi where periksa_radiologi.no_rawat='$noRawat2'");
-
-                                    $operasi += pbrAngka(
-                                        "select sum(operasi.biayaoperator1+operasi.biayaoperator2+operasi.biayaoperator3+operasi.biayaasisten_operator1+".
+                                $noRawat     = $rsPBR["no_rawat"];
+                                $registrasi  = (float)$rsPBR["biaya_reg"];
+                                $laborat     = 0;
+                                $radiologi   = 0;
+                                $operasi     = 0;
+                                $obat        = 0;
+                                $tindakan    = 0;
+                                $tambahan    = 0;
+                                $potongan    = 0;
+                                $kamar       = 0;
+                                $harian      = 0;
+                                $returObat   = 0;
+                                $resepPulang = 0;
+                                $deposit     = 0;
+                                $perujuk     = "";
+                                //semua komponen biaya satu no.rawat diambil dalam satu query, lalu no.rawat gabungnya (bila ada)
+                                $daftarRawat = array($noRawat);
+                                for($i=0;$i<count($daftarRawat);$i++){
+                                    $nr      = $daftarRawat[$i];
+                                    $rsBiaya = mysqli_fetch_row(bukaquery(
+                                        "select (select sum(periksa_lab.biaya) from periksa_lab where periksa_lab.no_rawat='$nr'),".
+                                        "(select sum(detail_periksa_lab.biaya_item) from detail_periksa_lab where detail_periksa_lab.no_rawat='$nr'),".
+                                        "(select sum(periksa_radiologi.biaya) from periksa_radiologi where periksa_radiologi.no_rawat='$nr'),".
+                                        "(select sum(operasi.biayaoperator1+operasi.biayaoperator2+operasi.biayaoperator3+operasi.biayaasisten_operator1+".
                                         "operasi.biayaasisten_operator2+operasi.biayaasisten_operator3+operasi.biayainstrumen+operasi.biayadokter_anak+".
                                         "operasi.biayaperawaat_resusitas+operasi.biayadokter_anestesi+operasi.biayaasisten_anestesi+operasi.biayaasisten_anestesi2+".
                                         "operasi.biayabidan+operasi.biayabidan2+operasi.biayabidan3+operasi.biayaperawat_luar+operasi.biayaalat+operasi.biayasewaok+".
                                         "operasi.akomodasi+operasi.bagian_rs+operasi.biaya_omloop+operasi.biaya_omloop2+operasi.biaya_omloop3+operasi.biaya_omloop4+".
-                                        "operasi.biaya_omloop5+operasi.biayasarpras+operasi.biaya_dokter_pjanak+operasi.biaya_dokter_umum) from operasi where operasi.no_rawat='$noRawat2'"
-                                    );
-
-                                    $obat += pbrAngka("select sum(detail_pemberian_obat.total) from detail_pemberian_obat where detail_pemberian_obat.no_rawat='$noRawat2'")
-                                           + pbrAngka("select sum(tagihan_obat_langsung.besar_tagihan) from tagihan_obat_langsung where tagihan_obat_langsung.no_rawat='$noRawat2'")
-                                           + pbrAngka("select sum(beri_obat_operasi.hargasatuan*beri_obat_operasi.jumlah) from beri_obat_operasi where beri_obat_operasi.no_rawat='$noRawat2'");
-
-                                    $tindakan += pbrAngka("select sum(rawat_inap_dr.biaya_rawat) from rawat_inap_dr where rawat_inap_dr.no_rawat='$noRawat2'")
-                                              + pbrAngka("select sum(rawat_inap_drpr.biaya_rawat) from rawat_inap_drpr where rawat_inap_drpr.no_rawat='$noRawat2'")
-                                              + pbrAngka("select sum(rawat_inap_pr.biaya_rawat) from rawat_inap_pr where rawat_inap_pr.no_rawat='$noRawat2'")
-                                              + pbrAngka("select sum(rawat_jl_dr.biaya_rawat) from rawat_jl_dr where rawat_jl_dr.no_rawat='$noRawat2'")
-                                              + pbrAngka("select sum(rawat_jl_drpr.biaya_rawat) from rawat_jl_drpr where rawat_jl_drpr.no_rawat='$noRawat2'")
-                                              + pbrAngka("select sum(rawat_jl_pr.biaya_rawat) from rawat_jl_pr where rawat_jl_pr.no_rawat='$noRawat2'");
-
-                                    $tambahan += pbrAngka("select sum(tambahan_biaya.besar_biaya) from tambahan_biaya where tambahan_biaya.no_rawat='$noRawat2'");
-
-                                    $potongan += pbrAngka("select sum(pengurangan_biaya.besar_pengurangan) from pengurangan_biaya where pengurangan_biaya.no_rawat='$noRawat2'");
-
-                                    $kamar += pbrAngka("select sum(kamar_inap.ttl_biaya) from kamar_inap where kamar_inap.no_rawat='$noRawat2'")
-                                            + pbrAngka("select sum(biaya_sekali.besar_biaya) from biaya_sekali inner join kamar_inap on kamar_inap.kd_kamar=biaya_sekali.kd_kamar where kamar_inap.no_rawat='$noRawat2'");
-
-                                    $harian += pbrAngka(
-                                        "select sum(biaya_harian.jml*biaya_harian.besar_biaya*kamar_inap.lama) from kamar_inap ".
-                                        "inner join biaya_harian on kamar_inap.kd_kamar=biaya_harian.kd_kamar where kamar_inap.no_rawat='$noRawat2'"
-                                    );
-
-                                    $returObat += (-1)*pbrAngka("select sum(detreturjual.subtotal) from detreturjual where detreturjual.no_retur_jual like '%$noRawat2%'");
-
-                                    $resepPulang += pbrAngka("select sum(resep_pulang.total) from resep_pulang where resep_pulang.no_rawat='$noRawat2'");
+                                        "operasi.biaya_omloop5+operasi.biayasarpras+operasi.biaya_dokter_pjanak+operasi.biaya_dokter_umum) from operasi where operasi.no_rawat='$nr'),".
+                                        "(select sum(detail_pemberian_obat.total) from detail_pemberian_obat where detail_pemberian_obat.no_rawat='$nr'),".
+                                        "(select sum(tagihan_obat_langsung.besar_tagihan) from tagihan_obat_langsung where tagihan_obat_langsung.no_rawat='$nr'),".
+                                        "(select sum(beri_obat_operasi.hargasatuan*beri_obat_operasi.jumlah) from beri_obat_operasi where beri_obat_operasi.no_rawat='$nr'),".
+                                        "(select sum(rawat_inap_dr.biaya_rawat) from rawat_inap_dr where rawat_inap_dr.no_rawat='$nr'),".
+                                        "(select sum(rawat_inap_drpr.biaya_rawat) from rawat_inap_drpr where rawat_inap_drpr.no_rawat='$nr'),".
+                                        "(select sum(rawat_inap_pr.biaya_rawat) from rawat_inap_pr where rawat_inap_pr.no_rawat='$nr'),".
+                                        "(select sum(rawat_jl_dr.biaya_rawat) from rawat_jl_dr where rawat_jl_dr.no_rawat='$nr'),".
+                                        "(select sum(rawat_jl_drpr.biaya_rawat) from rawat_jl_drpr where rawat_jl_drpr.no_rawat='$nr'),".
+                                        "(select sum(rawat_jl_pr.biaya_rawat) from rawat_jl_pr where rawat_jl_pr.no_rawat='$nr'),".
+                                        "(select sum(tambahan_biaya.besar_biaya) from tambahan_biaya where tambahan_biaya.no_rawat='$nr'),".
+                                        "(select sum(pengurangan_biaya.besar_pengurangan) from pengurangan_biaya where pengurangan_biaya.no_rawat='$nr'),".
+                                        "(select sum(kamar_inap.ttl_biaya) from kamar_inap where kamar_inap.no_rawat='$nr'),".
+                                        "(select sum(biaya_sekali.besar_biaya) from biaya_sekali inner join kamar_inap on kamar_inap.kd_kamar=biaya_sekali.kd_kamar where kamar_inap.no_rawat='$nr'),".
+                                        "(select sum(biaya_harian.jml*biaya_harian.besar_biaya*kamar_inap.lama) from kamar_inap inner join biaya_harian on kamar_inap.kd_kamar=biaya_harian.kd_kamar where kamar_inap.no_rawat='$nr'),".
+                                        "(select sum(detreturjual.subtotal) from detreturjual where detreturjual.no_retur_jual like '%$nr%'),".
+                                        "(select sum(resep_pulang.total) from resep_pulang where resep_pulang.no_rawat='$nr'),".
+                                        "(select sum(deposit.besar_deposit) from deposit where deposit.no_rawat='$nr'),".
+                                        "(select rujuk_masuk.perujuk from rujuk_masuk where rujuk_masuk.no_rawat='$nr' limit 1),".
+                                        "(select ranap_gabung.no_rawat2 from ranap_gabung where ranap_gabung.no_rawat='$nr' limit 1)"
+                                    ));
+                                    $laborat     += $rsBiaya[0]+$rsBiaya[1];
+                                    $radiologi   += $rsBiaya[2];
+                                    $operasi     += $rsBiaya[3];
+                                    $obat        += $rsBiaya[4]+$rsBiaya[5]+$rsBiaya[6];
+                                    $tindakan    += $rsBiaya[7]+$rsBiaya[8]+$rsBiaya[9]+$rsBiaya[10]+$rsBiaya[11]+$rsBiaya[12];
+                                    $tambahan    += $rsBiaya[13];
+                                    $potongan    += $rsBiaya[14];
+                                    $kamar       += $rsBiaya[15]+$rsBiaya[16];
+                                    $harian      += $rsBiaya[17];
+                                    $returObat   += (-1)*$rsBiaya[18];
+                                    $resepPulang += $rsBiaya[19];
+                                    //deposit, perujuk dan rawat gabung hanya dari no.rawat pasien itu sendiri
+                                    if($i==0){
+                                        $deposit = $rsBiaya[20]===null?0:$rsBiaya[20];
+                                        $perujuk = $rsBiaya[21]===null?"":$rsBiaya[21];
+                                        if($rsBiaya[22]!==null){
+                                            $daftarRawat[] = $rsBiaya[22];
+                                        }
+                                    }
                                 }
 
                                 $jumlah = $laborat+$radiologi+$operasi+$obat+$tindakan+$tambahan+$potongan+$kamar+$registrasi+$harian+$returObat+$resepPulang;
@@ -166,9 +132,6 @@
                                 $perkiraanTarif = (float)$rsPBR["tarif"];
                                 $status         = ($perkiraanTarif<=$jumlah)?"Tidak Aman":"Aman";
                                 $labelClass     = ($status=="Aman")?"label label-success":"label label-danger";
-
-                                $perujuk = pbrAngka("select rujuk_masuk.perujuk from rujuk_masuk where rujuk_masuk.no_rawat='$noRawat'");
-                                if($perujuk===0){ $perujuk=""; }
 
                                 echo "<tr>
                                         <td>".$noRawat."</td>

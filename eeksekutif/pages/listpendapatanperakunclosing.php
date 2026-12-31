@@ -58,87 +58,60 @@
     $tanggalKategori = [];
     $bulanKategori   = [];
 
-    $queryTagihan = bukaquery("select tagihan_sadewa.no_nota,tagihan_sadewa.tgl_bayar from tagihan_sadewa where tagihan_sadewa.tgl_bayar between '$thncariclosing-$blncariclosing-$tglcariclosing 00:00:00' and '$thncariclosing2-$blncariclosing2-$tglcariclosing2 23:59:59' order by tagihan_sadewa.tgl_bayar,tagihan_sadewa.no_nota");
+    $queryTagihan = bukaquery(
+        "select tagihan_sadewa.no_nota,tagihan_sadewa.tgl_bayar,".
+        "case when exists(select nota_inap.no_nota from nota_inap where nota_inap.no_rawat=tagihan_sadewa.no_nota and nota_inap.no_nota<>'') then 'rawatinap' ".
+        "when exists(select nota_jalan.no_nota from nota_jalan where nota_jalan.no_rawat=tagihan_sadewa.no_nota and nota_jalan.no_nota<>'') then 'rawatjalan' ".
+        "when exists(select penjualan.nota_jual from penjualan where penjualan.nota_jual=tagihan_sadewa.no_nota) then 'apotek' ".
+        "when exists(select deposit.no_deposit from deposit where deposit.no_deposit=tagihan_sadewa.no_nota) then 'deposit' ".
+        "when exists(select labkesling_pembayaran_pengujian_sampel.no_pembayaran from labkesling_pembayaran_pengujian_sampel where labkesling_pembayaran_pengujian_sampel.no_pembayaran=tagihan_sadewa.no_nota) then 'labkesling' ".
+        "else '' end as kategori from tagihan_sadewa where tagihan_sadewa.tgl_bayar between '$thncariclosing-$blncariclosing-$tglcariclosing 00:00:00' and '$thncariclosing2-$blncariclosing2-$tglcariclosing2 23:59:59' ".
+        "order by tagihan_sadewa.tgl_bayar,tagihan_sadewa.no_nota"
+    );
     while($rstagihan = mysqli_fetch_array($queryTagihan)) {
-        $norawatinap  = "";
-        $norawatjalan = "";
-        $notajual     = "";
-        $nodeposit    = "";
-        $notakesling  = "";
-        $kat          = "";
-        $nonota = getOne("select nota_inap.no_nota from nota_inap where nota_inap.no_rawat='".$rstagihan["no_nota"]."'");
-        if($nonota!="" && $nonota!=null) {
-            $norawatinap = $rstagihan["no_nota"];
-            $kat = "rawatinap";
-        } else {
-            $nonota = getOne("select nota_jalan.no_nota from nota_jalan where nota_jalan.no_rawat='".$rstagihan["no_nota"]."'");
-            if($nonota!="" && $nonota!=null) {
-                $norawatjalan = $rstagihan["no_nota"];
-                $kat = "rawatjalan";
-            } else {
-                $nonota = getOne("select penjualan.nota_jual from penjualan where penjualan.nota_jual='".$rstagihan["no_nota"]."'");
-                if($nonota!="" && $nonota!=null) {
-                    $notajual = $rstagihan["no_nota"];
-                    $kat = "apotek";
-                } else {
-                    $nonota = getOne("select deposit.no_deposit from deposit where deposit.no_deposit='".$rstagihan["no_nota"]."'");
-                    if($nonota!="" && $nonota!=null) {
-                        $nodeposit = $rstagihan["no_nota"];
-                        $kat = "deposit";
-                    } else {
-                        $nonota = getOne("select labkesling_pembayaran_pengujian_sampel.no_pembayaran from labkesling_pembayaran_pengujian_sampel where labkesling_pembayaran_pengujian_sampel.no_pembayaran='".$rstagihan["no_nota"]."'");
-                        if($nonota!="" && $nonota!=null) {
-                            $notakesling = $rstagihan["no_nota"];
-                            $kat = "labkesling";
-                        } else {
-                            $kat = "";
-                        }
-                    }
-                }
-            }
-        }
-        
+        $kat = $rstagihan["kategori"];
         if($kat=="") {
             continue;
         }
-        
         $tglBayar = substr($rstagihan["tgl_bayar"],0,10);
         $blnBayar = substr($rstagihan["tgl_bayar"],0,7);
         if(!isset($tanggalAkun[$tglBayar])) {
             $tanggalAkun[$tglBayar] = array_fill(0,count($akunList),0);
         }
-        
         if(!isset($bulanAkun[$blnBayar])) {
             $bulanAkun[$blnBayar] = array_fill(0,count($akunList),0);
         }
-        
         if(!isset($tanggalKategori[$tglBayar])) {
             $tanggalKategori[$tglBayar] = $kategoriKosong;
         }
-        
         if(!isset($bulanKategori[$blnBayar])) {
             $bulanKategori[$blnBayar] = $kategoriKosong;
         }
-        
+        //nilai bayar per cara bayar dan piutang untuk nota ini diambil sekali, tidak per akun
+        if($kat=="rawatinap") {
+            $queryBayarAkun = bukaquery("select akun_bayar.nama_bayar,sum(detail_nota_inap.besar_bayar) from detail_nota_inap inner join akun_bayar on detail_nota_inap.nama_bayar=akun_bayar.nama_bayar where detail_nota_inap.no_rawat='".$rstagihan["no_nota"]."' group by akun_bayar.nama_bayar");
+        } elseif($kat=="rawatjalan") {
+            $queryBayarAkun = bukaquery("select akun_bayar.nama_bayar,sum(detail_nota_jalan.besar_bayar) from detail_nota_jalan inner join akun_bayar on detail_nota_jalan.nama_bayar=akun_bayar.nama_bayar where detail_nota_jalan.no_rawat='".$rstagihan["no_nota"]."' group by akun_bayar.nama_bayar");
+        } elseif($kat=="apotek") {
+            $queryBayarAkun = bukaquery("select akun_bayar.nama_bayar,(sum(detailjual.total)+penjualan.ongkir+penjualan.ppn) from detailjual inner join penjualan on penjualan.nota_jual=detailjual.nota_jual inner join akun_bayar on penjualan.nama_bayar=akun_bayar.nama_bayar where penjualan.nota_jual='".$rstagihan["no_nota"]."' group by akun_bayar.nama_bayar");
+        } elseif($kat=="deposit") {
+            $queryBayarAkun = bukaquery("select akun_bayar.nama_bayar,sum(deposit.besar_deposit) from deposit inner join akun_bayar on deposit.nama_bayar=akun_bayar.nama_bayar where deposit.no_deposit='".$rstagihan["no_nota"]."' group by akun_bayar.nama_bayar");
+        } else {
+            $queryBayarAkun = bukaquery("select akun_bayar.nama_bayar,sum(labkesling_detail_pembayaran_pengujian_sampel.besar_bayar) from labkesling_detail_pembayaran_pengujian_sampel inner join akun_bayar on labkesling_detail_pembayaran_pengujian_sampel.nama_bayar=akun_bayar.nama_bayar where labkesling_detail_pembayaran_pengujian_sampel.no_pembayaran='".$rstagihan["no_nota"]."' group by akun_bayar.nama_bayar");
+        }
+        $bayarAkunList = [];
+        while($rsbayarakun = mysqli_fetch_row($queryBayarAkun)) {
+            $bayarAkunList[$rsbayarakun[0]] = (float) $rsbayarakun[1];
+        }
+        $piutangAkunList = [];
+        $queryPiutangAkun = bukaquery("select akun_piutang.nama_bayar,sum(detail_piutang_pasien.totalpiutang) from detail_piutang_pasien inner join akun_piutang on detail_piutang_pasien.nama_bayar=akun_piutang.nama_bayar where detail_piutang_pasien.no_rawat='".$rstagihan["no_nota"]."' group by akun_piutang.nama_bayar");
+        while($rspiutangakun = mysqli_fetch_row($queryPiutangAkun)) {
+            $piutangAkunList[$rspiutangakun[0]] = (float) $rspiutangakun[1];
+        }
         foreach($akunList as $idx => $akun) {
             if($akun["type"]=="bayar") {
-                $bayarAkun = 0;
-                if($kat=="rawatinap") {
-                    $bayarAkun = (float) getOne("select sum(detail_nota_inap.besar_bayar) from detail_nota_inap where detail_nota_inap.no_rawat='".$norawatinap."' and detail_nota_inap.nama_bayar='".$akun["key"]."'");
-                    $akunList[$idx]["rawatinap"] += $bayarAkun;
-                } elseif($kat=="rawatjalan") {
-                    $bayarAkun = (float) getOne("select sum(detail_nota_jalan.besar_bayar) from detail_nota_jalan where detail_nota_jalan.no_rawat='".$norawatjalan."' and detail_nota_jalan.nama_bayar='".$akun["key"]."'");
-                    $akunList[$idx]["rawatjalan"] += $bayarAkun;
-                } elseif($kat=="apotek") {
-                    $bayarAkun = (float) getOne("select (sum(detailjual.total)+penjualan.ongkir+penjualan.ppn) from detailjual inner join penjualan on penjualan.nota_jual=detailjual.nota_jual where penjualan.nota_jual='".$notajual."' and penjualan.nama_bayar='".$akun["key"]."'");
-                    $akunList[$idx]["apotek"] += $bayarAkun;
-                } elseif($kat=="deposit") {
-                    $bayarAkun = (float) getOne("select sum(deposit.besar_deposit) from deposit where deposit.no_deposit='".$nodeposit."' and deposit.nama_bayar='".$akun["key"]."'");
-                    $akunList[$idx]["deposit"] += $bayarAkun;
-                } elseif($kat=="labkesling") {
-                    $bayarAkun = (float) getOne("select sum(labkesling_detail_pembayaran_pengujian_sampel.besar_bayar) from labkesling_detail_pembayaran_pengujian_sampel where labkesling_detail_pembayaran_pengujian_sampel.no_pembayaran='".$notakesling."' and labkesling_detail_pembayaran_pengujian_sampel.nama_bayar='".$akun["key"]."'");
-                    $akunList[$idx]["labkesling"] += $bayarAkun;
-                }
+                $bayarAkun = isset($bayarAkunList[$akun["key"]])?$bayarAkunList[$akun["key"]]:0;
+                $akunList[$idx][$kat] += $bayarAkun;
                 $akunList[$idx]["total"] += $bayarAkun;
                 $allTotal += $bayarAkun;
                 $tanggalAkun[$tglBayar][$idx] += $bayarAkun;
@@ -146,7 +119,7 @@
                 $tanggalKategori[$tglBayar][$kat] += $bayarAkun;
                 $bulanKategori[$blnBayar][$kat]   += $bayarAkun;
             } elseif($akun["type"]=="piutang") {
-                $bayarPiutang = (float) getOne("select sum(detail_piutang_pasien.totalpiutang) from detail_piutang_pasien where detail_piutang_pasien.no_rawat='".$rstagihan["no_nota"]."' and detail_piutang_pasien.nama_bayar='".$akun["key"]."'");
+                $bayarPiutang = isset($piutangAkunList[$akun["key"]])?$piutangAkunList[$akun["key"]]:0;
                 $akunList[$idx]["piutangperawatan"] += $bayarPiutang;
                 $akunList[$idx]["total"] += $bayarPiutang;
                 $allTotal += $bayarPiutang;
@@ -178,9 +151,14 @@
         if(!isset($bulanKategori[$blnBayar])) {
             $bulanKategori[$blnBayar] = $kategoriKosong;
         }
+        $bayarRekList = [];
+        $queryBayarRek = bukaquery("select kategori_pemasukan_lain.kd_rek2,sum(pemasukan_lain.besar) from pemasukan_lain inner join kategori_pemasukan_lain on kategori_pemasukan_lain.kode_kategori=pemasukan_lain.kode_kategori where pemasukan_lain.no_masuk='".$rspl["no_nota"]."' group by kategori_pemasukan_lain.kd_rek2");
+        while($rsbayarrek = mysqli_fetch_row($queryBayarRek)) {
+            $bayarRekList[$rsbayarrek[0]] = (float) $rsbayarrek[1];
+        }
         foreach($akunList as $idx => $akun) {
             if($akun["type"]=="rekening") {
-                $bayarRek = (float) getOne("select sum(pemasukan_lain.besar) from pemasukan_lain inner join kategori_pemasukan_lain on kategori_pemasukan_lain.kode_kategori=pemasukan_lain.kode_kategori where pemasukan_lain.no_masuk='".$rspl["no_nota"]."' and kategori_pemasukan_lain.kd_rek2='".$akun["key"]."'");
+                $bayarRek = isset($bayarRekList[$akun["key"]])?$bayarRekList[$akun["key"]]:0;
                 $akunList[$idx]["pemasukanlain"] += $bayarRek;
                 $akunList[$idx]["total"] += $bayarRek;
                 $allTotal += $bayarRek;
@@ -208,9 +186,14 @@
         if(!isset($bulanKategori[$blnP])) {
             $bulanKategori[$blnP] = $kategoriKosong;
         }
+        $piutangAkunList = [];
+        $queryPiutangAkun = bukaquery("select akun_piutang.nama_bayar,sum(detail_piutang_pasien.totalpiutang) from detail_piutang_pasien inner join akun_piutang on detail_piutang_pasien.nama_bayar=akun_piutang.nama_bayar where detail_piutang_pasien.no_rawat='".$rspp["no_rawat"]."' group by akun_piutang.nama_bayar");
+        while($rspiutangakun = mysqli_fetch_row($queryPiutangAkun)) {
+            $piutangAkunList[$rspiutangakun[0]] = (float) $rspiutangakun[1];
+        }
         foreach($akunList as $idx => $akun) {
             if($akun["type"]=="piutang") {
-                $bayarPiutang2 = (float) getOne("select sum(detail_piutang_pasien.totalpiutang) from detail_piutang_pasien where detail_piutang_pasien.no_rawat='".$rspp["no_rawat"]."' and detail_piutang_pasien.nama_bayar='".$akun["key"]."'");
+                $bayarPiutang2 = isset($piutangAkunList[$akun["key"]])?$piutangAkunList[$akun["key"]]:0;
                 $akunList[$idx]["piutangperawatan"] += $bayarPiutang2;
                 $akunList[$idx]["total"] += $bayarPiutang2;
                 $allTotal += $bayarPiutang2;

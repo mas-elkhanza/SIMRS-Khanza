@@ -1042,7 +1042,6 @@ private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
             }
             bangsal=lokasidepoutama.getDepoDefault();
         }
-        runBackground(() ->tampil());
     }
     
     private void jam(){

@@ -1820,12 +1820,6 @@ private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
         this.status=posisi;        
         isRawat();
         isPsien();
-        try {
-            if(Valid.daysOld("./cache/permintaanradiologi.iyem")<3){
-                runBackground(() -> tampil2());
-            }
-        } catch (Exception e) {
-        }
     }
     
     public void setNoRm(String norwt,String posisi,String kddokter,String nmdokter) {
@@ -1833,12 +1827,6 @@ private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
         this.status=posisi;
         isRawat();
         isPsien();
-        try {
-            if(Valid.daysOld("./cache/permintaanradiologi.iyem")<3){
-                runBackground(() -> tampil2());
-            }
-        } catch (Exception e) {
-        }
         KodePerujuk.setText(kddokter);
         NmPerujuk.setText(nmdokter);
     }
