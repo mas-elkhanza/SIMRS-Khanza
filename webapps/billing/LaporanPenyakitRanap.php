@@ -17,7 +17,7 @@
             $tanggal2      = validTeks4((isset($_GET['tanggal2'])?$_GET['tanggal2']:""),20); 
             $alamatip      = validTeks4(str_replace("_"," ",(isset($_GET['alamatip'])?$_GET['alamatip']:"")),20); 
 
-            $_sql = "select * from temporary where temporary.temp37='$alamatip' order by temporary.no";                
+            $_sql = "select temporary.no,temporary.temp1,temporary.temp2,temporary.temp3,temporary.temp4,temporary.temp5,temporary.temp6,temporary.temp7,temporary.temp8 from temporary where temporary.temp37='$alamatip' order by temporary.no";                
             $hasil=bukaquery($_sql);
 
             if(mysqli_num_rows($hasil)!=0) { 

@@ -19,6 +19,7 @@
             if((USERHYBRIDWEB===$usere)&&(cekPassHybrid($passwordte))){
                 $nonota    = validTeks4(str_replace("_"," ",(isset($_GET['nonota'])?$_GET['nonota']:"")),20);  
                 $petugas   = validTeks4(str_replace("_"," ",(isset($_GET['petugas'])?$_GET['petugas']:"")),70); 
+                $alamatip  = validTeks4(str_replace("_"," ",(isset($_GET['alamatip'])?$_GET['alamatip']:"")),20);
                 $muka      = validangka(validTeks4((isset($_GET['muka'])?$_GET['muka']:""),20)); 
                 $ongkir    = validangka(validTeks4((isset($_GET['ongkir'])?$_GET['ongkir']:""),20)); 
                 $tanggal   = validTeks4((isset($_GET['tanggal'])?$_GET['tanggal']:""),20); 
@@ -27,7 +28,7 @@
                 $tgltempo  = validTeks4((isset($_GET['tgltempo'])?$_GET['tgltempo']:""),20); 
                 $catatan   = validTeks4(str_replace("_"," ",(isset($_GET['catatan'])?$_GET['catatan']:"")),70); 
 
-                $_sql = "SELECT temporary_toko.no,temporary_toko.temp1,temporary_toko.temp2,temporary_toko.temp3,temporary_toko.temp4,temporary_toko.temp5,temporary_toko.temp6,temporary_toko.temp7, temporary_toko.temp8, temporary_toko.temp9, temporary_toko.temp10, temporary_toko.temp11, temporary_toko.temp12, temporary_toko.temp13 from temporary_toko order by temporary_toko.no asc";            
+                $_sql = "SELECT temporary_toko.no,temporary_toko.temp1,temporary_toko.temp2,temporary_toko.temp3,temporary_toko.temp4,temporary_toko.temp5,temporary_toko.temp6,temporary_toko.temp7, temporary_toko.temp8, temporary_toko.temp9, temporary_toko.temp10, temporary_toko.temp11, temporary_toko.temp12, temporary_toko.temp13 from temporary_toko where temporary_toko.temp37='$alamatip' order by temporary_toko.no asc";            
                 $hasil=bukaquery($_sql);
 
                 $_sqlins = "select setting.nama_instansi,setting.alamat_instansi,setting.kabupaten,setting.propinsi,setting.kontak,setting.email,setting.logo from setting";            

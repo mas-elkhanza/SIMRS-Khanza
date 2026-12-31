@@ -667,7 +667,7 @@
                     <select name="nama_dokter" class="text2">
                        <option value="<?php echo $nm_dokter;?>"><?php echo $nm_dokter;?></option>
                        <?php        
-                            $hasildokter=bukaquery("select dokter.nm_dokter from dokter order by dokter.nm_dokter asc");
+                            $hasildokter=bukaquery("select dokter.nm_dokter from dokter where dokter.status='1' order by dokter.nm_dokter asc");
                             while($barisdokter = mysqli_fetch_array($hasildokter)) {
                                 echo "<option value=\"".htmlspecialchars($barisdokter["nm_dokter"],ENT_QUOTES)."\">".$barisdokter["nm_dokter"]."</option>";
                             }

@@ -359,6 +359,7 @@ public class ApiMEDQLAB {
     
     public void ambil(String nopermintaan) {
         try {
+            Sequel.queryu("delete from temporary_permintaan_lab where temp37='"+akses.getalamatip()+"'");
             headers = new HttpHeaders();
             headers.setContentType(MediaType.APPLICATION_JSON);
             headers.add("X-cons",Consid);
@@ -371,7 +372,6 @@ public class ApiMEDQLAB {
             System.out.println("Result : "+requestJson);
             root = mapper.readTree(requestJson);
             if(root.path("metaData").path("code").asText().equals("200")){
-                Sequel.queryu("delete from temporary_permintaan_lab where temp37='"+akses.getalamatip()+"'");
                 response = root.path("response").path("data").path("pemeriksaan"); 
                 if(response.isArray()){
                     i=0;

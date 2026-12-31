@@ -755,7 +755,7 @@ private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
         }else if(tabMode.getRowCount()==0){
             Valid.textKosong(NoBayar,"Data Pembayaran");
         }else{
-            Sequel.queryu("delete from temporary_bayar_labkesling");
+            Sequel.queryu("delete from temporary_bayar_labkesling where temp17='"+akses.getkode()+"'");
             jml=0;
             Sequel.menyimpan("temporary_bayar_labkesling","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?",18,new String[]{
                 jml+"","No.Nota",": "+NoBayar.getText(),"","","","","","","","","","","","","","Header",akses.getkode()

@@ -20,8 +20,9 @@
             $pjlab      = validTeks4((isset($_GET['pjlab'])?$_GET['pjlab']:""),70);
             $petugas    = validTeks4((isset($_GET['petugas'])?$_GET['petugas']:""),70);
             $kasir      = validTeks4((isset($_GET['kasir'])?$_GET['kasir']:""),70);
+            $alamatip   = validTeks4(str_replace("_"," ",(isset($_GET['alamatip'])?$_GET['alamatip']:"")),20);
 
-            $_sql = "select * from temporary_lab where temporary_lab.temp4='Pemeriksaan' order by temporary_lab.no asc";   
+            $_sql = "select temporary_lab.no,temporary_lab.temp1,temporary_lab.temp2,temporary_lab.temp3 from temporary_lab where temporary_lab.temp37='$alamatip' and temporary_lab.temp4='Pemeriksaan' order by temporary_lab.no asc";   
             $hasil=bukaquery($_sql);
 
             if(mysqli_num_rows($hasil)!=0) { 
@@ -92,20 +93,23 @@
                          </tr>
                          "; 
                             $z=1;
+                            $detail=[];
+                            $hasil2=bukaquery("select temporary_lab.temp1,temporary_lab.temp2,temporary_lab.temp3 from temporary_lab where temporary_lab.temp37='$alamatip' and temporary_lab.temp4='Detail Pemeriksaan' order by temporary_lab.no asc");
+                            while($item2=mysqli_fetch_array($hasil2)){
+                                $detail[$item2[0]][]=$item2;
+                            }
                             while($item = mysqli_fetch_array($hasil)) {
                                  echo "<tr class='isi'>
                                            <td><font color='000000' size='1'  face='Tahoma'>&nbsp;$z</font></td>
                                            <td><font color='000000' size='1'  face='Tahoma'>&nbsp;$item[2]</font></td>
                                            <td><font color='000000' size='1'  face='Tahoma'>&nbsp;".formatDuit($item[3])."</font></td>
                                        </tr>";  
-                                 $_sql2 = "select * from temporary_lab where temp4='Detail Pemeriksaan' and temp1='$item[1]' order by no asc";
-                                 $hasil2=bukaquery($_sql2);
-                                 while($item2=mysqli_fetch_array($hasil2)){
+                                 foreach(($detail[$item[1]]??[]) as $item2){
                                      $z++;
                                      echo "<tr class='isi'>
                                                <td><font color='000000' size='1'  face='Tahoma'>&nbsp;$z</font></td>
-                                               <td><font color='000000' size='1'  face='Tahoma'>&nbsp;$item2[2]</font></td>
-                                               <td><font color='000000' size='1'  face='Tahoma'>&nbsp;".formatDuit($item2[3])."</font></td>
+                                               <td><font color='000000' size='1'  face='Tahoma'>&nbsp;$item2[1]</font></td>
+                                               <td><font color='000000' size='1'  face='Tahoma'>&nbsp;".formatDuit($item2[2])."</font></td>
                                            </tr>";
                                  }
                                  $z++;                                   
@@ -113,7 +117,7 @@
                             echo "<tr>
                                       <td><font color='000000' size='1'  face='Tahoma'>&nbsp;</font></td>
                                       <td><font color='000000' size='1'  face='Tahoma'>&nbsp;<b>Total Biaya Pemeriksaan Lab</b></font></td>
-                                      <td><font color='000000' size='1'  face='Tahoma'>&nbsp;<b>".formatDuit(getOne("select temp3 from temporary_lab where temp2='Total Biaya Pemeriksaan Lab'"))."</b></font></td>
+                                      <td><font color='000000' size='1'  face='Tahoma'>&nbsp;<b>".formatDuit(getOne("select temporary_lab.temp3 from temporary_lab where temporary_lab.temp37='$alamatip' and temporary_lab.temp2='Total Biaya Pemeriksaan Lab'"))."</b></font></td>
                                  </tr>"; 
 
                 echo "

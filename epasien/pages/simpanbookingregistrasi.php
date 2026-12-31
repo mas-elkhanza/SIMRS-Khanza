@@ -53,7 +53,7 @@
                     }else{
                         if(!isset($_SESSION["penjab"])){
                             $datapenjab   = "";
-                            $querypenjab  = bukaquery("SELECT * from penjab order by png_jawab");
+                            $querypenjab  = bukaquery("select penjab.kd_pj,penjab.png_jawab from penjab where penjab.status='1' order by penjab.png_jawab");
                             while($rsquerypenjab = mysqli_fetch_array($querypenjab)) {
                                 $datapenjab=$datapenjab."<option value='$rsquerypenjab[0]'>$rsquerypenjab[1]</option>";
                             }

@@ -18,9 +18,9 @@
         if((USERHYBRIDWEB===$usere)&&(cekPassHybrid($passwordte))){
             $petugas      = validTeks4(str_replace("_"," ",(isset($_GET['petugas'])?$_GET['petugas']:"")),20); 
             $tanggal      = validTeks4(str_replace("_"," ",(isset($_GET['tanggal'])?$_GET['tanggal']:"")),20); 
-            $nonota       = str_replace(": ","",(string)getOne("select temporary.temp2 from temporary where temporary.temp1='No.Nota'"));
-            $carabayar    = getOne("select penjab.png_jawab from nota_jalan inner join reg_periksa on nota_jalan.no_rawat=reg_periksa.no_rawat inner join penjab on reg_periksa.kd_pj=penjab.kd_pj where nota_jalan.no_nota='$nonota'");
             $alamatip     = str_replace("_"," ", validTeks((isset($_GET['alamatip'])?$_GET['alamatip']:""))); 
+            $norawat      = str_replace(": ","",(string)getOne("select temporary.temp2 from temporary where temporary.temp1='No.Rawat' and temporary.temp37='$alamatip'"));
+            $carabayar    = getOne("select penjab.png_jawab from reg_periksa inner join penjab on reg_periksa.kd_pj=penjab.kd_pj where reg_periksa.no_rawat='$norawat'");
             $PNG_TEMP_DIR = dirname(__FILE__).DIRECTORY_SEPARATOR.'temp'.DIRECTORY_SEPARATOR;
             $PNG_WEB_DIR  = 'temp/';
             if (!file_exists($PNG_TEMP_DIR)) mkdir($PNG_TEMP_DIR); 
