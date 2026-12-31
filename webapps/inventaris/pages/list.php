@@ -13,8 +13,7 @@
             <?php
                 $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $no_inventaris      = validTeks4((isset($iyem['no_inventaris'])?$iyem['no_inventaris']:""),30);
-                echo "<input type=hidden name=no_inventaris value=$no_inventaris>
-                      <input type=hidden name=action value=$action>";
+                echo "<input type=hidden name=action value=$action>";
             ?>
             <div style="width: 100%; height: 10%; overflow: auto;">
                 <table width="100%" align="center">
@@ -35,7 +34,6 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $no_inventaris = validTeks4(trim(isset($_POST['no_inventaris'])?$_POST['no_inventaris']:""),30);
                     $gambar        = "pages/upload/".(isset($_FILES['gambar']['name'])?namaUploadAcak($_FILES['gambar']['name']):"");
                     if((strtolower(substr($gambar,-4))==".jpg")||(strtolower(substr($gambar,-5))==".jpeg")){
                         if(($_FILES['gambar']['type'] == 'image/jpeg')||($_FILES['gambar']['type'] == 'image/jpg')){

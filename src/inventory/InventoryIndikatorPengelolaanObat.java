@@ -4,7 +4,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import fungsi.WarnaTable;
 import fungsi.batasInput;
 import fungsi.koneksiDB;
-import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
 import java.awt.Desktop;
@@ -35,12 +34,11 @@ import javax.swing.event.DocumentListener;
 
 public class InventoryIndikatorPengelolaanObat extends javax.swing.JDialog {
     private final DefaultTableModel tabMode;
-    private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
     private Connection koneksi=koneksiDB.condb();
     private PreparedStatement ps;
     private ResultSet rs;
-    private volatile boolean kriteriaberubah=false;
+    private volatile boolean kriteriaberubah=true;
     private int i=0,jumlahitem=0,jumlahstokmati=0,jumlahkurang=0,bulanpakai=0;
     private double stokawal=0,stokakhir=0,pakai=0,pakai3=0,rusak=0,hargabeli=0,ratapakai=0,tersedia=0,nilaidistribusi=0,reratapersediaan=0,
                    totaldistribusi=0,totalpersediaan=0,totalstokakhir=0,totalrusak=0,itor=0,persenstokmati=0,persenrusak=0,waktutunggu=0,bulan=0;
@@ -404,7 +402,7 @@ public class InventoryIndikatorPengelolaanObat extends javax.swing.JDialog {
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
                                             append("<font size='2' face='Tahoma'>INDIKATOR PENGELOLAAN OBAT/BHP/ALKES<br></font>").
-                                            append("Bulan Pantau ").append(bulanpantau).append(", Periode Pemakaian ").append(periodeawal).append(" s.d. ").append(periodeakhir).append(", Waktu Tunggu ").append(Math.round(Valid.SetAngka(WaktuTunggu.getText()))).append(" hari<br><br>").
+                                            append("Bulan Pantau ").append(bulanpantau).append(", Periode Pemakaian ").append(periodeawal).append(" s.d. ").append(periodeakhir).append(", Waktu Tunggu ").append(Math.round(waktutunggu*30)).append(" hari<br><br>").
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
@@ -480,7 +478,7 @@ public class InventoryIndikatorPengelolaanObat extends javax.swing.JDialog {
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
                                             append("<font size='2' face='Tahoma'>INDIKATOR PENGELOLAAN OBAT/BHP/ALKES<br></font>").
-                                            append("Bulan Pantau ").append(bulanpantau).append(", Periode Pemakaian ").append(periodeawal).append(" s.d. ").append(periodeakhir).append(", Waktu Tunggu ").append(Math.round(Valid.SetAngka(WaktuTunggu.getText()))).append(" hari<br><br>").
+                                            append("Bulan Pantau ").append(bulanpantau).append(", Periode Pemakaian ").append(periodeawal).append(" s.d. ").append(periodeakhir).append(", Waktu Tunggu ").append(Math.round(waktutunggu*30)).append(" hari<br><br>").
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
@@ -556,7 +554,7 @@ public class InventoryIndikatorPengelolaanObat extends javax.swing.JDialog {
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
                                             append("<font size='2' face='Tahoma'>INDIKATOR PENGELOLAAN OBAT/BHP/ALKES<br></font>").
-                                            append("Bulan Pantau ").append(bulanpantau).append(", Periode Pemakaian ").append(periodeawal).append(" s.d. ").append(periodeakhir).append(", Waktu Tunggu ").append(Math.round(Valid.SetAngka(WaktuTunggu.getText()))).append(" hari<br><br>").
+                                            append("Bulan Pantau ").append(bulanpantau).append(", Periode Pemakaian ").append(periodeawal).append(" s.d. ").append(periodeakhir).append(", Waktu Tunggu ").append(Math.round(waktutunggu*30)).append(" hari<br><br>").
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").

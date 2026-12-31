@@ -30,7 +30,7 @@
                 $jns                =validTeks(isset($iyem['jns'])?$iyem['jns']:NULL);
                 $ktg                =validTeks(isset($iyem['ktg'])?$iyem['ktg']:NULL);
                 $jml                =validTeks(isset($iyem['jml'])?$iyem['jml']:NULL);
-                echo "<input type=hidden name=id  value=$id><input type=hidden name=tgl value=$tgl><input type=hidden name=action value=$action>";
+                echo "<input type=hidden name=action value=$action>";
 		$_sql = "SELECT nik,nama FROM pegawai where id='$id'";
                 $hasil=bukaquery($_sql);
                 $baris = mysqli_fetch_row($hasil);
@@ -99,7 +99,6 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $id                 =validTeks(trim(isset($_POST['id'])?$_POST['id']:""));
                     $tgl                =$tahun."-".$bulan."-1";
                     $ktg                = validTeks(trim(isset($_POST['ktg'])?$_POST['ktg']:""));
                     $jns                = validTeks(trim(isset($_POST['jns'])?$_POST['jns']:""));

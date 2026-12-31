@@ -20,7 +20,7 @@
 		$id       = validTeks(isset($iyem['id'])?$iyem['id']:NULL);
 		$nama     = validTeks(isset($iyem['nama'])?$iyem['nama']:NULL);
                 $tnj      = validangka(isset($iyem['tnj'])?$iyem['tnj']:NULL);
-                echo "<input type=hidden name=id  value=$id><input type=hidden name=action value=$action>";
+                echo "<input type=hidden name=action value=$action>";
             ?>
             <table width="100%" align="center">
                 <tr class="head">
@@ -42,7 +42,6 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-		    $id     = validTeks(trim(isset($_POST['id'])?$_POST['id']:""));
                     $nama   = validTeks(trim(isset($_POST['nama'])?$_POST['nama']:""));
                     $tnj    = validangka(trim(isset($_POST['tnj'])?$_POST['tnj']:""));
                     if ((isset($nama))&&(isset($tnj))) {

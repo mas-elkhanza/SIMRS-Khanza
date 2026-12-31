@@ -13,7 +13,7 @@
             $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
             $id                 = validTeks(isset($iyem['id'])?$iyem['id']:NULL);
             $gapok              = validangka(isset($iyem['gapok'])?$iyem['gapok']:NULL);
-            echo "<input type=hidden name=id  value=$id><input type=hidden name=action value=$action>";
+            echo "<input type=hidden name=action value=$action>";
             $_sql               = "SELECT pegawai.nik,pegawai.nama FROM pegawai where pegawai.id='$id'";
             $hasil              = bukaquery($_sql);
             $baris              = mysqli_fetch_row($hasil);   
@@ -139,7 +139,6 @@
         <?php
             $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
             if (isset($BtnSimpan)) {
-                $id                 = validTeks(trim(isset($_POST['id'])?$_POST['id']:""));
                 $jabatan            = validTeks(trim(isset($_POST['jabatan'])?$_POST['jabatan']:""));                    
                 $gapok              = validTeks(trim(isset($_POST['gapok'])?$_POST['gapok']:""));
                 $tmt_berkala        = validTeks(trim(isset($_POST['ThnBerkala'])?$_POST['ThnBerkala']:"")."-".trim(isset($_POST['BlnBerkala'])?$_POST['BlnBerkala']:"")."-".trim(isset($_POST['TglBerkala'])?$_POST['TglBerkala']:""));

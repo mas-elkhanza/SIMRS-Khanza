@@ -51,7 +51,7 @@
                 }
                     
             }
-            echo "<input type=hidden name=action value=$action><input type=hidden name=kode_ebook2 value=$kode_ebook2>";
+            echo "<input type=hidden name=action value=$action>";
         ?>
         
         <table width="100%" align="center" border="0" cellpadding="0" cellspacing="0" class="tbl_form">
@@ -168,7 +168,6 @@
             $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
             if (isset($BtnSimpan)) {
                 $kode_ebook         = validTeks4(trim(isset($_POST['kode_ebook'])?$_POST['kode_ebook']:""),10);
-                $kode_ebook2        = validTeks4(trim(isset($_POST['kode_ebook2'])?$_POST['kode_ebook2']:""),10);
                 $judul_ebook        = validTeks4(trim(isset($_POST['judul_ebook'])?$_POST['judul_ebook']:""),200);
                 $jml_halaman        = validTeks4(trim(isset($_POST['jml_halaman'])?$_POST['jml_halaman']:""),5);
                 $kode_penerbit      = validTeks4(trim(isset($_POST['kode_penerbit'])?$_POST['kode_penerbit']:""),10);

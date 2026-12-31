@@ -16,7 +16,7 @@
                 echo "";
                 $action = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $no_id  = validTeks(isset($iyem['no_id'])?$iyem['no_id']:NULL);
-                echo "<input type=hidden name=no_id  value=$no_id><input type=hidden name=action value=$action>";
+                echo "<input type=hidden name=action value=$action>";
             ?>
             <table width="100%" align="center">
                 <tr class="head">
@@ -140,7 +140,6 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $no_id              = validTeks(trim(isset($_POST['no_id'])?$_POST['no_id']:""));
                     $dep_id             = validTeks(trim(isset($_POST['dep_id'])?$_POST['dep_id']:""));
                     $shift              = validTeks(trim(isset($_POST['shift'])?$_POST['shift']:""));
                     $jam_masuk          = validTeks(trim(isset($_POST['jam_masuk'])?$_POST['jam_masuk']:""));

@@ -13,7 +13,7 @@
             $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
             $id                 = validTeks(isset($iyem['id'])?$iyem['id']:NULL);
             $jabatan            = validTeks(isset($iyem['jabatan'])?$iyem['jabatan']:NULL);
-            echo "<input type=hidden name=id  value=$id><input type=hidden name=action value=$action>";
+            echo "<input type=hidden name=action value=$action>";
             $_sql               = "SELECT pegawai.nik,pegawai.nama FROM pegawai where pegawai.id='$id'";
             $hasil              = bukaquery($_sql);
             $baris              = mysqli_fetch_row($hasil);   
@@ -148,7 +148,6 @@
         <?php
             $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
             if (isset($BtnSimpan)) {
-                $id                 = validTeks(trim(isset($_POST['id'])?$_POST['id']:""));
                 $jabatan            = validTeks(trim(isset($_POST['jabatan'])?$_POST['jabatan']:""));
                 $tmt_pangkat        = validTeks(trim(isset($_POST['ThnJabatan'])?$_POST['ThnJabatan']:"")."-".trim(isset($_POST['BlnJabatan'])?$_POST['BlnJabatan']:"")."-".trim(isset($_POST['TglJabatan'])?$_POST['TglJabatan']:""));
                 $tmt_pangkat_yad    = validTeks(trim(isset($_POST['ThnJabatanYad'])?$_POST['ThnJabatanYad']:"")."-".trim(isset($_POST['BlnJabatanYad'])?$_POST['BlnJabatanYad']:"")."-".trim(isset($_POST['TglJabatanYad'])?$_POST['TglJabatanYad']:""));

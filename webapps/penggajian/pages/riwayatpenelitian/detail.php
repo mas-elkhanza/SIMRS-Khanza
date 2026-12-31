@@ -15,7 +15,7 @@
             $id                 = validTeks(isset($iyem['id'])?$iyem['id']:NULL);
             $jenis_penelitian   = validTeks(isset($iyem['jenis_penelitian'])?$iyem['jenis_penelitian']:NULL);
             $judul_penelitian   = validTeks(isset($iyem['judul_penelitian'])?$iyem['judul_penelitian']:NULL);
-            echo "<input type=hidden name=id  value=$id><input type=hidden name=action value=$action>";
+            echo "<input type=hidden name=action value=$action>";
             $_sql               = "SELECT pegawai.nik,pegawai.nama FROM pegawai where pegawai.id='$id'";
             $hasil              = bukaquery($_sql);
             $baris              = mysqli_fetch_row($hasil);   
@@ -107,7 +107,6 @@
         <?php
             $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
             if (isset($BtnSimpan)) {
-                $id                 = validTeks(trim(isset($_POST['id'])?$_POST['id']:""));
                 $jenis_penelitian   = validTeks(trim(isset($_POST['jenis_penelitian'])?$_POST['jenis_penelitian']:""));
                 $peranan            = validTeks(trim(isset($_POST['peranan'])?$_POST['peranan']:""));
                 $tahun              = validTeks(trim(isset($_POST['tahun'])?$_POST['tahun']:""));

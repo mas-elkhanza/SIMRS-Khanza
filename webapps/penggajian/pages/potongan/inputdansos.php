@@ -17,7 +17,7 @@
                 $action     = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $dana       = validangka(isset($iyem['dana'])?$iyem['dana']:NULL);
                 $stts       = validTeks(isset($iyem['stts'])?$iyem['stts']:NULL);
-                echo "<input type=hidden name=stts  value=$stts><input type=hidden name=action value=$action>";
+                echo "<input type=hidden name=action value=$action>";
             ?>
             <table width="100%" align="center">
                 <tr class="head">

@@ -14,7 +14,7 @@
                 echo "";
                 $action  = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $id      = validTeks4((isset($iyem['id'])?$iyem['id']:NULL),15);
-                echo "<input type=hidden name=id  value=$id><input type=hidden name=action value=$action>";
+                echo "<input type=hidden name=action value=$action>";
                 $datapasien = mysqli_fetch_array(bukaquery("select pasien.nm_pasien,if(pasien.jk='L','Laki-Laki','Perempuan') as jk,pasien.tgl_lahir,pasien.nm_ibu from pasien where pasien.no_rkm_medis='$id'"));
                 echo "<div align='center' class='link'>
                           <a href=?act=List>| List Retensi |</a>
@@ -96,7 +96,6 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $id                 = validTeks4(trim(isset($_POST['id'])?$_POST['id']:""),15);
                     $terakhir_daftar    = validTeks4(trim(isset($_POST['ThnTerakhir'])?$_POST['ThnTerakhir']:"")."-".trim(isset($_POST['BlnTerakhir'])?$_POST['BlnTerakhir']:"")."-".trim(isset($_POST['TglTerakhir'])?$_POST['TglTerakhir']:""),20);
                     $tgl_retensi        = validTeks4(trim(isset($_POST['ThnRetensi'])?$_POST['ThnRetensi']:"")."-".trim(isset($_POST['BlnRetensi'])?$_POST['BlnRetensi']:"")."-".trim(isset($_POST['TglRetensi'])?$_POST['TglRetensi']:""),20);
                     $dokumen            = "pages/upload/".(isset($_FILES['dokumen']['name'])?namaUploadAcak($_FILES['dokumen']['name']):"");

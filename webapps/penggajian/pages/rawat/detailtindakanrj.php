@@ -19,7 +19,7 @@
                 $nama     = validTeks(isset($iyem['nama'])?$iyem['nama']:NULL);
                 $jm       = validangka(isset($iyem['jm'])?$iyem['jm']:NULL);
                 $jns      = validTeks(isset($iyem['jns'])?$iyem['jns']:NULL);
-                echo "<input type=hidden name=id  value=$id><input type=hidden name=action value=$action>";
+                echo "<input type=hidden name=action value=$action>";
             ?>
             <table width="100%" align="center">
                 <tr class="head">
@@ -53,7 +53,6 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $id       = validTeks(trim(isset($_POST['id'])?$_POST['id']:""));
                     $nama     = validTeks(trim(isset($_POST['nama'])?$_POST['nama']:""));
                     $jm       = validangka(trim(isset($_POST['jm'])?$_POST['jm']:""));
                     $jns      = validTeks(trim(isset($_POST['jns'])?$_POST['jns']:""));

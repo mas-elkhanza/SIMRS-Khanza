@@ -12,7 +12,7 @@
                 $action      = isset($_GET['action'])?validTeks($_GET['action']):NULL;
 		$id          = validTeks(isset($iyem['id'])?$iyem['id']:NULL);
                 $id_tnj      = validTeks(isset($iyem['id_tnj'])?$iyem['id_tnj']:NULL);
-                echo "<input type=hidden name=id  value=$id><input type=hidden name=action value=$action>";
+                echo "<input type=hidden name=action value=$action>";
 		$_sql        = "SELECT pegawai.nik,pegawai.nama FROM pegawai where pegawai.id='$id'";
                 $hasil       = bukaquery($_sql);
                 $baris       = mysqli_fetch_row($hasil);
@@ -69,7 +69,6 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-		    $id     = validTeks(isset($_POST['id'])?trim($_POST['id']):NULL);
                     $id_tnj = validTeks(isset($_POST['id_tnj'])?trim($_POST['id_tnj']):NULL);
                     if ((isset($id))&&(isset($id_tnj))) {
                         switch($action) {

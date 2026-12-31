@@ -34,7 +34,7 @@
             $kamar              = validTeks(isset($iyem['kamar'])?$iyem['kamar']:NULL);
             $diagnosa           = validTeks(isset($iyem['diagnosa'])?$iyem['diagnosa']:NULL);
             $jmlh               = validTeks(isset($iyem['jmlh'])?$iyem['jmlh']:NULL);
-            echo "<input type=hidden name=action value=$action><input type=hidden name=tgl value=$tgl><input type=hidden name=tnd value=$tnd><input type=hidden name=nm_pasien value=$nm_pasien><input type=hidden name=id value=$id>";
+            echo "<input type=hidden name=action value=$action><input type=hidden name=tnd value=$tnd><input type=hidden name=nm_pasien value=$nm_pasien>";
             $_sql               = "SELECT pegawai.nik,pegawai.nama FROM pegawai where pegawai.id='$id'";
             $hasil              = bukaquery($_sql);
             $baris              = mysqli_fetch_row($hasil); 
@@ -122,7 +122,6 @@
         <?php
             $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
             if (isset($BtnSimpan)) {
-                $id                 = validTeks(isset($_POST['id'])?trim($_POST['id']):NULL);
                     $JamDatang          = validTeks(isset($_POST['JamDatang'])?$_POST['JamDatang']:"00");
                     $MenitDatang        = validTeks(isset($_POST['MenitDatang'])?$_POST['MenitDatang']:"00");
                     $DetikDatang        = validTeks(isset($_POST['DetikDatang'])?$_POST['DetikDatang']:"00");

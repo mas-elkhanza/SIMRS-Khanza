@@ -49,7 +49,7 @@
                     }
                 }
                 
-                echo"<input type=hidden name=id value=$id><input type=hidden name=action value=$action>";
+                echo"<input type=hidden name=action value=$action>";
 
                 $_sqlnext         = "SELECT id FROM pegawai WHERE id>'$id' order by id asc limit 1";
                 $hasilnext        = bukaquery($_sqlnext);
@@ -114,7 +114,6 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $id               = trim(isset($_POST['id'])?$_POST['id']:"");
                     $id               = validTeks($id);
                     $indek            = trim(isset($_POST['indek'])?$_POST['indek']:"");
                     $indek            = validangka($indek);

@@ -118,7 +118,7 @@
                     $baris2 = array_fill(0,5,"");
                 }
 				
-                echo"<input type=hidden name=id  value=$id><input type=hidden name=action value=$action>";
+                echo"<input type=hidden name=action value=$action>";
                 $_sqlnext   = "SELECT pegawai.id FROM pegawai WHERE pegawai.id>'$id' order by pegawai.id asc limit 1";
                 $hasilnext  = bukaquery($_sqlnext);
                 $barisnext  = mysqli_fetch_row($hasilnext);
@@ -226,7 +226,6 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $id        = validTeks(trim(isset($_POST['id'])?$_POST['id']:""));
                     $bpjs      = validangka(trim(isset($_POST['bpjs'])?$_POST['bpjs']:""));
                     $jamsostek = validangka(trim(isset($_POST['jamsostek'])?$_POST['jamsostek']:""));
                     $dansos    = validangka(trim(isset($_POST['dansos'])?$_POST['dansos']:""));

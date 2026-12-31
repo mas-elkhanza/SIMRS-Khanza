@@ -28,7 +28,7 @@
                 $tgl                = $tahun."-".$bulan."-".$tglpres;
                 $jns                = validTeks(isset($iyem['jns'])?$iyem['jns']:NULL);
                 $lembur             = validangka(isset($iyem['lembur'])?$iyem['lembur']:NULL);
-                echo "<input type=hidden name=id  value=$id><input type=hidden name=tgl value=$tgl><input type=hidden name=action value=$action>";
+                echo "<input type=hidden name=action value=$action>";
 		$_sql               = "SELECT pegawai.nik,pegawai.nama FROM pegawai where pegawai.id='$id'";
                 $hasil              = bukaquery($_sql);
                 $baris              = mysqli_fetch_row($hasil);
@@ -100,7 +100,6 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $id                 = validTeks(trim(isset($_POST['id'])?$_POST['id']:""));
                     $tgl                = $tahun."-".$bulan."-".validTeks(trim(isset($_POST['TglPres'])?$_POST['TglPres']:""));
                     $lembur             = validangka(trim(isset($_POST['lembur'])?$_POST['lembur']:""));
                     $jns                = validTeks(trim(isset($_POST['jns'])?$_POST['jns']:""));

@@ -32,7 +32,7 @@
                 $kamar       = validTeks(isset($iyem['kamar'])?$iyem['kamar']:NULL);
                 $diagnosa    = validTeks(isset($iyem['diagnosa'])?$iyem['diagnosa']:NULL);
                 $jmlh        = validangka(isset($iyem['jmlh'])?$iyem['jmlh']:NULL);
-                echo "<input type=hidden name=id  value=$id><input type=hidden name=tgl value=$tgl><input type=hidden name=tgl value=$tnd><input type=hidden name=action value=$action>";
+                echo "<input type=hidden name=tgl value=$tgl><input type=hidden name=tgl value=$tnd><input type=hidden name=action value=$action>";
 		$_sql        = "SELECT pegawai.nik,pegawai.nama FROM pegawai where pegawai.id='$id'";
                 $hasil       = bukaquery($_sql);
                 $baris       = mysqli_fetch_row($hasil);
@@ -100,7 +100,6 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $id                 = validTeks(isset($_POST['id'])?trim($_POST['id']):NULL);
                     $tgl                = $tahun."-".$bulan."-01 00:00:00";
                     $tnd                = validTeks(isset($_POST['tnd'])?trim($_POST['tnd']):NULL);
                     $_sql               = "SELECT master_tindakan.jm FROM master_tindakan where master_tindakan.id='$tnd'";

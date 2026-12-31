@@ -18,8 +18,7 @@
                 $jasa           = validangka(isset($iyem['jasa'])?$iyem['jasa']:NULL);
                 $status         = validTeks(isset($iyem['status'])?$iyem['status']:NULL);
                 
-                echo "<input type=hidden name=id  value=$id>
-                      <input type=hidden name=action value=$action>";
+                echo "<input type=hidden name=action value=$action>";
                 
 		$_sql           = "SELECT pegawai.nik,pegawai.nama FROM pegawai where pegawai.id='$id'";
                 $hasil          = bukaquery($_sql);
@@ -96,7 +95,6 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $id                 = validTeks(trim(isset($_POST['id'])?$_POST['id']:""));
                     $banyak_angsur      = validangka(trim(isset($_POST['banyak_angsur'])?$_POST['banyak_angsur']:""));
                     $pinjaman           = validangka(trim(isset($_POST['pinjaman'])?$_POST['pinjaman']:""));
                     $pokok              = ($banyak_angsur>0)?($pinjaman/$banyak_angsur):0;

@@ -9,7 +9,7 @@
     $action   =isset($_GET['action'])?validTeks($_GET['action']):NULL;
     $keyword  = isset($iyem['keyword'])?$iyem['keyword']:NULL;
     $keyword  = validTeks($keyword);
-    echo "<input type=hidden name=keyword value=$keyword><input type=hidden name=action value=$action>";
+    echo "<input type=hidden name=action value=$action>";
 ?>
 <div style="width: 100%; height: 99%; overflow: auto;">
 <?php

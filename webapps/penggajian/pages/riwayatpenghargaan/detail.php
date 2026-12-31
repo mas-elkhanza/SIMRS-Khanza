@@ -15,7 +15,7 @@
             $id                 = validTeks(isset($iyem['id'])?$iyem['id']:NULL);
             $jenis              = validTeks(isset($iyem['jenis'])?$iyem['jenis']:NULL);
             $nama_penghargaan   = validTeks(isset($iyem['nama_penghargaan'])?$iyem['nama_penghargaan']:NULL);
-            echo "<input type=hidden name=id  value=$id><input type=hidden name=action value=$action>";
+            echo "<input type=hidden name=action value=$action>";
             $_sql               = "SELECT pegawai.nik,pegawai.nama FROM pegawai where pegawai.id='$id'";
             $hasil              = bukaquery($_sql);
             $baris              = mysqli_fetch_row($hasil);   
@@ -105,7 +105,6 @@
         <?php
             $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
             if (isset($BtnSimpan)) {
-                $id                 = validTeks(trim(isset($_POST['id'])?$_POST['id']:""));
                 $jenis              = validTeks(trim(isset($_POST['jenis'])?$_POST['jenis']:""));
                 $nama_penghargaan   = validTeks(trim(isset($_POST['nama_penghargaan'])?$_POST['nama_penghargaan']:""));
                 $tanggal            = validTeks(trim(isset($_POST['ThnPenghargaan'])?$_POST['ThnPenghargaan']:"")."-".trim(isset($_POST['BlnPenghargaan'])?$_POST['BlnPenghargaan']:"")."-".trim(isset($_POST['TglPenghargaan'])?$_POST['TglPenghargaan']:""));

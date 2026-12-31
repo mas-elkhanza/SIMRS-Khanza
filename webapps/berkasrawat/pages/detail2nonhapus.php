@@ -43,8 +43,7 @@
                 $dokumen       = "";
                 $urlDetail     = "?act=Detail2NonHapus&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("no_rawat"=>validTeks($no_rawat))),"e");
 
-                echo "<input type=hidden name=no_rawat  value=$no_rawat>
-                      <input type=hidden name=action value=$action>";
+                echo "<input type=hidden name=action value=$action>";
             ?>
             <div style="width: 100%; height: 27%; overflow: auto;">
             <table width="100%" align="center">
@@ -87,7 +86,6 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $no_rawat           = validTeks(trim(isset($_POST['no_rawat'])?$_POST['no_rawat']:""));
                     $kode               = validTeks(trim(isset($_POST['kode'])?$_POST['kode']:""));
                     $dokumen            = "pages/upload/".(isset($_FILES['dokumen']['name'])?namaUploadAcak($_FILES['dokumen']['name']):"");
                     if((strtolower(substr($dokumen,-4))==".jpg")||(strtolower(substr($dokumen,-4))==".pdf")||(strtolower(substr($dokumen,-5))==".jpeg")){

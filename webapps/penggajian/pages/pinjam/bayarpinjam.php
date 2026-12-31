@@ -89,13 +89,7 @@
     </div>      
     <form onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
         <?php 
-            echo "<input type=hidden name=id value=$id>
-                  <input type=hidden name=setoran value=$setoran>
-                  <input type=hidden name=pinjaman value=$pinjaman>
-                  <input type=hidden name=action value=$action>
-                  <input type=hidden name=tanggal value=$tanggal>
-                  <input type=hidden name=pokok value=$pokok>
-                  <input type=hidden name=jasa value=$jasa>";
+            echo "<input type=hidden name=action value=$action>";
         ?>
         <table width="100%" align="center">		
             <tr class="head">
@@ -109,10 +103,6 @@
     <?php
          $BtnGenerate=isset($_POST['BtnGenerate'])?$_POST['BtnGenerate']:NULL;
          if (isset($BtnGenerate)) {
-            $id            = validTeks(trim(isset($_POST['id'])?$_POST['id']:""));
-            $tanggal       = validTeks(trim(isset($_POST['tanggal'])?$_POST['tanggal']:""));
-            $pokok         = validangka(trim(isset($_POST['pokok'])?$_POST['pokok']:""));
-            $jasa          = validangka(trim(isset($_POST['jasa'])?$_POST['jasa']:""));
             $banyak_angsur = validangka(trim(isset($_POST['banyak_angsur'])?$_POST['banyak_angsur']:""));
             $maksangsur    = isset($baris2[1])?intval($baris2[1]):0;
             if(intval($banyak_angsur)>$maksangsur){

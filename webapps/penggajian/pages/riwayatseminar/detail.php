@@ -15,7 +15,7 @@
             $id                 = validTeks(isset($iyem['id'])?$iyem['id']:NULL);
             $nama_seminar       = validTeks(isset($iyem['nama_seminar'])?$iyem['nama_seminar']:NULL);
             $mulai              = validTeks(isset($iyem['mulai'])?$iyem['mulai']:NULL);
-            echo "<input type=hidden name=id  value=$id><input type=hidden name=action value=$action>";
+            echo "<input type=hidden name=action value=$action>";
             $_sql               = "SELECT pegawai.nik,pegawai.nama FROM pegawai where pegawai.id='$id'";
             $hasil              = bukaquery($_sql);
             $baris              = mysqli_fetch_row($hasil);   
@@ -150,7 +150,6 @@
         <?php
             $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
             if (isset($BtnSimpan)) {
-                $id                 = validTeks(trim(isset($_POST['id'])?$_POST['id']:""));
                 $tingkat            = validTeks(trim(isset($_POST['tingkat'])?$_POST['tingkat']:""));
                 $jenis              = validTeks(trim(isset($_POST['jenis'])?$_POST['jenis']:""));
                 $nama_seminar       = validTeks(trim(isset($_POST['nama_seminar'])?$_POST['nama_seminar']:""));

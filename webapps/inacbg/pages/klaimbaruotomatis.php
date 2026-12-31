@@ -17,7 +17,7 @@
                 $bulanakhir     = validTeks4((isset($iyem['bulanakhir'])?$iyem['bulanakhir']:NULL),2);
                 $tanggalakhir   = validTeks4((isset($iyem['tanggalakhir'])?$iyem['tanggalakhir']:NULL),2);    
                 $codernik       = validTeks4((isset($iyem['codernik'])?$iyem['codernik']:NULL),30);
-                echo "<input type=hidden name=codernik  value=$codernik>";           
+                echo "";           
         ?>
         <div style="width: 100%; height: 90%; overflow: auto;">
         <?php
@@ -29,7 +29,6 @@
                     $tahunakhir     = validTeks4(trim(isset($_POST['tahunakhir'])?$_POST['tahunakhir']:""),4);
                     $bulanakhir     = validTeks4(trim(isset($_POST['bulanakhir'])?$_POST['bulanakhir']:""),2);
                     $tanggalakhir   = validTeks4(trim(isset($_POST['tanggalakhir'])?$_POST['tanggalakhir']:""),2);
-                    $codernik       = validTeks4(trim(isset($_POST['codernik'])?$_POST['codernik']:""),30); 
             }
             if(empty($tahunawal)){
                 $tahunawal=date('Y');

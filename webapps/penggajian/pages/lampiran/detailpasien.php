@@ -19,7 +19,7 @@
                 $action             =isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $id                 =validTeks(isset($iyem['id'])?$iyem['id']:NULL);
                 $jml                = validangka(isset($iyem['jml'])?$iyem['jml']:NULL);
-                echo "<input type=hidden name=id  value=$id><input type=hidden name=action value=$action>";
+                echo "<input type=hidden name=action value=$action>";
 		$_sql = "SELECT nik,nama FROM pegawai where id='$id'";
                 $hasil=bukaquery($_sql);
                 $baris = mysqli_fetch_row($hasil);
@@ -72,7 +72,6 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $id                 =validTeks(trim(isset($_POST['id'])?$_POST['id']:""));
                     $jml                = validangka(trim(isset($_POST['jml'])?$_POST['jml']:""));
                     if ((!empty($id))&&(!empty($jml))) {
                         switch($action) {
