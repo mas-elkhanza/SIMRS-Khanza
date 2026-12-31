@@ -1033,7 +1033,7 @@ public final class RMChecklistKriteriaMasukIsolasi extends javax.swing.JDialog {
         jSeparator2.setBounds(0, 70, 810, 1);
 
         jLabel53.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel53.setText("I. AIRBONE DISEASE");
+        jLabel53.setText("I. AIRBORNE DISEASE");
         jLabel53.setName("jLabel53"); // NOI18N
         FormInput.add(jLabel53);
         jLabel53.setBounds(10, 70, 180, 23);
@@ -1097,7 +1097,7 @@ public final class RMChecklistKriteriaMasukIsolasi extends javax.swing.JDialog {
         FormInput.add(jLabel65);
         jLabel65.setBounds(40, 90, 120, 23);
 
-        jLabel66.setText("Airbone Lainnya :");
+        jLabel66.setText("Airborne Lainnya :");
         jLabel66.setName("jLabel66"); // NOI18N
         FormInput.add(jLabel66);
         jLabel66.setBounds(241, 120, 110, 23);
@@ -1611,7 +1611,7 @@ public final class RMChecklistKriteriaMasukIsolasi extends javax.swing.JDialog {
         RisikoPasienImunokompromis.setBounds(310, 390, 90, 23);
 
         jLabel95.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel95.setText("Intruksi Rawat Isolasi Dari DPJP");
+        jLabel95.setText("Instruksi Rawat Isolasi Dari DPJP");
         jLabel95.setName("jLabel95"); // NOI18N
         FormInput.add(jLabel95);
         jLabel95.setBounds(40, 440, 180, 23);

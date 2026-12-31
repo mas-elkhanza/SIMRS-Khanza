@@ -939,7 +939,7 @@ public final class RMSkriningMPP extends javax.swing.JDialog {
         FormInput.add(jLabel11);
         jLabel11.setBounds(0, 40, 70, 23);
 
-        jLabel36.setText("Paramater Skrining :");
+        jLabel36.setText("Parameter Skrining :");
         jLabel36.setName("jLabel36"); // NOI18N
         FormInput.add(jLabel36);
         jLabel36.setBounds(0, 70, 115, 23);

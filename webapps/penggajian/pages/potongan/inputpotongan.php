@@ -237,7 +237,7 @@
                     $pribadi   = validangka(trim(isset($_POST['pribadi'])?$_POST['pribadi']:""));
                     $lain      = validangka(trim(isset($_POST['lain'])?$_POST['lain']:""));
                     $ktg       = validTeks(trim(isset($_POST['ktg'])?$_POST['ktg']:""));
-                    if ((isset($id))&&(isset($bpjs))&&(isset($simwajib))&&(isset($jamsostek))&&
+                    if (($id!=="")&&(isset($bpjs))&&(isset($simwajib))&&(isset($jamsostek))&&
                            (isset($dansos))&&(isset($angkop))&&(isset($angla))&&
                            (isset($telpri))&&(isset($pajak))&&(isset($pribadi))&&(isset($lain))) {
                         switch($action) {
@@ -259,7 +259,7 @@
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Data potongan sudah ada..!!!</b>";
                                     }else{
-                                        echo "<b style='color:red'>Gagal menyimpan: ".$e->getMessage()."</b>";
+                                        echo "<b style='color:red'>Gagal menyimpan</b>";
                                     }
                                 }
                                 break;
@@ -282,7 +282,7 @@
                                     }
                                     echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=?act=InputPotongan&iyem=".encrypt_decrypt(json_encode(array("id"=>$id)),"e")."'></head><body></body></html>";
                                 } catch(mysqli_sql_exception $e) {
-                                    echo "<b style='color:red'>Gagal mengubah: ".$e->getMessage()."</b>";
+                                    echo "<b style='color:red'>Gagal mengubah</b>";
                                 }
                                 break;
                         }

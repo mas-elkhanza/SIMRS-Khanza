@@ -1183,7 +1183,7 @@
                     </Component>
                     <Component class="widget.Label" name="jLabel36">
                       <Properties>
-                        <Property name="text" type="java.lang.String" value="Paramater Skrining :"/>
+                        <Property name="text" type="java.lang.String" value="Parameter Skrining :"/>
                         <Property name="name" type="java.lang.String" value="jLabel36" noResource="true"/>
                       </Properties>
                       <Constraints>

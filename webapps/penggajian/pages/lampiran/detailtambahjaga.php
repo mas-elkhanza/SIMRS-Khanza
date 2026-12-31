@@ -82,7 +82,7 @@
                 if (isset($BtnSimpan)) {
                     $tgl                =$tahun."-".$bulan."-01";
                     $jml                =validangka(trim(isset($_POST['jml'])?$_POST['jml']:""));
-                    if ((isset($id))&&(isset($jml))) {
+                    if (($id!=="")&&(isset($jml))) {
                         switch($action) {
                             case "TAMBAH":
                                 try {

@@ -1221,7 +1221,7 @@ public final class PCRAICRAMonitoringRisikoInfeksi extends javax.swing.JDialog {
         FormInput.add(BtnPPI);
         BtnPPI.setBounds(413, 640, 28, 23);
 
-        icLabel28.setText("Pengawas (Pelaksana/Kotraktor) :");
+        icLabel28.setText("Pengawas (Pelaksana/Kontraktor) :");
         icLabel28.setName("icLabel28"); // NOI18N
         FormInput.add(icLabel28);
         icLabel28.setBounds(450, 640, 180, 23);

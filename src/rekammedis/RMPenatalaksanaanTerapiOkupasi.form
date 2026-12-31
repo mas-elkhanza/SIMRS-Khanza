@@ -1463,7 +1463,7 @@
                         <Component class="widget.Label" name="jLabel38">
                           <Properties>
                             <Property name="horizontalAlignment" type="int" value="2"/>
-                            <Property name="text" type="java.lang.String" value="Pemeriksan Penunjang :"/>
+                            <Property name="text" type="java.lang.String" value="Pemeriksaan Penunjang :"/>
                             <Property name="name" type="java.lang.String" value="jLabel38" noResource="true"/>
                           </Properties>
                           <Constraints>

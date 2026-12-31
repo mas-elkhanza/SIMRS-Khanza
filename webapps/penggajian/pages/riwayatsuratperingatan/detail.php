@@ -115,7 +115,7 @@
                                             if($e->getCode()==1062){
                                                 echo "<b style='color:red'>Data riwayat surat peringatan sudah ada..!!!</b>";
                                             }else{
-                                                echo "<b style='color:red'>Gagal menyimpan: ".$e->getMessage()."</b>";
+                                                echo "<b style='color:red'>Gagal menyimpan</b>";
                                             }
                                         }
                                     }else{
@@ -191,7 +191,7 @@
                     unlink($filehapus);
                 }
             } catch(mysqli_sql_exception $e) {
-                echo "<b style='color:red'>Gagal menghapus: ".$e->getMessage()."</b>";
+                echo "<b style='color:red'>Gagal menghapus</b>";
             }
         }
     ?>

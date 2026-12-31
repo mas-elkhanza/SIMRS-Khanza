@@ -600,11 +600,11 @@ public class DlgPerusahaan extends javax.swing.JDialog {
 
     private void BtnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnEditActionPerformed
         if(Kd.getText().trim().equals("")){
-            Valid.textKosong(Kd,"Kode Instasi/Perusahaan");
+            Valid.textKosong(Kd,"Kode Instansi/Perusahaan");
         }else if(Nm.getText().trim().equals("")){
-            Valid.textKosong(Nm,"Nama Instasi/Perusahaan");
+            Valid.textKosong(Nm,"Nama Instansi/Perusahaan");
         }else if(Alamat.getText().trim().equals("")){
-            Valid.textKosong(Alamat,"Alamat Instasi/Perusahaan");
+            Valid.textKosong(Alamat,"Alamat Instansi/Perusahaan");
         }else if(Telp.getText().trim().equals("")){
             Valid.textKosong(Telp,"No.Telp");
         }else if(Kota.getText().trim().equals("")){
@@ -891,17 +891,17 @@ public class DlgPerusahaan extends javax.swing.JDialog {
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
         if(Kd.getText().trim().equals("")){
-            Valid.textKosong(Kd,"Kode Instasi/Perusahaan");
+            Valid.textKosong(Kd,"Kode Instansi/Perusahaan");
         }else if(Nm.getText().trim().equals("")){
-            Valid.textKosong(Nm,"Nama Instasi/Perusahaan");
+            Valid.textKosong(Nm,"Nama Instansi/Perusahaan");
         }else if(Alamat.getText().trim().equals("")){
-            Valid.textKosong(Alamat,"Alamat Instasi/Perusahaan");
+            Valid.textKosong(Alamat,"Alamat Instansi/Perusahaan");
         }else if(Telp.getText().trim().equals("")){
             Valid.textKosong(Telp,"No.Telp");
         }else if(Kota.getText().trim().equals("")){
             Valid.textKosong(Kota,"Kota");
         }else{
-            if(Sequel.menyimpantf("perusahaan_pasien","?,?,?,?,?","Kode Instasi/Perusahaan",5,new String[]{
+            if(Sequel.menyimpantf("perusahaan_pasien","?,?,?,?,?","Kode Instansi/Perusahaan",5,new String[]{
                 Kd.getText(),Nm.getText(),Alamat.getText(),Kota.getText(),Telp.getText()        
             })==true){
                 if(!Password.getText().trim().equals("")){

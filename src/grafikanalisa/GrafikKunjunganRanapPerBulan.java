@@ -580,7 +580,7 @@ public class GrafikKunjunganRanapPerBulan extends javax.swing.JDialog {
                                         append("},");
                         }
 
-                        Valid.MyReportjson("rptKunjunganRanapPerBulan.jasper","report","::[ Laporan Jumlah Kunjuangan Ranap Per Bulan ]::",iyemcetak,param);
+                        Valid.MyReportjson("rptKunjunganRanapPerBulan.jasper","report","::[ Laporan Jumlah Kunjungan Ranap Per Bulan ]::",iyemcetak,param);
                         iyemcetak=null;
                         break;
                 }

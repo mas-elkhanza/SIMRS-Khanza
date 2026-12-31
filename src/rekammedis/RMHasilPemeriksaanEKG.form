@@ -1019,7 +1019,7 @@
                         <Component class="widget.TextBox" name="GelombangP">
                           <Properties>
                             <Property name="focusTraversalPolicyProvider" type="boolean" value="true"/>
-                            <Property name="name" type="java.lang.String" value="GelombangP" noResource="true"/>
+                            <Property name="name" type="java.lang.String" value="Gelombang P" noResource="true"/>
                           </Properties>
                           <Events>
                             <EventHandler event="keyPressed" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="GelombangPKeyPressed"/>
@@ -1132,7 +1132,7 @@
                                 <StringItem index="1" value="Tidak Normal"/>
                               </StringArray>
                             </Property>
-                            <Property name="name" type="java.lang.String" value="GelombangT" noResource="true"/>
+                            <Property name="name" type="java.lang.String" value="Gelombang T" noResource="true"/>
                           </Properties>
                           <Events>
                             <EventHandler event="keyPressed" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="GelombangTKeyPressed"/>

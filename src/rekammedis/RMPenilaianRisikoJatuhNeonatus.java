@@ -99,7 +99,7 @@ public final class RMPenilaianRisikoJatuhNeonatus extends javax.swing.JDialog {
         setSize(628,674);
 
         tabMode=new DefaultTableModel(null,new Object[]{
-            "No.Rawat","No.RM","Nama Pasien","Tgl.Lahir","J.K.","Tanggal","Pasang Gelang Risiko Jatuh","Edukasi Orang Tua/Keluarga","Dekatkan Box Bayi Dengan Ibu","Orentasi Ruangan Pada Orang Tua/Keluarga",
+            "No.Rawat","No.RM","Nama Pasien","Tgl.Lahir","J.K.","Tanggal","Pasang Gelang Risiko Jatuh","Edukasi Orang Tua/Keluarga","Dekatkan Box Bayi Dengan Ibu","Orientasi Ruangan Pada Orang Tua/Keluarga",
             "Pastikan Lantai & Alas Kaki Tidak Licin","Pastikan Selalu Ada Pendamping","Bila Dirawat Dalam Inkubator, Pastikan Semua Jendela Terkunci","Kontrol Rutin Oleh Perawat/Bidan","Pasang Tanda Risiko Jatuh Pada Box/Inkubator",
             "Tempatkan Bayi Pada Tempat Yang Aman","Segera Istirahat Apabila Merasa Lelah & Tempatkan Bayi Pada Boxnya","Cara Membedong Bayi","Libatkan Keluarga Untuk Mendampingi/Segera Panggil Perawat/Bidan Jika Diperlukan",
             "Teknip Menggendong Bayi","Bapak","Ibu","Keluarga","Wali Lainnya","Memahami & Mampu Menjelaskan Kembali","Perlu Edukasi Ulang","Mampu Mendemonstrasikan","Kode Petugas","Nama Petugas"
@@ -961,7 +961,7 @@ public final class RMPenilaianRisikoJatuhNeonatus extends javax.swing.JDialog {
         Intervensi4.setBounds(267, 120, 80, 23);
 
         jLabel63.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel63.setText("Orentasi Ruangan Pada Orang Tua/Keluarga");
+        jLabel63.setText("Orientasi Ruangan Pada Orang Tua/Keluarga");
         jLabel63.setName("jLabel63"); // NOI18N
         FormInput.add(jLabel63);
         jLabel63.setBounds(40, 120, 260, 23);
@@ -1563,7 +1563,7 @@ public final class RMPenilaianRisikoJatuhNeonatus extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasang Gelang Risiko Jatuh</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Edukasi Orang Tua/Keluarga</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dekatkan Box Bayi Dengan Ibu</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Orentasi Ruangan Pada Orang Tua/Keluarga</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Orientasi Ruangan Pada Orang Tua/Keluarga</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pastikan Lantai & Alas Kaki Tidak Licin</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pastikan Selalu Ada Pendamping</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Bila Dirawat Dalam Inkubator, Pastikan Semua Jendela Terkunci</b></td>").
@@ -1657,7 +1657,7 @@ public final class RMPenilaianRisikoJatuhNeonatus extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasang Gelang Risiko Jatuh</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Edukasi Orang Tua/Keluarga</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dekatkan Box Bayi Dengan Ibu</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Orentasi Ruangan Pada Orang Tua/Keluarga</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Orientasi Ruangan Pada Orang Tua/Keluarga</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pastikan Lantai & Alas Kaki Tidak Licin</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pastikan Selalu Ada Pendamping</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Bila Dirawat Dalam Inkubator, Pastikan Semua Jendela Terkunci</b></td>").
@@ -1751,7 +1751,7 @@ public final class RMPenilaianRisikoJatuhNeonatus extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasang Gelang Risiko Jatuh</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Edukasi Orang Tua/Keluarga</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dekatkan Box Bayi Dengan Ibu</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Orentasi Ruangan Pada Orang Tua/Keluarga</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Orientasi Ruangan Pada Orang Tua/Keluarga</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pastikan Lantai & Alas Kaki Tidak Licin</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pastikan Selalu Ada Pendamping</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Bila Dirawat Dalam Inkubator, Pastikan Semua Jendela Terkunci</b></td>").
@@ -1828,7 +1828,7 @@ public final class RMPenilaianRisikoJatuhNeonatus extends javax.swing.JDialog {
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Tgl.Lahir\";\"J.K.\";\"Tanggal\";\"Pasang Gelang Risiko Jatuh\";\"Edukasi Orang Tua/Keluarga\";\"Dekatkan Box Bayi Dengan Ibu\";\"Orentasi Ruangan Pada Orang Tua/Keluarga\";\"Pastikan Lantai & Alas Kaki Tidak Licin\";\"Pastikan Selalu Ada Pendamping\";\"Bila Dirawat Dalam Inkubator, Pastikan Semua Jendela Terkunci\";\"Kontrol Rutin Oleh Perawat/Bidan\";\"Pasang Tanda Risiko Jatuh Pada Box/Inkubator\";\"Tempatkan Bayi Pada Tempat Yang Aman\";\"Segera Istirahat Apabila Merasa Lelah & Tempatkan Bayi Pada Boxnya\";\"Cara Membedong Bayi\";\"Libatkan Keluarga Untuk Mendampingi/Segera Panggil Perawat/Bidan Jika Diperlukan\";\"Teknip Menggendong Bayi\";\"Bapak\";\"Ibu\";\"Keluarga\";\"Wali Lainnya\";\"Memahami & Mampu Menjelaskan Kembali\";\"Perlu Edukasi Ulang\";\"Mampu Mendemonstrasikan\";\"Kode Petugas\";\"Nama Petugas\"\n"
+                            "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Tgl.Lahir\";\"J.K.\";\"Tanggal\";\"Pasang Gelang Risiko Jatuh\";\"Edukasi Orang Tua/Keluarga\";\"Dekatkan Box Bayi Dengan Ibu\";\"Orientasi Ruangan Pada Orang Tua/Keluarga\";\"Pastikan Lantai & Alas Kaki Tidak Licin\";\"Pastikan Selalu Ada Pendamping\";\"Bila Dirawat Dalam Inkubator, Pastikan Semua Jendela Terkunci\";\"Kontrol Rutin Oleh Perawat/Bidan\";\"Pasang Tanda Risiko Jatuh Pada Box/Inkubator\";\"Tempatkan Bayi Pada Tempat Yang Aman\";\"Segera Istirahat Apabila Merasa Lelah & Tempatkan Bayi Pada Boxnya\";\"Cara Membedong Bayi\";\"Libatkan Keluarga Untuk Mendampingi/Segera Panggil Perawat/Bidan Jika Diperlukan\";\"Teknip Menggendong Bayi\";\"Bapak\";\"Ibu\";\"Keluarga\";\"Wali Lainnya\";\"Memahami & Mampu Menjelaskan Kembali\";\"Perlu Edukasi Ulang\";\"Mampu Mendemonstrasikan\";\"Kode Petugas\";\"Nama Petugas\"\n"
                         );
 
                         for (i = 0; i < tabMode.getRowCount(); i++) {

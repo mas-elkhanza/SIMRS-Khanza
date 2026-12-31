@@ -49,9 +49,9 @@
             echo "<table width='100%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <caption><h1 class=title><font color='999999'>Laporan Detail Tindakan Paramedis ".$nik." ".$nama." Tahun ".$tahun." Bulan ".$bulan."</font></h1><br></caption>
                     <tr class='head'>
-                        <td width='200px'><div align='center'>Nama Tindakan</strong></td>
-                        <td width='150px'><div align='center'>JM Tindakan</strong></td>
-                        <td width='100px'><div align='center'>Jml.Tindakan</strong></td>
+                        <td width='200px'><div align='center'>Nama Tindakan</div></td>
+                        <td width='150px'><div align='center'>JM Tindakan</div></td>
+                        <td width='100px'><div align='center'>Jml.Tindakan</div></td>
                     </tr>";
                     while($baris = mysqli_fetch_array($hasil)) {
 			$ttljm=$ttljm+$baris[4];

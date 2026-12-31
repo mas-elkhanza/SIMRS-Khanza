@@ -2419,7 +2419,7 @@
                         </Component>
                         <Component class="widget.Label" name="jLabel118">
                           <Properties>
-                            <Property name="text" type="java.lang.String" value="Efek Samping Obat Psikatri :"/>
+                            <Property name="text" type="java.lang.String" value="Efek Samping Obat Psikiatri :"/>
                             <Property name="name" type="java.lang.String" value="jLabel118" noResource="true"/>
                           </Properties>
                           <Constraints>

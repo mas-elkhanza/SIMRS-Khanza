@@ -748,7 +748,7 @@ public final class IPSRSBarang extends javax.swing.JDialog {
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>DATA BARANG NON MEDIS, RADIOLOGI, LOUNDRY, ATK, IPSRS<br><br></font>").
+                                            append("<font size='2' face='Tahoma'>DATA BARANG NON MEDIS, RADIOLOGI, LAUNDRY, ATK, IPSRS<br><br></font>").
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
@@ -794,7 +794,7 @@ public final class IPSRSBarang extends javax.swing.JDialog {
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>DATA BARANG NON MEDIS, RADIOLOGI, LOUNDRY, ATK, IPSRS<br><br></font>").
+                                            append("<font size='2' face='Tahoma'>DATA BARANG NON MEDIS, RADIOLOGI, LAUNDRY, ATK, IPSRS<br><br></font>").
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
@@ -840,7 +840,7 @@ public final class IPSRSBarang extends javax.swing.JDialog {
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>DATA BARANG NON MEDIS, RADIOLOGI, LOUNDRY, ATK, IPSRS<br><br></font>").
+                                            append("<font size='2' face='Tahoma'>DATA BARANG NON MEDIS, RADIOLOGI, LAUNDRY, ATK, IPSRS<br><br></font>").
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
@@ -903,7 +903,7 @@ public final class IPSRSBarang extends javax.swing.JDialog {
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());   
                             param.put("logo",cachelogo.getLogo()); 
-                            Valid.MyReportqry("rptBarangIpsrs.jasper","report","::[ Data Barang Non Medis, Radiologi, Loundry, ATK, IPSRS ]::",
+                            Valid.MyReportqry("rptBarangIpsrs.jasper","report","::[ Data Barang Non Medis, Radiologi, Laundry, ATK, IPSRS ]::",
                                 "select ipsrsbarang.kode_brng, ipsrsbarang.nama_brng, kodesatuan.satuan, ipsrsjenisbarang.nm_jenis, "+
                                 "ipsrsbarang.stok,ipsrsbarang.harga from ipsrsbarang inner join kodesatuan inner join ipsrsjenisbarang "+
                                 "on ipsrsbarang.kode_sat=kodesatuan.kode_sat and ipsrsbarang.jenis=ipsrsjenisbarang.kd_jenis "+

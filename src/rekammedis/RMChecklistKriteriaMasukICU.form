@@ -2471,7 +2471,7 @@
                     <Component class="widget.Label" name="jLabel100">
                       <Properties>
                         <Property name="horizontalAlignment" type="int" value="2"/>
-                        <Property name="text" type="java.lang.String" value="Perbedaan Cerebrovaskuler, SAH, Atau Contusion Dengan Gangguan Kesadaran Atau Neorologi"/>
+                        <Property name="text" type="java.lang.String" value="Perbedaan Cerebrovaskuler, SAH, Atau Contusion Dengan Gangguan Kesadaran Atau Neurologi"/>
                         <Property name="name" type="java.lang.String" value="jLabel100" noResource="true"/>
                       </Properties>
                       <Constraints>
@@ -2603,7 +2603,7 @@
                     <Component class="widget.Label" name="jLabel104">
                       <Properties>
                         <Property name="horizontalAlignment" type="int" value="2"/>
-                        <Property name="text" type="java.lang.String" value="VII. KRITERIA FISILOGIS KLINIS"/>
+                        <Property name="text" type="java.lang.String" value="VII. KRITERIA FISIOLOGIS KLINIS"/>
                         <Property name="name" type="java.lang.String" value="jLabel104" noResource="true"/>
                       </Properties>
                       <Constraints>

@@ -1158,7 +1158,7 @@
                     <Component class="widget.Label" name="jLabel53">
                       <Properties>
                         <Property name="horizontalAlignment" type="int" value="2"/>
-                        <Property name="text" type="java.lang.String" value="I. AIRBONE DISEASE"/>
+                        <Property name="text" type="java.lang.String" value="I. AIRBORNE DISEASE"/>
                         <Property name="name" type="java.lang.String" value="jLabel53" noResource="true"/>
                       </Properties>
                       <Constraints>
@@ -1285,7 +1285,7 @@
                     </Component>
                     <Component class="widget.Label" name="jLabel66">
                       <Properties>
-                        <Property name="text" type="java.lang.String" value="Airbone Lainnya :"/>
+                        <Property name="text" type="java.lang.String" value="Airborne Lainnya :"/>
                         <Property name="name" type="java.lang.String" value="jLabel66" noResource="true"/>
                       </Properties>
                       <Constraints>
@@ -2381,7 +2381,7 @@
                     <Component class="widget.Label" name="jLabel95">
                       <Properties>
                         <Property name="horizontalAlignment" type="int" value="2"/>
-                        <Property name="text" type="java.lang.String" value="Intruksi Rawat Isolasi Dari DPJP"/>
+                        <Property name="text" type="java.lang.String" value="Instruksi Rawat Isolasi Dari DPJP"/>
                         <Property name="name" type="java.lang.String" value="jLabel95" noResource="true"/>
                       </Properties>
                       <Constraints>

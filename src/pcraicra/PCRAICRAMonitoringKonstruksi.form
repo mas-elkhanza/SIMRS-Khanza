@@ -1213,7 +1213,7 @@
                         </Component>
                         <Component class="widget.Label" name="icLabel18">
                           <Properties>
-                            <Property name="text" type="java.lang.String" value="Pengawas (Pelaksana/Kotraktor) :"/>
+                            <Property name="text" type="java.lang.String" value="Pengawas (Pelaksana/Kontraktor) :"/>
                             <Property name="name" type="java.lang.String" value="icLabel18" noResource="true"/>
                           </Properties>
                           <Constraints>

@@ -2079,7 +2079,7 @@
                     <Component class="widget.Label" name="jLabel104">
                       <Properties>
                         <Property name="horizontalAlignment" type="int" value="2"/>
-                        <Property name="text" type="java.lang.String" value="Warga Binaan Permasyarakatan (WBP) ?"/>
+                        <Property name="text" type="java.lang.String" value="Warga Binaan Pemasyarakatan (WBP) ?"/>
                         <Property name="name" type="java.lang.String" value="jLabel104" noResource="true"/>
                       </Properties>
                       <Constraints>
@@ -2462,7 +2462,7 @@
                     <Component class="widget.Label" name="jLabel119">
                       <Properties>
                         <Property name="horizontalAlignment" type="int" value="2"/>
-                        <Property name="text" type="java.lang.String" value="Gejala Penyakit Pernafasan Lainnya, Sebutkan ( Seperti pilek/flu, sakit tengorokan dll )"/>
+                        <Property name="text" type="java.lang.String" value="Gejala Penyakit Pernafasan Lainnya, Sebutkan ( Seperti pilek/flu, sakit tenggorokan dll )"/>
                         <Property name="name" type="java.lang.String" value="jLabel119" noResource="true"/>
                       </Properties>
                       <Constraints>

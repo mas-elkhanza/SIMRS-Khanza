@@ -100,7 +100,7 @@ public final class RMChecklistKriteriaMasukICU extends javax.swing.JDialog {
             "Dehidrasi Berat","Gangguan Jalan Nafas","Arimia Jantung","Asma Akut Berat","Diabetes Yang Memerlukan Terapi Insulin Kontinyu","Penyakit Keganasan Dengan Metastasis",
             "Pasien Geriatrik Dengan Fungsi Hidup Sebelumnya Minimal","Pasien Dengan GCS 3","Pasien Jantung, Penyakit Paru Terminal Disertai Komplikasi Penyakit Akut Berat","Nadi < 40 atau >150 (x/menit)",
             "SBP < 80 mmHg Atau 20 mmHg Di Bawah SBP Pasien","MAP < 60 mmHg","DBP > 120 mmHg","R > 35 x/menit","Na < 110 meq/L Atau > 170 meq/L","Ca > 15 mg/dl","GDS > 800 mg/dl",
-            "K < 2 meq/L Atau 7meq/L","PaO2 < 50 mmHg","PH < 7,1 Atau 7,7","Perbedaan Cerebrovaskuler, SAH, Atau Contusion Dengan Gangguan Kesadaran Atau Neorologi",
+            "K < 2 meq/L Atau 7meq/L","PaO2 < 50 mmHg","PH < 7,1 Atau 7,7","Perbedaan Cerebrovaskuler, SAH, Atau Contusion Dengan Gangguan Kesadaran Atau Neurologi",
             "Ruptor Organ Dalam, Kandung Kemih, Hati, Varices Esophagus Atau Uterus Dengan Gangguan Hemodinamik","Pupil Anisokor","Obstruksi Jalan Nafas","Anuria","Kejang Berulang",
             "Tamponade Jantung","Coma","Sianosis","Luka Bakar > 10 % BSA","NIP/Kode Dokter","DPJP/Dokter Jaga/IGD"
         }){
@@ -1602,7 +1602,7 @@ public final class RMChecklistKriteriaMasukICU extends javax.swing.JDialog {
         jLabel99.setBounds(10, 530, 350, 23);
 
         jLabel100.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel100.setText("Perbedaan Cerebrovaskuler, SAH, Atau Contusion Dengan Gangguan Kesadaran Atau Neorologi");
+        jLabel100.setText("Perbedaan Cerebrovaskuler, SAH, Atau Contusion Dengan Gangguan Kesadaran Atau Neurologi");
         jLabel100.setName("jLabel100"); // NOI18N
         FormInput.add(jLabel100);
         jLabel100.setBounds(40, 550, 490, 23);
@@ -1660,7 +1660,7 @@ public final class RMChecklistKriteriaMasukICU extends javax.swing.JDialog {
         jSeparator14.setBounds(0, 610, 810, 1);
 
         jLabel104.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel104.setText("VII. KRITERIA FISILOGIS KLINIS");
+        jLabel104.setText("VII. KRITERIA FISIOLOGIS KLINIS");
         jLabel104.setName("jLabel104"); // NOI18N
         FormInput.add(jLabel104);
         jLabel104.setBounds(10, 610, 350, 23);
@@ -2022,7 +2022,7 @@ public final class RMChecklistKriteriaMasukICU extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>K < 2 meq/L Atau 7meq/L</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PaO2 < 50 mmHg</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PH < 7,1 Atau 7,7</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Perbedaan Cerebrovaskuler, SAH, Atau Contusion Dengan Gangguan Kesadaran Atau Neorologi</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Perbedaan Cerebrovaskuler, SAH, Atau Contusion Dengan Gangguan Kesadaran Atau Neurologi</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ruptor Organ Dalam, Kandung Kemih, Hati, Varices Esophagus Atau Uterus Dengan Gangguan Hemodinamik</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pupil Anisokor</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Obstruksi Jalan Nafas</b></td>").
@@ -2152,7 +2152,7 @@ public final class RMChecklistKriteriaMasukICU extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>K < 2 meq/L Atau 7meq/L</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PaO2 < 50 mmHg</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PH < 7,1 Atau 7,7</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Perbedaan Cerebrovaskuler, SAH, Atau Contusion Dengan Gangguan Kesadaran Atau Neorologi</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Perbedaan Cerebrovaskuler, SAH, Atau Contusion Dengan Gangguan Kesadaran Atau Neurologi</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ruptor Organ Dalam, Kandung Kemih, Hati, Varices Esophagus Atau Uterus Dengan Gangguan Hemodinamik</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pupil Anisokor</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Obstruksi Jalan Nafas</b></td>").
@@ -2282,7 +2282,7 @@ public final class RMChecklistKriteriaMasukICU extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>K < 2 meq/L Atau 7meq/L</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PaO2 < 50 mmHg</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PH < 7,1 Atau 7,7</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Perbedaan Cerebrovaskuler, SAH, Atau Contusion Dengan Gangguan Kesadaran Atau Neorologi</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Perbedaan Cerebrovaskuler, SAH, Atau Contusion Dengan Gangguan Kesadaran Atau Neurologi</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ruptor Organ Dalam, Kandung Kemih, Hati, Varices Esophagus Atau Uterus Dengan Gangguan Hemodinamik</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pupil Anisokor</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Obstruksi Jalan Nafas</b></td>").
@@ -2369,7 +2369,7 @@ public final class RMChecklistKriteriaMasukICU extends javax.swing.JDialog {
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Tgl.Lahir\";\"J.K.\";\"Tanggal\";\"Pasca Operasi Dengan Gangguan Nafas Atau Hipotensi\";\"Gagal Nafas\";\"Gagal Jantung Dengan Tanda Bendungan Paru\";\"Gangguan Asam Basa / Elektrolit\";\"Gagal Ginjal Dengan Tanda Bendungan Paru\";\"Syok Karena Perdarahan Anafilaksis\";\"Pasca Operasi Besar\";\"Kejang Berulang\";\"Gangguan Kesadaran\";\"Dehidrasi Berat\";\"Gangguan Jalan Nafas\";\"Arimia Jantung\";\"Asma Akut Berat\";\"Diabetes Yang Memerlukan Terapi Insulin Kontinyu\";\"Penyakit Keganasan Dengan Metastasis\";\"Pasien Geriatrik Dengan Fungsi Hidup Sebelumnya Minimal\";\"Pasien Dengan GCS 3\";\"Pasien Jantung, Penyakit Paru Terminal Disertai Komplikasi Penyakit Akut Berat\";\"Nadi < 40 atau >150 (x/menit)\";\"SBP < 80 mmHg Atau 20 mmHg Di Bawah SBP Pasien\";\"MAP < 60 mmHg\";\"DBP > 120 mmHg\";\"R > 35 x/menit\";\"Na < 110 meq/L Atau > 170 meq/L\";\"Ca > 15 mg/dl\";\"GDS > 800 mg/dl\";\"K < 2 meq/L Atau 7meq/L\";\"PaO2 < 50 mmHg\";\"PH < 7,1 Atau 7,7\";\"Perbedaan Cerebrovaskuler, SAH, Atau Contusion Dengan Gangguan Kesadaran Atau Neorologi\";\"Ruptor Organ Dalam, Kandung Kemih, Hati, Varices Esophagus Atau Uterus Dengan Gangguan Hemodinamik\";\"Pupil Anisokor\";\"Obstruksi Jalan Nafas\";\"Anuria\";\"Kejang Berulang\";\"Tamponade Jantung\";\"Coma\";\"Sianosis\";\"Luka Bakar > 10 % BSA\";\"NIP/Kode Dokter\";\"DPJP/Dokter Jaga/IGD\"\n"
+                            "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Tgl.Lahir\";\"J.K.\";\"Tanggal\";\"Pasca Operasi Dengan Gangguan Nafas Atau Hipotensi\";\"Gagal Nafas\";\"Gagal Jantung Dengan Tanda Bendungan Paru\";\"Gangguan Asam Basa / Elektrolit\";\"Gagal Ginjal Dengan Tanda Bendungan Paru\";\"Syok Karena Perdarahan Anafilaksis\";\"Pasca Operasi Besar\";\"Kejang Berulang\";\"Gangguan Kesadaran\";\"Dehidrasi Berat\";\"Gangguan Jalan Nafas\";\"Arimia Jantung\";\"Asma Akut Berat\";\"Diabetes Yang Memerlukan Terapi Insulin Kontinyu\";\"Penyakit Keganasan Dengan Metastasis\";\"Pasien Geriatrik Dengan Fungsi Hidup Sebelumnya Minimal\";\"Pasien Dengan GCS 3\";\"Pasien Jantung, Penyakit Paru Terminal Disertai Komplikasi Penyakit Akut Berat\";\"Nadi < 40 atau >150 (x/menit)\";\"SBP < 80 mmHg Atau 20 mmHg Di Bawah SBP Pasien\";\"MAP < 60 mmHg\";\"DBP > 120 mmHg\";\"R > 35 x/menit\";\"Na < 110 meq/L Atau > 170 meq/L\";\"Ca > 15 mg/dl\";\"GDS > 800 mg/dl\";\"K < 2 meq/L Atau 7meq/L\";\"PaO2 < 50 mmHg\";\"PH < 7,1 Atau 7,7\";\"Perbedaan Cerebrovaskuler, SAH, Atau Contusion Dengan Gangguan Kesadaran Atau Neurologi\";\"Ruptor Organ Dalam, Kandung Kemih, Hati, Varices Esophagus Atau Uterus Dengan Gangguan Hemodinamik\";\"Pupil Anisokor\";\"Obstruksi Jalan Nafas\";\"Anuria\";\"Kejang Berulang\";\"Tamponade Jantung\";\"Coma\";\"Sianosis\";\"Luka Bakar > 10 % BSA\";\"NIP/Kode Dokter\";\"DPJP/Dokter Jaga/IGD\"\n"
                         );
 
                         for (i = 0; i < tabMode.getRowCount(); i++) {

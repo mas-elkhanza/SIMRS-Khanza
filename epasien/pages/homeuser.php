@@ -214,7 +214,7 @@
                                                     <td width='60%' align='left'>
                                                         <div class='font-50'>".$rsqueryregistrasi["no_reg"]."</div>
                                                         <br/>
-                                                        <div id='screen' />  Antrian Lagi
+                                                        <div id='screen'></div>
                                                     </td>
                                                 </tr>
                                             </table>

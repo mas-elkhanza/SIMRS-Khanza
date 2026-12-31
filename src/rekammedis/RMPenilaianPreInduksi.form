@@ -2352,7 +2352,7 @@
                         <Component class="widget.Label" name="jLabel161">
                           <Properties>
                             <Property name="horizontalAlignment" type="int" value="2"/>
-                            <Property name="text" type="java.lang.String" value="Keteter"/>
+                            <Property name="text" type="java.lang.String" value="Kateter"/>
                             <Property name="name" type="java.lang.String" value="jLabel161" noResource="true"/>
                           </Properties>
                           <Constraints>

@@ -103,7 +103,7 @@ public final class RMSkriningMPPFormA extends javax.swing.JDialog {
         
         tabMode=new DefaultTableModel(null,new Object[]{
             "No.Rawat","No.RM","Nama Pasien","J.K.","Tgl.Lahir","Alamat","Tgl.Evaluasi","Ruang","Tgl.Masuk",
-            "Kode DPJP","DPJP","Kode Konsulan","Dokter Konsulan","Diagnosis","Kelompok","Assesmen","Identifikasi",
+            "Kode DPJP","DPJP","Kode Konsulan","Dokter Konsulan","Diagnosis","Kelompok","Asesmen","Identifikasi",
             "Rencana","NIP","Nama Petugas"
         }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
@@ -830,7 +830,7 @@ public final class RMSkriningMPPFormA extends javax.swing.JDialog {
         scrollPane3.setBounds(444, 230, 410, 93);
 
         jLabel32.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel32.setText("Assesmen :");
+        jLabel32.setText("Asesmen :");
         jLabel32.setName("jLabel32"); // NOI18N
         FormInput.add(jLabel32);
         jLabel32.setBounds(444, 210, 120, 23);
@@ -1339,7 +1339,7 @@ public final class RMSkriningMPPFormA extends javax.swing.JDialog {
         }else if(TKelompok.getText().trim().equals("")){
             Valid.textKosong(TKelompok,"Kelompok Resiko");
         }else if(Assemen.getText().trim().equals("")){
-            Valid.textKosong(Assemen,"Assesmen");
+            Valid.textKosong(Assemen,"Asesmen");
         }else if(Identifikasi.getText().trim().equals("")){
             Valid.textKosong(Identifikasi,"Identifikasi");
         }else if(Perencanaan.getText().trim().equals("")){
@@ -1417,7 +1417,7 @@ public final class RMSkriningMPPFormA extends javax.swing.JDialog {
         }else if(TKelompok.getText().trim().equals("")){
             Valid.textKosong(TKelompok,"Kelompok Resiko");
         }else if(Assemen.getText().trim().equals("")){
-            Valid.textKosong(Assemen,"Assesmen");
+            Valid.textKosong(Assemen,"Asesmen");
         }else if(Identifikasi.getText().trim().equals("")){
             Valid.textKosong(Identifikasi,"Identifikasi");
         }else if(Perencanaan.getText().trim().equals("")){
@@ -1517,7 +1517,7 @@ public final class RMSkriningMPPFormA extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Dokter Konsulan</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Diagnosis</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Kelompok</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Assesmen</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Asesmen</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Identifikasi</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Masalah</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Rencana</b></td>").
@@ -1615,7 +1615,7 @@ public final class RMSkriningMPPFormA extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Dokter Konsulan</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Diagnosis</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Kelompok</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Assesmen</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Asesmen</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Identifikasi</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Masalah</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Rencana</b></td>").
@@ -1713,7 +1713,7 @@ public final class RMSkriningMPPFormA extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Dokter Konsulan</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Diagnosis</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Kelompok</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Assesmen</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Asesmen</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Identifikasi</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Masalah</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Rencana</b></td>").
@@ -1788,7 +1788,7 @@ public final class RMSkriningMPPFormA extends javax.swing.JDialog {
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"J.K.\";\"Tgl.Lahir\";\"Alamat\";\"Tgl.Evaluasi\";\"Ruang\";\"Tgl.Masuk\";\"Kode DPJP\";\"DPJP\";\"Kode Konsulan\";\"Dokter Konsulan\";\"Diagnosis\";\"Kelompok\";\"Assesmen\";\"Identifikasi\";\"Masalah\";\"Rencana\";\"NIP\";\"Nama Petugas\"\n"
+                            "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"J.K.\";\"Tgl.Lahir\";\"Alamat\";\"Tgl.Evaluasi\";\"Ruang\";\"Tgl.Masuk\";\"Kode DPJP\";\"DPJP\";\"Kode Konsulan\";\"Dokter Konsulan\";\"Diagnosis\";\"Kelompok\";\"Asesmen\";\"Identifikasi\";\"Masalah\";\"Rencana\";\"NIP\";\"Nama Petugas\"\n"
                         );
                         for (i = 0; i < tabMode.getRowCount(); i++) {
                             masalahidentifikasi="";

@@ -1016,7 +1016,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
         FormMenu.add(chkDiagnosaPenyakit);
 
         chkProsedurTindakan.setSelected(true);
-        chkProsedurTindakan.setText("Prosedur/Tidakan (ICD 9)");
+        chkProsedurTindakan.setText("Prosedur/Tindakan (ICD 9)");
         chkProsedurTindakan.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         chkProsedurTindakan.setName("chkProsedurTindakan"); // NOI18N
         chkProsedurTindakan.setPreferredSize(new java.awt.Dimension(245, 22));
@@ -10140,7 +10140,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                 append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                     append("<tr>").
                                                         append("<td width='100%' border='0'>Penggunaan Obat Psikiatri : ").append(rs2.getString("rpo_penggunaan")).append((rs2.getString("ket_rpo_penggunaan").equals("")?"":", "+rs2.getString("ket_rpo_penggunaan"))).
-                                                            append("&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Efek Samping Obat Psikatri : ").append(rs2.getString("rpo_efek_samping")).append((rs2.getString("ket_rpo_efek_samping").equals("")?"":", "+rs2.getString("ket_rpo_efek_samping"))).
+                                                            append("&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Efek Samping Obat Psikiatri : ").append(rs2.getString("rpo_efek_samping")).append((rs2.getString("ket_rpo_efek_samping").equals("")?"":", "+rs2.getString("ket_rpo_efek_samping"))).
                                                             append("&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Riwayat Penggunaan Napza : ").append(rs2.getString("rpo_napza")).append((rs2.getString("ket_rpo_napza").equals("")?"":", "+rs2.getString("ket_rpo_napza"))).
                                                             append((rs2.getString("ket_lama_pemakaian").equals("")?"":", Lama : "+rs2.getString("ket_lama_pemakaian"))).
                                                             append((rs2.getString("ket_cara_pemakaian").equals("")?"":", Cara Pakai : "+rs2.getString("ket_cara_pemakaian"))).
@@ -15144,7 +15144,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                 }
             }
         } catch (Exception e) {
-            System.out.println("Notif Tansfer Antar Ruang : "+e);
+            System.out.println("Notif Transfer Antar Ruang : "+e);
         }
     }
 
@@ -16135,7 +16135,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                 append("<tr align='center'>").
                                                     append("<td valign='middle' width='4%' bgcolor='#FFFAF8' rowspan='2'>No.</td>").
                                                     append("<td valign='middle' width='15%' bgcolor='#FFFAF8' rowspan='2'>Tanggal</td>").
-                                                    append("<td valign='middle' width='23%' bgcolor='#FFFAF8' colspan='5'>Lokasi Pemasangan Restarin</td>").
+                                                    append("<td valign='middle' width='23%' bgcolor='#FFFAF8' colspan='5'>Lokasi Pemasangan Restrain</td>").
                                                     append("<td valign='middle' width='17%' bgcolor='#FFFAF8' colspan='3'>Observasi Lokasi Pemasangan</td>").
                                                     append("<td valign='middle' width='20%' bgcolor='#FFFAF8' rowspan='2'>Kondisi</td>").
                                                     append("<td valign='middle' width='21%' bgcolor='#FFFAF8' rowspan='2'>Petugas</td>").
@@ -17390,7 +17390,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                         append("</td>").
                                                     append("</tr>").
                                                     append("<tr>").
-                                                        append("<td width='100%'>Muskuloskletal : ").
+                                                        append("<td width='100%'>Muskuloskeletal : ").
                                                             append("<table width='99%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                                 append("<tr>").
                                                                     append("<td width='40%' border='0'>").
@@ -20782,7 +20782,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                         append("<td width='5%' align='center'>").append(rs2.getString("dinamis_skorstress_berat")).append("</td>").
                                                     append("</tr>").
                                                     append("<tr>").
-                                                        append("<td width='35%'>Adanya Diagnosa Gangguang Jiwa</td>").
+                                                        append("<td width='35%'>Adanya Diagnosa Gangguan Jiwa</td>").
                                                         append("<td width='10%' align='center'>").append(rs2.getString("statik_diagnosa_gangguan_jiwa")).append("</td>").
                                                         append("<td width='5%' align='center'>").append(rs2.getString("statik_skordiagnosa_gangguan_jiwa")).append("</td>").
                                                         append("<td width='35%'>Keputusasaan</td>").
@@ -22205,7 +22205,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                     append("</tr>").
                                                     append("<tr>").
                                                         append("<td width='4%' valign='top' align='center'>1</td>").
-                                                        append("<td width='76%' valign='top'>Perbedaan Cerebrovaskuler, SAH, Atau Contusion Dengan Gangguan Kesadaran Atau Neorologi</td>").
+                                                        append("<td width='76%' valign='top'>Perbedaan Cerebrovaskuler, SAH, Atau Contusion Dengan Gangguan Kesadaran Atau Neurologi</td>").
                                                         append("<td width='20%' valign='top' align='center'>").append(rs2.getString("kriteria_fisiologis_radiologi_1")).append("</td>").
                                                     append("</tr>").
                                                     append("<tr>").
@@ -22215,7 +22215,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                     append("</tr>").
                                                     append("<tr>").
                                                         append("<td width='4%' valign='top' align='center'>VII.</td>").
-                                                        append("<td width='76%' valign='top'>KRITERIA FISILOGIS KLINIS</td>").
+                                                        append("<td width='76%' valign='top'>KRITERIA FISIOLOGIS KLINIS</td>").
                                                         append("<td width='20%' valign='top' align='center'></td>").
                                                     append("</tr>").
                                                     append("<tr>").
@@ -22522,7 +22522,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                     append("</tr>").
                                                     append("<tr>").
                                                         append("<td width='4%' valign='top' align='center'>4</td>").
-                                                        append("<td width='76%' valign='top'>Orentasi Ruangan Pada Orang Tua/Keluarga</td>").
+                                                        append("<td width='76%' valign='top'>Orientasi Ruangan Pada Orang Tua/Keluarga</td>").
                                                         append("<td width='20%' valign='top' align='center'>").append(rs2.getString("intervensi4")).append("</td>").
                                                     append("</tr>").
                                                     append("<tr>").
@@ -24669,7 +24669,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                 }
             }
         } catch (Exception e) {
-            System.out.println("Notif Pengkajian Restarin : "+e);
+            System.out.println("Notif Pengkajian Restrain : "+e);
         }
     }
 
@@ -25321,7 +25321,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                                                 append("<td width='33%'>Jenis Jarum / No : ").append(rs2.getString("teknik_regional_jenis_jarum")).append("</td>").
                                                                             append("</tr>").
                                                                             append("<tr>").
-                                                                                append("<td width='34%'>Keteter : ").append(rs2.getString("teknik_regional_kateter")).append("</td>").
+                                                                                append("<td width='34%'>Kateter : ").append(rs2.getString("teknik_regional_kateter")).append("</td>").
                                                                                 append("<td width='33%' colspan='2'>Kateter Fiksasi : ").append(rs2.getString("teknik_regional_kateter_viksasi")).append(" cm</td>").
                                                                             append("</tr>").
                                                                             append("<tr>").
@@ -25785,7 +25785,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                         append("<td width='100%' colspan='2'>Tanda Vital : ").append(rs2.getString("tanda_vital").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
                                                     append("</tr>").
                                                     append("<tr>").
-                                                        append("<td width='100%' colspan='2'>Pemeriksan Penunjang : ").append(rs2.getString("pemeriksaan_penunjang").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
+                                                        append("<td width='100%' colspan='2'>Pemeriksaan Penunjang : ").append(rs2.getString("pemeriksaan_penunjang").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
                                                     append("</tr>").
                                                     append("<tr>").
                                                         append("<td width='100%' colspan='2'>Spesialisasi : ").append(rs2.getString("spesialisasi")).append((rs2.getString("keterangan_spesialisasi").equals("")?"":", "+rs2.getString("keterangan_spesialisasi"))).append("</td>").
@@ -26441,7 +26441,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                     append("<tr>").
                                                         append("<td width='11%' border='0'>Tanggal</td>").
                                                         append("<td width='35%' border='0'>: ").append(rs2.getString("tanggal")).append("</td>").
-                                                        append("<td width='16%' border='0'>Deperoleh Dari</td>").
+                                                        append("<td width='16%' border='0'>Diperoleh Dari</td>").
                                                         append("<td width='38%' border='0'>: ").append(rs2.getString("diperoleh_dari")).append("</td>").
                                                     append("</tr>").
                                                     append("<tr>").
@@ -26504,7 +26504,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                                 append("</tr>").
                                                                 append("<tr>").
                                                                     append("<td width='25%'>Ketuban : ").append(rs2.getString("intranatal_ketuban")).append("</td>").
-                                                                    append("<td colspan='3' width='75%'>Antopometri BBL : BB ").append(rs2.getString("intranatal_bb")).append(" gr, PB ").append(rs2.getString("intranatal_pb")).append(" cm, LK ").append(rs2.getString("intranatal_lk")).append(" cm, LD ").append(rs2.getString("intranatal_ld")).append(" cm, LP ").append(rs2.getString("intranatal_lp")).append(" cm</td>").
+                                                                    append("<td colspan='3' width='75%'>Antropometri BBL : BB ").append(rs2.getString("intranatal_bb")).append(" gr, PB ").append(rs2.getString("intranatal_pb")).append(" cm, LK ").append(rs2.getString("intranatal_lk")).append(" cm, LD ").append(rs2.getString("intranatal_ld")).append(" cm, LP ").append(rs2.getString("intranatal_lp")).append(" cm</td>").
                                                                 append("</tr>").
                                                             append("</table>").
                                                         append("</td>").
@@ -28242,7 +28242,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                             append("</tr>").
                                                             append("<tr>").
                                                                 append("<td width='4%' align='center'>10.</td>").
-                                                                append("<td width='70%'>Warga Binaan Permasyarakatan (WBP) ?</td>").
+                                                                append("<td width='70%'>Warga Binaan Pemasyarakatan (WBP) ?</td>").
                                                                 append("<td width='26%' align='center'>").append(rs2.getString("faktor_resiko_wbp")).append("</td>").
                                                             append("</tr>").
                                                             append("<tr>").
@@ -28288,7 +28288,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                                 append("<td width='26%' align='center'>").append(rs2.getString("gejala_tbc_berkeringat_malam_hari")).append("</td>").
                                                             append("</tr>").
                                                             append("<tr>").
-                                                                append("<td colspan='3'>Gejala Penyakit Pernafasan Lainnya, Sebutkan ( Seperti pilek/flu, sakit tengorokan dll ) : ").append(rs2.getString("keterangan_gejala_penyakit_lain")).append("</td>").
+                                                                append("<td colspan='3'>Gejala Penyakit Pernafasan Lainnya, Sebutkan ( Seperti pilek/flu, sakit tenggorokan dll ) : ").append(rs2.getString("keterangan_gejala_penyakit_lain")).append("</td>").
                                                             append("</tr>").
                                                         append("</table>").
                                                     append("</td>").
@@ -29169,7 +29169,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                     append("</tr>").
                                                     append("<tr>").
                                                         append("<td width='100%'>").
-                                                            append("Muskuloskletal :").
+                                                            append("Muskuloskeletal :").
                                                             append("<table width='99%' border='0' align='right' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                                 append("<tr>").
                                                                     append("<td width='44%' border='0'>Oedema : ").append(rs2.getString("musku_odema")).append((rs2.getString("musku_odema_keterangan").equals("")?"":", "+rs2.getString("musku_odema_keterangan"))).append("</td>").
@@ -29938,7 +29938,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                         append("</tr>").
                                         append("<tr>").
                                             append("<td valign='top'>").
-                                                append("II. INTEPRETASI DAN KESIMPULAN HASIL PEMERIKSAAN (SDQ)").
+                                                append("II. INTERPRETASI DAN KESIMPULAN HASIL PEMERIKSAAN (SDQ)").
                                                 append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                     append("<tr>").
                                                         append("<td valign='top' width='62%' bgcolor='#FFFAF8' align='center'>Parameter</td>").
@@ -30173,7 +30173,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                         append("</tr>").
                                         append("<tr>").
                                             append("<td valign='top'>").
-                                                append("II. INTEPRETASI/KESIMPULAN HASIL PEMERIKSAAN").
+                                                append("II. INTERPRETASI/KESIMPULAN HASIL PEMERIKSAAN").
                                                 append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                     append("<tr>").
                                                         append("<td width='100%' border='0'>Kesimpulan : ").append(rs2.getString("kesimpulan")).append("</td>").
@@ -30427,7 +30427,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                     append("<tr>").
                                                         append("<td width='30%'>Riwayat Polip Adenomatosa : ").append(rs2.getString("riwayat_polip_adenomatosa")).append("</td>").
                                                         append("<td width='34%'>Riwayat BAB Berdarah Tanpa Hemoroid : ").append(rs2.getString("riwayat_bab_berdarah")).append("</td>").
-                                                        append("<td width='36%'>Riwayat Reseksi Kuratif Kanker Kolerektal : ").append(rs2.getString("riwayat_reseksi_kuratif")).append("</td>").
+                                                        append("<td width='36%'>Riwayat Reseksi Kuratif Kanker Kolorektal : ").append(rs2.getString("riwayat_reseksi_kuratif")).append("</td>").
                                                     append("</tr>").
                                                 append("</table>").
                                             append("</td>").
@@ -31735,7 +31735,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                 append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                     append("<tr>").
                                                         append("<td width='25%'>Hasil Skrining : ").append(rs2.getString("hasil_skrining")).append("</td>").
-                                                        append("<td width='75%'>Keterangan/Diskripsi Hasil : ").append(rs2.getString("keterangan_skrining")).append("</td>").
+                                                        append("<td width='75%'>Keterangan/Deskripsi Hasil : ").append(rs2.getString("keterangan_skrining")).append("</td>").
                                                     append("</tr>").
                                                 append("</table>").
                                             append("</td>").
@@ -34338,7 +34338,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                 append("</tr>").
                                                 append("<tr>").
                                                     append("<td valign='top'>").
-                                                        append("II. INTEPRETASI/KESIMPULAN HASIL PEMERIKSAAN").
+                                                        append("II. INTERPRETASI/KESIMPULAN HASIL PEMERIKSAAN").
                                                         append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                             append("<tr>").
                                                                 append("<td width='100%' border='0'>Kesan/Kesimpulan : ").append(rs2.getString("kesimpulan")).append("</td>").
@@ -34447,7 +34447,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                 append("</tr>").
                                                 append("<tr>").
                                                     append("<td valign='top'>").
-                                                        append("II. INTEPRETASI/KESIMPULAN HASIL PEMERIKSAAN").
+                                                        append("II. INTERPRETASI/KESIMPULAN HASIL PEMERIKSAAN").
                                                         append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                             append("<tr>").
                                                                 append("<td width='100%' border='0'>Kesan/Kesimpulan : ").append(rs2.getString("kesimpulan")).append("</td>").
@@ -35502,7 +35502,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                 append("</tr>").
                                                 append("<tr>").
                                                     append("<td valign='top'>").
-                                                        append("II. INTEPRETASI/KESIMPULAN HASIL PEMERIKSAAN").
+                                                        append("II. INTERPRETASI/KESIMPULAN HASIL PEMERIKSAAN").
                                                         append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                             append("<tr>").
                                                                 append("<td width='100%' border='0'>Kesan/Kesimpulan : ").append(rs2.getString("kesimpulan")).append("</td>").
@@ -36729,7 +36729,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                 append("</tr>").
                                                 append("<tr>").
                                                     append("<td valign='top'>").
-                                                        append("II. INTEPRETASI/KESIMPULAN HASIL PEMERIKSAAN").
+                                                        append("II. INTERPRETASI/KESIMPULAN HASIL PEMERIKSAAN").
                                                         append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                             append("<tr>").
                                                                 append("<td width='100%' border='0'>Kesan/Kesimpulan : ").append(rs2.getString("kesimpulan")).append("</td>").
@@ -36881,7 +36881,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                     append("</tr>").
                                                     append("<tr>").
                                                         append("<td width='4%' valign='top' align='center'>I.</td>").
-                                                        append("<td width='76%' valign='top'>AIRBONE DISEASE</td>").
+                                                        append("<td width='76%' valign='top'>AIRBORNE DISEASE</td>").
                                                         append("<td width='20%' valign='top' align='center'></td>").
                                                     append("</tr>").
                                                     append("<tr>").
@@ -36906,7 +36906,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                     append("</tr>").
                                                     append("<tr>").
                                                         append("<td width='4%' valign='top' align='center'>5</td>").
-                                                        append("<td width='76%' valign='top'>Airbone Lainnya</td>").
+                                                        append("<td width='76%' valign='top'>Airborne Lainnya</td>").
                                                         append("<td width='20%' valign='top' align='center'>").append(rs2.getString("airborne_lainnya")).append("</td>").
                                                     append("</tr>").
                                                     append("<tr>").
@@ -37021,7 +37021,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                     append("</tr>").
                                                     append("<tr>").
                                                         append("<td width='4%' valign='top' align='center'>1</td>").
-                                                        append("<td width='76%' valign='top'>Intruksi Rawat Isolasi Dari DPJP</td>").
+                                                        append("<td width='76%' valign='top'>Instruksi Rawat Isolasi Dari DPJP</td>").
                                                         append("<td width='20%' valign='top' align='center'>").append(rs2.getString("instruksi_dpjp")).append("</td>").
                                                     append("</tr>").
                                                     append("<tr>").

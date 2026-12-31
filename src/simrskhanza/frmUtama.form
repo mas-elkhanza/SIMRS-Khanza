@@ -368,7 +368,7 @@
                         <StringItem index="6" value="[G] Aset, Inventaris Barang &amp; Instalasi Kesehatan Lingkungan"/>
                         <StringItem index="7" value="[H] Menejemen Parkir Kendaraan Pasien &amp; Karyawan"/>
                         <StringItem index="8" value="[I] Olah Data Tagihan Rawat Inap &amp; Rawat Jalan"/>
-                        <StringItem index="9" value="[J] Olah Data Penyakit, Laporan DKK, Laporal RL &amp; Laporan Internal"/>
+                        <StringItem index="9" value="[J] Olah Data Penyakit, Laporan DKK, Laporan RL &amp; Laporan Internal"/>
                         <StringItem index="10" value="[K] Tarif Pelayanan, Menejemen Keuangan &amp; Akuntansi"/>
                         <StringItem index="11" value="[L] Bridging VClaim, Aplicare, PCare, INACBG, Kemenkes &amp; Pihak Ke 3"/>
                         <StringItem index="12" value="[M] Olah Data Rekam Medis Pasien"/>

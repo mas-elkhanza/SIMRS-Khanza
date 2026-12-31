@@ -77,7 +77,7 @@
          </tr>
 
 	<?php  
-		$_sql="Select bangsal.*,(select count(kamar.kd_bangsal) from kamar where kamar.statusdata='1' and kamar.kd_bangsal=bangsal.kd_bangsal) as jumlah,(select count(kamar.kd_bangsal) from kamar where kamar.statusdata='1' and kamar.kd_bangsal=bangsal.kd_bangsal and kamar.status='ISI') as isi,(select count(kamar.kd_bangsal) from kamar where kamar.statusdata='1' and kamar.kd_bangsal=bangsal.kd_bangsal and kamar.status='KOSONG') as kosong From bangsal where status='1' and kd_bangsal in(select kd_bangsal from kamar)" ;  
+		$_sql="select bangsal.nm_bangsal,sum(kamar.statusdata='1') as jumlah,sum(kamar.statusdata='1' and kamar.status='ISI') as isi,sum(kamar.statusdata='1' and kamar.status='KOSONG') as kosong from bangsal inner join kamar on kamar.kd_bangsal=bangsal.kd_bangsal where bangsal.status='1' group by bangsal.kd_bangsal" ;  
 		$hasil=bukaquery($_sql);
 
 		while ($data = mysqli_fetch_array ($hasil)){

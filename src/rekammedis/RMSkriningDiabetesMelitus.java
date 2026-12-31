@@ -97,8 +97,8 @@ public final class RMSkriningDiabetesMelitus extends javax.swing.JDialog {
             "No.Rawat","No.RM","Nama Pasien","Tgl.Lahir","J.K.","Kode Petugas","Nama Petugas","Tanggal",
             "Anamnesis 1","Anamnesis 2","Anamnesis 3","Anamnesis 4","Anamnesis 5","Anamnesis 6","Anamnesis 7",
             "Anamnesis 8","Anamnesis 9","Anamnesis 10","Anamnesis 11","Anamnesis 12","BB(Kg)","TB(Cm)","IMT",
-            "Kasifikasi IMT","Hasil GDS","Keterangan Hasil GDS","Hasil GDP","Keterangan Hasil GDP","Hasil Skrining",
-            "Keterangan/Diskripsi Hasil Skrining"
+            "Klasifikasi IMT","Hasil GDS","Keterangan Hasil GDS","Hasil GDP","Keterangan Hasil GDP","Hasil Skrining",
+            "Keterangan/Deskripsi Hasil Skrining"
         }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
@@ -169,7 +169,7 @@ public final class RMSkriningDiabetesMelitus extends javax.swing.JDialog {
             }else if(i==28){
                 column.setPreferredWidth(75);
             }else if(i==29){
-                column.setPreferredWidth(180);
+                column.setPreferredWidth(181);
             }
         }
         tbObat.setDefaultRenderer(Object.class, new WarnaTable());
@@ -1498,7 +1498,7 @@ public final class RMSkriningDiabetesMelitus extends javax.swing.JDialog {
         FormInput.add(jLabel11);
         jLabel11.setBounds(0, 420, 117, 23);
 
-        jLabel30.setText("Keterangan/Diskripsi Hasil :");
+        jLabel30.setText("Keterangan/Deskripsi Hasil :");
         jLabel30.setName("jLabel30"); // NOI18N
         FormInput.add(jLabel30);
         jLabel30.setBounds(215, 420, 160, 23);
@@ -1706,7 +1706,7 @@ public final class RMSkriningDiabetesMelitus extends javax.swing.JDialog {
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>DATA SEKRINING DIABETES MELITUS<br><br></font>").
+                                            append("<font size='2' face='Tahoma'>DATA SKRINING DIABETES MELITUS<br><br></font>").
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
@@ -1733,13 +1733,13 @@ public final class RMSkriningDiabetesMelitus extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>BB(Kg)</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>TB(Cm)</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>IMT</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kasifikasi IMT</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Klasifikasi IMT</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hasil GDS</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Hasil GDS</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hasil GDP</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Hasil GDP</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hasil Skrining</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan/Diskripsi Hasil Skrining</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan/Deskripsi Hasil Skrining</b></td>").
                                     append("</tr>");
                         for (i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append("<tr class='isi'>").
@@ -1800,7 +1800,7 @@ public final class RMSkriningDiabetesMelitus extends javax.swing.JDialog {
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>DATA SEKRINING DIABETES MELITUS<br><br></font>").
+                                            append("<font size='2' face='Tahoma'>DATA SKRINING DIABETES MELITUS<br><br></font>").
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
@@ -1827,13 +1827,13 @@ public final class RMSkriningDiabetesMelitus extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>BB(Kg)</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>TB(Cm)</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>IMT</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kasifikasi IMT</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Klasifikasi IMT</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hasil GDS</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Hasil GDS</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hasil GDP</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Hasil GDP</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hasil Skrining</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan/Diskripsi Hasil Skrining</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan/Deskripsi Hasil Skrining</b></td>").
                                     append("</tr>");
                         for (i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append("<tr class='isi'>").
@@ -1894,7 +1894,7 @@ public final class RMSkriningDiabetesMelitus extends javax.swing.JDialog {
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>DATA SEKRINING DIABETES MELITUS<br><br></font>").
+                                            append("<font size='2' face='Tahoma'>DATA SKRINING DIABETES MELITUS<br><br></font>").
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
@@ -1921,13 +1921,13 @@ public final class RMSkriningDiabetesMelitus extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>BB(Kg)</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>TB(Cm)</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>IMT</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kasifikasi IMT</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Klasifikasi IMT</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hasil GDS</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Hasil GDS</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hasil GDP</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Hasil GDP</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hasil Skrining</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan/Diskripsi Hasil Skrining</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan/Deskripsi Hasil Skrining</b></td>").
                                     append("</tr>");
                         for (i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append("<tr class='isi'>").
@@ -1984,7 +1984,7 @@ public final class RMSkriningDiabetesMelitus extends javax.swing.JDialog {
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Tgl.Lahir\";\"J.K.\";\"Kode Petugas\";\"Nama Petugas\";\"Tanggal\";\"Anamnesis 1\";\"Anamnesis 2\";\"Anamnesis 3\";\"Anamnesis 4\";\"Anamnesis 5\";\"Anamnesis 6\";\"Anamnesis 7\";\"Anamnesis 8\";\"Anamnesis 9\";\"Anamnesis 10\";\"Anamnesis 11\";\"Anamnesis 12\";\"BB(Kg)\";\"TB(Cm)\";\"IMT\";\"Kasifikasi IMT\";\"Hasil GDS\";\"Keterangan Hasil GDS\";\"Hasil GDP\";\"Keterangan Hasil GDP\";\"Hasil Skrining\";\"Keterangan/Diskripsi Hasil Skrining\"\n"
+                            "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Tgl.Lahir\";\"J.K.\";\"Kode Petugas\";\"Nama Petugas\";\"Tanggal\";\"Anamnesis 1\";\"Anamnesis 2\";\"Anamnesis 3\";\"Anamnesis 4\";\"Anamnesis 5\";\"Anamnesis 6\";\"Anamnesis 7\";\"Anamnesis 8\";\"Anamnesis 9\";\"Anamnesis 10\";\"Anamnesis 11\";\"Anamnesis 12\";\"BB(Kg)\";\"TB(Cm)\";\"IMT\";\"Klasifikasi IMT\";\"Hasil GDS\";\"Keterangan Hasil GDS\";\"Hasil GDP\";\"Keterangan Hasil GDP\";\"Hasil Skrining\";\"Keterangan/Deskripsi Hasil Skrining\"\n"
                         );
                         for (i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append("\"").append(tbObat.getValueAt(i,0).toString()).append("\";\"").append(tbObat.getValueAt(i,1).toString()).append("\";\"").append(tbObat.getValueAt(i,2).toString()).append("\";\"").append(tbObat.getValueAt(i,3).toString()).append("\";\"").append(tbObat.getValueAt(i,4).toString()).append("\";\"").append(tbObat.getValueAt(i,5).toString()).append("\";\"").append(tbObat.getValueAt(i,6).toString()).append("\";\"").append(tbObat.getValueAt(i,7).toString()).append("\";\"").append(tbObat.getValueAt(i,8).toString()).append("\";\"").append(tbObat.getValueAt(i,9).toString()).append("\";\"").append(tbObat.getValueAt(i,10).toString()).append("\";\"").append(tbObat.getValueAt(i,11).toString()).append("\";\"").append(tbObat.getValueAt(i,12).toString()).append("\";\"").append(tbObat.getValueAt(i,13).toString()).append("\";\"").append(tbObat.getValueAt(i,14).toString()).append("\";\"").append(tbObat.getValueAt(i,15).toString()).append("\";\"").append(tbObat.getValueAt(i,16).toString()).append("\";\"").append(tbObat.getValueAt(i,17).toString()).append("\";\"").append(tbObat.getValueAt(i,18).toString()).append("\";\"").append(tbObat.getValueAt(i,19).toString()).append("\";\"").append(tbObat.getValueAt(i,20).toString()).append("\";\"").append(tbObat.getValueAt(i,21).toString()).append("\";\"").append(tbObat.getValueAt(i,22).toString()).append("\";\"").append(tbObat.getValueAt(i,23).toString()).append("\";\"").append(tbObat.getValueAt(i,24).toString()).append("\";\"").append(tbObat.getValueAt(i,25).toString()).append("\";\"").append(tbObat.getValueAt(i,26).toString()).append("\";\"").append(tbObat.getValueAt(i,27).toString()).append("\";\"").append(tbObat.getValueAt(i,28).toString()).append("\";\"").append(tbObat.getValueAt(i,29).toString()).append("\"\n");

@@ -514,7 +514,7 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
         FormInput.add(btnPetugas);
         btnPetugas.setBounds(409, 42, 28, 23);
 
-        jLabel14.setText("Ketegori :");
+        jLabel14.setText("Kategori :");
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
         jLabel14.setBounds(0, 12, 80, 23);

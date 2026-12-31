@@ -124,7 +124,7 @@
             echo "                  </table>
                                     <br/>
                                     <br/>
-                                    <h7><center>Pasien/Yang Mewakili<br/></h7>  
+                                    <h7><center>Pasien/Yang Mewakili</center></h7>  
                                     <br/>
                                     <div class='row'>
                                         <div class='col-md-12 text-center'>

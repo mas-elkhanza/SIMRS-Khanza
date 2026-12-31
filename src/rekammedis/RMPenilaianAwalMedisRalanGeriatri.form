@@ -1990,7 +1990,7 @@
                         </Component>
                         <Component class="widget.Label" name="jLabel60">
                           <Properties>
-                            <Property name="text" type="java.lang.String" value="Skrinning Risiko Jatuh (OMS) :"/>
+                            <Property name="text" type="java.lang.String" value="Skrining Risiko Jatuh (OMS) :"/>
                             <Property name="name" type="java.lang.String" value="jLabel60" noResource="true"/>
                           </Properties>
                           <Constraints>

@@ -473,7 +473,7 @@ public final class SatuSehatReferensiPraktisi extends javax.swing.JDialog {
 
     private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCariActionPerformed
         if(TCari.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, Silahkan masukkan NIK/ID parktisi");
+            JOptionPane.showMessageDialog(null,"Maaf, Silahkan masukkan NIK/ID praktisi");
         }else{
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             tampil(TCari.getText());

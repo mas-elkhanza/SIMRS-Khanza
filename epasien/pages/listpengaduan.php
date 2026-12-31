@@ -14,7 +14,7 @@
                 <div class="row clearfix">
                     <div class="col-sm-12">
                         <div class="form-group">
-                            <div class="form-line" style="width: 100%; height: 400px; overflow: auto;" id="screen" />
+                            <div class="form-line" style="width: 100%; height: 400px; overflow: auto;" id="screen"></div>
                         </div>
                     </div>
                 </div>

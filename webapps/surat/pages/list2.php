@@ -128,7 +128,7 @@
                     unlink($filehapus);
                 }
             } catch(mysqli_sql_exception $e) {
-                echo "<b style='color:red'>Gagal menghapus: ".$e->getMessage()."</b>";
+                echo "<b style='color:red'>Gagal menghapus</b>";
             }
         }
     ?>

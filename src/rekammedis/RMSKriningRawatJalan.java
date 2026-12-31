@@ -918,7 +918,7 @@ public class RMSKriningRawatJalan extends javax.swing.JDialog {
         FormInput.add(DTPReg);
         DTPReg.setBounds(320, 40, 90, 23);
 
-        jLabel9.setText("Jam Sekrining :");
+        jLabel9.setText("Jam Skrining :");
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(416, 40, 90, 23);

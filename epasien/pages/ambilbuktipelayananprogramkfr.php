@@ -57,7 +57,7 @@
                                     <h7><center>Yang Membuat Pernyataan</center></h7>
                                     <div class='row'>
                                         <div class='col-md-12 text-center'>
-                                            <center><div id='my_camera'></div><center>
+                                            <center><div id='my_camera'></div></center>
                                             <input type='hidden' name='image' class='image-tag' id='TxtIsi1'>
                                             <br/>
                                             <input type='submit' name='BtnSimpan' class='btn btn-warning' value='Ya, Saya sebagai pembuat pernyataan' onClick='take_snapshot()'>

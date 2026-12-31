@@ -1811,8 +1811,8 @@
               </Properties>
               <Constraints>
                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout" value="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout$JTabbedPaneConstraintsDescription">
-                  <JTabbedPaneConstraints tabName="Tindakkan Dokter &amp; Petugas">
-                    <Property name="tabTitle" type="java.lang.String" value="Tindakkan Dokter &amp; Petugas"/>
+                  <JTabbedPaneConstraints tabName="Tindakan Dokter &amp; Petugas">
+                    <Property name="tabTitle" type="java.lang.String" value="Tindakan Dokter &amp; Petugas"/>
                   </JTabbedPaneConstraints>
                 </Constraint>
               </Constraints>

@@ -568,7 +568,7 @@ public class DlgSetHarga extends javax.swing.JDialog {
 
         internalFrame3.add(panelGlass8, java.awt.BorderLayout.PAGE_START);
 
-        TabSetting.addTab("Pegaturan Harga", internalFrame3);
+        TabSetting.addTab("Pengaturan Harga", internalFrame3);
 
         internalFrame4.setBackground(new java.awt.Color(255, 255, 255));
         internalFrame4.setBorder(null);
@@ -865,7 +865,7 @@ public class DlgSetHarga extends javax.swing.JDialog {
 
         internalFrame4.add(Scroll1, java.awt.BorderLayout.CENTER);
 
-        TabSetting.addTab("Pegaturan Harga Umum", internalFrame4);
+        TabSetting.addTab("Pengaturan Harga Umum", internalFrame4);
 
         internalFrame2.setBackground(new java.awt.Color(255, 255, 255));
         internalFrame2.setBorder(null);
@@ -1262,7 +1262,7 @@ public class DlgSetHarga extends javax.swing.JDialog {
 
         internalFrame2.add(panelisi5, java.awt.BorderLayout.PAGE_END);
 
-        TabSetting.addTab("Pegaturan Harga Per Jenis Barang", internalFrame2);
+        TabSetting.addTab("Pengaturan Harga Per Jenis Barang", internalFrame2);
 
         internalFrame5.setBackground(new java.awt.Color(255, 255, 255));
         internalFrame5.setBorder(null);
@@ -1659,7 +1659,7 @@ public class DlgSetHarga extends javax.swing.JDialog {
 
         internalFrame5.add(panelisi6, java.awt.BorderLayout.PAGE_END);
 
-        TabSetting.addTab("Pegaturan Harga Per Barang", internalFrame5);
+        TabSetting.addTab("Pengaturan Harga Per Barang", internalFrame5);
 
         internalFrame1.add(TabSetting, java.awt.BorderLayout.CENTER);
 

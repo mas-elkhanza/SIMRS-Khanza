@@ -365,7 +365,7 @@ public final class PCRAICRAJenisAktivitasProyek extends javax.swing.JDialog {
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
         if(KodeAktivitas.getText().trim().equals("")){
-            Valid.textKosong(KodeAktivitas,"kode aktvitas");
+            Valid.textKosong(KodeAktivitas,"kode aktivitas");
         }else if(NamaAktivitas.getText().trim().equals("")){
             Valid.textKosong(NamaAktivitas,"nama aktivitas");
         }else{
@@ -419,7 +419,7 @@ public final class PCRAICRAJenisAktivitasProyek extends javax.swing.JDialog {
 
     private void BtnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnEditActionPerformed
         if(KodeAktivitas.getText().trim().equals("")){
-            Valid.textKosong(KodeAktivitas,"kode aktvitas");
+            Valid.textKosong(KodeAktivitas,"kode aktivitas");
         }else if(NamaAktivitas.getText().trim().equals("")){
             Valid.textKosong(NamaAktivitas,"nama aktivitas");
         }else{

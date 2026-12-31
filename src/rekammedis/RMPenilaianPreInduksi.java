@@ -1699,7 +1699,7 @@ public final class RMPenilaianPreInduksi extends javax.swing.JDialog {
         TeknikRegionalKateter.setBounds(122, 860, 85, 23);
 
         jLabel161.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel161.setText("Keteter");
+        jLabel161.setText("Kateter");
         jLabel161.setName("jLabel161"); // NOI18N
         FormInput.add(jLabel161);
         jLabel161.setBounds(74, 860, 90, 23);

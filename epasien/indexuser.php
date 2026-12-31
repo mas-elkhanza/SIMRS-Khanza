@@ -547,7 +547,7 @@
             <!-- Footer -->
             <div class="legal">
                 <div class="copyright">
-                    &copy; 2010 - 2020 <a href="javascript:void(0);">SIMKES Khanza</a>.
+                    &copy; 2010 - <?=date("Y");?> <a href="javascript:void(0);"><?=$_SESSION["nama_instansi"];?></a>.
                 </div>
             </div>
             <!-- #Footer -->

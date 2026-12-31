@@ -98,7 +98,7 @@ public class CompositionAwalKeperawatanPsikiatri extends Composition {
                 }
             }
         }catch(Exception e){
-            System.out.println("Notifikasi Awal Keperawatan Ralan Pesikiatri : "+e);
+            System.out.println("Notifikasi Awal Keperawatan Ralan Psikiatri : "+e);
         }
     }
 

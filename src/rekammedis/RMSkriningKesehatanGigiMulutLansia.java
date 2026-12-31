@@ -1340,7 +1340,7 @@ public final class RMSkriningKesehatanGigiMulutLansia extends javax.swing.JDialo
                                                     "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                     akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                     akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>DATA SEKRINING KESEHATAN GIGI MULUT LANSIA<br><br></font>"+
+                                                    "<font size='2' face='Tahoma'>DATA SKRINING KESEHATAN GIGI MULUT LANSIA<br><br></font>"+
                                                 "</td>"+
                                            "</tr>"+
                                         "</table>")
@@ -1408,7 +1408,7 @@ public final class RMSkriningKesehatanGigiMulutLansia extends javax.swing.JDialo
                                                     "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                     akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                     akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>DATA SEKRINING KESEHATAN GIGI MULUT LANSIA<br><br></font>"+
+                                                    "<font size='2' face='Tahoma'>DATA SKRINING KESEHATAN GIGI MULUT LANSIA<br><br></font>"+
                                                 "</td>"+
                                            "</tr>"+
                                         "</table>")
@@ -1476,7 +1476,7 @@ public final class RMSkriningKesehatanGigiMulutLansia extends javax.swing.JDialo
                                                     "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                     akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                     akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>DATA SEKRINING KESEHATAN GIGI MULUT LANSIA<br><br></font>"+
+                                                    "<font size='2' face='Tahoma'>DATA SKRINING KESEHATAN GIGI MULUT LANSIA<br><br></font>"+
                                                 "</td>"+
                                            "</tr>"+
                                         "</table>")

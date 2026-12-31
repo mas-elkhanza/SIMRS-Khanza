@@ -411,7 +411,7 @@
             </Component>
             <Component class="widget.Label" name="jLabel19">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Bank Tujuan Tansfer :"/>
+                <Property name="text" type="java.lang.String" value="Bank Tujuan Transfer :"/>
                 <Property name="name" type="java.lang.String" value="jLabel19" noResource="true"/>
               </Properties>
               <Constraints>

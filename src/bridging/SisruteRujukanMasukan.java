@@ -107,7 +107,7 @@ public final class SisruteRujukanMasukan extends javax.swing.JDialog {
                 "No.","RM Faskes","Nama Pasien","Kontak","Alamat","Tempat Lahir","Tgl.Lahir",
                 "J.K.","No.Kartu JKN","NIK","No.Rujuk","Kode Asal","Nama Faskes Asal",
                 "Kode Tujuan","Nama Faskes Tujuan","Jenis Rujukan","Alasan","Alasan Lainnya","Status",
-                "Tgl.Rujuk","Dignosa Rujuk","Anamnesis & Pemeriksaan Fisik","Kesadaran",
+                "Tgl.Rujuk","Diagnosa Rujuk","Anamnesis & Pemeriksaan Fisik","Kesadaran",
                 "Tensi","Nadi","Suhu","Respirasi","Nyeri","Keadaan Umum","Alergi",
                 "Laboratorium","Radiologi","Terapi/Tindakan","Stts.Pasien","Stts.Registrasi","No.RmRS"
             }){
@@ -801,7 +801,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alasan Lainnya</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Rujuk</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dignosa Rujuk</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diagnosa Rujuk</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Anamnesis & Pemeriksaan Fisik</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kesadaran</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tensi</b></td>").
@@ -905,7 +905,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alasan Lainnya</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Rujuk</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dignosa Rujuk</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diagnosa Rujuk</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Anamnesis & Pemeriksaan Fisik</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kesadaran</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tensi</b></td>").
@@ -1009,7 +1009,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alasan Lainnya</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Rujuk</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dignosa Rujuk</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diagnosa Rujuk</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Anamnesis & Pemeriksaan Fisik</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kesadaran</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tensi</b></td>").
@@ -1085,7 +1085,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"No.\";\"RM Faskes\";\"Nama Pasien\";\"Kontak\";\"Alamat\";\"Tempat Lahir\";\"Tgl.Lahir\";\"J.K.\";\"No.Kartu JKN\";\"NIK\";\"No.Rujuk\";\"Kode Asal\";\"Nama Faskes Asal\";\"Kode Tujuan\";\"Nama Faskes Tujuan\";\"Jenis Rujukan\";\"Alasan\";\"Alasan Lainnya\";\"Status\";\"Tgl.Rujuk\";\"Dignosa Rujuk\";\"Anamnesis & Pemeriksaan Fisik\";\"Kesadaran\";\"Tensi\";\"Nadi\";\"Suhu\";\"Respirasi\";\"Nyeri\";\"Keadaan Umum\";\"Alergi\";\"Laboratorium\";\"Radiologi\";\"Terapi/Tindakan\";\"Stts.Pasien\";\"Stts.Registrasi\"\n"
+                            "\"No.\";\"RM Faskes\";\"Nama Pasien\";\"Kontak\";\"Alamat\";\"Tempat Lahir\";\"Tgl.Lahir\";\"J.K.\";\"No.Kartu JKN\";\"NIK\";\"No.Rujuk\";\"Kode Asal\";\"Nama Faskes Asal\";\"Kode Tujuan\";\"Nama Faskes Tujuan\";\"Jenis Rujukan\";\"Alasan\";\"Alasan Lainnya\";\"Status\";\"Tgl.Rujuk\";\"Diagnosa Rujuk\";\"Anamnesis & Pemeriksaan Fisik\";\"Kesadaran\";\"Tensi\";\"Nadi\";\"Suhu\";\"Respirasi\";\"Nyeri\";\"Keadaan Umum\";\"Alergi\";\"Laboratorium\";\"Radiologi\";\"Terapi/Tindakan\";\"Stts.Pasien\";\"Stts.Registrasi\"\n"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append("\"").append(tbBangsal.getValueAt(i,0).toString()).append("\";\"").append(tbBangsal.getValueAt(i,1).toString()).append("\";\"").append(tbBangsal.getValueAt(i,2).toString()).append("\";\"").append(tbBangsal.getValueAt(i,3).toString()).append("\";\"").append(tbBangsal.getValueAt(i,4).toString()).append("\";\"").append(tbBangsal.getValueAt(i,5).toString()).append("\";\"").append(tbBangsal.getValueAt(i,6).toString()).append("\";\"").append(tbBangsal.getValueAt(i,7).toString()).append("\";\"").append(tbBangsal.getValueAt(i,8).toString()).append("\";\"").append(tbBangsal.getValueAt(i,9).toString()).append("\";\"").append(tbBangsal.getValueAt(i,10).toString()).append("\";\"").append(tbBangsal.getValueAt(i,11).toString()).append("\";\"").append(tbBangsal.getValueAt(i,12).toString()).append("\";\"").append(tbBangsal.getValueAt(i,13).toString()).append("\";\"").append(tbBangsal.getValueAt(i,14).toString()).append("\";\"").append(tbBangsal.getValueAt(i,15).toString()).append("\";\"").append(tbBangsal.getValueAt(i,16).toString()).append("\";\"").append(tbBangsal.getValueAt(i,17).toString()).append("\";\"").append(tbBangsal.getValueAt(i,18).toString()).append("\";\"").append(tbBangsal.getValueAt(i,19).toString()).append("\";\"").append(tbBangsal.getValueAt(i,20).toString()).append("\";\"").append(tbBangsal.getValueAt(i,21).toString()).append("\";\"").append(tbBangsal.getValueAt(i,22).toString()).append("\";\"").append(tbBangsal.getValueAt(i,23).toString()).append("\";\"").append(tbBangsal.getValueAt(i,24).toString()).append("\";\"").append(tbBangsal.getValueAt(i,25).toString()).append("\";\"").append(tbBangsal.getValueAt(i,26).toString()).append("\";\"").append(tbBangsal.getValueAt(i,27).toString()).append("\";\"").append(tbBangsal.getValueAt(i,28).toString()).append("\";\"").append(tbBangsal.getValueAt(i,29).toString()).append("\";\"").append(tbBangsal.getValueAt(i,30).toString()).append("\";\"").append(tbBangsal.getValueAt(i,31).toString()).append("\";\"").append(tbBangsal.getValueAt(i,32).toString()).append("\";\"").append(tbBangsal.getValueAt(i,33).toString()).append("\";\"").append(tbBangsal.getValueAt(i,34).toString()).append("\"\n");

@@ -881,7 +881,7 @@
                         <Component class="widget.Label" name="jLabel32">
                           <Properties>
                             <Property name="horizontalAlignment" type="int" value="2"/>
-                            <Property name="text" type="java.lang.String" value="Assesmen :"/>
+                            <Property name="text" type="java.lang.String" value="Asesmen :"/>
                             <Property name="name" type="java.lang.String" value="jLabel32" noResource="true"/>
                           </Properties>
                           <Constraints>

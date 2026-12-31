@@ -1195,7 +1195,7 @@ public final class RMHasilPemeriksaanEcho extends javax.swing.JDialog {
         }else if(NmDokter.getText().trim().equals("")){
             Valid.textKosong(BtnDokter,"Dokter");
         }else if(Sistolik.getText().trim().equals("")){
-            Valid.textKosong(Sistolik,"Sitolik");
+            Valid.textKosong(Sistolik,"Sistolik");
         }else if(Kesimpulan.getText().trim().equals("")){
             Valid.textKosong(Kesimpulan,"Kesimpulan");
         }else{

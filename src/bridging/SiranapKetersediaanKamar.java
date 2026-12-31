@@ -104,7 +104,7 @@ public final class SiranapKetersediaanKamar extends javax.swing.JDialog {
         setSize(628,674);
 
         Object[] row={"P","Ruang SIRANAP","Kelas SIRANAP","Kode Ruang","Kamar/Ruang","Kelas","Kapasitas","Tersedia",
-                      "Menuggu","Tersedia Pria","Tersedia Wanita"};
+                      "Menunggu","Tersedia Pria","Tersedia Wanita"};
         tabMode=new DefaultTableModel(null,row){
              @Override public boolean isCellEditable(int rowIndex, int colIndex){
                 boolean a = false;
@@ -953,7 +953,7 @@ public final class SiranapKetersediaanKamar extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kelas</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kapasitas</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tersedia</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Menuggu</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Menunggu</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tersedia Pria</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tersedia Wanita</b></td>").
                                     append("</tr>");
@@ -1007,7 +1007,7 @@ public final class SiranapKetersediaanKamar extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kelas</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kapasitas</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tersedia</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Menuggu</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Menunggu</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tersedia Pria</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tersedia Wanita</b></td>").
                                     append("</tr>");
@@ -1061,7 +1061,7 @@ public final class SiranapKetersediaanKamar extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kelas</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kapasitas</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tersedia</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Menuggu</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Menunggu</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tersedia Pria</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tersedia Wanita</b></td>").
                                     append("</tr>");
@@ -1100,7 +1100,7 @@ public final class SiranapKetersediaanKamar extends javax.swing.JDialog {
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"Ruang SIRANAP\";\"Kelas SIRANAP\";\"Kode Ruang\";\"Kamar/Ruang\";\"Kelas\";\"Kapasitas\";\"Tersedia\";\"Menuggu\";\"Tersedia Pria\";\"Tersedia Wanita\"\n"
+                            "\"Ruang SIRANAP\";\"Kelas SIRANAP\";\"Kode Ruang\";\"Kamar/Ruang\";\"Kelas\";\"Kapasitas\";\"Tersedia\";\"Menunggu\";\"Tersedia Pria\";\"Tersedia Wanita\"\n"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append("\"").append(tbJnsPerawatan.getValueAt(i,1).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,2).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,3).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,4).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,5).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,6).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,7).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,8).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,9).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,10).toString()).append("\"\n");

@@ -780,7 +780,7 @@ public class DlgTagihanOperasi extends javax.swing.JDialog {
         FormInput.add(TPasien);
         TPasien.setBounds(265, 10, 535, 23);
 
-        jLabel4.setText("Jenis Anasthesi :");
+        jLabel4.setText("Jenis Anestesi :");
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(249, 40, 90, 23);

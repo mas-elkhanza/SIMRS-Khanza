@@ -94,7 +94,7 @@ public final class RMPenatalaksanaanTerapiOkupasi extends javax.swing.JDialog {
         
         tabMode=new DefaultTableModel(null,new Object[]{
             "No.Rawat","No.RM","Nama Pasien","Tgl.Lahir","J.K.","NIP","Petugas","Tanggal","Keluhan Utama","Riwayat Penyakit Sekarang","Riwayat Penyakit Dahulu",
-            "Anamnesa General","Tanda Vital","Pemeriksan Penunjang","Spesialisasi","Keterangan Spesialisasi","Pemeriksaan Okupasi Terapi","Aset","Limitasi",
+            "Anamnesa General","Tanda Vital","Pemeriksaan Penunjang","Spesialisasi","Keterangan Spesialisasi","Pemeriksaan Okupasi Terapi","Aset","Limitasi",
             "Diagnosis Terapi Okupasional","Rencana Intervensi Terapi Okupasional"
         }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
@@ -1033,7 +1033,7 @@ public final class RMPenatalaksanaanTerapiOkupasi extends javax.swing.JDialog {
         jLabel37.setBounds(44, 250, 100, 23);
 
         jLabel38.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel38.setText("Pemeriksan Penunjang :");
+        jLabel38.setText("Pemeriksaan Penunjang :");
         jLabel38.setName("jLabel38"); // NOI18N
         FormInput.add(jLabel38);
         jLabel38.setBounds(44, 320, 190, 23);
@@ -1449,7 +1449,7 @@ public final class RMPenatalaksanaanTerapiOkupasi extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Riwayat Penyakit Dahulu</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Anamnesa General</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanda Vital</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemeriksan Penunjang</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemeriksaan Penunjang</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Spesialisasi</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Spesialisasi</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemeriksaan Okupasi Terapi</b></td>").
@@ -1527,7 +1527,7 @@ public final class RMPenatalaksanaanTerapiOkupasi extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Riwayat Penyakit Dahulu</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Anamnesa General</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanda Vital</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemeriksan Penunjang</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemeriksaan Penunjang</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Spesialisasi</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Spesialisasi</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemeriksaan Okupasi Terapi</b></td>").
@@ -1605,7 +1605,7 @@ public final class RMPenatalaksanaanTerapiOkupasi extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Riwayat Penyakit Dahulu</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Anamnesa General</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanda Vital</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemeriksan Penunjang</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemeriksaan Penunjang</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Spesialisasi</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Spesialisasi</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemeriksaan Okupasi Terapi</b></td>").
@@ -1662,7 +1662,7 @@ public final class RMPenatalaksanaanTerapiOkupasi extends javax.swing.JDialog {
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Tgl.Lahir\";\"J.K.\";\"NIP\";\"Petugas\";\"Tanggal\";\"Keluhan Utama\";\"Riwayat Penyakit Sekarang\";\"Riwayat Penyakit Dahulu\";\"Anamnesa General\";\"Tanda Vital\";\"Pemeriksan Penunjang\";\"Spesialisasi\";\"Keterangan Spesialisasi\";\"Pemeriksaan Okupasi Terapi\";\"Aset\";\"Limitasi\";\"Diagnosis Terapi Okupasional\";\"Rencana Intervensi Terapi Okupasional\"\n"
+                            "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Tgl.Lahir\";\"J.K.\";\"NIP\";\"Petugas\";\"Tanggal\";\"Keluhan Utama\";\"Riwayat Penyakit Sekarang\";\"Riwayat Penyakit Dahulu\";\"Anamnesa General\";\"Tanda Vital\";\"Pemeriksaan Penunjang\";\"Spesialisasi\";\"Keterangan Spesialisasi\";\"Pemeriksaan Okupasi Terapi\";\"Aset\";\"Limitasi\";\"Diagnosis Terapi Okupasional\";\"Rencana Intervensi Terapi Okupasional\"\n"
                         );
 
                         for (i = 0; i < tabMode.getRowCount(); i++) {

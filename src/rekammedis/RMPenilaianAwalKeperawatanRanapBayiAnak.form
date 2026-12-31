@@ -4354,7 +4354,7 @@
                         <Component class="widget.Label" name="jLabel81">
                           <Properties>
                             <Property name="horizontalAlignment" type="int" value="2"/>
-                            <Property name="text" type="java.lang.String" value="Muskuloskletal :"/>
+                            <Property name="text" type="java.lang.String" value="Muskuloskeletal :"/>
                             <Property name="name" type="java.lang.String" value="jLabel81" noResource="true"/>
                           </Properties>
                           <Constraints>

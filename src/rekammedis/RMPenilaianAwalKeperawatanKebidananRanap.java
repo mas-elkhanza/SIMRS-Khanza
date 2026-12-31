@@ -4839,7 +4839,7 @@ public final class RMPenilaianAwalKeperawatanKebidananRanap extends javax.swing.
         }else if(KdPetugas.getText().trim().equals("")||NmPetugas.getText().trim().equals("")){
             Valid.textKosong(BtnPetugas,"Pengkaji 1");
         }else if(KdPetugas2.getText().trim().equals("")||NmPetugas2.getText().trim().equals("")){
-            Valid.textKosong(BtnPetugas2,"Pegkaji 2");
+            Valid.textKosong(BtnPetugas2,"Pengkaji 2");
         }else if(KdDokter.getText().trim().equals("")||NmDokter.getText().trim().equals("")){
             Valid.textKosong(BtnDPJP,"DPJP");
         }else if(KeluhanUtama.getText().trim().equals("")){
@@ -4916,7 +4916,7 @@ public final class RMPenilaianAwalKeperawatanKebidananRanap extends javax.swing.
         }else if(KdPetugas.getText().trim().equals("")||NmPetugas.getText().trim().equals("")){
             Valid.textKosong(BtnPetugas,"Pengkaji 1");
         }else if(KdPetugas2.getText().trim().equals("")||NmPetugas2.getText().trim().equals("")){
-            Valid.textKosong(BtnPetugas2,"Pegkaji 2");
+            Valid.textKosong(BtnPetugas2,"Pengkaji 2");
         }else if(KdDokter.getText().trim().equals("")||NmDokter.getText().trim().equals("")){
             Valid.textKosong(BtnDPJP,"DPJP");
         }else if(KeluhanUtama.getText().trim().equals("")){

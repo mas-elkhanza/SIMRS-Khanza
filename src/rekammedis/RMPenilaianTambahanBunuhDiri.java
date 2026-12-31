@@ -1107,7 +1107,7 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
         SkorStatik3.setBounds(359, 150, 35, 23);
 
         jLabel226.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel226.setText("Adanya Diagnosa Gangguang Jiwa");
+        jLabel226.setText("Adanya Diagnosa Gangguan Jiwa");
         jLabel226.setName("jLabel226"); // NOI18N
         FormInput.add(jLabel226);
         jLabel226.setBounds(24, 180, 190, 23);

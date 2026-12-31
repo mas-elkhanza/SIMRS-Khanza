@@ -672,7 +672,7 @@ public final class RMDataCatatanObservasiRestrainNonFarmakologi extends javax.sw
         TglLahir.setBounds(689, 10, 100, 23);
 
         jLabel12.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel12.setText("Observasi Lokasi Pemasangan Restarin :");
+        jLabel12.setText("Observasi Lokasi Pemasangan Restrain :");
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
         jLabel12.setBounds(15, 150, 230, 23);
@@ -764,7 +764,7 @@ public final class RMDataCatatanObservasiRestrainNonFarmakologi extends javax.sw
         Badan.setBounds(699, 90, 90, 23);
 
         jLabel22.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel22.setText("Lokasi Pemasangan Restarin :");
+        jLabel22.setText("Lokasi Pemasangan Restrain :");
         jLabel22.setName("jLabel22"); // NOI18N
         FormInput.add(jLabel22);
         jLabel22.setBounds(15, 70, 170, 23);

@@ -96,7 +96,6 @@
                 <td width="67%"><?php echo formatDuit($sisa_pinjam);?></td>
             </tr>
         </table>     
-        </div>      
         <?php
             $_sql   = "select angsuran_koperasi.id,angsuran_koperasi.tanggal_pinjam,angsuran_koperasi.tanggal_angsur,angsuran_koperasi.pokok,angsuran_koperasi.jasa from angsuran_koperasi where angsuran_koperasi.id='$id' and angsuran_koperasi.tanggal_pinjam='$tanggal'";
             $hasil  = bukaquery($_sql);

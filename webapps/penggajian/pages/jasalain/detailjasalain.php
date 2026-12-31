@@ -85,7 +85,7 @@
                     $bln                = $bulan;
                     $bsr_jasa           = validangka(trim(isset($_POST['bsr_jasa'])?$_POST['bsr_jasa']:""));
                     $ktg                = validTeks(trim(isset($_POST['ktg'])?$_POST['ktg']:""));
-                    if ((isset($id))&&(isset($bsr_jasa))) {
+                    if (($id!=="")&&(isset($bsr_jasa))) {
                         switch($action) {
                             case "TAMBAH":
                                 try {

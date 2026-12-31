@@ -98,7 +98,7 @@
                     $BlnAmbil     = validTeks(trim(isset($_POST['BlnAmbil'])?$_POST['BlnAmbil']:""));
                     $ktg          = validTeks(trim(isset($_POST['ktg'])?$_POST['ktg']:""));
                     $dankes       = validangka(trim(isset($_POST['dankes'])?$_POST['dankes']:""));
-                    if ((isset($id))&&(isset($dankes))) {
+                    if (($id!=="")&&(isset($dankes))) {
                         switch($action) {
                             case "TAMBAH":
                                 try {

@@ -24,7 +24,7 @@
           <Properties>
             <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
               <Border info="org.netbeans.modules.form.compat2.border.TitledBorderInfo">
-                <TitledBorder title="::[ Transaki Peminjaman &amp; Pengembalian Koleksi Perpustakaan ]::">
+                <TitledBorder title="::[ Transaksi Peminjaman &amp; Pengembalian Koleksi Perpustakaan ]::">
                   <Border PropertyName="innerBorder" info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
                     <LineBorder>
                       <Color PropertyName="color" blue="e1" green="eb" red="e6" type="rgb"/>

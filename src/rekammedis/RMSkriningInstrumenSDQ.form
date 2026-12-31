@@ -2952,7 +2952,7 @@
                     <Component class="widget.Label" name="jLabel59">
                       <Properties>
                         <Property name="horizontalAlignment" type="int" value="2"/>
-                        <Property name="text" type="java.lang.String" value="II. INTEPRETASI DAN KESIMPULAN HASIL PEMERIKSAAN (SDQ) :"/>
+                        <Property name="text" type="java.lang.String" value="II. INTERPRETASI DAN KESIMPULAN HASIL PEMERIKSAAN (SDQ) :"/>
                         <Property name="name" type="java.lang.String" value="jLabel59" noResource="true"/>
                       </Properties>
                       <Constraints>

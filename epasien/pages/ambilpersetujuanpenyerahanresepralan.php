@@ -126,10 +126,10 @@
         echo "                  </table>
                                 <form method='POST' onsubmit='return validasiIsi();' enctype=multipart/form-data>
                                     <input type='hidden' name='noresep' value='$noresep'>
-                                    <h7><center>Pasien/Yang Mewakili<br/></h7>    
+                                    <h7><center>Pasien/Yang Mewakili</center></h7>    
                                     <div class='row'>
                                         <div class='col-md-12 text-center'>
-                                            <center><div id='my_camera'></div><center>
+                                            <center><div id='my_camera'></div></center>
                                             <input type='hidden' name='image' class='image-tag' id='TxtIsi1'>
                                             <br/>
                                             <input type='submit' name='BtnSimpan' class='btn btn-warning' value='Ya, Saya mengerti' onClick='take_snapshot()'>

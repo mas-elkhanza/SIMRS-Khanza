@@ -1735,7 +1735,7 @@ public final class RMSkriningFrailtySyndrome extends javax.swing.JDialog {
                                                     "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                     akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                     akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>DATA SEKRINING FRAILTY SYNDROME<br><br></font>"+
+                                                    "<font size='2' face='Tahoma'>DATA SKRINING FRAILTY SYNDROME<br><br></font>"+
                                                 "</td>"+
                                            "</tr>"+
                                         "</table>")
@@ -1835,7 +1835,7 @@ public final class RMSkriningFrailtySyndrome extends javax.swing.JDialog {
                                                     "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                     akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                     akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>DATA SEKRINING FRAILTY SYNDROME<br><br></font>"+
+                                                    "<font size='2' face='Tahoma'>DATA SKRINING FRAILTY SYNDROME<br><br></font>"+
                                                 "</td>"+
                                            "</tr>"+
                                         "</table>")
@@ -1935,7 +1935,7 @@ public final class RMSkriningFrailtySyndrome extends javax.swing.JDialog {
                                                     "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                     akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                     akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>DATA SEKRINING FRAILTY SYNDROME<br><br></font>"+
+                                                    "<font size='2' face='Tahoma'>DATA SKRINING FRAILTY SYNDROME<br><br></font>"+
                                                 "</td>"+
                                            "</tr>"+
                                         "</table>")

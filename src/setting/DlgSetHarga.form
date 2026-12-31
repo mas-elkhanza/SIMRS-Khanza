@@ -316,8 +316,8 @@
               </Properties>
               <Constraints>
                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout" value="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout$JTabbedPaneConstraintsDescription">
-                  <JTabbedPaneConstraints tabName="Pegaturan Harga">
-                    <Property name="tabTitle" type="java.lang.String" value="Pegaturan Harga"/>
+                  <JTabbedPaneConstraints tabName="Pengaturan Harga">
+                    <Property name="tabTitle" type="java.lang.String" value="Pengaturan Harga"/>
                   </JTabbedPaneConstraints>
                 </Constraint>
               </Constraints>
@@ -488,8 +488,8 @@
               </Properties>
               <Constraints>
                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout" value="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout$JTabbedPaneConstraintsDescription">
-                  <JTabbedPaneConstraints tabName="Pegaturan Harga Umum">
-                    <Property name="tabTitle" type="java.lang.String" value="Pegaturan Harga Umum"/>
+                  <JTabbedPaneConstraints tabName="Pengaturan Harga Umum">
+                    <Property name="tabTitle" type="java.lang.String" value="Pengaturan Harga Umum"/>
                   </JTabbedPaneConstraints>
                 </Constraint>
               </Constraints>
@@ -890,8 +890,8 @@
               </Properties>
               <Constraints>
                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout" value="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout$JTabbedPaneConstraintsDescription">
-                  <JTabbedPaneConstraints tabName="Pegaturan Harga Per Jenis Barang">
-                    <Property name="tabTitle" type="java.lang.String" value="Pegaturan Harga Per Jenis Barang"/>
+                  <JTabbedPaneConstraints tabName="Pengaturan Harga Per Jenis Barang">
+                    <Property name="tabTitle" type="java.lang.String" value="Pengaturan Harga Per Jenis Barang"/>
                   </JTabbedPaneConstraints>
                 </Constraint>
               </Constraints>
@@ -1451,8 +1451,8 @@
               </Properties>
               <Constraints>
                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout" value="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout$JTabbedPaneConstraintsDescription">
-                  <JTabbedPaneConstraints tabName="Pegaturan Harga Per Barang">
-                    <Property name="tabTitle" type="java.lang.String" value="Pegaturan Harga Per Barang"/>
+                  <JTabbedPaneConstraints tabName="Pengaturan Harga Per Barang">
+                    <Property name="tabTitle" type="java.lang.String" value="Pengaturan Harga Per Barang"/>
                   </JTabbedPaneConstraints>
                 </Constraint>
               </Constraints>

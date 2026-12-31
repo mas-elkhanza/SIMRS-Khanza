@@ -1007,7 +1007,7 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
         FormInput.add(BtnPetugas);
         BtnPetugas.setBounds(399, 640, 28, 23);
 
-        icLabel18.setText("Pengawas (Pelaksana/Kotraktor) :");
+        icLabel18.setText("Pengawas (Pelaksana/Kontraktor) :");
         icLabel18.setName("icLabel18"); // NOI18N
         FormInput.add(icLabel18);
         icLabel18.setBounds(440, 640, 180, 23);

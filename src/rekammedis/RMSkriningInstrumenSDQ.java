@@ -2087,7 +2087,7 @@ public final class RMSkriningInstrumenSDQ extends javax.swing.JDialog {
         KesimpulanSkorE.setBounds(218, 890, 240, 23);
 
         jLabel59.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel59.setText("II. INTEPRETASI DAN KESIMPULAN HASIL PEMERIKSAAN (SDQ) :");
+        jLabel59.setText("II. INTERPRETASI DAN KESIMPULAN HASIL PEMERIKSAAN (SDQ) :");
         jLabel59.setName("jLabel59"); // NOI18N
         FormInput.add(jLabel59);
         jLabel59.setBounds(11, 873, 550, 23);

@@ -2441,7 +2441,7 @@ public class CompositionAwalKeperawatanRanap extends Composition {
                                     "}," +
                                     "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
                                     "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
-                                    "\"valueString\": \""+("Muskuloskletal Pergerakan Sendi : "+baris[121].toString()+", "+"Muskuloskletal Kekauatan Otot : "+baris[122].toString()+", "+"Muskuloskletal Nyeri Sendi : "+baris[123].toString()+(baris[124].toString().equals("")?"":", "+baris[124].toString())+", "+"Muskuloskletal Oedema : "+baris[125].toString()+(baris[126].toString().equals("")?"":", "+baris[126].toString())+", "+"Muskuloskletal Fraktur : "+baris[127].toString()+(baris[128].toString().equals("")?"":", "+baris[128].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                    "\"valueString\": \""+("Muskuloskeletal Pergerakan Sendi : "+baris[121].toString()+", "+"Muskuloskeletal Kekuatan Otot : "+baris[122].toString()+", "+"Muskuloskeletal Nyeri Sendi : "+baris[123].toString()+(baris[124].toString().equals("")?"":", "+baris[124].toString())+", "+"Muskuloskeletal Oedema : "+baris[125].toString()+(baris[126].toString().equals("")?"":", "+baris[126].toString())+", "+"Muskuloskeletal Fraktur : "+baris[127].toString()+(baris[128].toString().equals("")?"":", "+baris[128].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                "}";
                         json=kirimBaru("Observation");
                         root = mapper.readTree(json);
@@ -2621,7 +2621,7 @@ public class CompositionAwalKeperawatanRanap extends Composition {
                                     "}," +
                                     "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
                                     "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
-                                    "\"valueString\": \""+("Nutrisi Frekuesi Makan : "+baris[145].toString()+", "+"Nutrisi Jenis Makanan : "+baris[146].toString()+", "+"Nutrisi Porsi Makan : "+baris[147].toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                    "\"valueString\": \""+("Nutrisi Frekuensi Makan : "+baris[145].toString()+", "+"Nutrisi Jenis Makanan : "+baris[146].toString()+", "+"Nutrisi Porsi Makan : "+baris[147].toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                "}";
                         json=kirimBaru("Observation");
                         root = mapper.readTree(json);
@@ -5941,7 +5941,7 @@ public class CompositionAwalKeperawatanRanap extends Composition {
                                     "}," +
                                     "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
                                     "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
-                                    "\"valueString\": \""+("Muskuloskletal Pergerakan Sendi : "+baris[121].toString()+", "+"Muskuloskletal Kekauatan Otot : "+baris[122].toString()+", "+"Muskuloskletal Nyeri Sendi : "+baris[123].toString()+(baris[124].toString().equals("")?"":", "+baris[124].toString())+", "+"Muskuloskletal Oedema : "+baris[125].toString()+(baris[126].toString().equals("")?"":", "+baris[126].toString())+", "+"Muskuloskletal Fraktur : "+baris[127].toString()+(baris[128].toString().equals("")?"":", "+baris[128].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                    "\"valueString\": \""+("Muskuloskeletal Pergerakan Sendi : "+baris[121].toString()+", "+"Muskuloskeletal Kekuatan Otot : "+baris[122].toString()+", "+"Muskuloskeletal Nyeri Sendi : "+baris[123].toString()+(baris[124].toString().equals("")?"":", "+baris[124].toString())+", "+"Muskuloskeletal Oedema : "+baris[125].toString()+(baris[126].toString().equals("")?"":", "+baris[126].toString())+", "+"Muskuloskeletal Fraktur : "+baris[127].toString()+(baris[128].toString().equals("")?"":", "+baris[128].toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                "}";
                         json=kirimUbah("Observation",baris[129].toString());
                     }catch(Exception e){
@@ -6097,7 +6097,7 @@ public class CompositionAwalKeperawatanRanap extends Composition {
                                     "}," +
                                     "\"effectiveDateTime\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
                                     "\"issued\": \""+baris[8].toString().replace(" ", "T")+"+07:00\"," +
-                                    "\"valueString\": \""+("Nutrisi Frekuesi Makan : "+baris[145].toString()+", "+"Nutrisi Jenis Makanan : "+baris[146].toString()+", "+"Nutrisi Porsi Makan : "+baris[147].toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                    "\"valueString\": \""+("Nutrisi Frekuensi Makan : "+baris[145].toString()+", "+"Nutrisi Jenis Makanan : "+baris[146].toString()+", "+"Nutrisi Porsi Makan : "+baris[147].toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                "}";
                         json=kirimUbah("Observation",baris[148].toString());
                     }catch(Exception e){

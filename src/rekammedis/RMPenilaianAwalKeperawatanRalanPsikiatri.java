@@ -2269,7 +2269,7 @@ public final class RMPenilaianAwalKeperawatanRalanPsikiatri extends javax.swing.
         FormInput.add(KetRPOEfekSamping);
         KetRPOEfekSamping.setBounds(269, 490, 160, 23);
 
-        jLabel118.setText("Efek Samping Obat Psikatri :");
+        jLabel118.setText("Efek Samping Obat Psikiatri :");
         jLabel118.setName("jLabel118"); // NOI18N
         FormInput.add(jLabel118);
         jLabel118.setBounds(0, 490, 181, 23);

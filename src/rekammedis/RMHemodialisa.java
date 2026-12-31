@@ -1222,7 +1222,7 @@ public final class RMHemodialisa extends javax.swing.JDialog {
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>DATA HEMODIALIS<br><br></font>").
+                                            append("<font size='2' face='Tahoma'>DATA HEMODIALISA<br><br></font>").
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
@@ -1304,7 +1304,7 @@ public final class RMHemodialisa extends javax.swing.JDialog {
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>DATA HEMODIALIS<br><br></font>").
+                                            append("<font size='2' face='Tahoma'>DATA HEMODIALISA<br><br></font>").
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
@@ -1386,7 +1386,7 @@ public final class RMHemodialisa extends javax.swing.JDialog {
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>DATA HEMODIALIS<br><br></font>").
+                                            append("<font size='2' face='Tahoma'>DATA HEMODIALISA<br><br></font>").
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
@@ -1486,7 +1486,7 @@ public final class RMHemodialisa extends javax.swing.JDialog {
                         param.put("emailrs",akses.getemailrs());
                         param.put("logo",cachelogo.getLogo());
                         if(TCari.getText().equals("")){
-                            Valid.MyReportqry("rptDataHemodialisa.jasper","report","::[ Data Hemodialis ]::",
+                            Valid.MyReportqry("rptDataHemodialisa.jasper","report","::[ Data Hemodialisa ]::",
                                 "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,reg_periksa.umurdaftar,reg_periksa.sttsumur,"+
                                 "pasien.jk,hemodialisa.tanggal,hemodialisa.lama,hemodialisa.akses,hemodialisa.dialist,hemodialisa.transfusi,hemodialisa.penarikan, "+
                                 "hemodialisa.qb,hemodialisa.qd,hemodialisa.ureum,hemodialisa.hb,hemodialisa.hbsag,creatinin,hemodialisa.hiv,hemodialisa.hcv,hemodialisa.lain, "+
@@ -1497,7 +1497,7 @@ public final class RMHemodialisa extends javax.swing.JDialog {
                                 "inner join penyakit on hemodialisa.kd_penyakit=penyakit.kd_penyakit where "+
                                 "hemodialisa.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' order by hemodialisa.tanggal ",param);
                         }else{
-                            Valid.MyReportqry("rptDataHemodialisa.jasper","report","::[ Data Hemodialis ]::",
+                            Valid.MyReportqry("rptDataHemodialisa.jasper","report","::[ Data Hemodialisa ]::",
                                 "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,reg_periksa.umurdaftar,reg_periksa.sttsumur,"+
                                 "pasien.jk,hemodialisa.tanggal,hemodialisa.lama,hemodialisa.akses,hemodialisa.dialist,hemodialisa.transfusi,hemodialisa.penarikan, "+
                                 "hemodialisa.qb,hemodialisa.qd,hemodialisa.ureum,hemodialisa.hb,hemodialisa.hbsag,creatinin,hemodialisa.hiv,hemodialisa.hcv,hemodialisa.lain, "+

@@ -740,7 +740,7 @@
                     </Component>
                     <Component class="widget.Label" name="jLabel4">
                       <Properties>
-                        <Property name="text" type="java.lang.String" value="Jenis Anasthesi :"/>
+                        <Property name="text" type="java.lang.String" value="Jenis Anestesi :"/>
                         <Property name="name" type="java.lang.String" value="jLabel4" noResource="true"/>
                       </Properties>
                       <Constraints>

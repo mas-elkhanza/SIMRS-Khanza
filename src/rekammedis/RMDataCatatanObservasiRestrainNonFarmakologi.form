@@ -890,7 +890,7 @@
                 <Component class="widget.Label" name="jLabel12">
                   <Properties>
                     <Property name="horizontalAlignment" type="int" value="2"/>
-                    <Property name="text" type="java.lang.String" value="Observasi Lokasi Pemasangan Restarin :"/>
+                    <Property name="text" type="java.lang.String" value="Observasi Lokasi Pemasangan Restrain :"/>
                     <Property name="name" type="java.lang.String" value="jLabel12" noResource="true"/>
                   </Properties>
                   <Constraints>
@@ -1075,7 +1075,7 @@
                 <Component class="widget.Label" name="jLabel22">
                   <Properties>
                     <Property name="horizontalAlignment" type="int" value="2"/>
-                    <Property name="text" type="java.lang.String" value="Lokasi Pemasangan Restarin :"/>
+                    <Property name="text" type="java.lang.String" value="Lokasi Pemasangan Restrain :"/>
                     <Property name="name" type="java.lang.String" value="jLabel22" noResource="true"/>
                   </Properties>
                   <Constraints>

@@ -1434,7 +1434,7 @@
                     <Component class="widget.Label" name="jLabel224">
                       <Properties>
                         <Property name="horizontalAlignment" type="int" value="2"/>
-                        <Property name="text" type="java.lang.String" value="Riwayat Reseksi Kuratif Kanker Kolerektal"/>
+                        <Property name="text" type="java.lang.String" value="Riwayat Reseksi Kuratif Kanker Kolorektal"/>
                         <Property name="name" type="java.lang.String" value="jLabel224" noResource="true"/>
                       </Properties>
                       <Constraints>

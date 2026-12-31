@@ -1460,7 +1460,7 @@
                     <Component class="widget.Label" name="jLabel226">
                       <Properties>
                         <Property name="horizontalAlignment" type="int" value="2"/>
-                        <Property name="text" type="java.lang.String" value="Adanya Diagnosa Gangguang Jiwa"/>
+                        <Property name="text" type="java.lang.String" value="Adanya Diagnosa Gangguan Jiwa"/>
                         <Property name="name" type="java.lang.String" value="jLabel226" noResource="true"/>
                       </Properties>
                       <Constraints>

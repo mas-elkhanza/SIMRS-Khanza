@@ -2239,7 +2239,7 @@
                     </Component>
                     <Component class="widget.Label" name="jLabel30">
                       <Properties>
-                        <Property name="text" type="java.lang.String" value="Keterangan/Diskripsi Hasil :"/>
+                        <Property name="text" type="java.lang.String" value="Keterangan/Deskripsi Hasil :"/>
                         <Property name="name" type="java.lang.String" value="jLabel30" noResource="true"/>
                       </Properties>
                       <Constraints>

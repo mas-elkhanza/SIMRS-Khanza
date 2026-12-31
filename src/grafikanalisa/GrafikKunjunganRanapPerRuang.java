@@ -585,7 +585,7 @@ public class GrafikKunjunganRanapPerRuang extends javax.swing.JDialog {
                                         append("},");
                         }
 
-                        Valid.MyReportjson("rptKunjunganRanapPerRuang.jasper","report","::[ Laporan Jumlah Kunjuangan Ranap Per Ruang ]::",iyemcetak,param);
+                        Valid.MyReportjson("rptKunjunganRanapPerRuang.jasper","report","::[ Laporan Jumlah Kunjungan Ranap Per Ruang ]::",iyemcetak,param);
                         iyemcetak=null;
                         break;
                 }

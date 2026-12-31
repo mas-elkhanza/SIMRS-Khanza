@@ -25,7 +25,7 @@
                         <tbody>
                         <?php
                             $queryradiologi = bukaquery(
-                                "SELECT date_format(periksa_radiologi.tgl_periksa,'%d/%m/%Y') as tanggalperiksa, periksa_radiologi.jam, ".
+                                "SELECT DISTINCT date_format(periksa_radiologi.tgl_periksa,'%d/%m/%Y') as tanggalperiksa, periksa_radiologi.jam, ".
                                 "periksa_radiologi.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,dokter.nm_dokter,periksa_radiologi.tgl_periksa ".
                                 "FROM periksa_radiologi inner join reg_periksa on periksa_radiologi.no_rawat=reg_periksa.no_rawat ".
                                 "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis ".
