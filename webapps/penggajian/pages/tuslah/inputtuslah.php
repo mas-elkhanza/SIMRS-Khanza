@@ -37,7 +37,7 @@
                     $persen_kry        = $baris[3];
 		    $bagian_kry        = $baris[4];
                 }
-                echo"<input type=hidden name=pendapatan_tuslah value=$pendapatan_tuslah><input type=hidden name=action value=$action>";
+                echo"<input type=hidden name=action value=$action>";
             ?>
             <table width="100%" align="center">
                 <tr class="head">

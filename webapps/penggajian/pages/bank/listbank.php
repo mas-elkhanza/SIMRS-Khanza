@@ -18,7 +18,7 @@
                 $action  = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $keyword = isset($_POST['keyword'])?trim($_POST['keyword']):NULL;
                 $keyword = validTeks($keyword);
-                echo "<input type=hidden name=keyword value=$keyword><input type=hidden name=action value=$action>";
+                echo "<input type=hidden name=action value=$action>";
         ?>
         <table width="100%" align="center">
             <tr class="head">

@@ -37,7 +37,6 @@
                 $keyword        = validTeks4((isset($cari['keyword'])?$cari['keyword']:NULL),20);
                 $carabayar      = validTeks4((isset($cari['carabayar'])?$cari['carabayar']:NULL),30);
                 $poli           = validTeks4((isset($cari['poli'])?$cari['poli']:NULL),50);
-                echo "<input type=hidden name=carabayar value=$carabayar><input type=hidden name=poli value=$poli><input type=hidden name=keyword value=$keyword>";
             }
         ?>
     <div style="width: 100%; height: 80.4%; overflow: auto;">

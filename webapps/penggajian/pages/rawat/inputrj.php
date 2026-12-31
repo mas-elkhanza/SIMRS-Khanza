@@ -32,7 +32,7 @@
                 $kamar       = validTeks(isset($iyem['kamar'])?$iyem['kamar']:NULL);
                 $diagnosa    = validTeks(isset($iyem['diagnosa'])?$iyem['diagnosa']:NULL);
                 $jmlh        = validangka(isset($iyem['jmlh'])?$iyem['jmlh']:NULL);
-                echo "<input type=hidden name=tgl value=$tgl><input type=hidden name=tgl value=$tnd><input type=hidden name=action value=$action>";
+                echo "<input type=hidden name=action value=$action>";
 		$_sql        = "SELECT pegawai.nik,pegawai.nama FROM pegawai where pegawai.id='$id'";
                 $hasil       = bukaquery($_sql);
                 $baris       = mysqli_fetch_row($hasil);

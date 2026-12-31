@@ -20,7 +20,7 @@
                 $action   = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $tnj     = validTeks(isset($iyem['tnj'])?$iyem['tnj']:"");
                 $tnj2    = validTeks(isset($iyem['tnj2'])?$iyem['tnj2']:"");
-                echo "<input type=hidden name=tnj  value=$tnj><input type=hidden name=tnj2  value=$tnj2><input type=hidden name=action value=$action>";
+                echo "<input type=hidden name=action value=$action>";
             ?>
             <table width="100%" align="center">
                 <tr class="head">

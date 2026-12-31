@@ -29,7 +29,7 @@
                     $dep_id       = $baris[0];
                     $nama         = $baris[1];
                 }
-                echo"<input type=hidden name=dep_id value=$dep_id><input type=hidden name=action value=$action>";
+                echo"<input type=hidden name=action value=$action>";
             ?>
             <table width="100%" align="center">
                 <tr class="head">

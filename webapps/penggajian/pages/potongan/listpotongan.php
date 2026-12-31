@@ -22,7 +22,7 @@
             <?php
                $action      = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                $keyword     = validTeks(isset($iyem['keyword'])?$iyem['keyword']:NULL);
-               echo "<input type=hidden name=keyword value=$keyword><input type=hidden name=action value=$action>";
+               echo "<input type=hidden name=action value=$action>";
             ?>
             <table width="100%" align="center">
                 <tr class="head">

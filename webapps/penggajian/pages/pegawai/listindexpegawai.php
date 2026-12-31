@@ -32,7 +32,6 @@
             $keyword = isset($_POST['keyword'])?trim($_POST['keyword']):NULL;
             $keyword = validTeks($keyword);
             $status  = validTeks(isset($_POST['status'])?trim($_POST['status']):"AKTIF");
-            echo "<input type=hidden name=keyword value=$keyword><input type=hidden name=status value=$status>";
         ?>
           <table width="100%" align="center">
               <tr class="head">

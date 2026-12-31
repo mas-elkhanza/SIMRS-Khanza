@@ -32,7 +32,7 @@
                     $nama_evaluasi  = $baris[1];
                     $indek          = $baris[2];
                 }
-                echo"<input type=hidden name=kode_evaluasi value=$kode_evaluasi><input type=hidden name=action value=$action>";
+                echo"<input type=hidden name=action value=$action>";
             ?>
             <table width="100%" align="center">
                 <tr class="head">

@@ -33,7 +33,7 @@
                     $pendapatan      = isset($baris[0])?$baris[0]:"";
                     $persen          = isset($baris[1])?$baris[1]:"";
                 }
-                echo"<input type=hidden name=pendapatan value=$pendapatan><input type=hidden name=action value=$action>";
+                echo"<input type=hidden name=action value=$action>";
             ?>
             <table width="100%" align="center">
                 <tr class="head">

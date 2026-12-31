@@ -27,7 +27,7 @@
                     }
                     $nama      = $baris[0];
                 }
-                echo"<input type=hidden name=nama value=$nama><input type=hidden name=action value=$action>";
+                echo"<input type=hidden name=action value=$action>";
             ?>
             <table width="100%" align="center">
                 <tr class="head">

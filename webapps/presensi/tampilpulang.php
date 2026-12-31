@@ -13,7 +13,6 @@
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" enctype=multipart/form-data>
         <?php
                 $keyword      =cleankar(isset($iyem['keyword'])?$iyem['keyword']:NULL);
-                echo "<input type=hidden name=keyword value=$keyword>";
         ?>
             <table width="100%" align="center">
                 <tr class="head">

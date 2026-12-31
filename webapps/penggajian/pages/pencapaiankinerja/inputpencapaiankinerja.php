@@ -31,7 +31,7 @@
                     $nama_pencapaian  = $baris[1];
                     $indek            = $baris[2];
                 }
-                echo"<input type=hidden name=kode_pencapaian value=$kode_pencapaian><input type=hidden name=action value=$action>";
+                echo"<input type=hidden name=action value=$action>";
             ?>
             <table width="100%" align="center">
                 <tr class="head">

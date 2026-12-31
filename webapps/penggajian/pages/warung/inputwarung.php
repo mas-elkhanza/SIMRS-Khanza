@@ -37,7 +37,7 @@
                     $persen_kry        = isset($baris[3])?$baris[3]:"";
 		    $bagian_kry        = isset($baris[4])?$baris[4]:"";
                 }
-                echo"<input type=hidden name=pendapatan_warung value=$pendapatan_warung><input type=hidden name=action value=$action>";
+                echo"<input type=hidden name=action value=$action>";
             ?>
             <table width="100%" align="center">
                 <tr class="head">

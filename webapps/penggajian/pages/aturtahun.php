@@ -16,7 +16,7 @@
                 $action    = isset($_GET['action']) ? validTeks($_GET['action']):"TAMBAH" ;
                 $tahun     = validTeks(isset($iyem['tahun']) ? $iyem['tahun']:date("y"));
                 $bulan     = validTeks(isset($iyem['bulan']) ? $iyem['bulan']:date("m"));
-                echo "<input type=hidden name=tahun value=$tahun><input type=hidden name=action value=$action>";
+                echo "<input type=hidden name=action value=$action>";
             ?>
             <table width="100%" align="center">
                 <tr class="head">

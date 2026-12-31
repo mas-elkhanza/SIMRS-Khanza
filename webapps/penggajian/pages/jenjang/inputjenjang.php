@@ -33,7 +33,7 @@
                     $tnj       = $baris[2];
                     $indek     = $baris[3];
                 }
-                echo"<input type=hidden name=kode value=$kode><input type=hidden name=action value=$action>";
+                echo"<input type=hidden name=action value=$action>";
             ?>
             <table width="100%" align="center">
                 <tr class="head">

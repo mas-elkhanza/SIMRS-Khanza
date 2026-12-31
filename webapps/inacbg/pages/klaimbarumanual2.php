@@ -22,7 +22,6 @@
                 $carabayar      = validTeks4((isset($iyem['carabayar'])?$iyem['carabayar']:NULL),40);
                 $keyword        = validTeks4((isset($iyem['keyword'])?$iyem['keyword']:NULL),20);
                 $statuskirim    = validTeks(isset($iyem['statuskirim'])?$iyem['statuskirim']:NULL);
-                echo "<input type=hidden name=keyword value=$keyword>";
         ?>
         <div style="width: 100%; height: 85%; overflow: auto;">
         <?php

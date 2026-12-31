@@ -43,7 +43,7 @@
                 echo "";
                 $keyword = isset($_POST['keyword'])?trim($_POST['keyword']):NULL;
                 $keyword = validTeks($keyword);
-                echo "<input type=hidden name=keyword value=$keyword><input type=hidden name=action value=CARI>";
+                echo "<input type=hidden name=action value=CARI>";
         ?>
             <table width="100%" align="center">
                 <tr class="head">
@@ -109,21 +109,22 @@
                     $nilaiindekref = array();
     		while($baris = mysqli_fetch_array($hasilcari)) {
     			$masa_kerja=0;
-                            if(validangka($baris["masker"])<1){
+    			$masker    =validangka($baris["masker"]);
+                            if($masker<1){
                                 $masa_kerja=0;
-                            }else if((validangka($baris["masker"])>=1)&&(validangka($baris["masker"])<2)){
+                            }else if(($masker>=1)&&($masker<2)){
                                 $masa_kerja=2;
-                            }else if((validangka($baris["masker"])>=2)&&(validangka($baris["masker"])<3)){
+                            }else if(($masker>=2)&&($masker<3)){
                                 $masa_kerja=4;
-                            }else if((validangka($baris["masker"])>=3)&&(validangka($baris["masker"])<4)){
+                            }else if(($masker>=3)&&($masker<4)){
                                 $masa_kerja=6;
-                            }else if((validangka($baris["masker"])>=4)&&(validangka($baris["masker"])<5)){
+                            }else if(($masker>=4)&&($masker<5)){
                                 $masa_kerja=8;
-                            }else if((validangka($baris["masker"])>=5)&&(validangka($baris["masker"])<6)){
+                            }else if(($masker>=5)&&($masker<6)){
                                 $masa_kerja=10;
-                            }else if((validangka($baris["masker"])>=6)&&(validangka($baris["masker"])<7)){
+                            }else if(($masker>=6)&&($masker<7)){
                                 $masa_kerja=12;
-                            }else if(validangka($baris["masker"])>=7){
+                            }else if($masker>=7){
                                 $masa_kerja=14;
                             }
 
@@ -297,21 +298,22 @@
                           }
 
                           $masa_kerja=0;
-                            if(validangka($baris["masker"])<1){
+                          $masker    =validangka($baris["masker"]);
+                            if($masker<1){
                                 $masa_kerja=0;
-                            }else if((validangka($baris["masker"])>=1)&&(validangka($baris["masker"])<2)){
+                            }else if(($masker>=1)&&($masker<2)){
                                 $masa_kerja=2;
-                            }else if((validangka($baris["masker"])>=2)&&(validangka($baris["masker"])<3)){
+                            }else if(($masker>=2)&&($masker<3)){
                                 $masa_kerja=4;
-                            }else if((validangka($baris["masker"])>=3)&&(validangka($baris["masker"])<4)){
+                            }else if(($masker>=3)&&($masker<4)){
                                 $masa_kerja=6;
-                            }else if((validangka($baris["masker"])>=4)&&(validangka($baris["masker"])<5)){
+                            }else if(($masker>=4)&&($masker<5)){
                                 $masa_kerja=8;
-                            }else if((validangka($baris["masker"])>=5)&&(validangka($baris["masker"])<6)){
+                            }else if(($masker>=5)&&($masker<6)){
                                 $masa_kerja=10;
-                            }else if((validangka($baris["masker"])>=6)&&(validangka($baris["masker"])<7)){
+                            }else if(($masker>=6)&&($masker<7)){
                                 $masa_kerja=12;
-                            }else if(validangka($baris["masker"])>=7){
+                            }else if($masker>=7){
                                 $masa_kerja=14;
                             }
                           

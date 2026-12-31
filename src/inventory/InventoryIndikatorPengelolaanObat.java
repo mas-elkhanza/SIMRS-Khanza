@@ -38,7 +38,7 @@ public class InventoryIndikatorPengelolaanObat extends javax.swing.JDialog {
     private Connection koneksi=koneksiDB.condb();
     private PreparedStatement ps;
     private ResultSet rs;
-    private volatile boolean kriteriaberubah=true;
+    private volatile boolean kriteriaberubah=false;
     private int i=0,jumlahitem=0,jumlahstokmati=0,jumlahkurang=0,bulanpakai=0;
     private double stokawal=0,stokakhir=0,pakai=0,pakai3=0,rusak=0,hargabeli=0,ratapakai=0,tersedia=0,nilaidistribusi=0,reratapersediaan=0,
                    totaldistribusi=0,totalpersediaan=0,totalstokakhir=0,totalrusak=0,itor=0,persenstokmati=0,persenrusak=0,waktutunggu=0,bulan=0;
@@ -713,6 +713,8 @@ public class InventoryIndikatorPengelolaanObat extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnAllKeyPressed
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
+        runBackground(() ->tampil());
+        
         ThnCari.addItemListener(e -> {
             if(e.getStateChange()==java.awt.event.ItemEvent.SELECTED){
                 kriteriaberubah=true;
@@ -900,9 +902,9 @@ public class InventoryIndikatorPengelolaanObat extends javax.swing.JDialog {
                         pakai=pakai+bulan;
                         if(bulan>0){
                             bulanpakai++;
-                        }
-                        if(i>8){
-                            pakai3=pakai3+bulan;
+                            if(i>8){
+                                pakai3=pakai3+bulan;
+                            }
                         }
                     }
                     if(pakai<=0){

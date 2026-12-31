@@ -109,7 +109,7 @@ public class InventoryRencanaKebutuhanObat extends javax.swing.JDialog {
             }else if(i==4){
                 column.setPreferredWidth(90);
             }else if(i==5){
-                column.setPreferredWidth(110);
+                column.setPreferredWidth(112);
             }else if(i==6){
                 column.setPreferredWidth(130);
             }else if(i==7){
@@ -134,9 +134,9 @@ public class InventoryRencanaKebutuhanObat extends javax.swing.JDialog {
             }else if(i==16){
                 column.setPreferredWidth(135);
             }else if(i==17){
-                column.setPreferredWidth(135);
+                column.setPreferredWidth(136);
             }else if(i==18){
-                column.setPreferredWidth(120);
+                column.setPreferredWidth(121);
             }else if(i==19){
                 column.setPreferredWidth(100);
             }else if(i==20){

@@ -17,7 +17,7 @@
                 $action     =isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $tnj        =validTeks(isset($iyem['tnj'])?$iyem['tnj']:NULL);
                 $pendidikan =validTeks(isset($iyem['pendidikan'])?$iyem['pendidikan']:NULL);
-                echo "<input type=hidden name=pendidikan  value=$pendidikan><input type=hidden name=action value=$action>";
+                echo "<input type=hidden name=action value=$action>";
             ?>
             <table width="100%" align="center">
                 <tr class="head">

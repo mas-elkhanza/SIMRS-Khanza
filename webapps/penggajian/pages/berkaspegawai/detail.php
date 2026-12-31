@@ -69,9 +69,9 @@
                 if ((!empty($nik))&&(!empty($kode))&&(!empty($dokumen))) {
                     switch($action) {
                         case "TAMBAH":
-                            if((strtolower(substr($dokumen,-4))==".jpg")||(strtolower(substr($dokumen,-4))==".pdf")||(strtolower(substr($dokumen,-5))==".jpeg")){
+                            if(in_array(strtolower(substr($dokumen,-4)),array(".jpg",".pdf"),true)||(strtolower(substr($dokumen,-5))==".jpeg")){
                                 if(($_FILES['dokumen']['type'] == 'application/pdf')||($_FILES['dokumen']['type'] == 'image/jpeg')||($_FILES['dokumen']['type'] == 'image/jpg')){
-                                    if(((@mime_content_type($_FILES['dokumen']['tmp_name'])== 'application/pdf')||(@mime_content_type($_FILES['dokumen']['tmp_name'])== 'image/jpeg')||(@mime_content_type($_FILES['dokumen']['tmp_name'])== 'image/jpg'))&&validIsiUpload($_FILES['dokumen']['tmp_name'])){
+                                    if(in_array(@mime_content_type($_FILES['dokumen']['tmp_name']),array('application/pdf','image/jpeg','image/jpg'),true)&&validIsiUpload($_FILES['dokumen']['tmp_name'])){
                                         try {
                                             if(Tambah(" berkas_pegawai "," '$nik','$tgl_uploud','$kode','$dokumen' "," Berkas Pegawai ")){
                                                 if(!@move_uploaded_file($_FILES['dokumen']['tmp_name'],$dokumen)){

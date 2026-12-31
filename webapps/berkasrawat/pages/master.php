@@ -19,7 +19,7 @@
 
                 $urlDetail = "?act=MasterBerkas&action=TAMBAH";
                 
-                echo "<input type=hidden name=kode  value=$kode><input type=hidden name=action value=$action>";
+                echo "<input type=hidden name=action value=$action>";
                 echo "<div align='center' class='link'>
                           <a href=?act=List>| List Berkas |</a>
                       </div>";

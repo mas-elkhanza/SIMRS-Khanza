@@ -11,7 +11,7 @@
                     echo "";
                     $action      = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                     $keyword     = validTeks4((isset($_GET['keyword'])?$_GET['keyword']:NULL),25);
-                    echo "<input type=hidden name=keyword value=$keyword><input type=hidden name=action value=$action>";
+                    echo "<input type=hidden name=action value=$action>";
             ?>
             <div style="width: 100%; height: 91%; overflow: auto;">
             <?php

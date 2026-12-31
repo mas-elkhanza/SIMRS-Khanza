@@ -16,7 +16,7 @@
                 $id                = validTeks(isset($iyem['id'])?$iyem['id']:NULL);
                 $jmlks             = validangka(isset($iyem['jmlks'])?$iyem['jmlks']:NULL);
                 $bsr               = validangka(isset($iyem['bsr'])?$iyem['bsr']:NULL);
-                echo "<input type=hidden name=id  value=$id><input type=hidden name=action value=$action>";
+                echo "<input type=hidden name=action value=$action>";
             ?>
             <table width="100%" align="center">
                 <tr class="head">

@@ -31,7 +31,7 @@
                     $nama_kelompok  = $baris[1];
                     $indek          = $baris[2];
                 }
-                echo"<input type=hidden name=kode_kelompok value=$kode_kelompok><input type=hidden name=action value=$action>";
+                echo"<input type=hidden name=action value=$action>";
             ?>
             <table width="100%" align="center">
                 <tr class="head">

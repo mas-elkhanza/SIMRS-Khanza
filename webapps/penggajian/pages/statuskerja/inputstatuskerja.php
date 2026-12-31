@@ -32,7 +32,7 @@
                     $indek        = $baris[2];
                     $hakcuti      = $baris[3];
                 }
-                echo"<input type=hidden name=stts value=$stts><input type=hidden name=action value=$action>";
+                echo"<input type=hidden name=action value=$action>";
             ?>
             <table width="100%" align="center">
                 <tr class="head">

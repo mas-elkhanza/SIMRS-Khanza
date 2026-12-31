@@ -36,7 +36,7 @@
         <?php
                 echo "";
                 $keyword     =validTeks(isset($iyem['keyword'])?$iyem['keyword']:"");
-                echo "<input type=hidden name=keyword value=$keyword><input type=hidden name=action value=$action>";
+                echo "<input type=hidden name=action value=$action>";
         ?>
             <table width="100%" align="center">
                 <tr class="head">

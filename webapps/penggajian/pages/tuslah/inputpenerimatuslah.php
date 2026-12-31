@@ -34,7 +34,7 @@
                     $id          = $baris[0];
                     $persen      = $baris[1];
                 }
-                echo"<input type=hidden name=id value=$id><input type=hidden name=action value=$action>";
+                echo"<input type=hidden name=action value=$action>";
             ?>
             <table width="100%" align="center">
                 <tr class="head">

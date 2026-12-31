@@ -17,8 +17,9 @@
                 $tanggal            = validTeks4((isset($iyem['tanggal'])?$iyem['tanggal']:NULL),14);
                 $jam                = validTeks5((isset($iyem['jam'])?$iyem['jam']:NULL),14);
                 $kd_jenis_prw       = validTeks4((isset($iyem['kd_jenis_prw'])?$iyem['kd_jenis_prw']:NULL),20);
-                $no_rm              = getOne("select reg_periksa.no_rkm_medis from reg_periksa where reg_periksa.no_rawat='$no_rawat'");
-                $nama_pasien        = getOne("select pasien.nm_pasien from pasien where pasien.no_rkm_medis='$no_rm'");
+                $datapasien         = mysqli_fetch_row(bukaquery("select reg_periksa.no_rkm_medis,pasien.nm_pasien from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis where reg_periksa.no_rawat='$no_rawat'"));
+                $no_rm              = isset($datapasien[0])?$datapasien[0]:"";
+                $nama_pasien        = isset($datapasien[1])?$datapasien[1]:"";
                 $nm_perawatan       = getOne("select nm_perawatan from jns_perawatan_lab where kd_jenis_prw='$kd_jenis_prw'");
                 echo "<input type=hidden name=action value=$action>";
             ?>
@@ -56,7 +57,7 @@
                     $gambar       = "pages/upload/".(isset($_FILES['gambar']['name'])?namaUploadAcak($_FILES['gambar']['name']):"");
                     if((strtolower(substr($gambar,-4))==".jpg")||(strtolower(substr($gambar,-5))==".jpeg")){
                         if(($_FILES['gambar']['type'] == 'image/jpeg')||($_FILES['gambar']['type'] == 'image/jpg')){
-                            if(((@mime_content_type($_FILES['gambar']['tmp_name'])== 'image/jpeg')||(@mime_content_type($_FILES['gambar']['tmp_name'])== 'image/jpg'))&&validIsiUpload($_FILES['gambar']['tmp_name'])){
+                            if(in_array(@mime_content_type($_FILES['gambar']['tmp_name']),array('image/jpeg','image/jpg'),true)&&validIsiUpload($_FILES['gambar']['tmp_name'])){
                                 if ((!empty($no_rawat))&&(!empty($kd_jenis_prw))&&(!empty($gambar))) {
                                     try {
                                         if(Tambah(" detail_periksa_labpa_gambar "," '$no_rawat','$kd_jenis_prw','$tanggal','$jam','$gambar' "," Gambar Lab PA ")){

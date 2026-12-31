@@ -23,7 +23,6 @@
                 $dokter         = validTeks(isset($iyem['dokter'])?$iyem['dokter']:NULL);
                 $statusdata     = validTeks(isset($iyem['statusdata'])?$iyem['statusdata']:NULL);
                 $poli           = validTeks(isset($iyem['poli'])?$iyem['poli']:NULL);
-                echo "<input type=hidden name=statusdata value=$statusdata><input type=hidden name=dokter value=$dokter><input type=hidden name=poli value=$poli><input type=hidden name=keyword value=$keyword>";
             ?>
             <div style="width: 100%; height: 85.4%; overflow: auto;">
             <?php        

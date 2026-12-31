@@ -31,7 +31,7 @@
                     $nama_emergency = $baris[1];
                     $indek          = $baris[2];
                 }
-                echo"<input type=hidden name=kode_emergency value=$kode_emergency><input type=hidden name=action value=$action>";
+                echo"<input type=hidden name=action value=$action>";
             ?>
             <table width="100%" align="center">
                 <tr class="head">

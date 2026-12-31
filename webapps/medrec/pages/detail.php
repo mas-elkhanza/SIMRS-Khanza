@@ -99,9 +99,9 @@
                     $terakhir_daftar    = validTeks4(trim(isset($_POST['ThnTerakhir'])?$_POST['ThnTerakhir']:"")."-".trim(isset($_POST['BlnTerakhir'])?$_POST['BlnTerakhir']:"")."-".trim(isset($_POST['TglTerakhir'])?$_POST['TglTerakhir']:""),20);
                     $tgl_retensi        = validTeks4(trim(isset($_POST['ThnRetensi'])?$_POST['ThnRetensi']:"")."-".trim(isset($_POST['BlnRetensi'])?$_POST['BlnRetensi']:"")."-".trim(isset($_POST['TglRetensi'])?$_POST['TglRetensi']:""),20);
                     $dokumen            = "pages/upload/".(isset($_FILES['dokumen']['name'])?namaUploadAcak($_FILES['dokumen']['name']):"");
-                    if((strtolower(substr($dokumen,-4))==".jpg")||(strtolower(substr($dokumen,-4))==".pdf")||(strtolower(substr($dokumen,-5))==".jpeg")){
+                    if(in_array(strtolower(substr($dokumen,-4)),array(".jpg",".pdf"),true)||(strtolower(substr($dokumen,-5))==".jpeg")){
                         if(($_FILES['dokumen']['type'] == 'application/pdf')||($_FILES['dokumen']['type'] == 'image/jpeg')||($_FILES['dokumen']['type'] == 'image/jpg')){
-                            if(((@mime_content_type($_FILES['dokumen']['tmp_name'])== 'application/pdf')||(@mime_content_type($_FILES['dokumen']['tmp_name'])== 'image/jpeg')||(@mime_content_type($_FILES['dokumen']['tmp_name'])== 'image/jpg'))&&validIsiUpload($_FILES['dokumen']['tmp_name'])){
+                            if(in_array(@mime_content_type($_FILES['dokumen']['tmp_name']),array('application/pdf','image/jpeg','image/jpg'),true)&&validIsiUpload($_FILES['dokumen']['tmp_name'])){
                                 if ((!empty($id))&&(!empty($dokumen))) {
                                     switch($action) {
                                         case "TAMBAH":
