@@ -38,6 +38,7 @@
                     $carabayar      = validTeks4((isset($_POST['carabayar'])?str_replace("_"," ",trim(isset($_POST['carabayar'])?$_POST['carabayar']:"")):NULL),40);
                     $statuskirim    = validTeks4((isset($_POST['statuskirim'])?str_replace("_"," ",trim(isset($_POST['statuskirim'])?$_POST['statuskirim']:"")):NULL),40);
             }
+            $statuskirimurl = str_replace(" ","_",(string)$statuskirim);
             if(empty($tahunawal)){
                 $tahunawal=date('Y');
             }
@@ -80,7 +81,6 @@
                             <td width='12%'><div align='center'>Status</div></td>
                         </tr>";
                         $carabayarurl = str_replace(" ","_",(string)$carabayar);
-                        $statuskirimurl = str_replace(" ","_",(string)$statuskirim);
                         while($baris = mysqli_fetch_array($hasil)) {
                             $statuscovid="Bukan Corona";
                             $aksi="BukanCorona";
@@ -106,10 +106,10 @@
                                         echo $baris["rk_prosedur"];
                                  echo  "</td>
                                         <td valign='center' align='center'>
-                                            <!-- <a href='?act=KlaimBaruManual2&action=InputCorona&norawat=".$baris["no_rawat"]."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&codernik=$codernik&keyword=".urlencode($keyword)."&carabayar=".urlencode($carabayar)."&statuskirim=$statuskirim'>[$statuscovid]</a><br> -->
-                                            <a href='?act=KlaimBaruManual2&action=RiwayatPerawatan&norawat=".$baris["no_rawat"]."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&codernik=$codernik&keyword=".urlencode($keyword)."&carabayar=".urlencode($carabayar)."&statuskirim=$statuskirim'>[Riwayat Perawatan]</a><br>
-                                            <a href='?act=KlaimBaruManual2&action=DataBilling&norawat=".$baris["no_rawat"]."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&codernik=$codernik&keyword=".urlencode($keyword)."&carabayar=".urlencode($carabayar)."&statuskirim=$statuskirim'>[Billing]</a><br>
-                                            <a href='?act=KlaimBaruManual2&action=InputDiagnosa&norawat=".$baris["no_rawat"]."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&codernik=$codernik&keyword=".urlencode($keyword)."&carabayar=".urlencode($carabayar)."&statuskirim=$statuskirim'>[Input Diagnosa]</a><br>
+                                            <!-- <a href='?act=KlaimBaruManual2&action=InputCorona&norawat=".$baris["no_rawat"]."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&codernik=$codernik&keyword=".urlencode($keyword)."&carabayar=".urlencode($carabayar)."&statuskirim=$statuskirimurl'>[$statuscovid]</a><br> -->
+                                            <a href='?act=KlaimBaruManual2&action=RiwayatPerawatan&norawat=".$baris["no_rawat"]."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&codernik=$codernik&keyword=".urlencode($keyword)."&carabayar=".urlencode($carabayar)."&statuskirim=$statuskirimurl'>[Riwayat Perawatan]</a><br>
+                                            <a href='?act=KlaimBaruManual2&action=DataBilling&norawat=".$baris["no_rawat"]."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&codernik=$codernik&keyword=".urlencode($keyword)."&carabayar=".urlencode($carabayar)."&statuskirim=$statuskirimurl'>[Billing]</a><br>
+                                            <a href='?act=KlaimBaruManual2&action=InputDiagnosa&norawat=".$baris["no_rawat"]."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&codernik=$codernik&keyword=".urlencode($keyword)."&carabayar=".urlencode($carabayar)."&statuskirim=$statuskirimurl'>[Input Diagnosa]</a><br>
                                             ".$status."
                                         </td>                                
                                      </tr>";
@@ -132,7 +132,7 @@
             if(($action=="InputDiagnosa")||($action=="InputCorona")||($action=="RiwayatPerawatan")||($action=="DataBilling")) {
                 HapusAll("temppanggilnorawat");
                 InsertData2("temppanggilnorawat","'$norawat'");
-                echo "<meta http-equiv='refresh' content='1;URL=?act=KlaimBaruManual2&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&codernik=$codernik&action=no&keyword=".urlencode($keyword)."&carabayar=".urlencode($carabayar)."&statuskirim=$statuskirim'>";
+                echo "<meta http-equiv='refresh' content='1;URL=?act=KlaimBaruManual2&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&codernik=$codernik&action=no&keyword=".urlencode($keyword)."&carabayar=".urlencode($carabayar)."&statuskirim=$statuskirimurl'>";
             }
 
             $BtnKeluar=isset($_POST['BtnKeluar'])?$_POST['BtnKeluar']:NULL;

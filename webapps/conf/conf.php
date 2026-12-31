@@ -1383,12 +1383,34 @@
                 return $isi;
             }
         }
+        //link berkutip dibaca sampai kutip penutup karena nilainya boleh berspasi, link tanpa kutip sampai spasi, URL meta refresh sampai kutip
         $linkjadi=array();
-        return preg_replace_callback('/((?:href|action)\s*=\s*["\']?|URL=)([^"\'\s>?#]*\?[^"\'\s>#]+)/i',function($m) use (&$linkjadi){
-            if(!isset($linkjadi[$m[2]])){
-                $linkjadi[$m[2]]=iyemUrl($m[2]);
+        return preg_replace_callback('/((?:href|action)\s*=\s*)("[^"]*"|\'[^\']*\'|[^"\'\s>]+)|(;\s*URL\s*=\s*)([^"\'>]+)/i',function($m) use (&$linkjadi){
+            if(isset($m[3])&&($m[3]!=="")){
+                $awal=$m[3];
+                $kutip="";
+                $link=$m[4];
+            }else{
+                $awal=$m[1];
+                $kutip=$m[2][0];
+                if(($kutip==="\"")||($kutip==="'")){
+                    $link=substr($m[2],1,-1);
+                }else{
+                    $kutip="";
+                    $link=$m[2];
+                }
             }
-            return $m[1].$linkjadi[$m[2]];
+            $tanya=strpos($link,"?");
+            $pagar=strpos($link,"#");
+            if(($tanya===false)||(($pagar!==false)&&($pagar<$tanya))){
+                return $m[0];
+            }
+            $bagian=($pagar===false)?"":substr($link,$pagar);
+            $link=($pagar===false)?$link:substr($link,0,$pagar);
+            if(!isset($linkjadi[$link])){
+                $linkjadi[$link]=iyemUrl($link);
+            }
+            return $awal.$kutip.$linkjadi[$link].$bagian.$kutip;
         },$isi);
     }
 
