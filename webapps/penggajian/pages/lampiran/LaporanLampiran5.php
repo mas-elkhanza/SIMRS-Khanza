@@ -82,7 +82,6 @@
                         or pegawai.stts_aktif='AKTIF' and pegawai.jbtn like '%".$keyword."%' or pegawai.stts_aktif='AKTIF' and pegawai.pendidikan like '%".$keyword."%' 
                         or pegawai.stts_aktif='AKTIF' and jnj_jabatan.nama like '%".$keyword."%' or pegawai.stts_aktif='AKTIF' and departemen.nama like '%".$keyword."%' order by pegawai.id ASC ";
                 $hasil=bukaquery($_sql);
-                $jumlah=mysqli_num_rows($hasil);
 
                         $ttlgapok=0;
                         $ttltnjjbtn=0;

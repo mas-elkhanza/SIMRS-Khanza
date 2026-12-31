@@ -18,7 +18,7 @@
                 echo "";
                 $action             =isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $id                 =validTeks(isset($iyem['id'])?$iyem['id']:NULL);
-                $jml                = validangka(isset($_GET['jml'])?$_GET['jml']:NULL);
+                $jml                = validangka(isset($iyem['jml'])?$iyem['jml']:NULL);
                 echo "<input type=hidden name=id  value=$id><input type=hidden name=action value=$action>";
 		$_sql = "SELECT nik,nama FROM pegawai where id='$id'";
                 $hasil=bukaquery($_sql);

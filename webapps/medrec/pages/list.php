@@ -47,17 +47,18 @@
                             }
                             mysqli_data_seek($hasil,0);
                             while($baris = mysqli_fetch_array($hasil)) {
+                                $iyemlink = encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e");
                                 echo "<tr class='isi' title='$baris[0] $baris[1]'>
                                         <td valign='top'>
                                             <center>
-                                                <a href=?act=Detail&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">[Detail]</a>
+                                                <a href=?act=Detail&action=TAMBAH&iyem=".$iyemlink.">[Detail]</a>
                                             </center>
                                        </td>
-                                        <td valign='top'><a href=?act=Detail&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">$baris[0]</a></td>
-                                        <td valign='top'><a href=?act=Detail&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">$baris[1]</a></td>
-                                        <td valign='top'><a href=?act=Detail&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">$baris[2]</a></td>
-                                        <td valign='top'><a href=?act=Detail&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">$baris[3]</a></td>
-                                        <td valign='top'><a href=?act=Detail&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">$baris[4]</a></td>
+                                        <td valign='top'><a href=?act=Detail&action=TAMBAH&iyem=".$iyemlink.">$baris[0]</a></td>
+                                        <td valign='top'><a href=?act=Detail&action=TAMBAH&iyem=".$iyemlink.">$baris[1]</a></td>
+                                        <td valign='top'><a href=?act=Detail&action=TAMBAH&iyem=".$iyemlink.">$baris[2]</a></td>
+                                        <td valign='top'><a href=?act=Detail&action=TAMBAH&iyem=".$iyemlink.">$baris[3]</a></td>
+                                        <td valign='top'><a href=?act=Detail&action=TAMBAH&iyem=".$iyemlink.">$baris[4]</a></td>
                                         <td  valign='top'>
                                            <table width='100%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>";
                                                 $barisdetail = isset($dataretensi[$baris[0]])?$dataretensi[$baris[0]]:array();

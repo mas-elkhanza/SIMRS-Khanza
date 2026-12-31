@@ -24,7 +24,7 @@
     </head>
     <body>
    <?php
-        $keyword = validTeks((isset($iyem['keyword'])?$iyem['keyword']:""));
+        $keyword = validTeks(isset($iyem['keyword'])?$iyem['keyword']:"");
         $_sql    = "SELECT bidang.nama FROM bidang where bidang.nama like '%".$keyword."%' ORDER BY bidang.nama ASC ";
         $hasil   = bukaquery($_sql);
         $jumlah  = mysqli_num_rows($hasil);

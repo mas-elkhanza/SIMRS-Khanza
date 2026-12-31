@@ -20,7 +20,7 @@
         <form name="frm_pelatihan" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 $action   = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $id       = validTeks(str_replace("_"," ",isset($iyem['id'])?str_replace("_"," ",$iyem['id']):""));
+                $id       = validTeks(isset($iyem['id'])?$iyem['id']:"");
                 if($action != "UBAH"){
                     $persen      = "";
                 }else{

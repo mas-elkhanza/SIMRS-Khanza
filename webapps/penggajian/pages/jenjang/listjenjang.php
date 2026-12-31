@@ -44,11 +44,12 @@
                         <td width='10%'><div align='center'>Index</div></td>
                     </tr>";
                     while($baris = mysqli_fetch_array($hasil)) {
+                        $iyemlink = encrypt_decrypt(json_encode(array("kode"=>$baris[0])),"e");
                         echo "<tr class='isi'>
                                 <td>
                                     <center>
-                                        <a href=?act=InputJenjang&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("kode"=>str_replace(" ","_",$baris[0]))),"e").">[edit]</a>";?>
-                                        <a href="?act=ListJenjang&action=HAPUS&iyem=<?php echo encrypt_decrypt(json_encode(array("kode"=>$baris[0])),"e"); ?>" >[hapus]</a>
+                                        <a href=?act=InputJenjang&action=UBAH&iyem=".$iyemlink.">[edit]</a>";?>
+                                        <a href="?act=ListJenjang&action=HAPUS&iyem=<?php echo $iyemlink; ?>" >[hapus]</a>
                             <?php
                             echo "</center>
                                </td>
@@ -84,7 +85,7 @@
     </div>
     <?php
         if(mysqli_num_rows($hasil)!=0) {
-            $iyemlaporan = encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".buatPassHybrid()."\"}","e");
+            $iyemlaporan = encrypt_decrypt(json_encode(array("keyword"=>$keyword,"usere"=>USERHYBRIDWEB,"passwordte"=>buatPassHybrid())),"e");
             echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
                         <td><div align='left'>Data : $jumlah | <a target=_blank href=../penggajian/pages/jenjang/LaporanJenjang.php?iyem=".$iyemlaporan.">Laporan</a> | <a target=_blank href=../penggajian/pages/jenjang/LaporanJenjangExel.php?iyem=".$iyemlaporan.">Excel</a> |</div></td>

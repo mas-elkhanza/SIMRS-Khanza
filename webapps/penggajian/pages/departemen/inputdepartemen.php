@@ -16,7 +16,7 @@
             <?php
                 echo "";
                 $action     = isset($_GET['action'])?validTeks($_GET['action']):null;
-                $dep_id     = validTeks(isset($iyem['dep_id'])?str_replace("_"," ",$iyem['dep_id']):NULL);
+                $dep_id     = validTeks(isset($iyem['dep_id'])?$iyem['dep_id']:NULL);
                 if($action != "UBAH"){
                     $nama      = "";
                 }else{

@@ -14,10 +14,10 @@
             $tgl1     = validTeks(isset($iyem['tgl1'])?$iyem['tgl1']:NULL);
             $tgl2     = validTeks(isset($iyem['tgl2'])?$iyem['tgl2']:NULL);
             $action   = validTeks(isset($_GET['action'])?$_GET['action']:NULL);
-            $keyword  = validTeks(isset($iyem['keyword'])?str_replace("_"," ",$iyem['keyword']):NULL);
-            $ruang    = validTeks(isset($iyem['ruang'])?str_replace("_"," ",$iyem['ruang']):NULL);
-            $sttssurat= validTeks(isset($iyem['sttssurat'])?str_replace("_"," ",$iyem['sttssurat']):NULL);
-            $sttsbalas= validTeks(isset($iyem['sttsbalas'])?str_replace("_"," ",$iyem['sttsbalas']):NULL);
+            $keyword  = validTeks(isset($iyem['keyword'])?$iyem['keyword']:NULL);
+            $ruang    = validTeks(isset($iyem['ruang'])?$iyem['ruang']:NULL);
+            $sttssurat= validTeks(isset($iyem['sttssurat'])?$iyem['sttssurat']:NULL);
+            $sttsbalas= validTeks(isset($iyem['sttsbalas'])?$iyem['sttsbalas']:NULL);
         ?>
     <div style="width: 100%; height: 99.9%; overflow: auto;">
     <?php        

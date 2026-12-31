@@ -15,7 +15,7 @@
         <form name="frm_pelatihan" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 $action     = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $stts       = validTeks(isset($iyem['stts'])?str_replace("_"," ",$iyem['stts']):NULL);
+                $stts       = validTeks(isset($iyem['stts'])?$iyem['stts']:NULL);
                 if($action != "UBAH"){
                     $ktg    = "";
                 }else{

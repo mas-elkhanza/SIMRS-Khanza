@@ -17,7 +17,7 @@
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 $action        = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $stts          = validTeks(isset($iyem['stts'])?str_replace("_"," ",$iyem['stts']):NULL);
+                $stts          = validTeks(isset($iyem['stts'])?$iyem['stts']:NULL);
                 $wajib         = validangka(isset($iyem['wajib'])?$iyem['wajib']:NULL);
                 echo "<input type=hidden name=stts  value=$stts><input type=hidden name=action value=$action>";
             ?>
@@ -46,7 +46,7 @@
                             case "TAMBAH":
                                 try {
                                     Tambah(" koperasi "," '$stts','$wajib' "," Status Keanggotaan Koperasi ");
-                                    echo"<meta http-equiv='refresh' content='1;URL=?act=DetailKoperasi&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("stts"=>str_replace(" ","_",$stts))),"e")."'>";
+                                    echo"<meta http-equiv='refresh' content='1;URL=?act=DetailKoperasi&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("stts"=>$stts)),"e")."'>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Status keanggotaan sudah ada..!!!</b>";
@@ -58,7 +58,7 @@
 			    case "UBAH":
                                 try {
                                     Ubah(" koperasi ","wajib='$wajib' WHERE stts='$stts'"," Status Keanggotaan Koperasi ");
-                                    echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=?act=DetailKoperasi&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("stts"=>str_replace(" ","_",$stts))),"e")."'></head><body></body></html>";
+                                    echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=?act=DetailKoperasi&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("stts"=>$stts)),"e")."'></head><body></body></html>";
                                 } catch(mysqli_sql_exception $e) {
                                     echo "<b style='color:red'>Gagal mengubah</b>";
                                 }
@@ -85,7 +85,7 @@
                       echo "<tr class='isi'>
                                 <td>
                                     <center>
-			    <a href=?act=DetailKoperasi&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("stts"=>str_replace(" ","_",$baris[0]),"wajib"=>$baris[1])),"e").">[edit]</a>";?>
+			    <a href=?act=DetailKoperasi&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("stts"=>$baris[0],"wajib"=>$baris[1])),"e").">[edit]</a>";?>
                                     <a href="?act=DetailKoperasi&action=HAPUS&iyem=<?php echo encrypt_decrypt(json_encode(array("stts"=>$baris[0])),"e"); ?>" >[hapus]</a>
                             <?php
                             echo "</center>

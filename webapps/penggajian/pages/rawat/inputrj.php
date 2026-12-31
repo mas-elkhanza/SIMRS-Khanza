@@ -29,8 +29,8 @@
                 $tnd         = validTeks(isset($iyem['tnd'])?$iyem['tnd']:NULL);
                 $jm          = validangka(isset($iyem['jm'])?$iyem['jm']:NULL);
                 $nm_pasien   = validTeks(isset($iyem['nm_pasien'])?$iyem['nm_pasien']:NULL);
-                $kamar       = validTeks(isset($_GET['kamar'])?$_GET['kamar']:NULL);
-                $diagnosa    = validTeks(isset($_GET['diagnosa'])?$_GET['diagnosa']:NULL);
+                $kamar       = validTeks(isset($iyem['kamar'])?$iyem['kamar']:NULL);
+                $diagnosa    = validTeks(isset($iyem['diagnosa'])?$iyem['diagnosa']:NULL);
                 $jmlh        = validangka(isset($iyem['jmlh'])?$iyem['jmlh']:NULL);
                 echo "<input type=hidden name=id  value=$id><input type=hidden name=tgl value=$tgl><input type=hidden name=tgl value=$tnd><input type=hidden name=action value=$action>";
 		$_sql        = "SELECT pegawai.nik,pegawai.nama FROM pegawai where pegawai.id='$id'";

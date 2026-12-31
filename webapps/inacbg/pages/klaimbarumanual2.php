@@ -19,9 +19,9 @@
                 $action         = validTeks(isset($_GET['action'])?$_GET['action']:NULL);
                 $norawat        = validTeks4((isset($iyem['norawat'])?$iyem['norawat']:NULL),20);
                 $codernik       = validTeks4((isset($iyem['codernik'])?$iyem['codernik']:NULL),30);
-                $carabayar      = validTeks4((isset($iyem['carabayar'])?str_replace("_"," ",$iyem['carabayar']):NULL),40);
+                $carabayar      = validTeks4((isset($iyem['carabayar'])?$iyem['carabayar']:NULL),40);
                 $keyword        = validTeks4((isset($iyem['keyword'])?$iyem['keyword']:NULL),20);
-                $statuskirim    = validTeks(isset($iyem['statuskirim'])?str_replace("_"," ",$iyem['statuskirim']):NULL);
+                $statuskirim    = validTeks(isset($iyem['statuskirim'])?$iyem['statuskirim']:NULL);
                 echo "<input type=hidden name=codernik  value=$codernik><input type=hidden name=keyword value=$keyword>";
         ?>
         <div style="width: 100%; height: 85%; overflow: auto;">
@@ -37,10 +37,9 @@
                     $bulanakhir     = validTeks4(trim(isset($_POST['bulanakhir'])?$_POST['bulanakhir']:""),2);
                     $tanggalakhir   = validTeks4(trim(isset($_POST['tanggalakhir'])?$_POST['tanggalakhir']:""),2);
                     $codernik       = validTeks4(trim(isset($_POST['codernik'])?$_POST['codernik']:""),30); 
-                    $carabayar      = validTeks4((isset($_POST['carabayar'])?str_replace("_"," ",trim(isset($_POST['carabayar'])?$_POST['carabayar']:"")):NULL),40);
-                    $statuskirim    = validTeks4((isset($_POST['statuskirim'])?str_replace("_"," ",trim(isset($_POST['statuskirim'])?$_POST['statuskirim']:"")):NULL),40);
+                    $carabayar      = validTeks4(trim(isset($_POST['carabayar'])?$_POST['carabayar']:""),40);
+                    $statuskirim    = validTeks4(trim(isset($_POST['statuskirim'])?$_POST['statuskirim']:""),40);
             }
-            $statuskirimurl = str_replace(" ","_",(string)$statuskirim);
             if(empty($tahunawal)){
                 $tahunawal=date('Y');
             }
@@ -82,7 +81,6 @@
                             <td width='18%'><div align='center'>Diagnosa</div></td>
                             <td width='12%'><div align='center'>Status</div></td>
                         </tr>";
-                        $carabayarurl = str_replace(" ","_",(string)$carabayar);
                         while($baris = mysqli_fetch_array($hasil)) {
                             $statuscovid="Bukan Corona";
                             $aksi="BukanCorona";
@@ -91,13 +89,9 @@
                                 $aksi="PasienCorona";
                             }*/
 
-                            $status="<a href='?act=DetailKirim&iyem=".encrypt_decrypt(json_encode(array("corona"=>$aksi,"norawat"=>$baris["no_rawat"],"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"codernik"=>$codernik,"keyword"=>$keyword,"carabayar"=>$carabayarurl,"statuskirim"=>$statuskirimurl)),"e")."'>[Kirim]</a>";
-                            $statusdata="Belum Terkirim";
-                            if($baris["jmlterkirim"]>0){
-                                $status="<a href='?act=DetailKirim&iyem=".encrypt_decrypt(json_encode(array("corona"=>$aksi,"norawat"=>$baris["no_rawat"],"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"codernik"=>$codernik,"keyword"=>$keyword,"carabayar"=>$carabayarurl,"statuskirim"=>$statuskirimurl)),"e")."'>[Kirim Ulang]</a>";
-                                $statusdata="Sudah Terkirim";
-                            }
+                            $statusdata=($baris["jmlterkirim"]>0)?"Sudah Terkirim":"Belum Terkirim";
                             if(($statuskirim=="Semua")||($statuskirim==$statusdata)){
+                                $status="<a href='?act=DetailKirim&iyem=".encrypt_decrypt(json_encode(array("corona"=>$aksi,"norawat"=>$baris["no_rawat"],"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"codernik"=>$codernik,"carabayar"=>$carabayar,"statuskirim"=>$statuskirim)),"e")."'>".(($statusdata=="Sudah Terkirim")?"[Kirim Ulang]":"[Kirim]")."</a>";
                                 echo "<tr class='isi' title='".$baris["no_rawat"].", ".$baris["no_rkm_medis"].", ".$baris["nm_pasien"]."'>
                                         <td bgcolor='#FFFFFF' valign='middle'>".$baris["no_rkm_medis"]." ".$baris["nm_pasien"]."<br>".$baris["almt_pj"]."<br>".$baris["jk"].", Usia ".$baris["umur"]."</td>
                                         <td bgcolor='#FFFFFF' valign='middle'>".$baris["no_rawat"]." ".$baris["no_reg"]."<br>".$baris["tgl_registrasi"]." ".$baris["jam_reg"]."<br>Status : ".str_replace("Bayar","Closing",$baris["status_bayar"])."</td>
@@ -106,12 +100,13 @@
                                         echo $baris["rk_penyakit"]."<br>";
 
                                         echo $baris["rk_prosedur"];
+                                 $iyemlink = encrypt_decrypt(json_encode(array("norawat"=>$baris["no_rawat"],"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"codernik"=>$codernik,"keyword"=>$keyword,"carabayar"=>$carabayar,"statuskirim"=>$statuskirim)),"e");
                                  echo  "</td>
                                         <td valign='center' align='center'>
-                                            <!-- <a href='?act=KlaimBaruManual2&action=InputCorona&iyem=".encrypt_decrypt(json_encode(array("norawat"=>$baris["no_rawat"],"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"codernik"=>$codernik,"keyword"=>$keyword,"carabayar"=>$carabayar,"statuskirim"=>$statuskirimurl)),"e")."'>[$statuscovid]</a><br> -->
-                                            <a href='?act=KlaimBaruManual2&action=RiwayatPerawatan&iyem=".encrypt_decrypt(json_encode(array("norawat"=>$baris["no_rawat"],"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"codernik"=>$codernik,"keyword"=>$keyword,"carabayar"=>$carabayar,"statuskirim"=>$statuskirimurl)),"e")."'>[Riwayat Perawatan]</a><br>
-                                            <a href='?act=KlaimBaruManual2&action=DataBilling&iyem=".encrypt_decrypt(json_encode(array("norawat"=>$baris["no_rawat"],"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"codernik"=>$codernik,"keyword"=>$keyword,"carabayar"=>$carabayar,"statuskirim"=>$statuskirimurl)),"e")."'>[Billing]</a><br>
-                                            <a href='?act=KlaimBaruManual2&action=InputDiagnosa&iyem=".encrypt_decrypt(json_encode(array("norawat"=>$baris["no_rawat"],"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"codernik"=>$codernik,"keyword"=>$keyword,"carabayar"=>$carabayar,"statuskirim"=>$statuskirimurl)),"e")."'>[Input Diagnosa]</a><br>
+                                            <!-- <a href='?act=KlaimBaruManual2&action=InputCorona&iyem=".$iyemlink."'>[$statuscovid]</a><br> -->
+                                            <a href='?act=KlaimBaruManual2&action=RiwayatPerawatan&iyem=".$iyemlink."'>[Riwayat Perawatan]</a><br>
+                                            <a href='?act=KlaimBaruManual2&action=DataBilling&iyem=".$iyemlink."'>[Billing]</a><br>
+                                            <a href='?act=KlaimBaruManual2&action=InputDiagnosa&iyem=".$iyemlink."'>[Input Diagnosa]</a><br>
                                             ".$status."
                                         </td>                                
                                      </tr>";
@@ -134,7 +129,7 @@
             if(($action=="InputDiagnosa")||($action=="InputCorona")||($action=="RiwayatPerawatan")||($action=="DataBilling")) {
                 HapusAll("temppanggilnorawat");
                 InsertData2("temppanggilnorawat","'$norawat'");
-                echo "<meta http-equiv='refresh' content='1;URL=?act=KlaimBaruManual2&action=no&iyem=".encrypt_decrypt(json_encode(array("tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"codernik"=>$codernik,"keyword"=>$keyword,"carabayar"=>$carabayar,"statuskirim"=>$statuskirimurl)),"e")."'>";
+                echo "<meta http-equiv='refresh' content='1;URL=?act=KlaimBaruManual2&action=no&iyem=".encrypt_decrypt(json_encode(array("tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"codernik"=>$codernik,"keyword"=>$keyword,"carabayar"=>$carabayar,"statuskirim"=>$statuskirim)),"e")."'>";
             }
 
             $BtnKeluar=isset($_POST['BtnKeluar'])?$_POST['BtnKeluar']:NULL;

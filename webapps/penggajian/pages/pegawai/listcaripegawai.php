@@ -169,42 +169,43 @@
                              }else{
                                 $gb="<img src='".$baris["photo"]."' width='120px' height='120px'>";
                              }
+                            $iyemlink = encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e");
                             echo "<tr class='isi' title='$baris[1] $baris[2]'>
                                     <td valign='top'>
                                             <center>
-                                            <a href='?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e")."'>[edit]</a>"; ?>
-                                            <a href="?act=ListCariPegawai&action=HAPUS&iyem=<?php echo encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e"); ?>" >[hapus]</a>
+                                            <a href='?act=InputPegawai&action=UBAH&iyem=".$iyemlink."'>[edit]</a>"; ?>
+                                            <a href="?act=ListCariPegawai&action=HAPUS&iyem=<?php echo $iyemlink; ?>" >[hapus]</a>
                                 <?php
                                echo "       </center>
                                     </td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["nik"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["nama"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["jk"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["jbtn"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["jnj_jabatan"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["nama_kelompok"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["departemen"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["bidang"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["nama_resiko"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["nama_emergency"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["stts_wp"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["stts_kerja"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["npwp"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["pendidikan"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["tmp_lahir"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["tgl_lahir"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["alamat"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["kota"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["mulai_kerja"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["ms_kerja"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["indexins"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["bpd"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["rekening"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["stts_aktif"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">$jmlmsk</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["mulai_kontrak"]."</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">$gb</a></td>
-                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["no_ktp"]."</a></td>
+                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".$iyemlink.">".$baris["nik"]."</a></td>
+                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".$iyemlink.">".$baris["nama"]."</a></td>
+                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".$iyemlink.">".$baris["jk"]."</a></td>
+                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".$iyemlink.">".$baris["jbtn"]."</a></td>
+                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".$iyemlink.">".$baris["jnj_jabatan"]."</a></td>
+                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".$iyemlink.">".$baris["nama_kelompok"]."</a></td>
+                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".$iyemlink.">".$baris["departemen"]."</a></td>
+                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".$iyemlink.">".$baris["bidang"]."</a></td>
+                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".$iyemlink.">".$baris["nama_resiko"]."</a></td>
+                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".$iyemlink.">".$baris["nama_emergency"]."</a></td>
+                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".$iyemlink.">".$baris["stts_wp"]."</a></td>
+                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".$iyemlink.">".$baris["stts_kerja"]."</a></td>
+                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".$iyemlink.">".$baris["npwp"]."</a></td>
+                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".$iyemlink.">".$baris["pendidikan"]."</a></td>
+                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".$iyemlink.">".$baris["tmp_lahir"]."</a></td>
+                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".$iyemlink.">".$baris["tgl_lahir"]."</a></td>
+                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".$iyemlink.">".$baris["alamat"]."</a></td>
+                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".$iyemlink.">".$baris["kota"]."</a></td>
+                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".$iyemlink.">".$baris["mulai_kerja"]."</a></td>
+                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".$iyemlink.">".$baris["ms_kerja"]."</a></td>
+                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".$iyemlink.">".$baris["indexins"]."</a></td>
+                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".$iyemlink.">".$baris["bpd"]."</a></td>
+                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".$iyemlink.">".$baris["rekening"]."</a></td>
+                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".$iyemlink.">".$baris["stts_aktif"]."</a></td>
+                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".$iyemlink.">$jmlmsk</a></td>
+                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".$iyemlink.">".$baris["mulai_kontrak"]."</a></td>
+                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".$iyemlink.">$gb</a></td>
+                                     <td valign='top'><a href=?act=InputPegawai&action=UBAH&iyem=".$iyemlink.">".$baris["no_ktp"]."</a></td>
                                    </tr>";
                         }
                 echo "</table>";
@@ -267,9 +268,10 @@
     </form>
     <?php
         if($jumlah>0) {
+            $iyemlink = encrypt_decrypt(json_encode(array("status"=>$status,"keyword"=>$keyword)),"e");
             echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
-                        <td><div align='left'>Data : $jumlah | <a target=_blank href=../penggajian/pages/pegawai/LaporanPegawai.php?iyem=".encrypt_decrypt(json_encode(array("status"=>$status,"keyword"=>$keyword)),"e")."> Laporan </a> | <a target=_blank href=../penggajian/pages/pegawai/LaporanPegawaiExcel.php?iyem=".encrypt_decrypt(json_encode(array("status"=>$status,"keyword"=>$keyword)),"e").">Excel</a> |</div></td>
+                        <td><div align='left'>Data : $jumlah | <a target=_blank href=../penggajian/pages/pegawai/LaporanPegawai.php?iyem=".$iyemlink."> Laporan </a> | <a target=_blank href=../penggajian/pages/pegawai/LaporanPegawaiExcel.php?iyem=".$iyemlink.">Excel</a> |</div></td>
                     </tr>
                   </table>");
          }

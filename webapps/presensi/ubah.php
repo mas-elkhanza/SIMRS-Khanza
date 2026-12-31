@@ -22,8 +22,8 @@
             <?php
                 echo "";
                 $action     = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $id         = validTeks(isset($iyem['id'])?str_replace("_"," ",$iyem['id']):NULL);
-                $jam_datang = preg_replace('/[^0-9: \-]/','',(isset($iyem['jam_datang'])?str_replace("_"," ",$iyem['jam_datang']):""));
+                $id         = validTeks(isset($iyem['id'])?$iyem['id']:NULL);
+                $jam_datang = preg_replace('/[^0-9: \-]/','',(isset($iyem['jam_datang'])?$iyem['jam_datang']:""));
 				$keterangan = "";
                 if($action == "TAMBAH"){
                     $id      = validTeks(isset($iyem['id'])?$iyem['id']:"");

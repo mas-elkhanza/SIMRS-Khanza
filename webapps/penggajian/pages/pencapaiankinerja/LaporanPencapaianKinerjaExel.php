@@ -24,7 +24,7 @@
     </head>
     <body>
    <?php
-        $keyword = validTeks((isset($iyem['keyword'])?$iyem['keyword']:""));
+        $keyword = validTeks(isset($iyem['keyword'])?$iyem['keyword']:"");
         $_sql    = "SELECT pencapaian_kinerja.kode_pencapaian,pencapaian_kinerja.nama_pencapaian,pencapaian_kinerja.indek FROM pencapaian_kinerja where pencapaian_kinerja.kode_pencapaian like '%".$keyword."%' or pencapaian_kinerja.nama_pencapaian like '%".$keyword."%' ORDER BY pencapaian_kinerja.indek desc";
         $hasil   = bukaquery($_sql);
         $jumlah  = mysqli_num_rows($hasil);

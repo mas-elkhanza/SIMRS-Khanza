@@ -31,7 +31,7 @@
         }else{
             $bulan    = $bulan;
         }
-        $id           = validTeks((isset($iyem['id'])?$iyem['id']:""));
+        $id           = validTeks(isset($iyem['id'])?$iyem['id']:"");
         $_sqlc        = "SELECT pegawai.nik,pegawai.nama FROM pegawai where pegawai.id='$id'";
         $hasilc       = bukaquery($_sqlc);
         $barisc       = mysqli_fetch_row($hasilc);

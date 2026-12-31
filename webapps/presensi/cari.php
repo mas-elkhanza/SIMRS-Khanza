@@ -167,7 +167,7 @@
                                 <td valign='Top'>$baris[7]</td>         
                                 <td valign='Top'>$baris[8]</td>        
                                 <td valign='Top'>$baris[9]<br/>
-                                    <a href=?page=GantiKeterangan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>str_replace(" ","_",$baris[0]),"jam_datang"=>str_replace(" ","_",$baris[4]))),"e").">[Ubah]</a>
+                                    <a href=?page=GantiKeterangan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0],"jam_datang"=>$baris[4])),"e").">[Ubah]</a>
                                 </td>       
                                 <td valign='Top' align='center'>$gb</td>                          
                              </tr>";$i++;

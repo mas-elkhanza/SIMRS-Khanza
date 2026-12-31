@@ -33,9 +33,9 @@
                 $tanggalakhir   = validTeks4((isset($cari['tanggalakhir'])?$cari['tanggalakhir']:NULL),2);  
                 $no_rawat       = validTeks4((isset($cari['no_rawat'])?$cari['no_rawat']:NULL),20);
                 $status         = validTeks4((isset($cari['status'])?$cari['status']:NULL),20);  
-                $keyword        = validTeks4((isset($cari['keyword'])?str_replace("_"," ",$cari['keyword']):NULL),20);
-                $carabayar      = validTeks4((isset($cari['carabayar'])?str_replace("_"," ",$cari['carabayar']):NULL),30);
-                $poli           = validTeks4((isset($cari['poli'])?str_replace("_"," ",$cari['poli']):NULL),50);
+                $keyword        = validTeks4((isset($cari['keyword'])?$cari['keyword']:NULL),20);
+                $carabayar      = validTeks4((isset($cari['carabayar'])?$cari['carabayar']:NULL),30);
+                $poli           = validTeks4((isset($cari['poli'])?$cari['poli']:NULL),50);
                 echo "<input type=hidden name=carabayar value=$carabayar><input type=hidden name=poli value=$poli><input type=hidden name=keyword value=$keyword>";
             }
         ?>
@@ -119,11 +119,11 @@
                         echo "<tr class='isi'>
                                <td valign='midle'>
                                     <center>
-                                        <a href=?act=DetailNonHapus&action=TAMBAH&iyem=".encrypt_decrypt("{\"no_rawat\":\"".$baris["no_rawat"]."\"}","e").">[Detail Berkas]</a>
+                                        <a href=?act=DetailNonHapus&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("no_rawat"=>$baris["no_rawat"])),"e").">[Detail Berkas]</a>
                                     </center>
                                     <br>
                                     <center>
-                                        <a href=?act=ListNonHapus&iyem=".encrypt_decrypt("{\"keyword\":\"".str_replace(" ","_",$keyword)."\",\"carabayar\":\"".str_replace(" ","_",$carabayar)."\",\"poli\":\"".str_replace(" ","_",$poli)."\",\"tahunawal\":\"".$tahunawal."\",\"bulanawal\":\"".$bulanawal."\",\"tanggalawal\":\"".$tanggalawal."\",\"tahunakhir\":\"".$tahunakhir."\",\"bulanakhir\":\"".$bulanakhir."\",\"tanggalakhir\":\"".$tanggalakhir."\",\"no_rawat\":\"".$baris["no_rawat"]."\"}","e")."&action=GABUNG>[Gabung PDF]</a>
+                                        <a href=?act=ListNonHapus&iyem=".encrypt_decrypt(json_encode(array("keyword"=>$keyword,"carabayar"=>$carabayar,"poli"=>$poli,"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"])),"e")."&action=GABUNG>[Gabung PDF]</a>
                                     </center>
                                </td>
                                <td bgcolor='#FF0040' valign='top'>
@@ -193,7 +193,7 @@
             try {
                 HapusAll("temppanggilnorawat");
                 Tambah3(" temppanggilnorawat "," '$no_rawat'");
-                echo "<meta http-equiv='refresh' content='1;URL=?act=ListNonHapus&iyem=".encrypt_decrypt("{\"keyword\":\"".str_replace(" ","_",$keyword)."\",\"carabayar\":\"".str_replace(" ","_",$carabayar)."\",\"poli\":\"".str_replace(" ","_",$poli)."\",\"tahunawal\":\"".$tahunawal."\",\"bulanawal\":\"".$bulanawal."\",\"tanggalawal\":\"".$tanggalawal."\",\"tahunakhir\":\"".$tahunakhir."\",\"bulanakhir\":\"".$bulanakhir."\",\"tanggalakhir\":\"".$tanggalakhir."\"}","e")."&action=no'>";
+                echo "<meta http-equiv='refresh' content='1;URL=?act=ListNonHapus&iyem=".encrypt_decrypt(json_encode(array("keyword"=>$keyword,"carabayar"=>$carabayar,"poli"=>$poli,"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir)),"e")."&action=no'>";
             } catch(mysqli_sql_exception $e) {
                 if($e->getCode()==1062)
                     echo "<b style='color:red'>Data sudah ada..!!!</b>";

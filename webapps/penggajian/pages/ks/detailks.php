@@ -14,8 +14,8 @@
             <?php
                 $action            = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $id                = validTeks(isset($iyem['id'])?$iyem['id']:NULL);
-                $jmlks             = validangka(isset($_GET['jmlks'])?$_GET['jmlks']:NULL);
-                $bsr               = validangka(isset($_GET['bsr'])?$_GET['bsr']:NULL);
+                $jmlks             = validangka(isset($iyem['jmlks'])?$iyem['jmlks']:NULL);
+                $bsr               = validangka(isset($iyem['bsr'])?$iyem['bsr']:NULL);
                 echo "<input type=hidden name=id  value=$id><input type=hidden name=action value=$action>";
             ?>
             <table width="100%" align="center">

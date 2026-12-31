@@ -55,7 +55,6 @@
             <?php
                 $_sql = "SELECT tnj from set_jgmlm ORDER BY tnj ASC";
                 $hasil=bukaquery($_sql);
-                $jumlah=mysqli_num_rows($hasil);
                     echo "<table width='100%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                             <tr class='head'>
                                 <td width='10%'><div align='center'>Proses</div></td>

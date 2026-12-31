@@ -16,7 +16,7 @@
             <?php
                 echo "";
                 $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $kode_emergency     = validTeks(str_replace("_"," ",isset($iyem['kode_emergency'])?$iyem['kode_emergency']:""));
+                $kode_emergency     = validTeks(isset($iyem['kode_emergency'])?$iyem['kode_emergency']:"");
                 if($action != "UBAH"){
                     $nama_emergency = "";
                     $indek          = "";

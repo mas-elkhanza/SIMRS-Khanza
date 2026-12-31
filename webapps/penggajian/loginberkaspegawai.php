@@ -17,7 +17,7 @@
             session_start();
             if(isset($_COOKIE[session_name()])&&($_COOKIE[session_name()]===session_id())){ session_regenerate_id(true); }
             $_SESSION['ses_admin_kepegawaian']="admin";
-            $url = "index.php?act=DetailBerkasPegawai&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("nik"=>validTeks(isset($_GET['nik'])?$_GET['nik']:""),"kategori"=>validTeks(isset($_GET['kategori'])?$_GET['kategori']:""))),"e");			
+            $url = "index.php?act=DetailBerkasPegawai&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("nik"=>validTeks(str_replace("_"," ",isset($_GET['nik'])?$_GET['nik']:"")),"kategori"=>validTeks(str_replace("_"," ",isset($_GET['kategori'])?$_GET['kategori']:"")))),"e");			
         }else{
             ini_set("session.cookie_httponly","1");
             ini_set("session.cookie_samesite","Lax");

@@ -44,11 +44,12 @@
                         <td width='20%'><div align='center'>Index</div></td>
                     </tr>";
                     while($baris = mysqli_fetch_array($hasil)) {
+                        $iyemlink2 = encrypt_decrypt(json_encode(array("kode_pencapaian"=>$baris[0])),"e");
                         echo "<tr class='isi'>
 			<td>
                                   <center>
-                                        <a href=?act=InputPencapaianKinerja&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("kode_pencapaian"=>str_replace(" ","_",$baris[0]))),"e").">[edit]</a>";?>
-                                        <a href="?act=ListPencapaianKinerja&action=HAPUS&iyem=<?php echo encrypt_decrypt(json_encode(array("kode_pencapaian"=>$baris[0])),"e"); ?>" >[hapus]</a>
+                                        <a href=?act=InputPencapaianKinerja&action=UBAH&iyem=".$iyemlink2.">[edit]</a>";?>
+                                        <a href="?act=ListPencapaianKinerja&action=HAPUS&iyem=<?php echo $iyemlink2; ?>" >[hapus]</a>
                             <?php
                             echo "</center>
                                 </td>
@@ -80,9 +81,10 @@
     ?>
     </div>
     <?php
+        $iyemlink = encrypt_decrypt(json_encode(array("keyword"=>$keyword)),"e");
         echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                 <tr class='head'>
-                    <td><div align='left'>Data : $jumlah | <a target=_blank href=../penggajian/pages/pencapaiankinerja/LaporanPencapaianKinerja.php?iyem=".encrypt_decrypt(json_encode(array("keyword"=>$keyword)),"e").">Laporan</a> | <a target=_blank href=../penggajian/pages/pencapaiankinerja/LaporanPencapaianKinerjaExel.php?iyem=".encrypt_decrypt(json_encode(array("keyword"=>$keyword)),"e").">Excel</a> |</div></td>                        
+                    <td><div align='left'>Data : $jumlah | <a target=_blank href=../penggajian/pages/pencapaiankinerja/LaporanPencapaianKinerja.php?iyem=".$iyemlink.">Laporan</a> | <a target=_blank href=../penggajian/pages/pencapaiankinerja/LaporanPencapaianKinerjaExel.php?iyem=".$iyemlink.">Excel</a> |</div></td>                        
                 </tr>     
              </table>");
     ?>

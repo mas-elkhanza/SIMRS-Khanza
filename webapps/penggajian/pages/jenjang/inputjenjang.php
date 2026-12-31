@@ -16,7 +16,7 @@
             <?php
                 echo "";
                 $action      = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $kode        = validTeks(isset($iyem['kode'])?str_replace("_"," ",$iyem['kode']):NULL);
+                $kode        = validTeks(isset($iyem['kode'])?$iyem['kode']:NULL);
                 if($action != "UBAH"){
                     $nama      = "";
                     $tnj       = "";

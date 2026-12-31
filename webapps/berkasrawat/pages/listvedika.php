@@ -93,7 +93,7 @@
                             }
                             mysqli_data_seek($hasil,0);
                             while($baris = mysqli_fetch_array($hasil)) {                        
-                                $iyembaris = encrypt_decrypt("{\"no_rawat\":\"".$baris["no_rawat"]."\"}","e");
+                                $iyembaris = encrypt_decrypt(json_encode(array("no_rawat"=>$baris["no_rawat"])),"e");
                                 echo "<tr class='isi'>
                                        <td valign='midle'>
                                             <center>

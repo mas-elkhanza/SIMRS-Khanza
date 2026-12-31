@@ -17,7 +17,7 @@
             session_start();
             if(isset($_COOKIE[session_name()])&&($_COOKIE[session_name()]===session_id())){ session_regenerate_id(true); }
             $_SESSION['ses_admin_suratsurat']="admin";
-            $url = "index.php?act=List&iyem=".encrypt_decrypt(json_encode(array("tgl1"=>validTeks(isset($_GET['tgl1'])?$_GET['tgl1']:""),"tgl2"=>validTeks(isset($_GET['tgl2'])?$_GET['tgl2']:""),"ruang"=>validTeks(isset($_GET['ruang'])?$_GET['ruang']:""),"sttssurat"=>validTeks(isset($_GET['sttssurat'])?$_GET['sttssurat']:""),"sttsbalas"=>validTeks(isset($_GET['sttsbalas'])?$_GET['sttsbalas']:""),"keyword"=>validTeks(isset($_GET['keyword'])?$_GET['keyword']:""))),"e");			
+            $url = "index.php?act=List&iyem=".encrypt_decrypt(json_encode(array("tgl1"=>validTeks(isset($_GET['tgl1'])?$_GET['tgl1']:""),"tgl2"=>validTeks(isset($_GET['tgl2'])?$_GET['tgl2']:""),"ruang"=>validTeks(str_replace("_"," ",isset($_GET['ruang'])?$_GET['ruang']:"")),"sttssurat"=>validTeks(str_replace("_"," ",isset($_GET['sttssurat'])?$_GET['sttssurat']:"")),"sttsbalas"=>validTeks(str_replace("_"," ",isset($_GET['sttsbalas'])?$_GET['sttsbalas']:"")),"keyword"=>validTeks(str_replace("_"," ",isset($_GET['keyword'])?$_GET['keyword']:"")))),"e");			
         }else{
                 ini_set("session.cookie_httponly","1");
                 ini_set("session.cookie_samesite","Lax");

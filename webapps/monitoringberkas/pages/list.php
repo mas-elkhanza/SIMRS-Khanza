@@ -19,10 +19,10 @@
                 $tanggalakhir   = validTeks4((isset($iyem['tanggalakhir'])?$iyem['tanggalakhir']:NULL),2);  
                 $action         = validTeks(isset($_GET['action'])?$_GET['action']:NULL);
                 $no_rawat       = validTeks4((isset($iyem['no_rawat'])?$iyem['no_rawat']:NULL),20);
-                $keyword        = validTeks4((isset($iyem['keyword'])?str_replace("_"," ",$iyem['keyword']):NULL),25);
-                $dokter         = validTeks(isset($iyem['dokter'])?str_replace("_"," ",$iyem['dokter']):NULL);
-                $statusdata     = validTeks(isset($iyem['statusdata'])?str_replace("_"," ",$iyem['statusdata']):NULL);
-                $poli           = validTeks(isset($iyem['poli'])?str_replace("_"," ",$iyem['poli']):NULL);
+                $keyword        = validTeks4((isset($iyem['keyword'])?$iyem['keyword']:NULL),25);
+                $dokter         = validTeks(isset($iyem['dokter'])?$iyem['dokter']:NULL);
+                $statusdata     = validTeks(isset($iyem['statusdata'])?$iyem['statusdata']:NULL);
+                $poli           = validTeks(isset($iyem['poli'])?$iyem['poli']:NULL);
                 echo "<input type=hidden name=statusdata value=$statusdata><input type=hidden name=dokter value=$dokter><input type=hidden name=poli value=$poli><input type=hidden name=keyword value=$keyword>";
             ?>
             <div style="width: 100%; height: 85.4%; overflow: auto;">
@@ -95,16 +95,17 @@
                                 if(empty($baris2)){
                                     if(($statusdata=="Permintaan")||($statusdata=="Semua")){
                                         if($baris["stts_daftar"]=="Lama"){
+                                            $iyemlink = encrypt_decrypt(json_encode(array("keyword"=>$keyword,"dokter"=>$dokter,"poli"=>$poli,"statusdata"=>$statusdata,"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"])),"e");
                                             echo "<tr class='isi7'>
                                                     <td bgcolor='#FFFFA9' valign='center' rowspan='2'>".$baris["no_rkm_medis"]."</td>
                                                     <td bgcolor='#FFFFA9' valign='top'>".$baris["nm_pasien"]."<br>".$baris["almt_pj"]."<br>".$baris["jk"].", Usia ".$baris["umur"]."</td>
                                                     <td bgcolor='#FFFFA9' valign='top'>".$baris["no_rawat"]." ".$baris["no_reg"]."<br>".$baris["tgl_registrasi"]." ".$baris["jam_reg"]."<br>Status : ".$baris["stts_daftar"]."</td>
                                                     <td bgcolor='#FFFFA9' valign='top'>".$baris["nm_dokter"]."<br>".$baris["nm_poli"]."<br>Cara Bayar : ".$baris["png_jawab"]."</td>
                                                     <td valign='center' align='center' rowspan='2'>
-                                                        <a href=?act=List&action=CetakBerkasRM&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Cetak RM]</a>
-                                                        <a href=?act=List&action=Kirim&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Kirim]</a><br>
-                                                        <a href=?act=List&action=MasukRanap&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Masuk Ranap]</a>
-                                                        <a href=?act=List&action=TidakAda&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Tidak Ada]</a>                                                
+                                                        <a href=?act=List&action=CetakBerkasRM&iyem=".$iyemlink.">[Cetak RM]</a>
+                                                        <a href=?act=List&action=Kirim&iyem=".$iyemlink.">[Kirim]</a><br>
+                                                        <a href=?act=List&action=MasukRanap&iyem=".$iyemlink.">[Masuk Ranap]</a>
+                                                        <a href=?act=List&action=TidakAda&iyem=".$iyemlink.">[Tidak Ada]</a>                                                
                                                     </td>                                
                                                  </tr>";
                                             echo "<tr class='isi8'>
@@ -121,16 +122,17 @@
                                                     </td>
                                                 </tr>";
                                         }else if($baris["stts_daftar"]=="Baru"){
+                                            $iyemlink = encrypt_decrypt(json_encode(array("keyword"=>$keyword,"dokter"=>$dokter,"poli"=>$poli,"statusdata"=>$statusdata,"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"])),"e");
                                             echo "<tr class='isi7'>
                                                     <td bgcolor='#FACC2E' valign='center' rowspan='2'>".$baris["no_rkm_medis"]."</td>
                                                     <td bgcolor='#FFFFA9' valign='top'>".$baris["nm_pasien"]."<br>".$baris["almt_pj"]."<br>".$baris["jk"].", Usia ".$baris["umur"]."</td>
                                                     <td bgcolor='#FFFFA9' valign='top'>".$baris["no_rawat"]." ".$baris["no_reg"]."<br>".$baris["tgl_registrasi"]." ".$baris["jam_reg"]."<br>Status : ".$baris["stts_daftar"]."</td>
                                                     <td bgcolor='#FFFFA9' valign='top'>".$baris["nm_dokter"]."<br>".$baris["nm_poli"]."<br>Cara Bayar : ".$baris["png_jawab"]."</td>
                                                     <td valign='center' align='center' rowspan='2'>
-                                                        <a href=?act=List&action=CetakBerkasRM&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Cetak RM]</a>
-                                                        <a href=?act=List&action=Kirim&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Kirim]</a><br>
-                                                        <a href=?act=List&action=MasukRanap&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Masuk Ranap]</a>
-                                                        <a href=?act=List&action=TidakAda&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Tidak Ada]</a>
+                                                        <a href=?act=List&action=CetakBerkasRM&iyem=".$iyemlink.">[Cetak RM]</a>
+                                                        <a href=?act=List&action=Kirim&iyem=".$iyemlink.">[Kirim]</a><br>
+                                                        <a href=?act=List&action=MasukRanap&iyem=".$iyemlink.">[Masuk Ranap]</a>
+                                                        <a href=?act=List&action=TidakAda&iyem=".$iyemlink.">[Tidak Ada]</a>
                                                     </td>  
                                                 </tr>";
                                             echo "<tr class='isi8'>
@@ -147,16 +149,17 @@
                                                     </td>
                                                 </tr>";
                                         }else if($baris["stts_daftar"]=="-"){
+                                            $iyemlink = encrypt_decrypt(json_encode(array("keyword"=>$keyword,"dokter"=>$dokter,"poli"=>$poli,"statusdata"=>$statusdata,"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"])),"e");
                                             echo "<tr class='isi7'>
                                                     <td bgcolor='#FFFFA9' valign='center' rowspan='2'>".$baris["no_rkm_medis"]."</td>
                                                     <td bgcolor='#FFFFA9' valign='top'>".$baris["nm_pasien"]."<br>".$baris["almt_pj"]."<br>".$baris["jk"].", Usia ".$baris["umur"]."</td>
                                                     <td bgcolor='#FFFFA9' valign='top'>".$baris["no_rawat"]." ".$baris["no_reg"]."<br>".$baris["tgl_registrasi"]." ".$baris["jam_reg"]."<br>Status : ".$baris["stts_daftar"]."</td>
                                                     <td bgcolor='#FFFFA9' valign='top'>".$baris["nm_dokter"]."<br>".$baris["nm_poli"]."<br>Cara Bayar : ".$baris["png_jawab"]."</td>
                                                     <td valign='center' align='center' rowspan='2'>
-                                                        <a href=?act=List&action=CetakBerkasRM&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Cetak RM]</a>
-                                                        <a href=?act=List&action=Kirim&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Kirim]</a><br>
-                                                        <a href=?act=List&action=MasukRanap&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Masuk Ranap]</a>
-                                                        <a href=?act=List&action=TidakAda&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Tidak Ada]</a>
+                                                        <a href=?act=List&action=CetakBerkasRM&iyem=".$iyemlink.">[Cetak RM]</a>
+                                                        <a href=?act=List&action=Kirim&iyem=".$iyemlink.">[Kirim]</a><br>
+                                                        <a href=?act=List&action=MasukRanap&iyem=".$iyemlink.">[Masuk Ranap]</a>
+                                                        <a href=?act=List&action=TidakAda&iyem=".$iyemlink.">[Tidak Ada]</a>
                                                     </td>                                
                                                  </tr>";
                                             echo "<tr class='isi8'>
@@ -180,16 +183,17 @@
                                     if($status=="Sudah Dikirim"){
                                         if(($statusdata=="Sudah Dikirim")||($statusdata=="Semua")){
                                             if($baris["stts_daftar"]=="Lama"){
+                                                $iyemlink = encrypt_decrypt(json_encode(array("keyword"=>$keyword,"dokter"=>$dokter,"poli"=>$poli,"statusdata"=>$statusdata,"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"])),"e");
                                                 echo "<tr class='isi7'>
                                                         <td bgcolor='#74DF00' valign='center' rowspan='2'>".$baris["no_rkm_medis"]."</td>
                                                         <td bgcolor='#74DF00' valign='top'>".$baris["nm_pasien"]."<br>".$baris["almt_pj"]."<br>".$baris["jk"].", Usia ".$baris["umur"]."</td>
                                                         <td bgcolor='#74DF00' valign='top'>".$baris["no_rawat"]." ".$baris["no_reg"]."<br>".$baris["tgl_registrasi"]." ".$baris["jam_reg"]."<br>Status : ".$baris["stts_daftar"]."</td>
                                                         <td bgcolor='#74DF00' valign='top'>".$baris["nm_dokter"]."<br>".$baris["nm_poli"]."<br>Cara Bayar : ".$baris["png_jawab"]."</td>
                                                         <td valign='center' align='center' rowspan='2'>
-                                                            <a href=?act=List&action=Kembali&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Kembali]</a>
-                                                            <a href=?act=List&action=Permintaan&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Permintaan]</a><br>
-                                                            <a href=?act=List&action=MasukRanap&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Masuk Ranap]</a>
-                                                            <a href=?act=List&action=TidakAda&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Tidak Ada]</a>
+                                                            <a href=?act=List&action=Kembali&iyem=".$iyemlink.">[Kembali]</a>
+                                                            <a href=?act=List&action=Permintaan&iyem=".$iyemlink.">[Permintaan]</a><br>
+                                                            <a href=?act=List&action=MasukRanap&iyem=".$iyemlink.">[Masuk Ranap]</a>
+                                                            <a href=?act=List&action=TidakAda&iyem=".$iyemlink.">[Tidak Ada]</a>
                                                         </td>  
                                                     </tr>";  
                                                 echo "<tr class='isi8'>
@@ -206,16 +210,17 @@
                                                         </td>
                                                     </tr>";
                                             } else if($baris["stts_daftar"]=="Baru"){
+                                                $iyemlink = encrypt_decrypt(json_encode(array("keyword"=>$keyword,"dokter"=>$dokter,"poli"=>$poli,"statusdata"=>$statusdata,"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"])),"e");
                                                 echo "<tr class='isi7'>
                                                         <td bgcolor='#FACC2E' valign='center' rowspan='2'>".$baris["no_rkm_medis"]."</td>
                                                         <td bgcolor='#74DF00' valign='top'>".$baris["nm_pasien"]."<br>".$baris["almt_pj"]."<br>".$baris["jk"].", Usia ".$baris["umur"]."</td>
                                                         <td bgcolor='#74DF00' valign='top'>".$baris["no_rawat"]." ".$baris["no_reg"]."<br>".$baris["tgl_registrasi"]." ".$baris["jam_reg"]."<br>Status : ".$baris["stts_daftar"]."</td>
                                                         <td bgcolor='#74DF00' valign='top'>".$baris["nm_dokter"]."<br>".$baris["nm_poli"]."<br>Cara Bayar : ".$baris["png_jawab"]."</td>
                                                         <td valign='center' align='center' rowspan='2'>
-                                                            <a href=?act=List&action=Kembali&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Kembali]</a>
-                                                            <a href=?act=List&action=Permintaan&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Permintaan]</a><br>
-                                                            <a href=?act=List&action=MasukRanap&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Masuk Ranap]</a>
-                                                            <a href=?act=List&action=TidakAda&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Tidak Ada]</a>
+                                                            <a href=?act=List&action=Kembali&iyem=".$iyemlink.">[Kembali]</a>
+                                                            <a href=?act=List&action=Permintaan&iyem=".$iyemlink.">[Permintaan]</a><br>
+                                                            <a href=?act=List&action=MasukRanap&iyem=".$iyemlink.">[Masuk Ranap]</a>
+                                                            <a href=?act=List&action=TidakAda&iyem=".$iyemlink.">[Tidak Ada]</a>
                                                         </td>  
                                                     </tr>";  
                                                 echo "<tr class='isi8'>
@@ -232,16 +237,17 @@
                                                         </td>
                                                     </tr>";
                                             } else if($baris["stts_daftar"]=="-"){
+                                                $iyemlink = encrypt_decrypt(json_encode(array("keyword"=>$keyword,"dokter"=>$dokter,"poli"=>$poli,"statusdata"=>$statusdata,"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"])),"e");
                                                 echo "<tr class='isi7'>
                                                         <td bgcolor='#74DF00' valign='center' rowspan='2'>".$baris["no_rkm_medis"]."</td>
                                                         <td bgcolor='#74DF00' valign='top'>".$baris["nm_pasien"]."<br>".$baris["almt_pj"]."<br>".$baris["jk"].", Usia ".$baris["umur"]."</td>
                                                         <td bgcolor='#74DF00' valign='top'>".$baris["no_rawat"]." ".$baris["no_reg"]."<br>".$baris["tgl_registrasi"]." ".$baris["jam_reg"]."<br>Status : ".$baris["stts_daftar"]."</td>
                                                         <td bgcolor='#74DF00' valign='top'>".$baris["nm_dokter"]."<br>".$baris["nm_poli"]."<br>Cara Bayar : ".$baris["png_jawab"]."</td>
                                                         <td valign='center' align='center' rowspan='2'>
-                                                            <a href=?act=List&action=Kembali&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Kembali]</a>
-                                                            <a href=?act=List&action=Permintaan&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Permintaan]</a><br>
-                                                            <a href=?act=List&action=MasukRanap&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Masuk Ranap]</a>
-                                                            <a href=?act=List&action=TidakAda&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Tidak Ada]</a>
+                                                            <a href=?act=List&action=Kembali&iyem=".$iyemlink.">[Kembali]</a>
+                                                            <a href=?act=List&action=Permintaan&iyem=".$iyemlink.">[Permintaan]</a><br>
+                                                            <a href=?act=List&action=MasukRanap&iyem=".$iyemlink.">[Masuk Ranap]</a>
+                                                            <a href=?act=List&action=TidakAda&iyem=".$iyemlink.">[Tidak Ada]</a>
                                                         </td>  
                                                     </tr>"; 
                                                 echo "<tr class='isi8'>
@@ -263,16 +269,17 @@
                                     }else if($status=="Sudah Diterima"){
                                         if(($statusdata=="Sudah Diterima")||($statusdata=="Semua")){
                                             if($baris["stts_daftar"]=="Lama"){
+                                                $iyemlink = encrypt_decrypt(json_encode(array("keyword"=>$keyword,"dokter"=>$dokter,"poli"=>$poli,"statusdata"=>$statusdata,"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"])),"e");
                                                 echo "<tr class='isi7'>
                                                        <td bgcolor='#8888FF' valign='center' rowspan='2'>".$baris["no_rkm_medis"]."</td>
                                                        <td bgcolor='#8888FF' valign='top'>".$baris["nm_pasien"]."<br>".$baris["almt_pj"]."<br>".$baris["jk"].", Usia ".$baris["umur"]."</td>
                                                        <td bgcolor='#8888FF' valign='top'>".$baris["no_rawat"]." ".$baris["no_reg"]."<br>".$baris["tgl_registrasi"]." ".$baris["jam_reg"]."<br>Status : ".$baris["stts_daftar"]."</td>
                                                        <td bgcolor='#8888FF' valign='top'>".$baris["nm_dokter"]."<br>".$baris["nm_poli"]."<br>Cara Bayar : ".$baris["png_jawab"]."</td>
                                                        <td valign='center' align='center' rowspan='2'>
-                                                            <a href=?act=List&action=Kembali&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Kembali]</a>
-                                                            <a href=?act=List&action=Permintaan&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Permintaan]</a><br>
-                                                            <a href=?act=List&action=MasukRanap&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Masuk Ranap]</a>
-                                                            <a href=?act=List&action=TidakAda&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Tidak Ada]</a>
+                                                            <a href=?act=List&action=Kembali&iyem=".$iyemlink.">[Kembali]</a>
+                                                            <a href=?act=List&action=Permintaan&iyem=".$iyemlink.">[Permintaan]</a><br>
+                                                            <a href=?act=List&action=MasukRanap&iyem=".$iyemlink.">[Masuk Ranap]</a>
+                                                            <a href=?act=List&action=TidakAda&iyem=".$iyemlink.">[Tidak Ada]</a>
                                                        </td>  
                                                    </tr>";
                                                 echo "<tr class='isi8'>
@@ -289,16 +296,17 @@
                                                         </td>
                                                     </tr>";
                                             } else if($baris["stts_daftar"]=="Baru"){
+                                                $iyemlink = encrypt_decrypt(json_encode(array("keyword"=>$keyword,"dokter"=>$dokter,"poli"=>$poli,"statusdata"=>$statusdata,"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"])),"e");
                                                 echo "<tr class='isi7'>
                                                        <td bgcolor='#FACC2E' valign='center' rowspan='2'>".$baris["no_rkm_medis"]."</td>
                                                        <td bgcolor='#8888FF' valign='top'>".$baris["nm_pasien"]."<br>".$baris["almt_pj"]."<br>".$baris["jk"].", Usia ".$baris["umur"]."</td>
                                                        <td bgcolor='#8888FF' valign='top'>".$baris["no_rawat"]." ".$baris["no_reg"]."<br>".$baris["tgl_registrasi"]." ".$baris["jam_reg"]."<br>Status : ".$baris["stts_daftar"]."</td>
                                                        <td bgcolor='#8888FF' valign='top'>".$baris["nm_dokter"]."<br>".$baris["nm_poli"]."<br>Cara Bayar : ".$baris["png_jawab"]."</td>
                                                        <td valign='center' align='center' rowspan='2'>
-                                                            <a href=?act=List&action=Kembali&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Kembali]</a>
-                                                            <a href=?act=List&action=Permintaan&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Permintaan]</a><br>
-                                                            <a href=?act=List&action=MasukRanap&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Masuk Ranap]</a>
-                                                            <a href=?act=List&action=TidakAda&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Tidak Ada]</a>
+                                                            <a href=?act=List&action=Kembali&iyem=".$iyemlink.">[Kembali]</a>
+                                                            <a href=?act=List&action=Permintaan&iyem=".$iyemlink.">[Permintaan]</a><br>
+                                                            <a href=?act=List&action=MasukRanap&iyem=".$iyemlink.">[Masuk Ranap]</a>
+                                                            <a href=?act=List&action=TidakAda&iyem=".$iyemlink.">[Tidak Ada]</a>
                                                        </td>   
                                                    </tr>"; 
                                                 echo "<tr class='isi8'>
@@ -315,16 +323,17 @@
                                                         </td>
                                                     </tr>";
                                             } else if($baris["stts_daftar"]=="-"){
+                                                $iyemlink = encrypt_decrypt(json_encode(array("keyword"=>$keyword,"dokter"=>$dokter,"poli"=>$poli,"statusdata"=>$statusdata,"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"])),"e");
                                                 echo "<tr class='isi7'>
                                                        <td bgcolor='#8888FF' valign='center' rowspan='2'>".$baris["no_rkm_medis"]."</td>
                                                        <td bgcolor='#8888FF' valign='top'>".$baris["nm_pasien"]."<br>".$baris["almt_pj"]."<br>".$baris["jk"].", Usia ".$baris["umur"]."</td>
                                                        <td bgcolor='#8888FF' valign='top'>".$baris["no_rawat"]." ".$baris["no_reg"]."<br>".$baris["tgl_registrasi"]." ".$baris["jam_reg"]."<br>Status : ".$baris["stts_daftar"]."</td>
                                                        <td bgcolor='#8888FF' valign='top'>".$baris["nm_dokter"]."<br>".$baris["nm_poli"]."<br>Cara Bayar : ".$baris["png_jawab"]."</td>
                                                        <td valign='center' align='center' rowspan='2'>
-                                                            <a href=?act=List&action=Kembali&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Kembali]</a>
-                                                            <a href=?act=List&action=Permintaan&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Permintaan]</a><br>
-                                                            <a href=?act=List&action=MasukRanap&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Masuk Ranap]</a>
-                                                            <a href=?act=List&action=TidakAda&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Tidak Ada]</a>
+                                                            <a href=?act=List&action=Kembali&iyem=".$iyemlink.">[Kembali]</a>
+                                                            <a href=?act=List&action=Permintaan&iyem=".$iyemlink.">[Permintaan]</a><br>
+                                                            <a href=?act=List&action=MasukRanap&iyem=".$iyemlink.">[Masuk Ranap]</a>
+                                                            <a href=?act=List&action=TidakAda&iyem=".$iyemlink.">[Tidak Ada]</a>
                                                        </td>  
                                                    </tr>";
                                                 echo "<tr class='isi8'>
@@ -346,6 +355,7 @@
                                     }else if($status=="Sudah Kembali"){
                                         if(($statusdata=="Sudah Kembali")||($statusdata=="Semua")){
                                             if($baris["stts_daftar"]=="Lama"){
+                                                $iyemlink = encrypt_decrypt(json_encode(array("keyword"=>$keyword,"dokter"=>$dokter,"poli"=>$poli,"statusdata"=>$statusdata,"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"])),"e");
                                                 echo "<tr class='isi7'>
                                                        <td bgcolor='#FFFFFF' valign='center' rowspan='2'>".$baris["no_rkm_medis"]."</td>
                                                        <td bgcolor='#FFFFFF' valign='top'>".$baris["nm_pasien"]."<br>".$baris["almt_pj"]."<br>".$baris["jk"].", Usia ".$baris["umur"]."</td>
@@ -353,10 +363,10 @@
                                                        <td bgcolor='#FFFFFF' valign='top'>".$baris["nm_dokter"]."<br>".$baris["nm_poli"]."<br>Cara Bayar : ".$baris["png_jawab"]."</td>
                                                        <td valign='center' align='center' rowspan='2'>
 
-                                                            <a href=?act=List&action=Kembali&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Kembali]</a>
-                                                            <a href=?act=List&action=Permintaan&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Permintaan]</a><br>
-                                                            <a href=?act=List&action=MasukRanap&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Masuk Ranap]</a>
-                                                            <a href=?act=List&action=TidakAda&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Tidak Ada]</a>
+                                                            <a href=?act=List&action=Kembali&iyem=".$iyemlink.">[Kembali]</a>
+                                                            <a href=?act=List&action=Permintaan&iyem=".$iyemlink.">[Permintaan]</a><br>
+                                                            <a href=?act=List&action=MasukRanap&iyem=".$iyemlink.">[Masuk Ranap]</a>
+                                                            <a href=?act=List&action=TidakAda&iyem=".$iyemlink.">[Tidak Ada]</a>
                                                        </td>  
                                                    </tr>";
                                                 echo "<tr class='isi8'>
@@ -373,16 +383,17 @@
                                                         </td>
                                                     </tr>";
                                             } else if($baris["stts_daftar"]=="Baru"){
+                                                $iyemlink = encrypt_decrypt(json_encode(array("keyword"=>$keyword,"dokter"=>$dokter,"poli"=>$poli,"statusdata"=>$statusdata,"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"])),"e");
                                                 echo "<tr class='isi7'>
                                                        <td bgcolor='#FACC2E' valign='center' rowspan='2'>".$baris["no_rkm_medis"]."</td>
                                                        <td bgcolor='#FFFFFF' valign='top'>".$baris["nm_pasien"]."<br>".$baris["almt_pj"]."<br>".$baris["jk"].", Usia ".$baris["umur"]."</td>
                                                        <td bgcolor='#FFFFFF' valign='top'>".$baris["no_rawat"]." ".$baris["no_reg"]."<br>".$baris["tgl_registrasi"]." ".$baris["jam_reg"]."<br>Status : ".$baris["stts_daftar"]."</td>
                                                        <td bgcolor='#FFFFFF' valign='top'>".$baris["nm_dokter"]."<br>".$baris["nm_poli"]."<br>Cara Bayar : ".$baris["png_jawab"]."</td>
                                                        <td valign='center' align='center' rowspan='2'>
-                                                            <a href=?act=List&action=Kembali&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Kembali]</a>
-                                                            <a href=?act=List&action=Permintaan&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Permintaan]</a><br>
-                                                            <a href=?act=List&action=MasukRanap&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Masuk Ranap]</a>
-                                                            <a href=?act=List&action=TidakAda&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Tidak Ada]</a>
+                                                            <a href=?act=List&action=Kembali&iyem=".$iyemlink.">[Kembali]</a>
+                                                            <a href=?act=List&action=Permintaan&iyem=".$iyemlink.">[Permintaan]</a><br>
+                                                            <a href=?act=List&action=MasukRanap&iyem=".$iyemlink.">[Masuk Ranap]</a>
+                                                            <a href=?act=List&action=TidakAda&iyem=".$iyemlink.">[Tidak Ada]</a>
                                                        </td>  
                                                    </tr>";
                                                 echo "<tr class='isi8'>
@@ -399,16 +410,17 @@
                                                         </td>
                                                     </tr>";
                                             } else if($baris["stts_daftar"]=="-"){
+                                                $iyemlink = encrypt_decrypt(json_encode(array("keyword"=>$keyword,"dokter"=>$dokter,"poli"=>$poli,"statusdata"=>$statusdata,"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"])),"e");
                                                 echo "<tr class='isi7'>
                                                        <td bgcolor='#FFFFFF' valign='center' rowspan='2'>".$baris["no_rkm_medis"]."</td>
                                                        <td bgcolor='#FFFFFF' valign='top'>".$baris["nm_pasien"]."<br>".$baris["almt_pj"]."<br>".$baris["jk"].", Usia ".$baris["umur"]."</td>
                                                        <td bgcolor='#FFFFFF' valign='top'>".$baris["no_rawat"]." ".$baris["no_reg"]."<br>".$baris["tgl_registrasi"]." ".$baris["jam_reg"]."<br>Status : ".$baris["stts_daftar"]."</td>
                                                        <td bgcolor='#FFFFFF' valign='top'>".$baris["nm_dokter"]."<br>".$baris["nm_poli"]."<br>Cara Bayar : ".$baris["png_jawab"]."</td>
                                                        <td valign='center' align='center' rowspan='2'>
-                                                            <a href=?act=List&action=Kembali&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Kembali]</a>
-                                                            <a href=?act=List&action=Permintaan&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Permintaan]</a><br>
-                                                            <a href=?act=List&action=MasukRanap&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Masuk Ranap]</a>
-                                                            <a href=?act=List&action=TidakAda&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Tidak Ada]</a>
+                                                            <a href=?act=List&action=Kembali&iyem=".$iyemlink.">[Kembali]</a>
+                                                            <a href=?act=List&action=Permintaan&iyem=".$iyemlink.">[Permintaan]</a><br>
+                                                            <a href=?act=List&action=MasukRanap&iyem=".$iyemlink.">[Masuk Ranap]</a>
+                                                            <a href=?act=List&action=TidakAda&iyem=".$iyemlink.">[Tidak Ada]</a>
                                                        </td>   
                                                    </tr>";
                                                 echo "<tr class='isi8'>
@@ -430,16 +442,17 @@
                                     }else if($status=="Tidak Ada"){
                                         if(($statusdata=="Tidak Ada")||($statusdata=="Semua")){
                                             if($baris["stts_daftar"]=="Lama"){
+                                                $iyemlink = encrypt_decrypt(json_encode(array("keyword"=>$keyword,"dokter"=>$dokter,"poli"=>$poli,"statusdata"=>$statusdata,"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"])),"e");
                                                 echo "<tr class='isi7'>
                                                        <td bgcolor='#FF0040' valign='center' rowspan='2'>".$baris["no_rkm_medis"]."</td>
                                                        <td bgcolor='#FF0040' valign='top'>".$baris["nm_pasien"]."<br>".$baris["almt_pj"]."<br>".$baris["jk"].", Usia ".$baris["umur"]."</td>
                                                        <td bgcolor='#FF0040' valign='top'>".$baris["no_rawat"]." ".$baris["no_reg"]."<br>".$baris["tgl_registrasi"]." ".$baris["jam_reg"]."<br>Status : ".$baris["stts_daftar"]."</td>
                                                        <td bgcolor='#FF0040' valign='top'>".$baris["nm_dokter"]."<br>".$baris["nm_poli"]."<br>Cara Bayar : ".$baris["png_jawab"]."</td>
                                                        <td valign='center' align='center' rowspan='2'>
-                                                            <a href=?act=List&action=Kembali&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Kembali]</a>
-                                                            <a href=?act=List&action=Permintaan&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Permintaan]</a><br>
-                                                            <a href=?act=List&action=MasukRanap&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Masuk Ranap]</a>
-                                                            <a href=?act=List&action=TidakAda&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Tidak Ada]</a>
+                                                            <a href=?act=List&action=Kembali&iyem=".$iyemlink.">[Kembali]</a>
+                                                            <a href=?act=List&action=Permintaan&iyem=".$iyemlink.">[Permintaan]</a><br>
+                                                            <a href=?act=List&action=MasukRanap&iyem=".$iyemlink.">[Masuk Ranap]</a>
+                                                            <a href=?act=List&action=TidakAda&iyem=".$iyemlink.">[Tidak Ada]</a>
                                                        </td>  
                                                    </tr>";
                                                 echo "<tr class='isi8'>
@@ -456,16 +469,17 @@
                                                         </td>
                                                     </tr>";
                                             } else if($baris["stts_daftar"]=="Baru"){
+                                                $iyemlink = encrypt_decrypt(json_encode(array("keyword"=>$keyword,"dokter"=>$dokter,"poli"=>$poli,"statusdata"=>$statusdata,"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"])),"e");
                                                 echo "<tr class='isi7'>
                                                        <td bgcolor='#FACC2E' valign='center' rowspan='2'>".$baris["no_rkm_medis"]."</td>
                                                        <td bgcolor='#FF0040' valign='top'>".$baris["nm_pasien"]."<br>".$baris["almt_pj"]."<br>".$baris["jk"].", Usia ".$baris["umur"]."</td>
                                                        <td bgcolor='#FF0040' valign='top'>".$baris["no_rawat"]." ".$baris["no_reg"]."<br>".$baris["tgl_registrasi"]." ".$baris["jam_reg"]."<br>Status : ".$baris["stts_daftar"]."</td>
                                                        <td bgcolor='#FF0040' valign='top'>".$baris["nm_dokter"]."<br>".$baris["nm_poli"]."<br>Cara Bayar : ".$baris["png_jawab"]."</td>
                                                        <td valign='center' align='center' rowspan='2'>
-                                                            <a href=?act=List&action=Kembali&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Kembali]</a>
-                                                            <a href=?act=List&action=Permintaan&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Permintaan]</a><br>
-                                                            <a href=?act=List&action=MasukRanap&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Masuk Ranap]</a>
-                                                            <a href=?act=List&action=TidakAda&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Tidak Ada]</a>
+                                                            <a href=?act=List&action=Kembali&iyem=".$iyemlink.">[Kembali]</a>
+                                                            <a href=?act=List&action=Permintaan&iyem=".$iyemlink.">[Permintaan]</a><br>
+                                                            <a href=?act=List&action=MasukRanap&iyem=".$iyemlink.">[Masuk Ranap]</a>
+                                                            <a href=?act=List&action=TidakAda&iyem=".$iyemlink.">[Tidak Ada]</a>
                                                        </td>  
                                                    </tr>";
                                                 echo "<tr class='isi8'>
@@ -482,16 +496,17 @@
                                                         </td>
                                                     </tr>";
                                             } else if($baris["stts_daftar"]=="-"){
+                                                $iyemlink = encrypt_decrypt(json_encode(array("keyword"=>$keyword,"dokter"=>$dokter,"poli"=>$poli,"statusdata"=>$statusdata,"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"])),"e");
                                                 echo "<tr class='isi7'>
                                                        <td bgcolor='#FF0040' valign='center' rowspan='2'>".$baris["no_rkm_medis"]."</td>
                                                        <td bgcolor='#FF0040' valign='top'>".$baris["nm_pasien"]."<br>".$baris["almt_pj"]."<br>".$baris["jk"].", Usia ".$baris["umur"]."</td>
                                                        <td bgcolor='#FF0040' valign='top'>".$baris["no_rawat"]." ".$baris["no_reg"]."<br>".$baris["tgl_registrasi"]." ".$baris["jam_reg"]."<br>Status : ".$baris["stts_daftar"]."</td>
                                                        <td bgcolor='#FF0040' valign='top'>".$baris["nm_dokter"]."<br>".$baris["nm_poli"]."<br>Cara Bayar : ".$baris["png_jawab"]."</td>
                                                        <td valign='center' align='center' rowspan='2'>
-                                                            <a href=?act=List&action=Kembali&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Kembali]</a>
-                                                            <a href=?act=List&action=Permintaan&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Permintaan]</a><br>
-                                                            <a href=?act=List&action=MasukRanap&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Masuk Ranap]</a>
-                                                            <a href=?act=List&action=TidakAda&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Tidak Ada]</a>
+                                                            <a href=?act=List&action=Kembali&iyem=".$iyemlink.">[Kembali]</a>
+                                                            <a href=?act=List&action=Permintaan&iyem=".$iyemlink.">[Permintaan]</a><br>
+                                                            <a href=?act=List&action=MasukRanap&iyem=".$iyemlink.">[Masuk Ranap]</a>
+                                                            <a href=?act=List&action=TidakAda&iyem=".$iyemlink.">[Tidak Ada]</a>
                                                        </td>  
                                                    </tr>";
                                                 echo "<tr class='isi8'>
@@ -513,16 +528,17 @@
                                     }else if($status=="Masuk Ranap"){
                                         if(($statusdata=="Masuk Ranap")||($statusdata=="Semua")){
                                             if($baris["stts_daftar"]=="Lama"){
+                                                $iyemlink = encrypt_decrypt(json_encode(array("keyword"=>$keyword,"dokter"=>$dokter,"poli"=>$poli,"statusdata"=>$statusdata,"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"])),"e");
                                                 echo "<tr class='isi7'>
                                                        <td bgcolor='#FF66DD' valign='center' rowspan='2'>".$baris["no_rkm_medis"]."</td>
                                                        <td bgcolor='#FF66DD' valign='top'>".$baris["nm_pasien"]."<br>".$baris["almt_pj"]."<br>".$baris["jk"].", Usia ".$baris["umur"]."</td>
                                                        <td bgcolor='#FF66DD' valign='top'>".$baris["no_rawat"]." ".$baris["no_reg"]."<br>".$baris["tgl_registrasi"]." ".$baris["jam_reg"]."<br>Status : ".$baris["stts_daftar"]."</td>
                                                        <td bgcolor='#FF66DD' valign='top'>".$baris["nm_dokter"]."<br>".$baris["nm_poli"]."<br>Cara Bayar : ".$baris["png_jawab"]."</td>
                                                        <td valign='center' align='center' rowspan='2'>
-                                                            <a href=?act=List&action=Kembali&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Kembali]</a>
-                                                            <a href=?act=List&action=Permintaan&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Permintaan]</a><br>
-                                                            <a href=?act=List&action=MasukRanap&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Masuk Ranap]</a>
-                                                            <a href=?act=List&action=TidakAda&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Tidak Ada]</a>
+                                                            <a href=?act=List&action=Kembali&iyem=".$iyemlink.">[Kembali]</a>
+                                                            <a href=?act=List&action=Permintaan&iyem=".$iyemlink.">[Permintaan]</a><br>
+                                                            <a href=?act=List&action=MasukRanap&iyem=".$iyemlink.">[Masuk Ranap]</a>
+                                                            <a href=?act=List&action=TidakAda&iyem=".$iyemlink.">[Tidak Ada]</a>
                                                        </td>  
                                                    </tr>";
                                                 echo "<tr class='isi8'>
@@ -539,16 +555,17 @@
                                                         </td>
                                                     </tr>";
                                             } else if($baris["stts_daftar"]=="Baru"){
+                                                $iyemlink = encrypt_decrypt(json_encode(array("keyword"=>$keyword,"dokter"=>$dokter,"poli"=>$poli,"statusdata"=>$statusdata,"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"])),"e");
                                                 echo "<tr class='isi7'>
                                                        <td bgcolor='#FACC2E' valign='center' rowspan='2'>".$baris["no_rkm_medis"]."</td>
                                                        <td bgcolor='#FF66DD' valign='top'>".$baris["nm_pasien"]."<br>".$baris["almt_pj"]."<br>".$baris["jk"].", Usia ".$baris["umur"]."</td>
                                                        <td bgcolor='#FF66DD' valign='top'>".$baris["no_rawat"]." ".$baris["no_reg"]."<br>".$baris["tgl_registrasi"]." ".$baris["jam_reg"]."<br>Status : ".$baris["stts_daftar"]."</td>
                                                        <td bgcolor='#FF66DD' valign='top'>".$baris["nm_dokter"]."<br>".$baris["nm_poli"]."<br>Cara Bayar : ".$baris["png_jawab"]."</td>
                                                        <td valign='center' align='center' rowspan='2'>
-                                                            <a href=?act=List&action=Kembali&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Kembali]</a>
-                                                            <a href=?act=List&action=Permintaan&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Permintaan]</a><br>
-                                                            <a href=?act=List&action=MasukRanap&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Masuk Ranap]</a>
-                                                            <a href=?act=List&action=TidakAda&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Tidak Ada]</a>
+                                                            <a href=?act=List&action=Kembali&iyem=".$iyemlink.">[Kembali]</a>
+                                                            <a href=?act=List&action=Permintaan&iyem=".$iyemlink.">[Permintaan]</a><br>
+                                                            <a href=?act=List&action=MasukRanap&iyem=".$iyemlink.">[Masuk Ranap]</a>
+                                                            <a href=?act=List&action=TidakAda&iyem=".$iyemlink.">[Tidak Ada]</a>
                                                        </td>  
                                                    </tr>";
                                                 echo "<tr class='isi8'>
@@ -565,16 +582,17 @@
                                                         </td>
                                                     </tr>";
                                             } else if($baris["stts_daftar"]=="-"){
+                                                $iyemlink = encrypt_decrypt(json_encode(array("keyword"=>$keyword,"dokter"=>$dokter,"poli"=>$poli,"statusdata"=>$statusdata,"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"])),"e");
                                                 echo "<tr class='isi7'>
                                                        <td bgcolor='#FF66DD' valign='center' rowspan='2'>".$baris["no_rkm_medis"]."</td>
                                                        <td bgcolor='#FF66DD' valign='top'>".$baris["nm_pasien"]."<br>".$baris["almt_pj"]."<br>".$baris["jk"].", Usia ".$baris["umur"]."</td>
                                                        <td bgcolor='#FF66DD' valign='top'>".$baris["no_rawat"]." ".$baris["no_reg"]."<br>".$baris["tgl_registrasi"]." ".$baris["jam_reg"]."<br>Status : ".$baris["stts_daftar"]."</td>
                                                        <td bgcolor='#FF66DD' valign='top'>".$baris["nm_dokter"]."<br>".$baris["nm_poli"]."<br>Cara Bayar : ".$baris["png_jawab"]."</td>
                                                        <td valign='center' align='center' rowspan='2'>
-                                                            <a href=?act=List&action=Kembali&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Kembali]</a>
-                                                            <a href=?act=List&action=Permintaan&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Permintaan]</a><br>
-                                                            <a href=?act=List&action=MasukRanap&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Masuk Ranap]</a>
-                                                            <a href=?act=List&action=TidakAda&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"no_rawat"=>$baris["no_rawat"],"no_rm"=>$baris["no_rkm_medis"])),"e").">[Tidak Ada]</a>
+                                                            <a href=?act=List&action=Kembali&iyem=".$iyemlink.">[Kembali]</a>
+                                                            <a href=?act=List&action=Permintaan&iyem=".$iyemlink.">[Permintaan]</a><br>
+                                                            <a href=?act=List&action=MasukRanap&iyem=".$iyemlink.">[Masuk Ranap]</a>
+                                                            <a href=?act=List&action=TidakAda&iyem=".$iyemlink.">[Tidak Ada]</a>
                                                        </td>  
                                                    </tr>";
                                                 echo "<tr class='isi8'>
@@ -655,7 +673,7 @@
                                     '".$baris2["nm_dokter"]."','".$baris2["nm_pasien"]."','".$baris2["almt_pj"]."','".$baris2["p_jawab"]."','".$baris2["tgl_registrasi"]."','ralan','','','','','','','','','','','','','','','','','','','','','','','','',''");                
                         }            
                     }            
-                    echo "<meta http-equiv='refresh' content='1;URL=?act=List&action=no&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"statusdata"=>str_replace(" ","_",$statusdata),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir)),"e")."'>";                 
+                    echo "<meta http-equiv='refresh' content='1;URL=?act=List&action=no&iyem=".encrypt_decrypt(json_encode(array("keyword"=>$keyword,"dokter"=>$dokter,"poli"=>$poli,"statusdata"=>$statusdata,"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir)),"e")."'>";                 
                 }
             ?>
             </div>
@@ -773,5 +791,5 @@
     </div>
 </div>
 <?php 
-  echo "<meta http-equiv='refresh' content='30;URL=?act=List&action=no&iyem=".encrypt_decrypt(json_encode(array("keyword"=>str_replace(" ","_",$keyword),"dokter"=>str_replace(" ","_",$dokter),"poli"=>str_replace(" ","_",$poli),"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"statusdata"=>str_replace(" ","_",$statusdata))),"e")."'>";
+  echo "<meta http-equiv='refresh' content='30;URL=?act=List&action=no&iyem=".encrypt_decrypt(json_encode(array("keyword"=>$keyword,"dokter"=>$dokter,"poli"=>$poli,"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"statusdata"=>$statusdata)),"e")."'>";
 ?>

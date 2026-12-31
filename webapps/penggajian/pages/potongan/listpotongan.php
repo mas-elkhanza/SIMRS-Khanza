@@ -95,30 +95,31 @@
                     while($baris = mysqli_fetch_array($hasil)) {
                         $ttl=$baris[7]+$baris[8]+$baris[9]+$baris[10]+$baris[11]+$baris[12]+$baris[13]+$baris[14]+$baris[15]+$baris[16];
                         $jml=$jml+$ttl;
+                        $iyemlink = encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e");
                         echo "<tr class='isi' title='$baris[1] $baris[2]'>
                                 <td>
                                    <center>
-                                       <a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">[Update]</a>
+                                       <a href=?act=InputPotongan&action=UBAH&iyem=".$iyemlink.">[Update]</a>
                                    </center>
                                </td>
-                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">$baris[1]</a></td>
-                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">$baris[2]</a></td>
-                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">$baris[3]</a></td>
-                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">$baris[4]</a></td>
-                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">$baris[5]</a></td>
-                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">$baris[6]</a></td>
-                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".formatDuit($baris[7])."</a></td>
-                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".formatDuit($baris[8])."</a></td>
-                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".formatDuit($baris[9])."</a></td>
-                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".formatDuit($baris[10])."</a></td>
-                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".formatDuit($baris[11])."</a></td>
-                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".formatDuit($baris[12])."</a></td>
-                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".formatDuit($baris[13])."</a></td>
-                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".formatDuit($baris[14])."</a></td>
-                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".formatDuit($baris[15])."</a></td>
-                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".formatDuit($baris[16])."</a></td>
-                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".formatDuit($ttl)."</a></td>
-                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">$baris[17]</a></td>
+                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".$iyemlink.">$baris[1]</a></td>
+                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".$iyemlink.">$baris[2]</a></td>
+                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".$iyemlink.">$baris[3]</a></td>
+                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".$iyemlink.">$baris[4]</a></td>
+                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".$iyemlink.">$baris[5]</a></td>
+                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".$iyemlink.">$baris[6]</a></td>
+                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".$iyemlink.">".formatDuit($baris[7])."</a></td>
+                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".$iyemlink.">".formatDuit($baris[8])."</a></td>
+                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".$iyemlink.">".formatDuit($baris[9])."</a></td>
+                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".$iyemlink.">".formatDuit($baris[10])."</a></td>
+                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".$iyemlink.">".formatDuit($baris[11])."</a></td>
+                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".$iyemlink.">".formatDuit($baris[12])."</a></td>
+                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".$iyemlink.">".formatDuit($baris[13])."</a></td>
+                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".$iyemlink.">".formatDuit($baris[14])."</a></td>
+                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".$iyemlink.">".formatDuit($baris[15])."</a></td>
+                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".$iyemlink.">".formatDuit($baris[16])."</a></td>
+                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".$iyemlink.">".formatDuit($ttl)."</a></td>
+                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".$iyemlink.">$baris[17]</a></td>
                             </tr>";
                     }
                     echo "</table>";

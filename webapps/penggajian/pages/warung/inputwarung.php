@@ -21,7 +21,7 @@
         <form name="frm_pelatihan" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 $action            = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $pendapatan_warung = validTeks(isset($iyem['pendapatan_warung'])?str_replace("_"," ",$iyem['pendapatan_warung']):NULL);
+                $pendapatan_warung = validTeks(isset($iyem['pendapatan_warung'])?$iyem['pendapatan_warung']:NULL);
                 if($action != "UBAH"){
                     $persen_rs       = "";
 		    $bagian_rs       = "";

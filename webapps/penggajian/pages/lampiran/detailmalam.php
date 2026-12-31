@@ -27,7 +27,7 @@
                 $action             =isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $id                 =validTeks(isset($iyem['id'])?$iyem['id']:NULL);
                 $tgl                =$tahun."-".$bulan."-01";
-                $jml                = validangka(isset($_GET['jml'])?$_GET['jml']:"0");
+                $jml                = validangka(isset($iyem['jml'])?$iyem['jml']:"0");
                 echo "<input type=hidden name=id  value=$id><input type=hidden name=tgl value=$tgl><input type=hidden name=action value=$action>";
 	        $_sql = "SELECT nik,nama FROM pegawai where id='$id'";
                 $hasil=bukaquery($_sql);

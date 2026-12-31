@@ -24,10 +24,10 @@
                 echo "";
                 $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $id                 = validTeks(isset($iyem['id'])?$iyem['id']:NULL);
-                $tglpres            = validTeks(isset($_GET['TglPres'])?$_GET['TglPres']:NULL);
+                $tglpres            = validTeks(isset($iyem['TglPres'])?$iyem['TglPres']:NULL);
                 $tgl                = $tahun."-".$bulan."-".$tglpres;
                 $jns                = validTeks(isset($iyem['jns'])?$iyem['jns']:NULL);
-                $lembur             = validangka(isset($_GET['lembur'])?$_GET['lembur']:NULL);
+                $lembur             = validangka(isset($iyem['lembur'])?$iyem['lembur']:NULL);
                 echo "<input type=hidden name=id  value=$id><input type=hidden name=tgl value=$tgl><input type=hidden name=action value=$action>";
 		$_sql               = "SELECT pegawai.nik,pegawai.nama FROM pegawai where pegawai.id='$id'";
                 $hasil              = bukaquery($_sql);

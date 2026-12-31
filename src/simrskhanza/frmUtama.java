@@ -627,6 +627,7 @@ import inventory.DlgObatPeresep;
 import inventory.InventoryRingkasanBiayaObatPasienPerTanggal;
 import inventory.InventoryPengajuanBarangMedis;
 import inventory.InventoryRencanaKebutuhanObat;
+import inventory.InventoryIndikatorPengelolaanObat;
 import inventory.DlgRekapObatPasien;
 import inventory.DlgRekapObatPoli;
 import inventory.InventoryRingkasanPembelianBarangMedis;
@@ -18750,6 +18751,18 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         this.setCursor(Cursor.getDefaultCursor());
     }
     
+    private void btnIndikatorPengelolaanObatActionPerformed(java.awt.event.ActionEvent evt) {
+        isTutup();
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        InventoryIndikatorPengelolaanObat form=new InventoryIndikatorPengelolaanObat(this,false);
+        form.isCek();
+        form.setSize(PanelUtama.getWidth(),PanelUtama.getHeight());
+        form.setLocationRelativeTo(PanelUtama);
+        form.setVisible(true);
+        DlgHome.dispose();
+        this.setCursor(Cursor.getDefaultCursor());
+    }
+    
     private void btnPenilaianAwalKeperawatanIGDActionPerformed(java.awt.event.ActionEvent evt) {
         isTutup();
         DlgHome.dispose();
@@ -25188,7 +25201,7 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
             btnPCRAICRAJadwalMonitoringKonstruksi,btnPCRAICRAJadwalMonitoringInfeksi,btnPCRAICRAPengingatMonitoringKonstruksi,btnPCRAICRAPengingatMonitoringInfeksi,btnPCRAICRAAnalisisTemuanKonstruksi,
             btnPCRAICRAAnalisisTemuanInfeksi,btnPCRAICRARekapKinerjaKontraktor,btnPCRAICRARekapKepatuhanKonstruksi,btnPCRAICRARekapKepatuhanInfeksi,btnKirimNutritionOrderSatuSehat,
             btnPenilaianAwalKeperawatanInvasifNonBedah,btnKirimObservationRadiologiSatuSehat,btnMappingDietSatuSehat,btnMappingPenjabSatuSehat,btnCoverageSatuSehat,
-            btnPenilaianAwalFungsiKognitifMoCAINA,btnRencanaKebutuhanObat;
+            btnPenilaianAwalFungsiKognitifMoCAINA,btnRencanaKebutuhanObat,btnIndikatorPengelolaanObat;
     
     public void isWall(){
         try{            
@@ -25959,6 +25972,11 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
             
             if(akses.getrencana_kebutuhan_obat()==true){
                 Panelmenu.add(btnRencanaKebutuhanObat);
+                jmlmenu++;
+            }
+            
+            if(akses.getindikator_pengelolaan_obat()==true){
+                Panelmenu.add(btnIndikatorPengelolaanObat);
                 jmlmenu++;
             }
             
@@ -32326,6 +32344,11 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         
         if(akses.getrencana_kebutuhan_obat()==true){
             Panelmenu.add(btnRencanaKebutuhanObat);
+            jmlmenu++;
+        }
+        
+        if(akses.getindikator_pengelolaan_obat()==true){
+            Panelmenu.add(btnIndikatorPengelolaanObat);
             jmlmenu++;
         }
         
@@ -38919,6 +38942,13 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         if(akses.getrencana_kebutuhan_obat()==true){
             if(btnRencanaKebutuhanObat.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
                 Panelmenu.add(btnRencanaKebutuhanObat);
+                jmlmenu++;
+            }                
+        }
+        
+        if(akses.getindikator_pengelolaan_obat()==true){
+            if(btnIndikatorPengelolaanObat.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
+                Panelmenu.add(btnIndikatorPengelolaanObat);
                 jmlmenu++;
             }                
         }
@@ -53405,5 +53435,13 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         btnRencanaKebutuhanObat.setName("btnRencanaKebutuhanObat");
         btnRencanaKebutuhanObat.setPreferredSize(new java.awt.Dimension(200, 90));
         btnRencanaKebutuhanObat.addActionListener(this::btnRencanaKebutuhanObatActionPerformed);
+
+        btnIndikatorPengelolaanObat = new widget.ButtonBig();
+        btnIndikatorPengelolaanObat.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/indikator_pengelolaan_obat.png")));
+        btnIndikatorPengelolaanObat.setText("Indikator Pengelolaan Obat");
+        btnIndikatorPengelolaanObat.setIconTextGap(0);
+        btnIndikatorPengelolaanObat.setName("btnIndikatorPengelolaanObat");
+        btnIndikatorPengelolaanObat.setPreferredSize(new java.awt.Dimension(200, 90));
+        btnIndikatorPengelolaanObat.addActionListener(this::btnIndikatorPengelolaanObatActionPerformed);
     }
 }

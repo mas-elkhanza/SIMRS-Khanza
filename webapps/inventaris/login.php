@@ -17,7 +17,7 @@
             session_start();
             if(isset($_COOKIE[session_name()])&&($_COOKIE[session_name()]===session_id())){ session_regenerate_id(true); }
             $_SESSION['ses_admin_inventaris']="admin";
-            $url = "index.php?act=List&iyem=".encrypt_decrypt(json_encode(array("no_inventaris"=>validTeks4((isset($_GET['no_inventaris'])?$_GET['no_inventaris']:""),30))),"e");			
+            $url = "index.php?act=List&iyem=".encrypt_decrypt(json_encode(array("no_inventaris"=>validTeks4(str_replace("_"," ",isset($_GET['no_inventaris'])?$_GET['no_inventaris']:""),30))),"e");			
         }else{
             ini_set("session.cookie_httponly","1");
             ini_set("session.cookie_samesite","Lax");

@@ -24,7 +24,7 @@
     </head>
     <body>
    <?php
-        $keyword = validTeks((isset($iyem['keyword'])?$iyem['keyword']:""));
+        $keyword = validTeks(isset($iyem['keyword'])?$iyem['keyword']:"");
         $_sql    = "SELECT pendidikan.tingkat,pendidikan.indek,pendidikan.gapok1,pendidikan.kenaikan,pendidikan.maksimal FROM pendidikan where pendidikan.tingkat like '%".$keyword."%' ORDER BY pendidikan.indek DESC,pendidikan.tingkat ";
         $hasil   = bukaquery($_sql);
         $jumlah  = mysqli_num_rows($hasil);

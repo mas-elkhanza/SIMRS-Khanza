@@ -20,8 +20,8 @@
     </head>
     <body>
         <?php
-            $tanggal         = validTeks((isset($iyem['tanggal'])?$iyem['tanggal']:""));
-            $id              = validTeks((isset($iyem['id'])?$iyem['id']:""));
+            $tanggal         = validTeks(isset($iyem['tanggal'])?$iyem['tanggal']:"");
+            $id              = validTeks(isset($iyem['id'])?$iyem['id']:"");
             $_sql2           = "SELECT peminjaman_koperasi.id,peminjaman_koperasi.banyak_angsur,peminjaman_koperasi.pinjaman,peminjaman_koperasi.pokok,peminjaman_koperasi.jasa,peminjaman_koperasi.tanggal,peminjaman_koperasi.status FROM peminjaman_koperasi where peminjaman_koperasi.id='$id' and peminjaman_koperasi.tanggal='$tanggal'";
             $hasil2          = bukaquery($_sql2);
             $baris2          = mysqli_fetch_row($hasil2);

@@ -12,7 +12,7 @@
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $no_inventaris      = validTeks4(str_replace("_"," ",isset($iyem['no_inventaris'])?$iyem['no_inventaris']:""),30);
+                $no_inventaris      = validTeks4((isset($iyem['no_inventaris'])?$iyem['no_inventaris']:""),30);
                 echo "<input type=hidden name=no_inventaris value=$no_inventaris>
                       <input type=hidden name=action value=$action>";
             ?>

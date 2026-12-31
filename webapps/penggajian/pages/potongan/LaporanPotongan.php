@@ -35,7 +35,6 @@
                         like '%".$keyword."%' or keanggotaan.koperasi like '%".$keyword."%' or keanggotaan.bpjs like '%".$keyword."%' or 
                         keanggotaan.jamsostek like '%".$keyword."%') order by pegawai.id ASC ";
         $hasil        = bukaquery($_sql);
-        $jumlah       = mysqli_num_rows($hasil);
         $bpjs         = 0;
         $jamsos       = 0;
         $dansos       = 0;

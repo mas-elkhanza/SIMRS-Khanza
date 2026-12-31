@@ -20,7 +20,7 @@
         <form name="frm_pelatihan" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $pendapatan_resume  = validangka(isset($iyem['pendapatan_resume'])?str_replace("_"," ",$iyem['pendapatan_resume']):NULL);
+                $pendapatan_resume  = validangka(isset($iyem['pendapatan_resume'])?$iyem['pendapatan_resume']:NULL);
                 if($action != "UBAH"){
                     $persen_rs         = "";
 		    $bagian_rs         = "";

@@ -16,7 +16,7 @@
             <?php
                 echo "";
                 $action         = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $kode_kelompok  = validTeks(str_replace("_"," ",isset($iyem['kode_kelompok'])?$iyem['kode_kelompok']:""));
+                $kode_kelompok  = validTeks(isset($iyem['kode_kelompok'])?$iyem['kode_kelompok']:"");
                 if($action != "UBAH"){
                     $nama_kelompok  = "";
                     $indek          = "";

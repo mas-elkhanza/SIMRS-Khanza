@@ -17,7 +17,7 @@
             <?php
                 echo "";
                 $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $kode_evaluasi      = validTeks(str_replace("_"," ",isset($iyem['kode_evaluasi'])?$iyem['kode_evaluasi']:""));
+                $kode_evaluasi      = validTeks(isset($iyem['kode_evaluasi'])?$iyem['kode_evaluasi']:"");
                 if($action != "UBAH"){
                     $nama_evaluasi  = "";
                     $indek          = "";

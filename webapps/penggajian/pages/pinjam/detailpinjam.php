@@ -13,9 +13,9 @@
                 $id             = validTeks(isset($iyem['id'])?$iyem['id']:NULL);
                 $tanggal        = validTeks(isset($iyem['tanggal'])?$iyem['tanggal']:NULL);
                 $pinjaman       = validangka(isset($iyem['pinjaman'])?$iyem['pinjaman']:NULL);
-                $banyak_angsur  = validangka(isset($_GET['banyak_angsur'])?$_GET['banyak_angsur']:NULL);
-                $pokok          = validangka(isset($_GET['pokok'])?$_GET['pokok']:NULL);
-                $jasa           = validangka(isset($_GET['jasa'])?$_GET['jasa']:NULL);
+                $banyak_angsur  = validangka(isset($iyem['banyak_angsur'])?$iyem['banyak_angsur']:NULL);
+                $pokok          = validangka(isset($iyem['pokok'])?$iyem['pokok']:NULL);
+                $jasa           = validangka(isset($iyem['jasa'])?$iyem['jasa']:NULL);
                 $status         = validTeks(isset($iyem['status'])?$iyem['status']:NULL);
                 
                 echo "<input type=hidden name=id  value=$id>
@@ -144,11 +144,12 @@
                                 <td width='13%'><div align='center'>Status</div></td>
                             </tr>";
                     while($baris = mysqli_fetch_array($hasil)) {
+                      $iyemlink = encrypt_decrypt(json_encode(array("id"=>$baris[0],"tanggal"=>$baris[1])),"e");
                       echo "<tr class='isi' title='$baris[1], $baris[2], $baris[3], $baris[4], $baris[5], $baris[6]'>
                                 <td>
                                   <center>
-                                    <a href=?act=BayarPinjam&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>str_replace(" ","_",$baris[0]),"tanggal"=>str_replace(" ","_",$baris[1]))),"e").">[Detail]</a>";?>
-                                    <a href="?act=DetailPinjam&action=HAPUS&iyem=<?php echo encrypt_decrypt(json_encode(array("id"=>$baris[0],"tanggal"=>$baris[1])),"e"); ?>" >[hapus]</a>
+                                    <a href=?act=BayarPinjam&action=TAMBAH&iyem=".$iyemlink.">[Detail]</a>";?>
+                                    <a href="?act=DetailPinjam&action=HAPUS&iyem=<?php echo $iyemlink; ?>" >[hapus]</a>
                             <?php
                             echo "</center>
                                 </td>

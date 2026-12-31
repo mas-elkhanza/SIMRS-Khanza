@@ -29,7 +29,7 @@
                 $tgl                =$tahun."-".$bulan."-01";
                 $jns                =validTeks(isset($iyem['jns'])?$iyem['jns']:NULL);
                 $ktg                =validTeks(isset($iyem['ktg'])?$iyem['ktg']:NULL);
-                $jml                =validTeks(isset($_GET['jml'])?$_GET['jml']:NULL);
+                $jml                =validTeks(isset($iyem['jml'])?$iyem['jml']:NULL);
                 echo "<input type=hidden name=id  value=$id><input type=hidden name=tgl value=$tgl><input type=hidden name=action value=$action>";
 		$_sql = "SELECT nik,nama FROM pegawai where id='$id'";
                 $hasil=bukaquery($_sql);

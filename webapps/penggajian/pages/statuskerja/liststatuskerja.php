@@ -44,11 +44,12 @@
                             <td width='10%'><div align='center'>Hak Cuti</div></td>
                         </tr>";
                         while($baris = mysqli_fetch_array($hasil)) {
+                            $iyemlink = encrypt_decrypt(json_encode(array("stts"=>$baris[0])),"e");
                             echo "<tr class='isi'>
                                     <td>
                                         <center>
-                                            <a href=?act=InputSttskerja&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("stts"=>str_replace(" ","_",$baris[0]))),"e").">[edit]</a>
-                                            <a href=?act=ListSttskerja&action=HAPUS&iyem=".encrypt_decrypt(json_encode(array("stts"=>str_replace(" ","_",$baris[0]))),"e").">[hapus]</a>
+                                            <a href=?act=InputSttskerja&action=UBAH&iyem=".$iyemlink.">[edit]</a>
+                                            <a href=?act=ListSttskerja&action=HAPUS&iyem=".$iyemlink.">[hapus]</a>
                                     </center>
                                     </td>
                                     <td>$baris[0]</td>
@@ -73,7 +74,7 @@
             $aksi=isset($_GET['action'])?$_GET['action']:NULL;
             if ($aksi=="HAPUS") {
                 try {
-                    Hapus(" stts_kerja "," stts ='".validTeks(str_replace("_"," ",(isset($iyem['stts'])?$iyem['stts']:"")))."' ","?act=ListSttskerja");
+                    Hapus(" stts_kerja "," stts ='".validTeks(isset($iyem['stts'])?$iyem['stts']:"")."' ","?act=ListSttskerja");
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";
                 }
@@ -81,9 +82,10 @@
         ?>
         </div>
         <?php
+            $iyemlink = encrypt_decrypt(json_encode(array("keyword"=>$keyword)),"e");
             echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
-                        <td><div align='left'>Data : $jumlah | <a target=_blank href=../penggajian/pages/statuskerja/LaporanStatusKerja.php?iyem=".encrypt_decrypt(json_encode(array("keyword"=>$keyword)),"e").">Laporan</a> | <a target=_blank href=../penggajian/pages/statuskerja/LaporanStatusKerjaExel.php?iyem=".encrypt_decrypt(json_encode(array("keyword"=>$keyword)),"e").">Excel</a> |</div></td>                        
+                        <td><div align='left'>Data : $jumlah | <a target=_blank href=../penggajian/pages/statuskerja/LaporanStatusKerja.php?iyem=".$iyemlink.">Laporan</a> | <a target=_blank href=../penggajian/pages/statuskerja/LaporanStatusKerjaExel.php?iyem=".$iyemlink.">Excel</a> |</div></td>                        
                     </tr>     
                  </table>");
         ?>

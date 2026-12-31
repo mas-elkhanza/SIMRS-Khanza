@@ -16,7 +16,7 @@
             <?php
                 echo "";
                 $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $kode_pencapaian    = validTeks(str_replace("_"," ",isset($iyem['kode_pencapaian'])?$iyem['kode_pencapaian']:""));
+                $kode_pencapaian    = validTeks(isset($iyem['kode_pencapaian'])?$iyem['kode_pencapaian']:"");
                 if($action != "UBAH"){
                     $nama_pencapaian  = "";
                     $indek            = "";

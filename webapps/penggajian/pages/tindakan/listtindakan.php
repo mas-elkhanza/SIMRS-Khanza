@@ -72,16 +72,17 @@
                             }
                             while($baris = mysqli_fetch_array($hasil)) {
                                 $ttljm=$ttljm+$baris[5];
+                                $iyemlink = encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e");
                                 echo "<tr class='isi' title='$baris[1] $baris[2]'>
                                         <td>
                                             <center>
-                                                <a href=?act=InputTindakan&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">[Detail]</a>
+                                                <a href=?act=InputTindakan&action=TAMBAH&iyem=".$iyemlink.">[Detail]</a>
                                             </center>
                                         </td>
-                                        <td><a href=?act=InputTindakan&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">$baris[1]</a></td>
-                                        <td><a href=?act=InputTindakan&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">$baris[2]</a></td>
-                                        <td><a href=?act=InputTindakan&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">$baris[3]</a></td>
-                                        <td><a href=?act=InputTindakan&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">";
+                                        <td><a href=?act=InputTindakan&action=TAMBAH&iyem=".$iyemlink.">$baris[1]</a></td>
+                                        <td><a href=?act=InputTindakan&action=TAMBAH&iyem=".$iyemlink.">$baris[2]</a></td>
+                                        <td><a href=?act=InputTindakan&action=TAMBAH&iyem=".$iyemlink.">$baris[3]</a></td>
+                                        <td><a href=?act=InputTindakan&action=TAMBAH&iyem=".$iyemlink.">";
                                 foreach((isset($tindakanpegawai[$baris[0]])?$tindakanpegawai[$baris[0]]:array()) as $baris2) {
                                     echo "<table width='300px'><tr class='isi3'><td width='200px'>$baris2[0]</td><td>: $baris2[1]</td></tr></table>";
                                 }

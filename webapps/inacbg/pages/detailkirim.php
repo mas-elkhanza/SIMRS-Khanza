@@ -20,8 +20,8 @@
             $bulanakhir     = validTeks(isset($iyem['bulanakhir'])?$iyem['bulanakhir']:NULL);
             $tanggalakhir   = validTeks(isset($iyem['tanggalakhir'])?$iyem['tanggalakhir']:NULL);  
             $action         = validTeks(isset($_GET['action'])?$_GET['action']:NULL);
-            $carabayar      = validTeks(isset($iyem['carabayar'])?str_replace("_"," ",$iyem['carabayar']):NULL);
-            $statuskirim    = validTeks(isset($iyem['statuskirim'])?str_replace("_"," ",$iyem['statuskirim']):NULL);
+            $carabayar      = validTeks(isset($iyem['carabayar'])?$iyem['carabayar']:NULL);
+            $statuskirim    = validTeks(isset($iyem['statuskirim'])?$iyem['statuskirim']:NULL);
             $_sql           = "select reg_periksa.no_reg,reg_periksa.no_rawat,reg_periksa.tgl_registrasi,reg_periksa.jam_reg,
                                reg_periksa.kd_dokter,dokter.nm_dokter,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.jk,
                                pasien.umur,pasien.tgl_lahir,poliklinik.nm_poli,reg_periksa.status_lanjut,reg_periksa.umurdaftar,reg_periksa.sttsumur,
@@ -155,7 +155,7 @@
                   <input type=hidden name=jk value='$jk'>
                   <input type=hidden name=codernik value='$codernik'>";
             echo "<div align='center' class='link'>
-                      <a href='?act=KlaimBaruManual2&iyem=".encrypt_decrypt(json_encode(array("codernik"=>$codernik,"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"carabayar"=>str_replace(" ","_",$carabayar),"statuskirim"=>str_replace(" ","_",$statuskirim))),"e")."'>| List Data |</a>
+                      <a href='?act=KlaimBaruManual2&iyem=".encrypt_decrypt(json_encode(array("codernik"=>$codernik,"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"carabayar"=>$carabayar,"statuskirim"=>$statuskirim)),"e")."'>| List Data |</a>
                   </div>";
         ?>
         <input name="carabayar" type="hidden" value="<?php echo $carabayar;?>">
@@ -929,7 +929,7 @@
                             $obat_kronis,$obat_kemoterapi,$alkes,$bmhp,$sewa_alat,$pemulasaraan_jenazah,$kantong_jenazah, 
                             $peti_jenazah,$plastik_erat,$desinfektan_jenazah,$mobil_jenazah,$desinfektan_mobil_jenazah,
                             $covid19_status_cd,$nomor_kartu_t,$episodes,$covid19_cc_ind,$sistole,$diastole,$cara_masuk);
-                        echo "<meta http-equiv='refresh' content='1;URL=?act=KlaimBaruManual2&iyem=".encrypt_decrypt(json_encode(array("tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"codernik"=>$codernik,"carabayar"=>str_replace(" ","_",$carabayar),"statuskirim"=>str_replace(" ","_",$statuskirim))),"e")."'>";
+                        echo "<meta http-equiv='refresh' content='1;URL=?act=KlaimBaruManual2&iyem=".encrypt_decrypt(json_encode(array("tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"codernik"=>$codernik,"carabayar"=>$carabayar,"statuskirim"=>$statuskirim)),"e")."'>";
                     }else if ((empty($norawat))||(empty($nosep))||(empty($nokartu))||(empty($nomor_kartu_t))){
                         echo 'Semua field harus isi..!!!';
                     }
@@ -946,7 +946,7 @@
                                 $radiologi,$laboratorium,$pelayanan_darah,$rehabilitasi,$kamar,$rawat_intensif,$obat,
                                 $obat_kronis,$obat_kemoterapi,$alkes,$bmhp,$sewa_alat,$sistole,$diastole,$cara_masuk
                             )=="Berhasil"){
-                            echo "<meta http-equiv='refresh' content='1;URL=?act=KlaimBaruManual2&iyem=".encrypt_decrypt(json_encode(array("tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"codernik"=>$codernik,"carabayar"=>str_replace(" ","_",$carabayar),"statuskirim"=>str_replace(" ","_",$statuskirim))),"e")."'>";
+                            echo "<meta http-equiv='refresh' content='1;URL=?act=KlaimBaruManual2&iyem=".encrypt_decrypt(json_encode(array("tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"codernik"=>$codernik,"carabayar"=>$carabayar,"statuskirim"=>$statuskirim)),"e")."'>";
                         }   
                     }else if ((empty($norawat))||(empty($nosep))||(empty($nokartu))){
                         echo 'Semua field harus isi..!!!';

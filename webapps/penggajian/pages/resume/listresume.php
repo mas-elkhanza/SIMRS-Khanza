@@ -103,11 +103,12 @@
                 $bagiankry = ($baris[2]/100)*$total_resume;
                 $ttl       = $ttl+$bagiankry;
                 $prosen    = $prosen+$baris[2];
+                $iyemlink = encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e");
                 echo "<tr class='isi'>
                         <td>
                             <center>
-                             <a href=?act=InputPenerimaResume&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>str_replace(" ","_",$baris[0]))),"e").">[edit]</a>
-                             <a href=?act=ListResume&action=HAPUSPENERIMA&iyem=".encrypt_decrypt(json_encode(array("id"=>str_replace(" ","_",$baris[0]))),"e").">[hapus]</a>
+                             <a href=?act=InputPenerimaResume&action=UBAH&iyem=".$iyemlink.">[edit]</a>
+                             <a href=?act=ListResume&action=HAPUSPENERIMA&iyem=".$iyemlink.">[hapus]</a>
                             </center>
                         </td>
                         <td>$baris[1]</td>
@@ -144,9 +145,10 @@
                 echo "<b style='color:red'>Gagal menghapus</b>";
             }
         }
+        $iyemlink = encrypt_decrypt(json_encode(array("keyword"=>$keyword)),"e");
         echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                 <tr class='head'>
-                    <td><div align='left'>Data : $jumlah, Ttl Prosen : ".$prosen."%, Ttl Bagian : ".formatDuit($ttl)." | <a target=_blank href=../penggajian/pages/resume/LaporanResume.php?iyem=".encrypt_decrypt(json_encode(array("keyword"=>$keyword)),"e").">Laporan</a> | <a target=_blank href=../penggajian/pages/resume/LaporanResumeExel.php?iyem=".encrypt_decrypt(json_encode(array("keyword"=>$keyword)),"e").">Excel</a> |</div></td>                        
+                    <td><div align='left'>Data : $jumlah, Ttl Prosen : ".$prosen."%, Ttl Bagian : ".formatDuit($ttl)." | <a target=_blank href=../penggajian/pages/resume/LaporanResume.php?iyem=".$iyemlink.">Laporan</a> | <a target=_blank href=../penggajian/pages/resume/LaporanResumeExel.php?iyem=".$iyemlink.">Excel</a> |</div></td>                        
                 </tr>     
              </table>");
     ?>

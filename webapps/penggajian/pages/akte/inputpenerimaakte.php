@@ -22,7 +22,7 @@
             <?php
                 echo "";
                 $action      = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $id          = validTeks(isset($iyem['id'])?str_replace("_"," ",$iyem['id']):NULL);
+                $id          = validTeks(isset($iyem['id'])?$iyem['id']:NULL);
                 if($action != "UBAH"){
                     $persen      = "";
                 }else{

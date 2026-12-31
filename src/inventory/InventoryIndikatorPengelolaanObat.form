@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<Form version="1.8" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JDialogFormInfo">
+  <NonVisualComponents>
+    <Component class="widget.editorpane" name="LoadHTML">
+      <Properties>
+        <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+          <Border info="null"/>
+        </Property>
+        <Property name="name" type="java.lang.String" value="LoadHTML" noResource="true"/>
+      </Properties>
+    </Component>
+  </NonVisualComponents>
+  <Properties>
+    <Property name="defaultCloseOperation" type="int" value="2"/>
+    <Property name="undecorated" type="boolean" value="true"/>
+    <Property name="resizable" type="boolean" value="false"/>
+  </Properties>
+  <SyntheticProperties>
+    <SyntheticProperty name="formSizePolicy" type="int" value="1"/>
+    <SyntheticProperty name="generateCenter" type="boolean" value="false"/>
+  </SyntheticProperties>
+  <Events>
+    <EventHandler event="windowOpened" listener="java.awt.event.WindowListener" parameters="java.awt.event.WindowEvent" handler="formWindowOpened"/>
+  </Events>
+  <AuxValues>
+    <AuxValue name="FormSettings_autoResourcing" type="java.lang.Integer" value="0"/>
+    <AuxValue name="FormSettings_autoSetComponentName" type="java.lang.Boolean" value="true"/>
+    <AuxValue name="FormSettings_generateFQN" type="java.lang.Boolean" value="true"/>
+    <AuxValue name="FormSettings_generateMnemonicsCode" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_i18nAutoMode" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_layoutCodeTarget" type="java.lang.Integer" value="1"/>
+    <AuxValue name="FormSettings_listenerGenerationStyle" type="java.lang.Integer" value="0"/>
+    <AuxValue name="FormSettings_variablesLocal" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_variablesModifier" type="java.lang.Integer" value="2"/>
+    <AuxValue name="designerSize" type="java.awt.Dimension" value="-84,-19,0,5,115,114,0,18,106,97,118,97,46,97,119,116,46,68,105,109,101,110,115,105,111,110,65,-114,-39,-41,-84,95,68,20,2,0,2,73,0,6,104,101,105,103,104,116,73,0,5,119,105,100,116,104,120,112,0,0,1,74,0,0,4,86"/>
+  </AuxValues>
+
+  <Layout class="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout"/>
+  <SubComponents>
+    <Container class="widget.InternalFrame" name="internalFrame1">
+      <Properties>
+        <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+          <Border info="org.netbeans.modules.form.compat2.border.TitledBorderInfo">
+            <TitledBorder title="::[ Indikator Pengelolaan Obat/BHP/Alkes ]::">
+              <Border PropertyName="innerBorder" info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
+                <LineBorder>
+                  <Color PropertyName="color" blue="eb" green="f5" red="f0" type="rgb"/>
+                </LineBorder>
+              </Border>
+              <Font PropertyName="font" name="Tahoma" size="11" style="0"/>
+              <Color PropertyName="color" blue="32" green="32" red="32" type="rgb"/>
+            </TitledBorder>
+          </Border>
+        </Property>
+        <Property name="name" type="java.lang.String" value="internalFrame1" noResource="true"/>
+      </Properties>
+      <Constraints>
+        <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription">
+          <BorderConstraints direction="Center"/>
+        </Constraint>
+      </Constraints>
+
+      <Layout class="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout">
+        <Property name="horizontalGap" type="int" value="1"/>
+        <Property name="verticalGap" type="int" value="1"/>
+      </Layout>
+      <SubComponents>
+        <Container class="widget.ScrollPane" name="scrollPane1">
+          <Properties>
+            <Property name="toolTipText" type="java.lang.String" value="&lt;html&gt;&lt;b&gt;Penjelasan Kolom Indikator Pengelolaan Obat&lt;/b&gt;&lt;br&gt;&lt;b&gt;Stok Awal&lt;/b&gt; : stok di gudang/depo aktif pada awal periode (12 bulan sebelum Bulan Pantau).&lt;br&gt;&lt;b&gt;Stok Akhir&lt;/b&gt; : stok pada awal Bulan Pantau, dipakai sebagai stok riil saat pemantauan.&lt;br&gt;&lt;b&gt;Pakai 12 Bln&lt;/b&gt; : (jumlah keluar - jumlah masuk) transaksi pelayanan selama periode, yaitu Pemberian Obat, Penjualan, Piutang, Resep Pulang, Pengambilan Medis, Stok Pasien Ranap, Retur Pasien, Retur Jual, Retur Piutang dan Stok Keluar selain kadaluarsa/rusak.&lt;br&gt;Retur dan transaksi yang dihapus tercatat sebagai masuk sehingga mengurangi pemakaian. Mutasi antar depo dan Opname tidak dihitung. Jika totalnya minus dianggap 0.&lt;br&gt;&lt;b&gt;Bln Pakai&lt;/b&gt; : jumlah bulan yang ada pemakaian, bulan tanpa pemakaian tidak dihitung (Juknis RKO Kemenkes 2024).&lt;br&gt;&lt;b&gt;Rata2/Bln&lt;/b&gt; : Pakai 12 Bln / Bln Pakai.&lt;br&gt;&lt;b&gt;Tersedia(Bln)&lt;/b&gt; : Stok Akhir / Rata2/Bln, tampil - jika tidak ada pemakaian.&lt;br&gt;&lt;b&gt;Keterangan&lt;/b&gt; : Stok Mati = masih ada stok tetapi 3 bulan terakhir tidak ada pemakaian. Kurang Dari Waktu Tunggu = Tersedia(Bln) lebih kecil dari Waktu Tunggu / 30, proses penambahan stok perlu direviu.&lt;br&gt;&lt;b&gt;ED/Rusak&lt;/b&gt; : jumlah Stok Keluar yang keterangannya mengandung kata kadaluarsa, kadaluwarsa, kedaluarsa, kedaluwarsa, expire atau rusak.&lt;br&gt;&lt;b&gt;Harga Beli&lt;/b&gt; : harga beli satuan kecil di data barang.&lt;br&gt;&lt;b&gt;Nilai Distribusi&lt;/b&gt; : Pakai 12 Bln x Harga Beli.&lt;br&gt;&lt;b&gt;Rerata Persediaan&lt;/b&gt; : ((Stok Awal + Stok Akhir) / 2) x Harga Beli.&lt;br&gt;&lt;b&gt;ITOR&lt;/b&gt; : Nilai Distribusi / Rerata Persediaan, standar 8-12 kali/tahun, tampil - jika tidak ada persediaan.&lt;br&gt;&lt;b&gt;Nilai ED/Rusak&lt;/b&gt; : ED/Rusak x Harga Beli.&lt;br&gt;&lt;br&gt;&lt;b&gt;Contoh :&lt;/b&gt; Stok Awal 1.200, Stok Akhir 800, pemakaian 10.000 tablet dalam 10 bulan (2 bulan tidak ada pemakaian), Harga Beli 500, Waktu Tunggu 7 hari&lt;br&gt;Rata2/Bln = 10.000 / 10 = 1.000, Tersedia(Bln) = 800 / 1.000 = 0,8 bulan, lebih dari 7 / 30 = 0,23 bulan sehingga tidak perlu direviu&lt;br&gt;Nilai Distribusi = 10.000 x 500 = 5.000.000, Rerata Persediaan = ((1.200 + 800) / 2) x 500 = 500.000, ITOR = 5.000.000 / 500.000 = 10 kali&lt;/html&gt;"/>
+            <Property name="name" type="java.lang.String" value="scrollPane1" noResource="true"/>
+            <Property name="opaque" type="boolean" value="true"/>
+          </Properties>
+          <Constraints>
+            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription">
+              <BorderConstraints direction="Center"/>
+            </Constraint>
+          </Constraints>
+
+          <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+          <SubComponents>
+            <Component class="widget.Table" name="tbDokter">
+              <Properties>
+                <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
+                  <Table columnCount="0" rowCount="4"/>
+                </Property>
+                <Property name="name" type="java.lang.String" value="tbDokter" noResource="true"/>
+                <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
+                  <TableHeader reorderingAllowed="true" resizingAllowed="true"/>
+                </Property>
+              </Properties>
+            </Component>
+          </SubComponents>
+        </Container>
+        <Container class="widget.panelisi" name="panelisi1">
+          <Properties>
+            <Property name="name" type="java.lang.String" value="panelisi1" noResource="true"/>
+            <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+              <Dimension value="[100, 43]"/>
+            </Property>
+          </Properties>
+          <Constraints>
+            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription">
+              <BorderConstraints direction="Last"/>
+            </Constraint>
+          </Constraints>
+
+          <Layout class="org.netbeans.modules.form.compat2.layouts.DesignFlowLayout">
+            <Property name="alignment" type="int" value="0"/>
+            <Property name="horizontalGap" type="int" value="4"/>
+            <Property name="verticalGap" type="int" value="9"/>
+          </Layout>
+          <SubComponents>
+            <Component class="widget.Label" name="label11">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Periode :"/>
+                <Property name="toolTipText" type="java.lang.String" value="&lt;html&gt;&lt;b&gt;Bulan Pantau&lt;/b&gt;&lt;br&gt;Pemakaian dihitung dari 12 bulan sebelum Bulan Pantau.&lt;br&gt;Contoh Bulan Pantau Juli 2027, periode pemakaian Juli 2026 s.d. Juni 2027, Stok Akhir adalah stok pada awal Juli 2027.&lt;/html&gt;"/>
+                <Property name="name" type="java.lang.String" value="label11" noResource="true"/>
+                <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                  <Dimension value="[52, 23]"/>
+                </Property>
+              </Properties>
+            </Component>
+            <Component class="widget.ComboBox" name="ThnCari">
+              <Properties>
+                <Property name="toolTipText" type="java.lang.String" value="&lt;html&gt;&lt;b&gt;Bulan Pantau&lt;/b&gt;&lt;br&gt;Pemakaian dihitung dari 12 bulan sebelum Bulan Pantau.&lt;br&gt;Contoh Bulan Pantau Juli 2027, periode pemakaian Juli 2026 s.d. Juni 2027, Stok Akhir adalah stok pada awal Juli 2027.&lt;/html&gt;"/>
+                <Property name="name" type="java.lang.String" value="ThnCari" noResource="true"/>
+                <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                  <Dimension value="[75, 23]"/>
+                </Property>
+              </Properties>
+              <Events>
+                <EventHandler event="keyPressed" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="ThnCariKeyPressed"/>
+              </Events>
+            </Component>
+            <Component class="widget.ComboBox" name="BlnCari">
+              <Properties>
+                <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
+                  <StringArray count="12">
+                    <StringItem index="0" value="01"/>
+                    <StringItem index="1" value="02"/>
+                    <StringItem index="2" value="03"/>
+                    <StringItem index="3" value="04"/>
+                    <StringItem index="4" value="05"/>
+                    <StringItem index="5" value="06"/>
+                    <StringItem index="6" value="07"/>
+                    <StringItem index="7" value="08"/>
+                    <StringItem index="8" value="09"/>
+                    <StringItem index="9" value="10"/>
+                    <StringItem index="10" value="11"/>
+                    <StringItem index="11" value="12"/>
+                  </StringArray>
+                </Property>
+                <Property name="toolTipText" type="java.lang.String" value="&lt;html&gt;&lt;b&gt;Bulan Pantau&lt;/b&gt;&lt;br&gt;Pemakaian dihitung dari 12 bulan sebelum Bulan Pantau.&lt;br&gt;Contoh Bulan Pantau Juli 2027, periode pemakaian Juli 2026 s.d. Juni 2027, Stok Akhir adalah stok pada awal Juli 2027.&lt;/html&gt;"/>
+                <Property name="name" type="java.lang.String" value="BlnCari" noResource="true"/>
+                <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                  <Dimension value="[55, 23]"/>
+                </Property>
+              </Properties>
+              <Events>
+                <EventHandler event="keyPressed" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="BlnCariKeyPressed"/>
+              </Events>
+            </Component>
+            <Component class="widget.Label" name="label12">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Waktu Tunggu :"/>
+                <Property name="toolTipText" type="java.lang.String" value="&lt;html&gt;&lt;b&gt;Waktu Tunggu&lt;/b&gt;&lt;br&gt;Lama hari sejak barang dipesan sampai barang diterima.&lt;br&gt;Jika Tersedia(Bln) lebih kecil dari Waktu Tunggu, proses penambahan stok perlu direviu (Juknis RKO Kemenkes 2024).&lt;/html&gt;"/>
+                <Property name="name" type="java.lang.String" value="label12" noResource="true"/>
+                <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                  <Dimension value="[90, 23]"/>
+                </Property>
+              </Properties>
+            </Component>
+            <Component class="widget.TextBox" name="WaktuTunggu">
+              <Properties>
+                <Property name="toolTipText" type="java.lang.String" value="&lt;html&gt;&lt;b&gt;Waktu Tunggu&lt;/b&gt;&lt;br&gt;Lama hari sejak barang dipesan sampai barang diterima.&lt;br&gt;Jika Tersedia(Bln) lebih kecil dari Waktu Tunggu, proses penambahan stok perlu direviu (Juknis RKO Kemenkes 2024).&lt;/html&gt;"/>
+                <Property name="name" type="java.lang.String" value="WaktuTunggu" noResource="true"/>
+                <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                  <Dimension value="[40, 23]"/>
+                </Property>
+              </Properties>
+              <Events>
+                <EventHandler event="keyPressed" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="WaktuTungguKeyPressed"/>
+              </Events>
+            </Component>
+            <Component class="widget.Label" name="label13">
+              <Properties>
+                <Property name="horizontalAlignment" type="int" value="2"/>
+                <Property name="text" type="java.lang.String" value="Hari"/>
+                <Property name="toolTipText" type="java.lang.String" value="&lt;html&gt;&lt;b&gt;Waktu Tunggu&lt;/b&gt;&lt;br&gt;Lama hari sejak barang dipesan sampai barang diterima.&lt;br&gt;Jika Tersedia(Bln) lebih kecil dari Waktu Tunggu, proses penambahan stok perlu direviu (Juknis RKO Kemenkes 2024).&lt;/html&gt;"/>
+                <Property name="name" type="java.lang.String" value="label13" noResource="true"/>
+                <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                  <Dimension value="[25, 23]"/>
+                </Property>
+              </Properties>
+            </Component>
+            <Component class="widget.Label" name="label10">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Key Word :"/>
+                <Property name="name" type="java.lang.String" value="label10" noResource="true"/>
+                <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                  <Dimension value="[60, 23]"/>
+                </Property>
+              </Properties>
+            </Component>
+            <Component class="widget.TextBox" name="TCari">
+              <Properties>
+                <Property name="name" type="java.lang.String" value="TCari" noResource="true"/>
+                <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                  <Dimension value="[150, 23]"/>
+                </Property>
+              </Properties>
+              <Events>
+                <EventHandler event="keyPressed" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="TCariKeyPressed"/>
+              </Events>
+            </Component>
+            <Component class="widget.Button" name="BtnCari">
+              <Properties>
+                <Property name="icon" type="javax.swing.Icon" noResource="true" editor="org.netbeans.modules.form.editors2.IconEditor">
+                  <Image iconType="3" name="/picture/accept.png"/>
+                </Property>
+                <Property name="mnemonic" type="int" value="50"/>
+                <Property name="toolTipText" type="java.lang.String" value="Alt+2"/>
+                <Property name="name" type="java.lang.String" value="BtnCari" noResource="true"/>
+                <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                  <Dimension value="[28, 23]"/>
+                </Property>
+              </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="BtnCariActionPerformed"/>
+                <EventHandler event="keyPressed" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="BtnCariKeyPressed"/>
+              </Events>
+            </Component>
+            <Component class="widget.Button" name="BtnAll">
+              <Properties>
+                <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
+                  <Image iconType="3" name="/picture/Search-16x16.png"/>
+                </Property>
+                <Property name="mnemonic" type="int" value="65"/>
+                <Property name="toolTipText" type="java.lang.String" value="Alt+A"/>
+                <Property name="name" type="java.lang.String" value="BtnAll" noResource="true"/>
+                <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                  <Dimension value="[28, 23]"/>
+                </Property>
+              </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="BtnAllActionPerformed"/>
+                <EventHandler event="keyPressed" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="BtnAllKeyPressed"/>
+              </Events>
+            </Component>
+            <Component class="widget.Label" name="label19">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Record :"/>
+                <Property name="name" type="java.lang.String" value="label19" noResource="true"/>
+                <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                  <Dimension value="[64, 23]"/>
+                </Property>
+              </Properties>
+            </Component>
+            <Component class="widget.Label" name="LCount">
+              <Properties>
+                <Property name="horizontalAlignment" type="int" value="2"/>
+                <Property name="text" type="java.lang.String" value="0"/>
+                <Property name="name" type="java.lang.String" value="LCount" noResource="true"/>
+                <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                  <Dimension value="[50, 23]"/>
+                </Property>
+              </Properties>
+            </Component>
+            <Component class="widget.Button" name="BtnPrint">
+              <Properties>
+                <Property name="icon" type="javax.swing.Icon" noResource="true" editor="org.netbeans.modules.form.editors2.IconEditor">
+                  <Image iconType="3" name="/picture/b_print.png"/>
+                </Property>
+                <Property name="mnemonic" type="int" value="80"/>
+                <Property name="toolTipText" type="java.lang.String" value="Alt+P"/>
+                <Property name="name" type="java.lang.String" value="BtnPrint" noResource="true"/>
+                <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                  <Dimension value="[28, 23]"/>
+                </Property>
+              </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="BtnPrintActionPerformed"/>
+                <EventHandler event="keyPressed" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="BtnPrintKeyPressed"/>
+              </Events>
+            </Component>
+            <Component class="widget.Button" name="BtnKeluar">
+              <Properties>
+                <Property name="icon" type="javax.swing.Icon" noResource="true" editor="org.netbeans.modules.form.editors2.IconEditor">
+                  <Image iconType="3" name="/picture/exit.png"/>
+                </Property>
+                <Property name="mnemonic" type="int" value="75"/>
+                <Property name="toolTipText" type="java.lang.String" value="Alt+K"/>
+                <Property name="name" type="java.lang.String" value="BtnKeluar" noResource="true"/>
+                <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                  <Dimension value="[28, 23]"/>
+                </Property>
+              </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="BtnKeluarActionPerformed"/>
+                <EventHandler event="keyPressed" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="BtnKeluarKeyPressed"/>
+              </Events>
+            </Component>
+          </SubComponents>
+        </Container>
+        <Container class="widget.panelisi" name="panelisi3">
+          <Properties>
+            <Property name="name" type="java.lang.String" value="panelisi3" noResource="true"/>
+            <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+              <Dimension value="[100, 31]"/>
+            </Property>
+          </Properties>
+          <Constraints>
+            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription">
+              <BorderConstraints direction="First"/>
+            </Constraint>
+          </Constraints>
+
+          <Layout class="org.netbeans.modules.form.compat2.layouts.DesignFlowLayout">
+            <Property name="alignment" type="int" value="0"/>
+            <Property name="horizontalGap" type="int" value="4"/>
+            <Property name="verticalGap" type="int" value="4"/>
+          </Layout>
+          <SubComponents>
+            <Component class="widget.Label" name="LRekap">
+              <Properties>
+                <Property name="horizontalAlignment" type="int" value="2"/>
+                <Property name="text" type="java.lang.String" value="Item : 0, ITOR : 0 kali, Stok Mati : 0 %, Nilai ED/Rusak : 0 %, Tersedia &lt; Waktu Tunggu : 0 item"/>
+                <Property name="toolTipText" type="java.lang.String" value="&lt;html&gt;&lt;b&gt;Rekap Indikator&lt;/b&gt; dari semua barang pada periode, tidak terpengaruh Key Word.&lt;br&gt;ITOR = total Nilai Distribusi / total Rerata Persediaan, standar 8-12 kali/tahun.&lt;br&gt;Stok Mati = jumlah barang stok mati / jumlah barang x 100%, standar 0%.&lt;br&gt;Nilai ED/Rusak = total Nilai ED/Rusak / total nilai Stok Akhir x 100%, standar 0%.&lt;/html&gt;"/>
+                <Property name="name" type="java.lang.String" value="LRekap" noResource="true"/>
+                <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                  <Dimension value="[700, 23]"/>
+                </Property>
+              </Properties>
+            </Component>
+          </SubComponents>
+        </Container>
+      </SubComponents>
+    </Container>
+  </SubComponents>
+</Form>

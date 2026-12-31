@@ -5,10 +5,10 @@
     $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
     $iyem = is_array($iyem)?$iyem:array();
     //dibuka langsung dari Khanza dengan keyword polos
-    if(!isset($iyem["keyword"])&&isset($_GET["keyword"])){ $iyem["keyword"]=$_GET["keyword"]; }
+    if(!isset($iyem["keyword"])&&isset($_GET["keyword"])){ $iyem["keyword"]=str_replace("_"," ",$_GET["keyword"]); }
     
     $action   = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-    $keyword  = isset($iyem['keyword'])?str_replace("_"," ",$iyem['keyword']):NULL;
+    $keyword  = isset($iyem['keyword'])?$iyem['keyword']:NULL;
     $keyword  = validTeks($keyword);
     echo "<input type=hidden name=keyword value=$keyword><input type=hidden name=action value=$action>";
 ?>
@@ -31,14 +31,15 @@
                         $datariwayat[$barisprefetch["idpegawai"]][] = $barisprefetch;
                     }
                     while($baris = mysqli_fetch_array($hasil)) {
+                        $iyemlink = encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e");
                         echo "<tr class='isi' title='$baris[1] $baris[2]'>
                                 <td valign='top'>
                                     <center>
-                                        <a href=?act=InputRiwayatPenghargaan&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">[Detail]</a>
+                                        <a href=?act=InputRiwayatPenghargaan&action=TAMBAH&iyem=".$iyemlink.">[Detail]</a>
                                     </center>
                                </td>
-                                <td valign='top'><a href=?act=InputRiwayatPenghargaan&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">$baris[1]</a></td>
-                                <td valign='top'><a href=?act=InputRiwayatPenghargaan&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">$baris[2]</a></td>
+                                <td valign='top'><a href=?act=InputRiwayatPenghargaan&action=TAMBAH&iyem=".$iyemlink.">$baris[1]</a></td>
+                                <td valign='top'><a href=?act=InputRiwayatPenghargaan&action=TAMBAH&iyem=".$iyemlink.">$baris[2]</a></td>
                                 <td valign='top'>
                                    <table width='99.8%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>";
                         $barisriwayat = isset($datariwayat[$baris[0]])?$datariwayat[$baris[0]]:array();

@@ -59,7 +59,7 @@ print isset($header)?$header:NULL;*/
              <tr>
              <td>
             ";
-        $id=validTeks((isset($iyem['id'])?$iyem['id']:""));
+        $id=validTeks(isset($iyem['id'])?$iyem['id']:"");
         
         $_sql = "select pegawai.id,pegawai.nik,pegawai.nama,pegawai.jbtn,pegawai.pendidikan,pegawai.mulai_kerja,pegawai.wajibmasuk,departemen.nama as departemen,
                 kelompok_jabatan.indek as indekkelompok,resiko_kerja.indek as indekresiko,emergency_index.indek as indekemergency,jnj_jabatan.nama as jnj_jabatan,
@@ -73,7 +73,6 @@ print isset($header)?$header:NULL;*/
                 and pegawai.kode_kelompok=kelompok_jabatan.kode_kelompok and pegawai.kode_resiko=resiko_kerja.kode_resiko and pegawai.kode_emergency=emergency_index.kode_emergency
                 where pegawai.stts_aktif='AKTIF' and pegawai.id ='".$id."'  ";
         $hasil=bukaquery($_sql);
-        $jumlah=mysqli_num_rows($hasil);
         $hasilcari=$hasil;
               //untuk mencari nilai referensinya
 		//hapusinput("delete from  indekref");

@@ -13,7 +13,7 @@
             echo "";
             $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
             $id                 = validTeks(isset($iyem['id'])?$iyem['id']:NULL);
-            $jenis_penelitian   = validTeks(isset($_GET['jenis_penelitian'])?$_GET['jenis_penelitian']:NULL);
+            $jenis_penelitian   = validTeks(isset($iyem['jenis_penelitian'])?$iyem['jenis_penelitian']:NULL);
             $judul_penelitian   = validTeks(isset($iyem['judul_penelitian'])?$iyem['judul_penelitian']:NULL);
             echo "<input type=hidden name=id  value=$id><input type=hidden name=action value=$action>";
             $_sql               = "SELECT pegawai.nik,pegawai.nama FROM pegawai where pegawai.id='$id'";

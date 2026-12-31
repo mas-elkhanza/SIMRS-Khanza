@@ -37,7 +37,7 @@
     <body>
 	
    <?php
-        $id=validTeks((isset($iyem['id'])?$iyem['id']:""));
+        $id=validTeks(isset($iyem['id'])?$iyem['id']:"");
         
         $_sqlthnini  = "SELECT DAY(LAST_DAY('$tahun-$bulan-01')) ";
         $hasilthnini = bukaquery($_sqlthnini);

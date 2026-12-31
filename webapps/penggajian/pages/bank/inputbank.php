@@ -15,7 +15,7 @@
         <form name="frm_pelatihan" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 $action      = isset($_GET['action'])?validTeks($_GET['action']):null;
-                $namabank    = validTeks(isset($iyem['namabank'])?str_replace("_"," ",$iyem['namabank']):NULL);
+                $namabank    = validTeks(isset($iyem['namabank'])?$iyem['namabank']:NULL);
                 if($action == "TAMBAH"){
                 }else if($action == "UBAH"){
                     $_sql         = "SELECT * FROM bank WHERE namabank='$namabank'";

@@ -16,7 +16,7 @@
         <form name="frm_pelatihan" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 $action       = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $kode_resiko  = validTeks(isset($iyem['kode_resiko'])?str_replace("_"," ",$iyem['kode_resiko']):NULL);
+                $kode_resiko  = validTeks(isset($iyem['kode_resiko'])?$iyem['kode_resiko']:NULL);
                 if($action != "UBAH"){
                     $nama_resiko    = "";
                     $indek          = "";

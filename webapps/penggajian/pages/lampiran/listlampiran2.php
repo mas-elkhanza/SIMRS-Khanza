@@ -487,11 +487,12 @@
                                 
                             $ttljasalain=$ttljasalain+$jl;
 
+                        $iyemlink = encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e");
                         echo "<tr class='isi' title='".$baris["nik"]." ".$baris["nama"]."' valign='top'>
-                                 <td><a target=_blank href=../lampiran/SlipGaji.php?iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["nik"]."</a></td>
-                                 <td><a target=_blank href=../lampiran/SlipDokter.php?iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["nama"]."</a></td>
-                                 <td><a target=_blank href=../lampiran/SlipGajisp.php?iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["jbtn"]."</a></td>
-                                 <td><a target=_blank href=../lampiran/SlipGajisp2.php?iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["jnj_jabatan"]."</a></td>
+                                 <td><a target=_blank href=../lampiran/SlipGaji.php?iyem=".$iyemlink.">".$baris["nik"]."</a></td>
+                                 <td><a target=_blank href=../lampiran/SlipDokter.php?iyem=".$iyemlink.">".$baris["nama"]."</a></td>
+                                 <td><a target=_blank href=../lampiran/SlipGajisp.php?iyem=".$iyemlink.">".$baris["jbtn"]."</a></td>
+                                 <td><a target=_blank href=../lampiran/SlipGajisp2.php?iyem=".$iyemlink.">".$baris["jnj_jabatan"]."</a></td>
                                  <td><a target=_blank href=../lampiran/SlipThr.php?iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0],"jmlmsk"=>$jmlmsk,"gapokgp"=>$gapokgp)),"e").">".$baris["departemen"]."</a></td>
                                  <td>".$baris["indexins"]."</td>
                                  <td>$total</td>
@@ -500,8 +501,8 @@
                                        <TR class='isi' valign='top'>
                                          <TD width='20px'>WJB</TD>
                                          <TD width='20px'>N</TD>
-                                         <TD width='20px'><a href=?act=InputTambahJaga&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">+</a>/<a href=?act=InputTidakHadir&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">-</a></TD>
-                                         <TD width='20px'><a href=?act=InputJagaMalam&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">MLM</a></TD>
+                                         <TD width='20px'><a href=?act=InputTambahJaga&action=TAMBAH&iyem=".$iyemlink.">+</a>/<a href=?act=InputTidakHadir&action=TAMBAH&iyem=".$iyemlink.">-</a></TD>
+                                         <TD width='20px'><a href=?act=InputJagaMalam&action=TAMBAH&iyem=".$iyemlink.">MLM</a></TD>
                                          <TD width='20px'>+/-</TD>
                                          <TD width='20px'>KS</TD>
                                          <TD width='20px'>A</TD>
@@ -526,8 +527,8 @@
                                  <td>
                                      <table cellpadding='0' cellspacing='0' valign='top' width='100%'>
                                        <TR class='isi' valign='top'>
-                                         <TD width='20px'><a href=?act=DetailPresensi&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">HB</a></TD>
-                                         <TD width='20px'><a href=?act=DetailPresensi&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">HR</a></TD>
+                                         <TD width='20px'><a href=?act=DetailPresensi&action=TAMBAH&iyem=".$iyemlink.">HB</a></TD>
+                                         <TD width='20px'><a href=?act=DetailPresensi&action=TAMBAH&iyem=".$iyemlink.">HR</a></TD>
                                        </TR>
 				       <TR class='isi' valign='top'>
                                          <TD>$hb</TD>
@@ -575,6 +576,7 @@
                                             }
                                             $ttltnjtnj=$ttltnjtnj+$tnjtnj+$tnjtnjbln+$ttlkasift;
                                             $ttljmlgaji=$ttljmlgaji+$gapok+$tnjjbtn+$tnjtnj+$ttlkasift+$tmbhjgmlm+$tmbahanjg+$tnjhadir;
+                                            $iyemlink = encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e");
                                             echo"
                                             </table>
                                          </TD>
@@ -588,9 +590,9 @@
                                  <td>
                                      <table cellpadding='0' cellspacing='0' valign='top' width='100%'>
                                        <TR class='isi' valign='top'>
-                                         <TD width='100px'><a href=?act=DetailPresensi&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">Hari/Libur Biasa</a></TD>
-                                         <TD width='100px'><a href=?act=DetailPresensi&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">Hari Raya</a></TD>
-                                         <TD width='100px'><a href=?act=DetailPresensi&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e")."><i>Jumlah Lembur</i></a></TD>
+                                         <TD width='100px'><a href=?act=DetailPresensi&action=TAMBAH&iyem=".$iyemlink.">Hari/Libur Biasa</a></TD>
+                                         <TD width='100px'><a href=?act=DetailPresensi&action=TAMBAH&iyem=".$iyemlink.">Hari Raya</a></TD>
+                                         <TD width='100px'><a href=?act=DetailPresensi&action=TAMBAH&iyem=".$iyemlink."><i>Jumlah Lembur</i></a></TD>
                                        </TR>
 				       <TR class='isi' valign='top'>
                                          <TD>".formatDuit($lemburhb)."</TD>
@@ -603,11 +605,11 @@
                                      <table cellpadding='0' cellspacing='0' valign='top' width='100%'>
                                        <TR class='isi' valign='top'>
                                          <TD width='65px'>Index Kary</TD>
-					 <TD width='65px'><a href=?act=InputPasien&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">Index Jaga</a></TD>
+					 <TD width='65px'><a href=?act=InputPasien&action=TAMBAH&iyem=".$iyemlink.">Index Jaga</a></TD>
 					 <TD width='65px'>Total Index</TD>
                                          <TD width='100px'>Total Insentif</TD>
-                                         <TD width='100px'><a href=?act=InputTindakan&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">Tindakan Medis</a></TD>
-                                         <TD width='100px'><a href=?act=InputJasaLain&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">Jasa Lain</a></TD>
+                                         <TD width='100px'><a href=?act=InputTindakan&action=TAMBAH&iyem=".$iyemlink.">Tindakan Medis</a></TD>
+                                         <TD width='100px'><a href=?act=InputJasaLain&action=TAMBAH&iyem=".$iyemlink.">Jasa Lain</a></TD>
                                          <TD width='100px'><i>Jml.Tambahan</i></TD>
                                        </TR>
 				       <TR class='isi' valign='top'>
@@ -663,19 +665,20 @@
 
                                         $ttlditerima=$ttlgaji-($bpjs+$jamsostek+$dansos+$simwajib+$angkop+$angla+$telpri+$pajak+$pribadi+$lain);
                                         $ttlttlditerima=$ttlttlditerima+$ttlditerima;
+			         $iyemlink = encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e");
 			         echo "
                                      <table cellpadding='0' cellspacing='0' valign='top' width='100%'>
                                        <TR class='isi' valign='top'>
-                                         <TD width='100px'><a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">BPJS</a></TD>
-                                         <TD width='100px'><a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">Jamsostek</a></TD>
-                                         <TD width='100px'><a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">Dana Sosial</a></TD>
-                                         <TD width='100px'><a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">Simp.Wajib</a></TD>
-                                         <TD width='100px'><a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">Ang.Koperasi</a></TD>
-                                         <TD width='100px'><a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">Ang.Lain</a></TD>
-                                         <TD width='100px'><a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">Telp.Pribadi</a></TD>
-                                         <TD width='100px'><a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">Pajak</a></TD>
-                                         <TD width='100px'><a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">Pribadi</a></TD>
-                                         <TD width='100px'><a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">Potongan Lain</a></TD>
+                                         <TD width='100px'><a href=?act=InputPotongan&action=UBAH&iyem=".$iyemlink.">BPJS</a></TD>
+                                         <TD width='100px'><a href=?act=InputPotongan&action=UBAH&iyem=".$iyemlink.">Jamsostek</a></TD>
+                                         <TD width='100px'><a href=?act=InputPotongan&action=UBAH&iyem=".$iyemlink.">Dana Sosial</a></TD>
+                                         <TD width='100px'><a href=?act=InputPotongan&action=UBAH&iyem=".$iyemlink.">Simp.Wajib</a></TD>
+                                         <TD width='100px'><a href=?act=InputPotongan&action=UBAH&iyem=".$iyemlink.">Ang.Koperasi</a></TD>
+                                         <TD width='100px'><a href=?act=InputPotongan&action=UBAH&iyem=".$iyemlink.">Ang.Lain</a></TD>
+                                         <TD width='100px'><a href=?act=InputPotongan&action=UBAH&iyem=".$iyemlink.">Telp.Pribadi</a></TD>
+                                         <TD width='100px'><a href=?act=InputPotongan&action=UBAH&iyem=".$iyemlink.">Pajak</a></TD>
+                                         <TD width='100px'><a href=?act=InputPotongan&action=UBAH&iyem=".$iyemlink.">Pribadi</a></TD>
+                                         <TD width='100px'><a href=?act=InputPotongan&action=UBAH&iyem=".$iyemlink.">Potongan Lain</a></TD>
                                        </TR>
 				       <TR class='isi' valign='top'>
                                          <TD>".formatDuit($bpjs)."</TD>
@@ -757,7 +760,7 @@
             </form>
        <?php
             if(mysqli_num_rows($hasil)!=0) {
-                $iyemlaporan = encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".buatPassHybrid()."\"}","e");
+                $iyemlaporan = encrypt_decrypt(json_encode(array("keyword"=>$keyword,"usere"=>USERHYBRIDWEB,"passwordte"=>buatPassHybrid())),"e");
                 echo("Data : $jumlah <a target=_blank href=../lampiran/LaporanLampiran.php?iyem=".$iyemlaporan.">| Laporan1 </a>
                       <a target=_blank href=../lampiran/LaporanLampiran2.php?iyem=".$iyemlaporan.">| Laporan2 </a>
                       <a target=_blank href=../lampiran/LaporanLampiran3.php?iyem=".$iyemlaporan.">| Laporan3 </a>

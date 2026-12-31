@@ -6,15 +6,13 @@
     }
     $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
     $iyem = is_array($iyem)?$iyem:array();
-    //dibuka langsung dari Khanza dengan keyword polos
-    if(!isset($iyem["keyword"])&&isset($_GET["keyword"])){ $iyem["keyword"]=$_GET["keyword"]; }
 ?>
 <div id="post">        
     <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype="multipart/form-data">
         <?php
             $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
             $keyword            = validTeks(isset($_GET['keyword'])?str_replace("_"," ",$_GET['keyword']):NULL);
-            $kode_ebook         = validTeks4((isset($iyem['kode_ebook'])?str_replace("_"," ",$iyem['kode_ebook']):NULL),10);
+            $kode_ebook         = validTeks4((isset($iyem['kode_ebook'])?$iyem['kode_ebook']:NULL),10);
             $kode_ebook2        = "";
             $judul_ebook        = "";
             $jml_halaman        = "";
@@ -289,11 +287,12 @@
                         <td width='11%'><div align='center'>Jenis</div></td>
                     </tr>";
             while($baris = mysqli_fetch_array($hasil)) {                        
+              $iyemlink = encrypt_decrypt(json_encode(array("kode_ebook"=>$baris[0])),"e");
               echo "<tr class='isi'>
                         <td valign='top'>
                             <center>
-                            <a href='?act=List&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("kode_ebook"=>str_replace(" ","_",$baris[0]))),"e")."'>[edit]</a>
-                            <a href='?act=List&action=HAPUS&iyem=".encrypt_decrypt(json_encode(array("kode_ebook"=>str_replace(" ","_",$baris[0]))),"e")."'>[hapus]</a>
+                            <a href='?act=List&action=UBAH&iyem=".$iyemlink."'>[edit]</a>
+                            <a href='?act=List&action=HAPUS&iyem=".$iyemlink."'>[hapus]</a>
                             <a target=_blank href=../ebook/pages/upload/".$baris["berkas"].">[File]</a>
                             </center>
                         </td>

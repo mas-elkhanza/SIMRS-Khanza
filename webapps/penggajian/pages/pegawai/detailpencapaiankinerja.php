@@ -21,7 +21,7 @@
                 $tahun              = $tahun;
                 $bulan              = $bulan;
                 $kode_pencapaian    = validTeks(isset($iyem['kode_pencapaian'])?$iyem['kode_pencapaian']:NULL);
-                $keterangan         = validTeks(isset($_GET['keterangan'])?$_GET['keterangan']:NULL);
+                $keterangan         = validTeks(isset($iyem['keterangan'])?$iyem['keterangan']:NULL);
                 echo "<input type=hidden name=id  value=$id><input type=hidden name=action value=$action>";
 		$_sql               = "SELECT nik,nama FROM pegawai where id='$id'";
                 $hasil              = bukaquery($_sql);

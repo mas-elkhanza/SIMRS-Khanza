@@ -22,7 +22,7 @@
             <?php
                 echo "";
                 $action      = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $pendapatan  = validangka(isset($iyem['pendapatan'])?str_replace("_"," ",$iyem['pendapatan']):NULL);
+                $pendapatan  = validangka(isset($iyem['pendapatan'])?$iyem['pendapatan']:NULL);
                 if($action != "UBAH"){
                     $persen          = "";
 		    $total_insentif  = "";

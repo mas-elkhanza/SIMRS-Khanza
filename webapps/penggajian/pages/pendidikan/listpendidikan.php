@@ -45,11 +45,12 @@
                             <td width='15%'><div align='center'>Jml Tahun Maksimal</div></td>
                         </tr>";
                         while($baris = mysqli_fetch_array($hasil)) {
+                            $iyemlink2 = encrypt_decrypt(json_encode(array("tingkat"=>$baris[0])),"e");
                             echo "<tr class='isi'>
                                     <td>
                                         <center>
-                                           <a href=?act=InputPendidikan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("tingkat"=>str_replace(" ","_",$baris[0]))),"e").">[edit]</a>";?>
-                                           <a href="?act=ListPendidikan&action=HAPUS&iyem=<?php echo encrypt_decrypt(json_encode(array("tingkat"=>$baris[0])),"e"); ?>" >[hapus]</a>
+                                           <a href=?act=InputPendidikan&action=UBAH&iyem=".$iyemlink2.">[edit]</a>";?>
+                                           <a href="?act=ListPendidikan&action=HAPUS&iyem=<?php echo $iyemlink2; ?>" >[hapus]</a>
                                 <?php
                                 echo "</center>
                                     </td>
@@ -85,9 +86,10 @@
         ?>
         </div>
         <?php
+            $iyemlink = encrypt_decrypt(json_encode(array("keyword"=>$keyword)),"e");
             echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                      <tr class='head'>
-                        <td width='12%'><div align='left'>Data : $jumlah | <a target=_blank href=../penggajian/pages/pendidikan/LaporanPendidikan.php?iyem=".encrypt_decrypt(json_encode(array("keyword"=>$keyword)),"e").">Laporan</a> | <a target=_blank href=../penggajian/pages/pendidikan/LaporanPendidikanExel.php?iyem=".encrypt_decrypt(json_encode(array("keyword"=>$keyword)),"e").">Excel</a> |</div></td>                        
+                        <td width='12%'><div align='left'>Data : $jumlah | <a target=_blank href=../penggajian/pages/pendidikan/LaporanPendidikan.php?iyem=".$iyemlink.">Laporan</a> | <a target=_blank href=../penggajian/pages/pendidikan/LaporanPendidikanExel.php?iyem=".$iyemlink.">Excel</a> |</div></td>                        
                      </tr>     
                   </table>");
         ?>
