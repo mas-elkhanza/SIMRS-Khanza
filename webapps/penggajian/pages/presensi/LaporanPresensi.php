@@ -11,7 +11,8 @@
  }
  include '../../../conf/conf.php';
  amankanHalaman();
- bukaIyemHalaman();
+ $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+ $iyem = is_array($iyem)?$iyem:array();
 ?>
 <html>
     <head>
@@ -30,7 +31,7 @@
         }else{
             $bulan    = $bulan;
         }
-        $keyword      = isset($_GET['keyword'])?$_GET['keyword']:"";
+        $keyword      = isset($iyem['keyword'])?$iyem['keyword']:"";
         $keyword      = validTeks($keyword);
         $_sql         = "SELECT pegawai.id,pegawai.nik,pegawai.nama,rekap.jmlhb,rekap.lemburhb,rekap.jmlhr,rekap.lemburhr FROM pegawai left join (select presensi.id,nullif(sum(presensi.jns='HB'),0) as jmlhb,sum(if(presensi.jns='HB',presensi.lembur,null)) as lemburhb,nullif(sum(presensi.jns='HR'),0) as jmlhr,sum(if(presensi.jns='HR',presensi.lembur,null)) as lemburhr from presensi where presensi.tgl like '%".$tahun."-".$bulan."%' and presensi.jns in ('HB','HR') group by presensi.id) rekap on rekap.id=pegawai.id where pegawai.stts_aktif='AKTIF' and pegawai.nik like '%".$keyword."%' or pegawai.stts_aktif='AKTIF' and pegawai.nama like '%".$keyword."%' ORDER BY pegawai.nik ASC";
         $hasil        = bukaquery($_sql);

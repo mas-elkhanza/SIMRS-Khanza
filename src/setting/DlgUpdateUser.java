@@ -103,7 +103,7 @@ public class DlgUpdateUser extends javax.swing.JDialog {
             sirkulasi_obat3=false,bridging_pcare_daftar=false,pcare_mapping_dokter=false,ranap_per_ruang=false,penyakit_ranap_cara_bayar=false,anggota_militer_dirawat=false,set_input_parsial=false,
             lama_pelayanan_radiologi=false,lama_pelayanan_lab=false,bpjs_cek_sep=false,catatan_perawatan=false,surat_keluar=false,kegiatan_farmasi=false,stok_opname_logistik=false,sirkulasi_non_medis=false,
             rekap_lab_pertahun=false,perujuk_lab_pertahun=false,rekap_radiologi_pertahun=false,perujuk_radiologi_pertahun=false,jumlah_porsi_diet=false,jumlah_macam_diet=false,payment_point2=false,
-            pembayaran_akun_bayar2=false,hapus_nota_salah=false,pengkajian_askep=false,hais_perbangsal=false,ppn_obat=false,saldo_akun_perbulan=false,display_apotek=false,sisrute_referensi_faskes=false,
+            pembayaran_akun_bayar2=false,hapus_nota_salah=false,hais_perbangsal=false,ppn_obat=false,saldo_akun_perbulan=false,display_apotek=false,sisrute_referensi_faskes=false,
             sisrute_referensi_alasanrujuk=false,sisrute_referensi_diagnosa=false,sisrute_rujukan_masuk=false,sisrute_rujukan_keluar=false,bpjs_cek_skdp=false,data_batch=false,kunjungan_permintaan_lab=false,
             kunjungan_permintaan_lab2=false,kunjungan_permintaan_radiologi=false,kunjungan_permintaan_radiologi2=false,pcare_pemberian_obat=false,pcare_pemberian_tindakan=false,pembayaran_akun_bayar3=false,
             password_asuransi=false,kemenkes_sitt=false,siranap_ketersediaan_kamar=false,grafik_tb_periodelaporan=false,grafik_tb_rujukan=false,grafik_tb_riwayat=false,grafik_tb_tipediagnosis=false,
@@ -787,7 +787,7 @@ public class DlgUpdateUser extends javax.swing.JDialog {
         sirkulasi_obat3=false;bridging_pcare_daftar=false;pcare_mapping_dokter=false;ranap_per_ruang=false;penyakit_ranap_cara_bayar=false;anggota_militer_dirawat=false;set_input_parsial=false;
         lama_pelayanan_radiologi=false;lama_pelayanan_lab=false;bpjs_cek_sep=false;catatan_perawatan=false;surat_keluar=false;kegiatan_farmasi=false;stok_opname_logistik=false;sirkulasi_non_medis=false;
         rekap_lab_pertahun=false;perujuk_lab_pertahun=false;rekap_radiologi_pertahun=false;perujuk_radiologi_pertahun=false;jumlah_porsi_diet=false;jumlah_macam_diet=false;payment_point2=false;
-        pembayaran_akun_bayar2=false;hapus_nota_salah=false;pengkajian_askep=false;hais_perbangsal=false;ppn_obat=false;saldo_akun_perbulan=false;display_apotek=false;sisrute_referensi_faskes=false;
+        pembayaran_akun_bayar2=false;hapus_nota_salah=false;hais_perbangsal=false;ppn_obat=false;saldo_akun_perbulan=false;display_apotek=false;sisrute_referensi_faskes=false;
         sisrute_referensi_alasanrujuk=false;sisrute_referensi_diagnosa=false;sisrute_rujukan_masuk=false;sisrute_rujukan_keluar=false;bpjs_cek_skdp=false;data_batch=false;kunjungan_permintaan_lab=false;
         kunjungan_permintaan_lab2=false;kunjungan_permintaan_radiologi=false;kunjungan_permintaan_radiologi2=false;pcare_pemberian_obat=false;pcare_pemberian_tindakan=false;pembayaran_akun_bayar3=false;
         password_asuransi=false;kemenkes_sitt=false;siranap_ketersediaan_kamar=false;grafik_tb_periodelaporan=false;grafik_tb_rujukan=false;grafik_tb_riwayat=false;grafik_tb_tipediagnosis=false;
@@ -1031,7 +1031,7 @@ public class DlgUpdateUser extends javax.swing.JDialog {
                 "user.ranap_per_ruang,user.penyakit_ranap_cara_bayar,user.anggota_militer_dirawat,user.set_input_parsial,user.lama_pelayanan_radiologi,"+
                 "user.lama_pelayanan_lab,user.bpjs_cek_sep,user.catatan_perawatan,user.surat_keluar,user.kegiatan_farmasi,user.stok_opname_logistik,"+
                 "user.sirkulasi_non_medis,user.rekap_lab_pertahun,user.perujuk_lab_pertahun,user.rekap_radiologi_pertahun,user.perujuk_radiologi_pertahun,"+
-                "user.jumlah_porsi_diet,user.jumlah_macam_diet,user.payment_point2,user.pembayaran_akun_bayar2,user.hapus_nota_salah,user.pengkajian_askep,"+
+                "user.jumlah_porsi_diet,user.jumlah_macam_diet,user.payment_point2,user.pembayaran_akun_bayar2,user.hapus_nota_salah,"+
                 "user.hais_perbangsal,user.ppn_obat,user.saldo_akun_perbulan,user.display_apotek,user.sisrute_referensi_faskes,user.sisrute_referensi_alasanrujuk,"+
                 "user.sisrute_referensi_diagnosa,user.sisrute_rujukan_masuk,user.sisrute_rujukan_keluar,user.bpjs_cek_skdp,user.data_batch,user.kunjungan_permintaan_lab,"+
                 "user.kunjungan_permintaan_lab2,user.kunjungan_permintaan_radiologi,user.kunjungan_permintaan_radiologi2,user.pcare_pemberian_obat,"+
@@ -1255,7 +1255,7 @@ public class DlgUpdateUser extends javax.swing.JDialog {
                     pcare_cek_faskesalihrawat=rs.getBoolean("pcare_cek_faskesalihrawat");pcare_cek_faskesthalasemia=rs.getBoolean("pcare_cek_faskesthalasemia");pcare_mapping_obat=rs.getBoolean("pcare_mapping_obat");pcare_mapping_tindakan=rs.getBoolean("pcare_mapping_tindakan");pcare_club_prolanis=rs.getBoolean("pcare_club_prolanis");pcare_mapping_poli=rs.getBoolean("pcare_mapping_poli");pcare_kegiatan_kelompok=rs.getBoolean("pcare_kegiatan_kelompok");pcare_mapping_tindakan_ranap=rs.getBoolean("pcare_mapping_tindakan_ranap");
                     pcare_peserta_kegiatan_kelompok=rs.getBoolean("pcare_peserta_kegiatan_kelompok");sirkulasi_obat3=rs.getBoolean("sirkulasi_obat3");bridging_pcare_daftar=rs.getBoolean("bridging_pcare_daftar");pcare_mapping_dokter=rs.getBoolean("pcare_mapping_dokter");ranap_per_ruang=rs.getBoolean("ranap_per_ruang");penyakit_ranap_cara_bayar=rs.getBoolean("penyakit_ranap_cara_bayar");anggota_militer_dirawat=rs.getBoolean("anggota_militer_dirawat");set_input_parsial=rs.getBoolean("set_input_parsial");lama_pelayanan_radiologi=rs.getBoolean("lama_pelayanan_radiologi");
                     lama_pelayanan_lab=rs.getBoolean("lama_pelayanan_lab");bpjs_cek_sep=rs.getBoolean("bpjs_cek_sep");catatan_perawatan=rs.getBoolean("catatan_perawatan");surat_keluar=rs.getBoolean("surat_keluar");kegiatan_farmasi=rs.getBoolean("kegiatan_farmasi");stok_opname_logistik=rs.getBoolean("stok_opname_logistik");sirkulasi_non_medis=rs.getBoolean("sirkulasi_non_medis");rekap_lab_pertahun=rs.getBoolean("rekap_lab_pertahun");perujuk_lab_pertahun=rs.getBoolean("perujuk_lab_pertahun");rekap_radiologi_pertahun=rs.getBoolean("rekap_radiologi_pertahun");
-                    perujuk_radiologi_pertahun=rs.getBoolean("perujuk_radiologi_pertahun");jumlah_porsi_diet=rs.getBoolean("jumlah_porsi_diet");jumlah_macam_diet=rs.getBoolean("jumlah_macam_diet");payment_point2=rs.getBoolean("payment_point2");pembayaran_akun_bayar2=rs.getBoolean("pembayaran_akun_bayar2");hapus_nota_salah=rs.getBoolean("hapus_nota_salah");pengkajian_askep=rs.getBoolean("pengkajian_askep");hais_perbangsal=rs.getBoolean("hais_perbangsal");ppn_obat=rs.getBoolean("ppn_obat");saldo_akun_perbulan=rs.getBoolean("saldo_akun_perbulan");
+                    perujuk_radiologi_pertahun=rs.getBoolean("perujuk_radiologi_pertahun");jumlah_porsi_diet=rs.getBoolean("jumlah_porsi_diet");jumlah_macam_diet=rs.getBoolean("jumlah_macam_diet");payment_point2=rs.getBoolean("payment_point2");pembayaran_akun_bayar2=rs.getBoolean("pembayaran_akun_bayar2");hapus_nota_salah=rs.getBoolean("hapus_nota_salah");hais_perbangsal=rs.getBoolean("hais_perbangsal");ppn_obat=rs.getBoolean("ppn_obat");saldo_akun_perbulan=rs.getBoolean("saldo_akun_perbulan");
                     display_apotek=rs.getBoolean("display_apotek");sisrute_referensi_faskes=rs.getBoolean("sisrute_referensi_faskes");sisrute_referensi_alasanrujuk=rs.getBoolean("sisrute_referensi_alasanrujuk");sisrute_referensi_diagnosa=rs.getBoolean("sisrute_referensi_diagnosa");sisrute_rujukan_masuk=rs.getBoolean("sisrute_rujukan_masuk");sisrute_rujukan_keluar=rs.getBoolean("sisrute_rujukan_keluar");bpjs_cek_skdp=rs.getBoolean("bpjs_cek_skdp");data_batch=rs.getBoolean("data_batch");kunjungan_permintaan_lab=rs.getBoolean("kunjungan_permintaan_lab");
                     kunjungan_permintaan_lab2=rs.getBoolean("kunjungan_permintaan_lab2");kunjungan_permintaan_radiologi=rs.getBoolean("kunjungan_permintaan_radiologi");kunjungan_permintaan_radiologi2=rs.getBoolean("kunjungan_permintaan_radiologi2");pcare_pemberian_obat=rs.getBoolean("pcare_pemberian_obat");pcare_pemberian_tindakan=rs.getBoolean("pcare_pemberian_tindakan");pembayaran_akun_bayar3=rs.getBoolean("pembayaran_akun_bayar3");password_asuransi=rs.getBoolean("password_asuransi");kemenkes_sitt=rs.getBoolean("kemenkes_sitt");
                     siranap_ketersediaan_kamar=rs.getBoolean("siranap_ketersediaan_kamar");grafik_tb_periodelaporan=rs.getBoolean("grafik_tb_periodelaporan");grafik_tb_rujukan=rs.getBoolean("grafik_tb_rujukan");grafik_tb_riwayat=rs.getBoolean("grafik_tb_riwayat");grafik_tb_tipediagnosis=rs.getBoolean("grafik_tb_tipediagnosis");grafik_tb_statushiv=rs.getBoolean("grafik_tb_statushiv");grafik_tb_skoringanak=rs.getBoolean("grafik_tb_skoringanak");grafik_tb_konfirmasiskoring5=rs.getBoolean("grafik_tb_konfirmasiskoring5");
@@ -1493,10 +1493,6 @@ public class DlgUpdateUser extends javax.swing.JDialog {
 
         if("[A]Catatan Dokter".toLowerCase().contains(TCari.getText().toLowerCase())){
             tabMode.addRow(new Object[]{false,"[A]Catatan Dokter",catatan_perawatan});
-        }
-
-        if("[A]Asesmen Awal Rawat Inap".toLowerCase().contains(TCari.getText().toLowerCase())){
-            tabMode.addRow(new Object[]{false,"[A]Asesmen Awal Rawat Inap",pengkajian_askep});
         }
 
         if("[A]Skrining Rawat Jalan".toLowerCase().contains(TCari.getText().toLowerCase())){
@@ -6602,10 +6598,6 @@ public class DlgUpdateUser extends javax.swing.JDialog {
 
             if("[A]Catatan Dokter".equals(tbUser.getValueAt(i,1).toString())){
                 Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","catatan_perawatan='"+tbUser.getValueAt(i,2).toString()+"'");
-            }
-
-            if("[A]Asesmen Awal Rawat Inap".equals(tbUser.getValueAt(i,1).toString())){
-                Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","pengkajian_askep='"+tbUser.getValueAt(i,2).toString()+"'");
             }
 
             if("[A]Skrining Rawat Jalan".equals(tbUser.getValueAt(i,1).toString())){

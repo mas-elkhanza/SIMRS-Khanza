@@ -2,6 +2,8 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 
    $_sql         = "SELECT * FROM set_tahun";
    $hasil        = bukaquery($_sql);
@@ -19,7 +21,7 @@
 	<form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                $action      = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-               $keyword     = validTeks(isset($_GET['keyword'])?$_GET['keyword']:NULL);
+               $keyword     = validTeks(isset($iyem['keyword'])?$iyem['keyword']:NULL);
                echo "<input type=hidden name=keyword value=$keyword><input type=hidden name=action value=$action>";
             ?>
             <table width="100%" align="center">
@@ -93,31 +95,30 @@
                     while($baris = mysqli_fetch_array($hasil)) {
                         $ttl=$baris[7]+$baris[8]+$baris[9]+$baris[10]+$baris[11]+$baris[12]+$baris[13]+$baris[14]+$baris[15]+$baris[16];
                         $jml=$jml+$ttl;
-                        $linkinputpotongan=iyemUrl("?act=InputPotongan&action=UBAH&id=$baris[0]");
                         echo "<tr class='isi' title='$baris[1] $baris[2]'>
                                 <td>
                                    <center>
-                                       <a href=$linkinputpotongan>[Update]</a>
+                                       <a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">[Update]</a>
                                    </center>
                                </td>
-                               <td><a href=$linkinputpotongan>$baris[1]</a></td>
-                               <td><a href=$linkinputpotongan>$baris[2]</a></td>
-                               <td><a href=$linkinputpotongan>$baris[3]</a></td>
-                               <td><a href=$linkinputpotongan>$baris[4]</a></td>
-                               <td><a href=$linkinputpotongan>$baris[5]</a></td>
-                               <td><a href=$linkinputpotongan>$baris[6]</a></td>
-                               <td><a href=$linkinputpotongan>".formatDuit($baris[7])."</a></td>
-                               <td><a href=$linkinputpotongan>".formatDuit($baris[8])."</a></td>
-                               <td><a href=$linkinputpotongan>".formatDuit($baris[9])."</a></td>
-                               <td><a href=$linkinputpotongan>".formatDuit($baris[10])."</a></td>
-                               <td><a href=$linkinputpotongan>".formatDuit($baris[11])."</a></td>
-                               <td><a href=$linkinputpotongan>".formatDuit($baris[12])."</a></td>
-                               <td><a href=$linkinputpotongan>".formatDuit($baris[13])."</a></td>
-                               <td><a href=$linkinputpotongan>".formatDuit($baris[14])."</a></td>
-                               <td><a href=$linkinputpotongan>".formatDuit($baris[15])."</a></td>
-                               <td><a href=$linkinputpotongan>".formatDuit($baris[16])."</a></td>
-                               <td><a href=$linkinputpotongan>".formatDuit($ttl)."</a></td>
-                               <td><a href=$linkinputpotongan>$baris[17]</a></td>
+                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">$baris[1]</a></td>
+                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">$baris[2]</a></td>
+                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">$baris[3]</a></td>
+                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">$baris[4]</a></td>
+                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">$baris[5]</a></td>
+                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">$baris[6]</a></td>
+                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".formatDuit($baris[7])."</a></td>
+                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".formatDuit($baris[8])."</a></td>
+                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".formatDuit($baris[9])."</a></td>
+                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".formatDuit($baris[10])."</a></td>
+                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".formatDuit($baris[11])."</a></td>
+                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".formatDuit($baris[12])."</a></td>
+                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".formatDuit($baris[13])."</a></td>
+                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".formatDuit($baris[14])."</a></td>
+                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".formatDuit($baris[15])."</a></td>
+                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".formatDuit($baris[16])."</a></td>
+                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".formatDuit($ttl)."</a></td>
+                               <td><a href=?act=InputPotongan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">$baris[17]</a></td>
                             </tr>";
                     }
                     echo "</table>";
@@ -152,7 +153,7 @@
         <?php
             echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
-                        <td><div align='left'>Data : $jumlah, Jml.Ptg : ".formatDuit($jml)." <a target=_blank href=".iyemUrl("../penggajian/pages/potongan/LaporanPotongan.php?&keyword=".urlencode($keyword)."").">| Laporan |</a> </div></td>
+                        <td><div align='left'>Data : $jumlah, Jml.Ptg : ".formatDuit($jml)." <a target=_blank href=../penggajian/pages/potongan/LaporanPotongan.php?iyem=".encrypt_decrypt(json_encode(array("keyword"=>$keyword)),"e").">| Laporan |</a> </div></td>
                     </tr>
                  </table>");
         ?>

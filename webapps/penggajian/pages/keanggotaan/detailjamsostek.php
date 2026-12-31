@@ -2,6 +2,8 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 <div id="post">
     <div align="center" class="link">
@@ -15,8 +17,8 @@
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 $action     = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-		$stts       = validTeks(isset($_GET['stts'])?str_replace("_"," ",$_GET['stts']):NULL);
-                $biaya      = validangka(isset($_GET['biaya'])?$_GET['biaya']:NULL);
+		$stts       = validTeks(isset($iyem['stts'])?str_replace("_"," ",$iyem['stts']):NULL);
+                $biaya      = validangka(isset($iyem['biaya'])?$iyem['biaya']:NULL);
                 echo "<input type=hidden name=stts  value=$stts><input type=hidden name=action value=$action>";
             ?>
             <table width="100%" align="center">
@@ -44,7 +46,7 @@
                             case "TAMBAH":
                                 try {
                                     Tambah(" jamsostek "," '$stts','$biaya' "," Status Keanggotaan Jamsostek ");
-                                    echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=DetailJamsostek&action=TAMBAH&stts=".str_replace(" ","_",$stts)."")."'>";
+                                    echo"<meta http-equiv='refresh' content='1;URL=?act=DetailJamsostek&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("stts"=>str_replace(" ","_",$stts))),"e")."'>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Status keanggotaan sudah ada..!!!</b>";
@@ -56,7 +58,7 @@
 			    case "UBAH":
                                 try {
                                     Ubah(" jamsostek ","biaya='$biaya' WHERE stts='$stts'  "," Status Keanggotaan Jamsostek ");
-                                    echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=".iyemUrl("?act=DetailJamsostek&action=TAMBAH&stts=".str_replace(" ","_",$stts)."")."'></head><body></body></html>";
+                                    echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=?act=DetailJamsostek&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("stts"=>str_replace(" ","_",$stts))),"e")."'></head><body></body></html>";
                                 } catch(mysqli_sql_exception $e) {
                                     echo "<b style='color:red'>Gagal mengubah</b>";
                                 }
@@ -83,8 +85,8 @@
                       echo "<tr class='isi'>
                                 <td>
                                     <center>
-			    <a href=".iyemUrl("?act=DetailJamsostek&action=UBAH&stts=".urlencode(str_replace(" ","_",$baris[0]))."&biaya=".$baris[1]."").">[edit]</a>";?>
-                                    <a href="<?php echo iyemUrl("?act=DetailJamsostek&action=HAPUS&stts=".(urlencode($baris[0]))); ?>" >[hapus]</a>
+			    <a href=?act=DetailJamsostek&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("stts"=>str_replace(" ","_",$baris[0]),"biaya"=>$baris[1])),"e").">[edit]</a>";?>
+                                    <a href="?act=DetailJamsostek&action=HAPUS&iyem=<?php echo encrypt_decrypt(json_encode(array("stts"=>$baris[0])),"e"); ?>" >[hapus]</a>
                             <?php
                             echo "</center>
                                 </td>
@@ -109,7 +111,7 @@
         <?php
             if ($action=="HAPUS") {
                 try {
-                    Hapus(" jamsostek "," stts ='".$stts."' ","?act=DetailJamsostek&action=TAMBAH&stts=".urlencode($stts)."");
+                    Hapus(" jamsostek "," stts ='".$stts."' ","?act=DetailJamsostek&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("stts"=>$stts)),"e"));
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";
                 }

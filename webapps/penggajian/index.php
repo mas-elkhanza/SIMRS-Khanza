@@ -9,8 +9,6 @@
  require_once('conf/command.php');
  require_once('../conf/conf.php');
  amankanHalaman();
- //halaman riwayat dan berkas pegawai dibuka langsung dari Khanza dengan keyword, nik dan kategori polos
- bukaIyemHalaman(in_array((isset($_GET["act"])?$_GET["act"]:""),array("ListRiwayatPenghargaan","ListRiwayatSuratPeringatan","ListRiwayatSeminar","ListRiwayatGaji","ListRiwayatPendidikan","ListRiwayatPangkat","ListRiwayatPenelitian","ListPerpustakaanPenelitian","DetailBerkasPegawai"),true)?array("keyword","nik","kategori"):array());
  header("Expires: Mon, 26 Jul 1997 05:00:00 GMT"); 
  header("Last-Modified: ".gmdate("D, d M Y H:i:s")." GMT"); 
  header("Cache-Control: no-store, no-cache, must-revalidate"); 

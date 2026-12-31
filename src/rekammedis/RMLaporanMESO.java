@@ -26,6 +26,7 @@ import java.sql.ResultSet;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
@@ -53,6 +54,7 @@ public final class RMLaporanMESO extends javax.swing.JDialog {
     private PreparedStatement ps;
     private ResultSet rs;
     private int i=0;
+    private String tgllabkosong="";
     private DlgCariPetugas petugas;
     private StringBuilder htmlContent;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
@@ -3295,7 +3297,7 @@ public final class RMLaporanMESO extends javax.swing.JDialog {
                         rs.getString("kondisi_medis_lain"),rs.getString("faktor_industri"),rs.getString("lain_lain"),rs.getString("ket_lain_lain"),
                         rs.getString("manifestasi_eso"),rs.getString("masalah_mutu"),rs.getString("tgl_mula_eso"),rs.getString("kesudahan_eso"),
                         rs.getString("tgl_kesudahan_eso"),rs.getString("riwayat_eso"),rs.getString("keterangan_tambahan"),rs.getString("data_laboratorium"),
-                        rs.getString("tgl_pemeriksaan_lab"),rs.getString("naranjo_1"),rs.getString("skor_naranjo_1"),rs.getString("naranjo_2"),
+                        Objects.toString(rs.getString("tgl_pemeriksaan_lab"),""),rs.getString("naranjo_1"),rs.getString("skor_naranjo_1"),rs.getString("naranjo_2"),
                         rs.getString("skor_naranjo_2"),rs.getString("naranjo_3"),rs.getString("skor_naranjo_3"),rs.getString("naranjo_4"),
                         rs.getString("skor_naranjo_4"),rs.getString("naranjo_5"),rs.getString("skor_naranjo_5"),rs.getString("naranjo_6"),
                         rs.getString("skor_naranjo_6"),rs.getString("naranjo_7"),rs.getString("skor_naranjo_7"),rs.getString("naranjo_8"),
@@ -3393,6 +3395,7 @@ public final class RMLaporanMESO extends javax.swing.JDialog {
         KeteranganTambahan.setText("");
         DataLab.setText("");
         TglLab.setDate(new Date());
+        tgllabkosong="";
         Naranjo1.setSelectedIndex(0);
         Naranjo2.setSelectedIndex(0);
         Naranjo3.setSelectedIndex(0);
@@ -3499,6 +3502,7 @@ public final class RMLaporanMESO extends javax.swing.JDialog {
             KeteranganTambahan.setText(tbObat.getValueAt(tbObat.getSelectedRow(),28).toString());
             DataLab.setText(tbObat.getValueAt(tbObat.getSelectedRow(),29).toString());
             Valid.SetTgl(TglLab,tbObat.getValueAt(tbObat.getSelectedRow(),30).toString());
+            tgllabkosong=(tbObat.getValueAt(tbObat.getSelectedRow(),30).toString().equals("")?TglLab.getSelectedItem()+"":"");
             Naranjo1.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),31).toString());
             SkorN1.setText(tbObat.getValueAt(tbObat.getSelectedRow(),32).toString());
             Naranjo2.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),33).toString());
@@ -3650,7 +3654,7 @@ public final class RMLaporanMESO extends javax.swing.JDialog {
             Anamnesa.getText(),PenyakitUtama.getText(),KesudahanPenyakit.getSelectedItem().toString(),(GangguanGinjal.isSelected()?"Ya":"Tidak"),(GangguanHati.isSelected()?"Ya":"Tidak"),
             (Alergi.isSelected()?"Ya":"Tidak"),(KondisiMedisLain.isSelected()?"Ya":"Tidak"),(FaktorIndustri.isSelected()?"Ya":"Tidak"),(LainLain.isSelected()?"Ya":"Tidak"),KetLainLain.getText(),
             ManifestasiESO.getText(),MasalahMutu.getText(),Valid.SetTgl(TglMulaESO.getSelectedItem()+""),KesudahanESO.getSelectedItem().toString(),Valid.SetTgl(TglKesudahanESO.getSelectedItem()+""),
-            RiwayatESO.getText(),KeteranganTambahan.getText(),DataLab.getText(),Valid.SetTgl(TglLab.getSelectedItem()+""),Naranjo1.getSelectedItem().toString(),SkorN1.getText(),
+            RiwayatESO.getText(),KeteranganTambahan.getText(),DataLab.getText(),(tgllabkosong.equals(TglLab.getSelectedItem()+"")?"0000-00-00":Valid.SetTgl(TglLab.getSelectedItem()+"")),Naranjo1.getSelectedItem().toString(),SkorN1.getText(),
             Naranjo2.getSelectedItem().toString(),SkorN2.getText(),Naranjo3.getSelectedItem().toString(),SkorN3.getText(),Naranjo4.getSelectedItem().toString(),SkorN4.getText(),
             Naranjo5.getSelectedItem().toString(),SkorN5.getText(),Naranjo6.getSelectedItem().toString(),SkorN6.getText(),Naranjo7.getSelectedItem().toString(),SkorN7.getText(),
             Naranjo8.getSelectedItem().toString(),SkorN8.getText(),Naranjo9.getSelectedItem().toString(),SkorN9.getText(),Naranjo10.getSelectedItem().toString(),SkorN10.getText(),
@@ -3686,7 +3690,7 @@ public final class RMLaporanMESO extends javax.swing.JDialog {
             tbObat.setValueAt(RiwayatESO.getText(),tbObat.getSelectedRow(),27);
             tbObat.setValueAt(KeteranganTambahan.getText(),tbObat.getSelectedRow(),28);
             tbObat.setValueAt(DataLab.getText(),tbObat.getSelectedRow(),29);
-            tbObat.setValueAt(Valid.SetTgl(TglLab.getSelectedItem()+""),tbObat.getSelectedRow(),30);
+            tbObat.setValueAt((tgllabkosong.equals(TglLab.getSelectedItem()+"")?"":Valid.SetTgl(TglLab.getSelectedItem()+"")),tbObat.getSelectedRow(),30);
             tbObat.setValueAt(Naranjo1.getSelectedItem().toString(),tbObat.getSelectedRow(),31);
             tbObat.setValueAt(SkorN1.getText(),tbObat.getSelectedRow(),32);
             tbObat.setValueAt(Naranjo2.getSelectedItem().toString(),tbObat.getSelectedRow(),33);

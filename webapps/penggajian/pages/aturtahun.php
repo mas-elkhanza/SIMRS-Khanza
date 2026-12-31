@@ -2,6 +2,8 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 <div id="post">
     <div align="center" class="link">
@@ -12,8 +14,8 @@
             <?php
                 echo "";
                 $action    = isset($_GET['action']) ? validTeks($_GET['action']):"TAMBAH" ;
-                $tahun     = validTeks(isset($_GET['tahun']) ? $_GET['tahun']:date("y"));
-                $bulan     = validTeks(isset($_GET['bulan']) ? $_GET['bulan']:date("m"));
+                $tahun     = validTeks(isset($iyem['tahun']) ? $iyem['tahun']:date("y"));
+                $bulan     = validTeks(isset($iyem['bulan']) ? $iyem['bulan']:date("m"));
                 echo "<input type=hidden name=tahun value=$tahun><input type=hidden name=action value=$action>";
             ?>
             <table width="100%" align="center">
@@ -68,7 +70,7 @@
                                             break;
                                         }
                                         Tambah(" set_tahun "," '$tahun','$bulan','$jumHari','$sum','$selisihhari' "," Seting Tahun & Bulan gaji ");
-                                        echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=InputTahun&action=TAMBAH&bulan=$bulan&tahun=$tahun")."'>";
+                                        echo"<meta http-equiv='refresh' content='1;URL=?act=InputTahun&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("bulan"=>$bulan,"tahun"=>$tahun)),"e")."'>";
                                     } catch(mysqli_sql_exception $e) {
                                         if($e->getCode()==1062){
                                             echo "<b style='color:red'>Data tahun/bulan sudah ada..!!!</b>";
@@ -104,7 +106,7 @@
                         echo "<tr class='isi'>
                                 <td width='120'>
                                     <center>"; ?>
-                                        <a href="<?php echo iyemUrl("?act=InputTahun&action=HAPUS&tahun=".$baris[0]."&bulan=".$baris[1]); ?>" >hapus</a>
+                                        <a href="?act=InputTahun&action=HAPUS&iyem=<?php echo encrypt_decrypt(json_encode(array("tahun"=>$baris[0],"bulan"=>$baris[1])),"e"); ?>" >hapus</a>
                                 <?php
                         echo "      </center>
                                 </td>
@@ -158,7 +160,7 @@
                             case "TAMBAH":
                                 try {
                                     Tambah(" set_hari_libur  "," '$tgl','$ktg' "," hari libur nasional ");
-                                    echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=InputTahun&action=TAMBAH&bulan=$bulan&tahun=$tahun")."'>";
+                                    echo"<meta http-equiv='refresh' content='1;URL=?act=InputTahun&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("bulan"=>$bulan,"tahun"=>$tahun)),"e")."'>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Data hari libur sudah ada..!!!</b>";
@@ -190,7 +192,7 @@
                         echo "<tr class='isi'>
                                 <td width='70'>
                                     <center>"; ?>
-                                    <a href="<?php echo iyemUrl("?act=InputTahun&action=HAPUS2&tanggal3=".$baris3[0]); ?>" >hapus</a>
+                                    <a href="?act=InputTahun&action=HAPUS2&iyem=<?php echo encrypt_decrypt(json_encode(array("tanggal3"=>$baris3[0])),"e"); ?>" >hapus</a>
                             <?php
                                 echo "</center>
                                 </td>
@@ -229,14 +231,14 @@
         <?php
             if ($action=="HAPUS") {
                 try {
-                    Hapus(" set_tahun "," tahun ='".$tahun."' and bulan ='".$bulan."' ","?act=InputTahun&action=TAMBAH&bulan=$bulan&tahun=$tahun");
+                    Hapus(" set_tahun "," tahun ='".$tahun."' and bulan ='".$bulan."' ","?act=InputTahun&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("bulan"=>$bulan,"tahun"=>$tahun)),"e"));
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";
                 }
             }
             if ($action=="HAPUS2") {
                 try {
-                    Hapus(" set_hari_libur "," tanggal ='".validTeks(isset($_GET['tanggal3'])?$_GET['tanggal3']:"")."' ","?act=InputTahun&action=TAMBAH&bulan=$bulan&tahun=$tahun");
+                    Hapus(" set_hari_libur "," tanggal ='".validTeks(isset($iyem['tanggal3'])?$iyem['tanggal3']:"")."' ","?act=InputTahun&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("bulan"=>$bulan,"tahun"=>$tahun)),"e"));
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";
                 }

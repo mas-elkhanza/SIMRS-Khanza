@@ -2,7 +2,6 @@
     include_once "conf/command.php";
     require_once('../conf/conf.php');
     amankanHalaman();
-    bukaIyemHalaman();
     
     $usere      = isset($_GET['usere'])?trim($_GET['usere']):NULL;
     $passwordte = isset($_GET['passwordte'])?trim($_GET['passwordte']):NULL;
@@ -18,7 +17,7 @@
             session_start();
             if(isset($_COOKIE[session_name()])&&($_COOKIE[session_name()]===session_id())){ session_regenerate_id(true); }
             $_SESSION['ses_admin_gambarpemeriksaanslit_lamp']="admin";
-            $url = "index.php?act=List&no_rawat=".validTeks4((isset($_GET['no_rawat'])?$_GET['no_rawat']:""),20);			
+            $url = "index.php?act=List&iyem=".encrypt_decrypt(json_encode(array("no_rawat"=>validTeks4((isset($_GET['no_rawat'])?$_GET['no_rawat']:""),20))),"e");			
         }else{
             ini_set("session.cookie_httponly","1");
             ini_set("session.cookie_samesite","Lax");
@@ -34,6 +33,6 @@
             $url = "index.php?act=HomeAdmin";
         }
     }
-    header("Location:".iyemUrl($url));
+    header("Location:".$url);
     
 ?>

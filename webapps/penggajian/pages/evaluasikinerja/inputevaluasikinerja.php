@@ -2,6 +2,8 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 
 <div id="post">
@@ -15,7 +17,7 @@
             <?php
                 echo "";
                 $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $kode_evaluasi      = validTeks(str_replace("_"," ",isset($_GET['kode_evaluasi'])?$_GET['kode_evaluasi']:""));
+                $kode_evaluasi      = validTeks(str_replace("_"," ",isset($iyem['kode_evaluasi'])?$iyem['kode_evaluasi']:""));
                 if($action != "UBAH"){
                     $nama_evaluasi  = "";
                     $indek          = "";

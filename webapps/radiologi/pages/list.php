@@ -4,6 +4,8 @@
             exit(header("Location:../index.php"));
         }
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 <div id="post">
     <div class="entry">        
@@ -11,9 +13,9 @@
             <?php
                 echo "";
                 $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $no_rawat           = validTeks(isset($_GET['no_rawat'])?$_GET['no_rawat']:NULL);
-                $tanggal            = validTeks(isset($_GET['tanggal'])?$_GET['tanggal']:NULL);
-                $jam                = validTeks3(isset($_GET['jam'])?$_GET['jam']:NULL);
+                $no_rawat           = validTeks(isset($iyem['no_rawat'])?$iyem['no_rawat']:NULL);
+                $tanggal            = validTeks(isset($iyem['tanggal'])?$iyem['tanggal']:NULL);
+                $jam                = validTeks3(isset($iyem['jam'])?$iyem['jam']:NULL);
                 $no_rm              = getOne("select reg_periksa.no_rkm_medis from reg_periksa where reg_periksa.no_rawat='$no_rawat'");
                 $nama_pasien        = getOne("select pasien.nm_pasien from pasien where pasien.no_rkm_medis='$no_rm'");
                 echo "<input type=hidden name=no_rawat value=$no_rawat>
@@ -63,7 +65,7 @@
                                                 echo "<b style='color:red'>Gagal menyimpan berkas, silahkan ulangi</b>";
                                             }
                                         }
-                                        echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=List&no_rawat=$no_rawat&tanggal=$tanggal&jam=$jam")."'>";
+                                        echo"<meta http-equiv='refresh' content='1;URL=?act=List&iyem=".encrypt_decrypt(json_encode(array("no_rawat"=>$no_rawat,"tanggal"=>$tanggal,"jam"=>$jam)),"e")."'>";
                                     } catch(mysqli_sql_exception $e) {
                                         if($e->getCode()==1062){
                                             echo "<b style='color:red'>Data gambar sudah ada..!!!</b>";
@@ -101,7 +103,7 @@
                       echo "<tr class='isi'>
                                 <td valign='Top' align='center'>
                                     <center>"; ?>
-                                    <a href="<?php echo iyemUrl("?act=List&action=HAPUS&no_rawat=".$baris[0]."&tanggal=".$baris[1]."&jam=".$baris[2]."&gambar=".$baris[3]); ?>" >[hapus]</a>
+                                    <a href="?act=List&action=HAPUS&iyem=<?php echo encrypt_decrypt(json_encode(array("no_rawat"=>$baris[0],"tanggal"=>$baris[1],"jam"=>$baris[2],"gambar"=>$baris[3])),"e"); ?>" >[hapus]</a>
                             <?php
                             echo "</center>
                                 </td>
@@ -125,9 +127,9 @@
         <?php
             if ($action=="HAPUS") {
                 try {
-                    $kondisihapus = "no_rawat ='".validTeks(isset($_GET['no_rawat'])?$_GET['no_rawat']:"")."' and tgl_periksa ='".validTeks(isset($_GET['tanggal'])?$_GET['tanggal']:"")."' and jam ='".validTeks(isset($_GET['jam'])?$_GET['jam']:"")."' and lokasi_gambar ='".validTeks(isset($_GET['gambar'])?$_GET['gambar']:"")."'";
+                    $kondisihapus = "no_rawat ='".validTeks(isset($iyem['no_rawat'])?$iyem['no_rawat']:"")."' and tgl_periksa ='".validTeks(isset($iyem['tanggal'])?$iyem['tanggal']:"")."' and jam ='".validTeks(isset($iyem['jam'])?$iyem['jam']:"")."' and lokasi_gambar ='".validTeks(isset($iyem['gambar'])?$iyem['gambar']:"")."'";
                     $filehapus    = getOne("select gambar_radiologi.lokasi_gambar from gambar_radiologi where $kondisihapus");
-                    Hapus(" gambar_radiologi ",$kondisihapus,"?act=List&action=TAMBAH&no_rawat=$no_rawat&tanggal=$tanggal&jam=$jam");
+                    Hapus(" gambar_radiologi ",$kondisihapus,"?act=List&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("no_rawat"=>$no_rawat,"tanggal"=>$tanggal,"jam"=>$jam)),"e"));
                     if((!empty($filehapus))&&is_file($filehapus)){
                         unlink($filehapus);
                     }

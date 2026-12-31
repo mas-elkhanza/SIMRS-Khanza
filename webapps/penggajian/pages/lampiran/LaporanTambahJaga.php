@@ -1,7 +1,8 @@
 <?php
  include '../../../conf/conf.php';
  amankanHalaman();
- bukaIyemHalaman();
+ $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+ $iyem = is_array($iyem)?$iyem:array();
  ini_set("session.cookie_httponly","1");
  ini_set("session.cookie_samesite","Lax");
  ini_set("session.use_strict_mode","1");
@@ -19,9 +20,9 @@
     </head>
     <body>
    <?php
-                $id         = validTeks(isset($_GET['id'])?$_GET['id']:NULL);
-                $tahun      = validTeks(isset($_GET['tahun'])?$_GET['tahun']:date('Y'));
-                $bulan      = validTeks(isset($_GET['bulan'])?$_GET['bulan']:date('m'));
+                $id         = validTeks(isset($iyem['id'])?$iyem['id']:NULL);
+                $tahun      = validTeks(isset($iyem['tahun'])?$iyem['tahun']:date('Y'));
+                $bulan      = validTeks(isset($iyem['bulan'])?$iyem['bulan']:date('m'));
 		$_sql       = "SELECT nik,nama FROM pegawai where id='$id'";
                 $hasil      = bukaquery($_sql);
                 $baris      = mysqli_fetch_row($hasil);

@@ -60,13 +60,13 @@
                                 foreach((isset($tnjbulanan[$baris[0]])?$tnjbulanan[$baris[0]]:array()) as $baris2) {
                                     echo "<table width='100%'><tr class='isi3'><td width='65%'>$baris2[0]</td><td width='35%'>: ".formatDuit($baris2[1])."</td></tr></table>";
                                 }
-                                echo "    <a href=".iyemUrl("?act=DetailPenerimaTunjanganBulanan&action=TAMBAH&id=$baris[0]").">[Update]</a>
+                                echo "    <a href=?act=DetailPenerimaTunjanganBulanan&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">[Update]</a>
                                         </td>
                                         <td>";
                                 foreach((isset($tnjharian[$baris[0]])?$tnjharian[$baris[0]]:array()) as $baris2) {
                                     echo "<table width='100%'><tr class='isi3'><td width='65%'>$baris2[0]</td><td width='35%'>: ".formatDuit($baris2[1])."</td></tr></table>";
                                 }
-                               echo "     <a href=".iyemUrl("?act=DetailPenerimaTunjanganHarian&action=TAMBAH&id=$baris[0]").">[Update]</a>
+                               echo "     <a href=?act=DetailPenerimaTunjanganHarian&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">[Update]</a>
                                         </td>
                                      </tr>";
                             }
@@ -89,7 +89,7 @@
         <?php
             echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
-                        <td><div align='left'>Data : $jumlah <a target=_blank href=".iyemUrl("../penggajian/pages/tunjangan/LaporanTunjangan.php?&keyword=".urlencode($keyword)."").">| Laporan |</a> </div></td>                        
+                        <td><div align='left'>Data : $jumlah <a target=_blank href=../penggajian/pages/tunjangan/LaporanTunjangan.php?iyem=".encrypt_decrypt(json_encode(array("keyword"=>$keyword)),"e").">| Laporan |</a> </div></td>                        
                     </tr>     
                   </table>");
         ?>

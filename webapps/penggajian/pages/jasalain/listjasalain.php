@@ -55,17 +55,16 @@
                     </tr>";
                     while($baris = mysqli_fetch_array($hasil)) {
                         $ttljm=$ttljm+$baris[4];
-                        $linkinputjasla=iyemUrl("?act=InputJasLa&action=TAMBAH&id=$baris[0]");
                         echo "<tr class='isi' title='$baris[1] $baris[2]'>
                                 <td>
                                     <center>
-                                        <a href=$linkinputjasla>[Detail]</a>
+                                        <a href=?act=InputJasLa&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">[Detail]</a>
                                     </center>
                                </td>
-                                <td><a href=$linkinputjasla>$baris[1]</a></td>
-                                <td><a href=$linkinputjasla>$baris[2]</a></td>
-                                <td><a href=$linkinputjasla>$baris[3]</a></td>
-                                <td><a href=$linkinputjasla>".formatDuit($baris[4])."</a></td>
+                                <td><a href=?act=InputJasLa&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">$baris[1]</a></td>
+                                <td><a href=?act=InputJasLa&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">$baris[2]</a></td>
+                                <td><a href=?act=InputJasLa&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">$baris[3]</a></td>
+                                <td><a href=?act=InputJasLa&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".formatDuit($baris[4])."</a></td>
                              </tr>";
                     }
             echo "</table>";           

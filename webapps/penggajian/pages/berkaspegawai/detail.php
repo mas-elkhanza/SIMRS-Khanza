@@ -4,15 +4,21 @@
             exit(header("Location:../index.php"));
         }
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
+    //dibuka langsung dari Khanza dengan nik, kategori, keyword polos
+    if(!isset($iyem["nik"])&&isset($_GET["nik"])){ $iyem["nik"]=$_GET["nik"]; }
+    if(!isset($iyem["kategori"])&&isset($_GET["kategori"])){ $iyem["kategori"]=$_GET["kategori"]; }
+    if(!isset($iyem["keyword"])&&isset($_GET["keyword"])){ $iyem["keyword"]=$_GET["keyword"]; }
 ?>
 <div class="entry">        
     <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
         <?php
             echo "";
             $action       = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-            $nik          = validTeks(isset($_GET['nik'])?str_replace("_"," ",$_GET['nik']):NULL);
-            $keyword      = validTeks(isset($_GET['keyword'])?str_replace("_"," ",$_GET['keyword']):NULL);
-            $kategori     = validTeks(isset($_GET['kategori'])?str_replace("_"," ",$_GET['kategori']):NULL);
+            $nik          = validTeks(isset($iyem['nik'])?str_replace("_"," ",$iyem['nik']):NULL);
+            $keyword      = validTeks(isset($iyem['keyword'])?str_replace("_"," ",$iyem['keyword']):NULL);
+            $kategori     = validTeks(isset($iyem['kategori'])?str_replace("_"," ",$iyem['kategori']):NULL);
             echo "<input type=hidden name=nik value='$nik'>
                   <input type=hidden name=kategori value='$kategori'>
                   <input type=hidden name=action value=$action>";
@@ -73,7 +79,7 @@
                                                     echo "<b style='color:red'>Gagal menyimpan berkas, silahkan ulangi</b>";
                                                 }
                                             }
-                                            echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=DetailBerkasPegawai&action=TAMBAH&nik=".str_replace(" ","_",$nik)."&kategori=".str_replace(" ","_",$kategori)."")."'>";
+                                            echo"<meta http-equiv='refresh' content='1;URL=?act=DetailBerkasPegawai&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("nik"=>str_replace(" ","_",$nik),"kategori"=>str_replace(" ","_",$kategori))),"e")."'>";
                                         } catch(mysqli_sql_exception $e) {
                                             if($e->getCode()==1062){
                                                 echo "<b style='color:red'>Data berkas sudah ada..!!!</b>";
@@ -132,7 +138,7 @@
                     echo "<tr class='isi'>
                             <td valign='top'>
                                 <center>
-                                <a href='".iyemUrl("?act=DetailBerkasPegawai&action=HAPUS&nik=".str_replace(" ","_",$baris["nik"])."&kode=".str_replace(" ","_",$baris["kode_berkas"])."&berkas=".urlencode(basename($baris["berkas"]))."&kategori=".str_replace(" ","_",$kategori)."")."'>[hapus]</a>
+                                <a href='?act=DetailBerkasPegawai&action=HAPUS&iyem=".encrypt_decrypt(json_encode(array("nik"=>str_replace(" ","_",$baris["nik"]),"kode"=>str_replace(" ","_",$baris["kode_berkas"]),"berkas"=>basename($baris["berkas"]),"kategori"=>str_replace(" ","_",$kategori))),"e")."'>[hapus]</a>
                                </center>
                             </td>
                             <td valign='top'>".$i."</td>
@@ -160,9 +166,9 @@
         }
         if ($action=="HAPUS") {
             try {
-                $kondisihapus = "nik ='$nik' and kode_berkas ='".validTeks(str_replace("_"," ",(isset($_GET['kode'])?$_GET['kode']:"")))."' and berkas ='pages/berkaspegawai/berkas/".validTeks(basename(isset($_GET['berkas'])?$_GET['berkas']:""))."'";
+                $kondisihapus = "nik ='$nik' and kode_berkas ='".validTeks(str_replace("_"," ",(isset($iyem['kode'])?$iyem['kode']:"")))."' and berkas ='pages/berkaspegawai/berkas/".validTeks(basename(isset($iyem['berkas'])?$iyem['berkas']:""))."'";
                 $filehapus    = getOne("select berkas_pegawai.berkas from berkas_pegawai where $kondisihapus");
-                Hapus(" berkas_pegawai ",$kondisihapus,"?act=DetailBerkasPegawai&action=TAMBAH&nik=".str_replace(" ","_",$nik)."&kategori=".str_replace(" ","_",$kategori));
+                Hapus(" berkas_pegawai ",$kondisihapus,"?act=DetailBerkasPegawai&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("nik"=>str_replace(" ","_",$nik),"kategori"=>str_replace(" ","_",$kategori))),"e"));
                 if((!empty($filehapus))&&is_file($filehapus)){
                     unlink($filehapus);
                 }

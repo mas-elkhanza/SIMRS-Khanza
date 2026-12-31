@@ -1309,8 +1309,7 @@ public class UTDPemisahanDarah extends javax.swing.JDialog {
                                             append("\"temp9\":\"").append(Valid.teksJson(Objects.toString(tabMode.getValueAt(i,8),""))).append("\",").
                                             append("\"temp10\":\"").append(Valid.teksJson(Objects.toString(tabMode.getValueAt(i,9),""))).append("\",").
                                             append("\"temp11\":\"").append(Valid.teksJson(Objects.toString(tabMode.getValueAt(i,10),""))).append("\",").
-                                            append("\"temp12\":\"").append(Valid.teksJson(Objects.toString(tabMode.getValueAt(i,11),""))).append("\",").
-                                            append("\"temp13\":\"\"").
+                                            append("\"temp12\":\"").append(Valid.teksJson(Objects.toString(tabMode.getValueAt(i,11),""))).append("\"").
                                         append("},");
                         }           
             

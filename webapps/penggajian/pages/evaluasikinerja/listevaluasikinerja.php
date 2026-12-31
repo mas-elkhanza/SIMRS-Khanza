@@ -2,6 +2,8 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 
 <div id="post">
@@ -46,8 +48,8 @@
                         echo "<tr class='isi'>
 			<td>
                                   <center>
-                                        <a href=".iyemUrl("?act=InputEvaluasiKinerja&action=UBAH&kode_evaluasi=".str_replace(" ","_",$baris[0])."").">[edit]</a>";?>
-                                        <a href="<?php echo iyemUrl("?act=ListEvaluasiKinerja&action=HAPUS&kode_evaluasi=".$baris[0]); ?>" >[hapus]</a>
+                                        <a href=?act=InputEvaluasiKinerja&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("kode_evaluasi"=>str_replace(" ","_",$baris[0]))),"e").">[edit]</a>";?>
+                                        <a href="?act=ListEvaluasiKinerja&action=HAPUS&iyem=<?php echo encrypt_decrypt(json_encode(array("kode_evaluasi"=>$baris[0])),"e"); ?>" >[hapus]</a>
                             <?php
                             echo "</center>
                                 </td>
@@ -71,7 +73,7 @@
         $aksi=isset($_GET['action'])?$_GET['action']:NULL;
         if ($aksi=="HAPUS") {
             try {
-                Hapus(" evaluasi_kinerja "," kode_evaluasi ='".validTeks(isset($_GET['kode_evaluasi'])?$_GET['kode_evaluasi']:"")."' ","?act=ListEvaluasiKinerja");
+                Hapus(" evaluasi_kinerja "," kode_evaluasi ='".validTeks(isset($iyem['kode_evaluasi'])?$iyem['kode_evaluasi']:"")."' ","?act=ListEvaluasiKinerja");
             } catch(mysqli_sql_exception $e) {
                 echo "<b style='color:red'>Gagal menghapus</b>";
             }
@@ -83,7 +85,7 @@
             $iyemlaporan = encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".buatPassHybrid()."\"}","e");
             echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
-                        <td><div align='left'>Data : $jumlah | <a target=_blank href=".iyemUrl("../penggajian/pages/evaluasikinerja/LaporanEvaluasiKinerja.php?iyem=".$iyemlaporan."").">Laporan</a> | <a target=_blank href=".iyemUrl("../penggajian/pages/evaluasikinerja/LaporanEvaluasiKinerjaExel.php?iyem=".$iyemlaporan."").">Excel</a> |</div></td>                        
+                        <td><div align='left'>Data : $jumlah | <a target=_blank href=../penggajian/pages/evaluasikinerja/LaporanEvaluasiKinerja.php?iyem=".$iyemlaporan.">Laporan</a> | <a target=_blank href=../penggajian/pages/evaluasikinerja/LaporanEvaluasiKinerjaExel.php?iyem=".$iyemlaporan.">Excel</a> |</div></td>                        
                     </tr>     
                  </table>");
         }

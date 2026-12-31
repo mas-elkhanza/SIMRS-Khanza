@@ -3,6 +3,7 @@ package composition;
 import fungsi.SatuSehatNilai;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.util.Objects;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 
@@ -46,7 +47,7 @@ public class CompositionLaporanMESO extends Composition {
                         rsdata.getString("kondisi_medis_lain"),rsdata.getString("faktor_industri"),rsdata.getString("lain_lain"),rsdata.getString("ket_lain_lain"),rsdata.getString("id_observation_penyakit_lain"),
                         rsdata.getString("masalah_mutu"),rsdata.getString("id_observation_masalah_mutu"),rsdata.getString("kesudahan_eso"),rsdata.getString("tgl_kesudahan_eso"),
                         rsdata.getString("id_observation_kesudahan_eso"),rsdata.getString("riwayat_eso"),rsdata.getString("id_observation_riwayat_eso"),rsdata.getString("keterangan_tambahan"),
-                        rsdata.getString("id_observation_keterangan_tambahan"),rsdata.getString("data_laboratorium"),rsdata.getString("tgl_pemeriksaan_lab"),rsdata.getString("id_observation_laboratorium"),
+                        rsdata.getString("id_observation_keterangan_tambahan"),rsdata.getString("data_laboratorium"),Objects.toString(rsdata.getString("tgl_pemeriksaan_lab"),"-"),rsdata.getString("id_observation_laboratorium"),
                         rsdata.getString("naranjo_1"),rsdata.getString("skor_naranjo_1"),rsdata.getString("id_observation_naranjo1"),rsdata.getString("naranjo_2"),rsdata.getString("skor_naranjo_2"),
                         rsdata.getString("id_observation_naranjo2"),rsdata.getString("naranjo_3"),rsdata.getString("skor_naranjo_3"),rsdata.getString("id_observation_naranjo3"),rsdata.getString("naranjo_4"),
                         rsdata.getString("skor_naranjo_4"),rsdata.getString("id_observation_naranjo4"),rsdata.getString("naranjo_5"),rsdata.getString("skor_naranjo_5"),rsdata.getString("id_observation_naranjo5"),

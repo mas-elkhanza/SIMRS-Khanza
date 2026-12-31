@@ -1,7 +1,6 @@
 <?php
     include '../conf/conf.php';
     amankanHalaman();
-    bukaIyemHalaman();
     include '../phpqrcode/qrlib.php'; 
     
     $usere      = isset($_GET['usere'])?$_GET['usere']:NULL;

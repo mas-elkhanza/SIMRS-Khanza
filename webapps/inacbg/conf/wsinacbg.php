@@ -4,7 +4,6 @@
     }
     require_once('../conf/conf.php');
     amankanHalaman();
-    bukaIyemHalaman();
 
     function getKey() {
        $keyRS = "b90e2ce71f832a7254c378ddb415b14bd46c5dbf4ff0463f9deae30d3fe911e0";   

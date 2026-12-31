@@ -2,6 +2,8 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 <div id="post">
 <div class="entry"> 
@@ -42,7 +44,7 @@
                         echo "<tr class='isi'>
 			<td>
                                  <center>";?>
-                                        <a href="<?php echo iyemUrl("?act=ListBidang&action=HAPUS&nama=".(urlencode($baris[0]))); ?>" >[hapus]</a>
+                                        <a href="?act=ListBidang&action=HAPUS&iyem=<?php echo encrypt_decrypt(json_encode(array("nama"=>$baris[0])),"e"); ?>" >[hapus]</a>
                             <?php
                             echo "</center>
                                 </td>
@@ -63,7 +65,7 @@
         $hapus = isset($_GET['action'])?$_GET['action']:NULL;
         if ($hapus=="HAPUS") {
             try {
-                Hapus(" bidang "," nama ='".validTeks(isset($_GET['nama'])?$_GET['nama']:"")."' ","?act=ListBidang");
+                Hapus(" bidang "," nama ='".validTeks(isset($iyem['nama'])?$iyem['nama']:"")."' ","?act=ListBidang");
             } catch(mysqli_sql_exception $e) {
                 echo "<b style='color:red'>Gagal menghapus</b>";
             }
@@ -75,7 +77,7 @@
             $iyemlaporan = encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".buatPassHybrid()."\"}","e");
             echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
-                        <td><div align='left'>Data : $jumlah | <a target=_blank href=".iyemUrl("../penggajian/pages/bidang/LaporanBidang.php?iyem=".$iyemlaporan."").">Laporan</a> | <a target=_blank href=".iyemUrl("../penggajian/pages/bidang/LaporanBidangExel.php?iyem=".$iyemlaporan."").">Excel</a> |</div></td>                        
+                        <td><div align='left'>Data : $jumlah | <a target=_blank href=../penggajian/pages/bidang/LaporanBidang.php?iyem=".$iyemlaporan.">Laporan</a> | <a target=_blank href=../penggajian/pages/bidang/LaporanBidangExel.php?iyem=".$iyemlaporan.">Excel</a> |</div></td>                        
                     </tr>     
                  </table>");
         }

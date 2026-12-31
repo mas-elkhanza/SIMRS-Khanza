@@ -162,37 +162,35 @@
                         echo "<tr class='isi' title='$baris[1] $baris[2]'>
                                   <td width='70'>
                                         <center>
-                                        <a href=".iyemUrl("?act=EditIndexPegawai&action=UBAH&id=$baris[0]").">[edit]</a>";
-                           $linkeditindexpegawai=iyemUrl("?act=EditIndexPegawai&action=UBAH&id=$baris[0]");
-                           $linkinputpegawai=iyemUrl("?act=InputPegawai&action=UBAH&id=$baris[0]");
+                                        <a href=?act=EditIndexPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">[edit]</a>";
                            echo "       </center>
                                 </td>
-                                <td><a href=$linkinputpegawai>".$baris["nik"]."</a></td>
-                                <td><a href=$linkinputpegawai>".$baris["nama"]."</a></td>
-                                <td><a href=$linkinputpegawai>".$baris["jbtn"]."</a></td>
-                                <td><a href=$linkinputpegawai>".$baris["pendidikan"]."</a></td>
-                                <td align='center'><a href=$linkinputpegawai>".$baris["mulai_kerja"]."</a></td>
-                                <td align='center'><a href=$linkinputpegawai>".$baris["lama"]."</a></td>
-                                <td align='center'><a href=$linkinputpegawai>".$baris["index_pendidikan"]."</a></td>
-                                <td align='center'><a href=$linkinputpegawai>$masa_kerja</a></td>
-                                <td align='center'><a href=$linkinputpegawai>".$baris["index_status"]."</a></td>
-                                <td align='center'><a href=$linkinputpegawai>".$baris["indekjabatan"]."</a></td>
-                                <td align='center'><a href=$linkinputpegawai>".$baris["indekkelompok"]."</a></td>
-                                <td align='center'><a href=$linkinputpegawai>".$baris["indekresiko"]."</a></td>
-                                <td align='center'><a href=$linkinputpegawai>".$baris["indekemergency"]."</a></td>
-                                <td align='center'><a href=".iyemUrl("?act=DetailEvaluasiKinerja&action=TAMBAH&id=$baris[0]").">".$indexevaluasi."</a></td>
-                                <td align='center'><a href=".iyemUrl("?act=DetailPencapaianKinerja&action=TAMBAH&id=$baris[0]").">".$indexpencapaian."</a></td>
-                                <td align='center'><a href=$linkeditindexpegawai>".$baris["index_struktural"]."</a></td>
-                                <td align='center'><a href=$linkeditindexpegawai>".$baris["pengurang"]." %</a></td>
-                                <td align='center'><a href=$linkeditindexpegawai>$total</a></td>
-                                <td align='center'><a href=$linkinputpegawai>".$baris["mulai_kontrak"]."</a></td>
-                                <td align='center'><a href=$linkinputpegawai>".$baris["lamakontrak"]."</a></td>
-                                <td><a href=$linkinputpegawai>".formatDuit($gapok)."</a></td>
-                                <td align='center'><a href=$linkinputpegawai>".$baris["hakcuti"]."</a></td>
-                                <td align='center'><a href=$linkeditindexpegawai>$ttlc</a></td>
-                                <td align='center'><a href=$linkeditindexpegawai>".($baris["hakcuti"]-$ttlc)."</a></td>
-                                <td><a href=$linkeditindexpegawai>".formatDuit($baris["dankes"])."</a></td>
-                                <td><a href=".iyemUrl("?act=SisaDankes&id=$baris[0]&action=TAMBAH").">".formatDuit($baris["dankes"]-$baris["ambildankes"])."</a></td>
+                                <td><a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["nik"]."</a></td>
+                                <td><a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["nama"]."</a></td>
+                                <td><a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["jbtn"]."</a></td>
+                                <td><a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["pendidikan"]."</a></td>
+                                <td align='center'><a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["mulai_kerja"]."</a></td>
+                                <td align='center'><a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["lama"]."</a></td>
+                                <td align='center'><a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["index_pendidikan"]."</a></td>
+                                <td align='center'><a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">$masa_kerja</a></td>
+                                <td align='center'><a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["index_status"]."</a></td>
+                                <td align='center'><a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["indekjabatan"]."</a></td>
+                                <td align='center'><a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["indekkelompok"]."</a></td>
+                                <td align='center'><a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["indekresiko"]."</a></td>
+                                <td align='center'><a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["indekemergency"]."</a></td>
+                                <td align='center'><a href=?act=DetailEvaluasiKinerja&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$indexevaluasi."</a></td>
+                                <td align='center'><a href=?act=DetailPencapaianKinerja&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$indexpencapaian."</a></td>
+                                <td align='center'><a href=?act=EditIndexPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["index_struktural"]."</a></td>
+                                <td align='center'><a href=?act=EditIndexPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["pengurang"]." %</a></td>
+                                <td align='center'><a href=?act=EditIndexPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">$total</a></td>
+                                <td align='center'><a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["mulai_kontrak"]."</a></td>
+                                <td align='center'><a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["lamakontrak"]."</a></td>
+                                <td><a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".formatDuit($gapok)."</a></td>
+                                <td align='center'><a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".$baris["hakcuti"]."</a></td>
+                                <td align='center'><a href=?act=EditIndexPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">$ttlc</a></td>
+                                <td align='center'><a href=?act=EditIndexPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".($baris["hakcuti"]-$ttlc)."</a></td>
+                                <td><a href=?act=EditIndexPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".formatDuit($baris["dankes"])."</a></td>
+                                <td><a href=?act=SisaDankes&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".formatDuit($baris["dankes"]-$baris["ambildankes"])."</a></td>
                               </tr>";
                     }
             echo "</table>";
@@ -237,7 +235,7 @@
             if($jumlah>0) {
                 echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
-                        <td><div align='left'>Data : $jumlah | <a target=_blank href=".iyemUrl("../penggajian/pages/pegawai/LaporanIndex.php?status=".urlencode($status)."&keyword=".urlencode($keyword)."")."> Laporan </a> | <a target=_blank href=".iyemUrl("../penggajian/pages/pegawai/LaporanIndexExcel.php?status=".urlencode($status)."&keyword=".urlencode($keyword)."").">Excel</a> |</div></td>
+                        <td><div align='left'>Data : $jumlah | <a target=_blank href=../penggajian/pages/pegawai/LaporanIndex.php?iyem=".encrypt_decrypt(json_encode(array("status"=>$status,"keyword"=>$keyword)),"e")."> Laporan </a> | <a target=_blank href=../penggajian/pages/pegawai/LaporanIndexExcel.php?iyem=".encrypt_decrypt(json_encode(array("status"=>$status,"keyword"=>$keyword)),"e").">Excel</a> |</div></td>
                     </tr>
                  </table>");
              }

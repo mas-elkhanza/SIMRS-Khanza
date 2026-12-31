@@ -1,7 +1,8 @@
 <?php
  include '../../../conf/conf.php';
  amankanHalaman();
- bukaIyemHalaman();
+ $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+ $iyem = is_array($iyem)?$iyem:array();
  ini_set("session.cookie_httponly","1");
  ini_set("session.cookie_samesite","Lax");
  ini_set("session.use_strict_mode","1");
@@ -45,7 +46,7 @@
              <tr>
              <td>
             ";
-        $id= validTeks((isset($_GET['id'])?$_GET['id']:""));
+        $id= validTeks((isset($iyem['id'])?$iyem['id']:""));
         
         $_sql = "select pegawai.id,pegawai.nik,pegawai.nama,pegawai.jbtn,pegawai.pendidikan,pegawai.mulai_kerja,pegawai.wajibmasuk,departemen.nama as departemen,
                 kelompok_jabatan.indek as indekkelompok,resiko_kerja.indek as indekresiko,emergency_index.indek as indekemergency,jnj_jabatan.nama as jnj_jabatan,

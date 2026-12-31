@@ -2,6 +2,8 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 <div id="post">
     <div class="entry">   
@@ -44,8 +46,8 @@
                         echo "<tr class='isi'>
 			<td width='120'>
                                     <center>
-                                        <a href=".iyemUrl("?act=InputDepartemen&action=UBAH&dep_id=".str_replace(" ","_",$baris[0])."").">[edit]</a>";?>
-                                        <a href="<?php echo iyemUrl("?act=ListDepartemen&action=HAPUS&dep_id=".$baris[0]); ?>" >[hapus]</a>
+                                        <a href=?act=InputDepartemen&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("dep_id"=>str_replace(" ","_",$baris[0]))),"e").">[edit]</a>";?>
+                                        <a href="?act=ListDepartemen&action=HAPUS&iyem=<?php echo encrypt_decrypt(json_encode(array("dep_id"=>$baris[0])),"e"); ?>" >[hapus]</a>
                             <?php
                             echo "</center>
                                </td>
@@ -69,7 +71,7 @@
        $aksi=isset($_GET['action'])?$_GET['action']:NULL;
        if ($aksi=="HAPUS") {
             try {
-                Hapus(" departemen "," dep_id ='". validTeks(isset($_GET['dep_id'])?$_GET['dep_id']:"")."' ","?act=ListDepartemen");
+                Hapus(" departemen "," dep_id ='". validTeks(isset($iyem['dep_id'])?$iyem['dep_id']:"")."' ","?act=ListDepartemen");
             } catch(mysqli_sql_exception $e) {
                 echo "<b style='color:red'>Gagal menghapus</b>";
             }
@@ -81,7 +83,7 @@
             $iyemlaporan = encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".buatPassHybrid()."\"}","e");
             echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
-                        <td><div align='left'>Data : $jumlah | <a target=_blank href=".iyemUrl("../penggajian/pages/departemen/LaporanDepartemen.php?iyem=".$iyemlaporan."").">Laporan</a> | <a target=_blank href=".iyemUrl("../penggajian/pages/departemen/LaporanDepartemenExel.php?iyem=".$iyemlaporan."").">Excel</a> |</div></td>                        
+                        <td><div align='left'>Data : $jumlah | <a target=_blank href=../penggajian/pages/departemen/LaporanDepartemen.php?iyem=".$iyemlaporan.">Laporan</a> | <a target=_blank href=../penggajian/pages/departemen/LaporanDepartemenExel.php?iyem=".$iyemlaporan.">Excel</a> |</div></td>                        
                     </tr>     
                  </table>");
         }

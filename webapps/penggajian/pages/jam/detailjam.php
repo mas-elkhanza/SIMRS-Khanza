@@ -2,6 +2,8 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 
 <div id="post">
@@ -13,7 +15,7 @@
             <?php
                 echo "";
                 $action = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $no_id  = validTeks(isset($_GET['no_id'])?$_GET['no_id']:NULL);
+                $no_id  = validTeks(isset($iyem['no_id'])?$iyem['no_id']:NULL);
                 echo "<input type=hidden name=no_id  value=$no_id><input type=hidden name=action value=$action>";
             ?>
             <table width="100%" align="center">
@@ -187,7 +189,7 @@
                       echo "<tr class='isi'>
                                 <td>
                                     <center>";?>
-                                    <a href="<?php echo iyemUrl("?act=ListJam&action=HAPUS&no_id=".$baris[0]); ?>" >[hapus]</a>
+                                    <a href="?act=ListJam&action=HAPUS&iyem=<?php echo encrypt_decrypt(json_encode(array("no_id"=>$baris[0])),"e"); ?>" >[hapus]</a>
                             <?php
                             echo "</center>
                                 </td>

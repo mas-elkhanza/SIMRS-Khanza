@@ -4,13 +4,15 @@
             exit(header("Location:../index.php"));
         }
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 <div id="entry">       
     <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
         <?php
             $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-            $id                 = validTeks(isset($_GET['id'])?$_GET['id']:NULL);
-            $gapok              = validangka(isset($_GET['gapok'])?$_GET['gapok']:NULL);
+            $id                 = validTeks(isset($iyem['id'])?$iyem['id']:NULL);
+            $gapok              = validangka(isset($iyem['gapok'])?$iyem['gapok']:NULL);
             echo "<input type=hidden name=id  value=$id><input type=hidden name=action value=$action>";
             $_sql               = "SELECT pegawai.nik,pegawai.nama FROM pegawai where pegawai.id='$id'";
             $hasil              = bukaquery($_sql);
@@ -30,9 +32,9 @@
                 $next = $prev;
             }
             echo "<div align='center' class='link'>
-                      <a href=".iyemUrl("?act=InputRiwayatGaji&action=TAMBAH&id=$prev")."><<--</a>
+                      <a href=?act=InputRiwayatGaji&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$prev)),"e")."><<--</a>
                       <a href=?act=ListRiwayatGaji&action=LIHAT>| List Riwayat Gaji |</a>
-                      <a href=".iyemUrl("?act=InputRiwayatGaji&action=TAMBAH&id=$next").">-->></a>
+                      <a href=?act=InputRiwayatGaji&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$next)),"e").">-->></a>
                   </div>";
         ?>
         <table width="100%" align="center" border="0" cellpadding="0" cellspacing="0" class="tbl_form">
@@ -160,7 +162,7 @@
                                                     echo "<b style='color:red'>Gagal menyimpan berkas, silahkan ulangi</b>";
                                                 }
                                             }
-                                            echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=InputRiwayatGaji&action=TAMBAH&id=$id")."'>";
+                                            echo"<meta http-equiv='refresh' content='1;URL=?act=InputRiwayatGaji&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$id)),"e")."'>";
                                         } catch(mysqli_sql_exception $e) {
                                             if($e->getCode()==1062){
                                                 echo "<b style='color:red'>Data riwayat gaji sudah ada..!!!</b>";
@@ -209,7 +211,7 @@
                     echo "<tr class='isi'>
                             <td width='70'>
                                 <center>
-                                   <a href=".iyemUrl("?act=InputRiwayatGaji&action=HAPUS&pangkatjabatan=".urlencode($baris[0])."&gapok=".urlencode($baris[1])."&id=".$id."").">[hapus]</a>
+                                   <a href=?act=InputRiwayatGaji&action=HAPUS&iyem=".encrypt_decrypt(json_encode(array("pangkatjabatan"=>$baris[0],"gapok"=>$baris[1],"id"=>$id)),"e").">[hapus]</a>
                                 </center>
                             </td>
                             <td>$baris[0]</td>
@@ -247,9 +249,9 @@
     <?php
         if ($action=="HAPUS") {
             try {
-                $kondisihapus = "id ='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' and pangkatjabatan ='".validTeks(isset($_GET['pangkatjabatan'])?$_GET['pangkatjabatan']:"")."' and gapok ='".validTeks(isset($_GET['gapok'])?$_GET['gapok']:"")."'";
+                $kondisihapus = "id ='".validTeks(isset($iyem['id'])?$iyem['id']:"")."' and pangkatjabatan ='".validTeks(isset($iyem['pangkatjabatan'])?$iyem['pangkatjabatan']:"")."' and gapok ='".validTeks(isset($iyem['gapok'])?$iyem['gapok']:"")."'";
                 $filehapus    = getOne("select riwayat_naik_gaji.berkas from riwayat_naik_gaji where $kondisihapus");
-                Hapus(" riwayat_naik_gaji ",$kondisihapus,"?act=InputRiwayatGaji&action=TAMBAH&id=$id");
+                Hapus(" riwayat_naik_gaji ",$kondisihapus,"?act=InputRiwayatGaji&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$id)),"e"));
                 if((!empty($filehapus))&&is_file($filehapus)){
                     unlink($filehapus);
                 }

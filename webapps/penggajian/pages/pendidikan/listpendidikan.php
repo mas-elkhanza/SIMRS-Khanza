@@ -2,6 +2,8 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 <div id="post">
     <div class="entry"> 
@@ -46,8 +48,8 @@
                             echo "<tr class='isi'>
                                     <td>
                                         <center>
-                                           <a href=".iyemUrl("?act=InputPendidikan&action=UBAH&tingkat=".urlencode(str_replace(" ","_",$baris[0]))."").">[edit]</a>";?>
-                                           <a href="<?php echo iyemUrl("?act=ListPendidikan&action=HAPUS&tingkat=".(urlencode($baris[0]))); ?>" >[hapus]</a>
+                                           <a href=?act=InputPendidikan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("tingkat"=>str_replace(" ","_",$baris[0]))),"e").">[edit]</a>";?>
+                                           <a href="?act=ListPendidikan&action=HAPUS&iyem=<?php echo encrypt_decrypt(json_encode(array("tingkat"=>$baris[0])),"e"); ?>" >[hapus]</a>
                                 <?php
                                 echo "</center>
                                     </td>
@@ -75,7 +77,7 @@
             $hapus=isset($_GET['action'])?$_GET['action']:NULL;
             if ($hapus=="HAPUS") {
                 try {
-                    Hapus(" pendidikan "," tingkat ='".validTeks(isset($_GET['tingkat'])?$_GET['tingkat']:"")."' ","?act=ListPendidikan");
+                    Hapus(" pendidikan "," tingkat ='".validTeks(isset($iyem['tingkat'])?$iyem['tingkat']:"")."' ","?act=ListPendidikan");
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";
                 }
@@ -85,7 +87,7 @@
         <?php
             echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                      <tr class='head'>
-                        <td width='12%'><div align='left'>Data : $jumlah | <a target=_blank href=".iyemUrl("../penggajian/pages/pendidikan/LaporanPendidikan.php?&keyword=".urlencode($keyword)."").">Laporan</a> | <a target=_blank href=".iyemUrl("../penggajian/pages/pendidikan/LaporanPendidikanExel.php?&keyword=".urlencode($keyword)."").">Excel</a> |</div></td>                        
+                        <td width='12%'><div align='left'>Data : $jumlah | <a target=_blank href=../penggajian/pages/pendidikan/LaporanPendidikan.php?iyem=".encrypt_decrypt(json_encode(array("keyword"=>$keyword)),"e").">Laporan</a> | <a target=_blank href=../penggajian/pages/pendidikan/LaporanPendidikanExel.php?iyem=".encrypt_decrypt(json_encode(array("keyword"=>$keyword)),"e").">Excel</a> |</div></td>                        
                      </tr>     
                   </table>");
         ?>

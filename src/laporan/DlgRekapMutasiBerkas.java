@@ -32,6 +32,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
@@ -698,8 +699,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     tabMode.addRow(new Object[]{
                         rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),rs.getString("status"),
                         rs.getString("tgl_registrasi")+" "+rs.getString("jam_reg"),
-                        rs.getString("dikirim"),rs.getString("diterima"),rs.getString("kembali"),rs.getString("tidakada"),
-                        rs.getString("ranap"),rs.getString("status_lanjut")
+                        rs.getString("dikirim"),Objects.toString(rs.getString("diterima"),""),Objects.toString(rs.getString("kembali"),""),Objects.toString(rs.getString("tidakada"),""),
+                        Objects.toString(rs.getString("ranap"),""),rs.getString("status_lanjut")
                     });
                 }        
                 LCount.setText(""+tabMode.getRowCount());

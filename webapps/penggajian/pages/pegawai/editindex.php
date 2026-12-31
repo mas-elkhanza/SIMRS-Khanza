@@ -2,6 +2,8 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 <div id="post">
     <div class="entry">
@@ -9,7 +11,7 @@
             <?php
                 echo "";
                 $action      = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $id          = validTeks(isset($_GET['id'])?$_GET['id']:NULL);
+                $id          = validTeks(isset($iyem['id'])?$iyem['id']:NULL);
                 if($action == "TAMBAH"){
                     $nik       = '';
                 }else if($action == "UBAH"){
@@ -68,9 +70,9 @@
                 }
 
                 echo "<div align='center' class='link'>
-                      <a href=".iyemUrl("?act=EditIndexPegawai&action=UBAH&id=$prev")."><<--</a>
+                      <a href=?act=EditIndexPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$prev)),"e")."><<--</a>
                       <a href=?act=ListIndexPegawai>| Index Pegawai |</a>
-                      <a href=".iyemUrl("?act=EditIndexPegawai&action=UBAH&id=$next").">-->></a>
+                      <a href=?act=EditIndexPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$next)),"e").">-->></a>
                       </div>";
             ?>
             <table width="100%" align="center">
@@ -126,8 +128,8 @@
                         switch($action) {
                             case "UBAH":
                                 try {
-                                    Ubah(" pegawai "," pengurang='$pengurang',indek='$indek',cuti_diambil='$cuti_diambil',dankes='$dankes' WHERE id='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' "," Index Pegawai ");
-                                    echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=".iyemUrl("?act=EditIndexPegawai&action=UBAH&id=$id")."'></head><body></body></html>";
+                                    Ubah(" pegawai "," pengurang='$pengurang',indek='$indek',cuti_diambil='$cuti_diambil',dankes='$dankes' WHERE id='".validTeks(isset($iyem['id'])?$iyem['id']:"")."' "," Index Pegawai ");
+                                    echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=?act=EditIndexPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$id)),"e")."'></head><body></body></html>";
                                 } catch(mysqli_sql_exception $e) {
                                     echo "<b style='color:red'>Gagal mengubah</b>";
                                 }

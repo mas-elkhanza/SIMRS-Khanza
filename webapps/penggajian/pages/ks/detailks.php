@@ -2,6 +2,8 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 <div id="post">
    <div align="center" class="link">
@@ -11,7 +13,7 @@
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 $action            = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $id                = validTeks(isset($_GET['id'])?$_GET['id']:NULL);
+                $id                = validTeks(isset($iyem['id'])?$iyem['id']:NULL);
                 $jmlks             = validangka(isset($_GET['jmlks'])?$_GET['jmlks']:NULL);
                 $bsr               = validangka(isset($_GET['bsr'])?$_GET['bsr']:NULL);
                 echo "<input type=hidden name=id  value=$id><input type=hidden name=action value=$action>";
@@ -58,7 +60,7 @@
                             case "TAMBAH":
                                 try {
                                     Tambah(" kasift "," '$id','$jmlks','$bsr' "," Daftar Kasift ");
-                                    echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=ListKS&action=TAMBAH&id=$id")."'>";
+                                    echo"<meta http-equiv='refresh' content='1;URL=?act=ListKS&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$id)),"e")."'>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Data kasift sudah ada..!!!</b>";
@@ -97,7 +99,7 @@
                         echo "<tr class='isi'>
                                 <td>
                                     <center>";?>
-                                    <a href="<?php echo iyemUrl("?act=ListKS&action=HAPUS&id=".$baris[0]); ?>" >[hapus]</a>
+                                    <a href="?act=ListKS&action=HAPUS&iyem=<?php echo encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e"); ?>" >[hapus]</a>
                             <?php
                             echo "</center>
                                 </td>
@@ -133,7 +135,7 @@
             <?php
                 if ($action=="HAPUS") {
                     try {
-                        Hapus(" kasift"," id ='".$id."' ","?act=ListKS&action=TAMBAH&id=$id");
+                        Hapus(" kasift"," id ='".$id."' ","?act=ListKS&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$id)),"e"));
                     } catch(mysqli_sql_exception $e) {
                         echo "<b style='color:red'>Gagal menghapus</b>";
                     }

@@ -11,7 +11,8 @@
  }
     include '../../../conf/conf.php';
     amankanHalaman();
-    bukaIyemHalaman();
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 <html>
     <head>
@@ -19,7 +20,7 @@
     </head>
     <body>
    <?php
-        $keyword = isset($_GET['keyword'])?$_GET['keyword']:"";
+        $keyword = isset($iyem['keyword'])?$iyem['keyword']:"";
         $keyword = validTeks($keyword);
         $_sql    = "SELECT stts_kerja.stts,stts_kerja.ktg,stts_kerja.indek,stts_kerja.hakcuti FROM stts_kerja ".(!empty($keyword)?"where stts_kerja.stts like '%".$keyword."%' or stts_kerja.ktg like '%".$keyword."%'":"")." ORDER BY stts_kerja.indek desc";
         $hasil   = bukaquery($_sql);

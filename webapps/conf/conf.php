@@ -101,46 +101,6 @@
         }
     }
 
-    //dipanggil di awal halaman modul webapps: isi iyem dari link (iyemUrl) dikembalikan ke $_GET, parameter polos selain act dan action (dicek Khanza) dan $polostambahan tidak dipakai
-    function bukaIyemHalaman($polostambahan=array()){
-        static $sudah=false;
-        if($sudah){
-            return;
-        }
-        $sudah=true;
-        parse_str((string)(isset($_SERVER["QUERY_STRING"])?$_SERVER["QUERY_STRING"]:""),$inputpolos);
-        $izinpolos=array_merge(array("act","action"),$polostambahan);
-        foreach($inputpolos as $kunciinput=>$nilaiinput){
-            if(($kunciinput!=="iyem")&&!in_array((string)$kunciinput,$izinpolos,true)){
-                unset($_GET[$kunciinput]);
-                if(!isset($_POST[$kunciinput])){
-                    unset($_REQUEST[$kunciinput]);
-                }
-            }
-        }
-        if(isset($inputpolos["iyem"])){
-            $isiiyem=bukaIyemWeb(isset($_GET["iyem"])?$_GET["iyem"]:null);
-            //iyem polos hanya diterima halaman login (berisi kunci hybrid dari halaman utama webapps yang dicek sendiri oleh halaman login)
-            $halamanlogin=(strpos(strtolower(basename((string)(isset($_SERVER["SCRIPT_FILENAME"])?$_SERVER["SCRIPT_FILENAME"]:""))),"login")===0);
-            if(is_array($isiiyem)||!$halamanlogin||!isset($_GET["iyem"])||!is_string($_GET["iyem"])){
-                unset($_GET["iyem"]);
-                if(!isset($_POST["iyem"])){
-                    unset($_REQUEST["iyem"]);
-                }
-            }
-            if(is_array($isiiyem)){
-                foreach($isiiyem as $kunciinput=>$nilaiinput){
-                    if(is_scalar($nilaiinput)&&!in_array((string)$kunciinput,array("act","action"),true)){
-                        $_GET[$kunciinput]=(string)$nilaiinput;
-                        if(!isset($_POST[$kunciinput])){
-                            $_REQUEST[$kunciinput]=(string)$nilaiinput;
-                        }
-                    }
-                }
-            }
-        }
-    }
-
     function host(){
         global $db_hostname;
         return $db_hostname;
@@ -970,15 +930,15 @@
     }
 
     function JSRedirect($url){
-         echo"<html><head><title></title><meta http-equiv='refresh' content='1;URL=".iyemUrl($url)."'></head><body></body></html>";
+         echo"<html><head><title></title><meta http-equiv='refresh' content='1;URL=$url'></head><body></body></html>";
     }
     
     function JSRedirect2($url,$time){
-        echo"<html><head><title></title><meta http-equiv='refresh' content='$time;URL=".iyemUrl($url)."'></head><body></body></html>";
+        echo"<html><head><title></title><meta http-equiv='refresh' content='$time;URL=$url'></head><body></body></html>";
     }
 
     function Zet($url){
-         echo"<html><head><title></title><meta http-equiv='refresh' content='0;URL=".iyemUrl($url)."'></head><body></body></html>";
+         echo"<html><head><title></title><meta http-equiv='refresh' content='0;URL=$url'></head><body></body></html>";
     }
 
 
@@ -1250,23 +1210,41 @@
         return $errors;
     }
     
+    //isi iyem berupa json: dienkripsi dengan kunci hybrid milik RS dan diberi tanda, isi yang diubah tidak bisa dibuka
     function encrypt_decrypt($string,$action){
-        $secret_key     = 'Bar12345Bar12345'; 
-        $secret_iv      = 'sayangsamakhanza';
+        static $kunci=null;
+        if($kunci===null){
+            $kunci=array(kunciHybridWeb("iyem|enkripsi"),kunciHybridWeb("iyem|tanda"));
+        }
         $output         = FALSE;
         $encrypt_method = "AES-256-CBC";
-        $key            = hash('sha256', $secret_key);
-        $iv             = substr(hash('sha256', $secret_iv), 0, 16);
- 
         switch ($action){
              case "e":
-                $output = base64_encode(openssl_encrypt($string, $encrypt_method, $key, 0, $iv));
+                $ke=0;
+                do{
+                    $iv     = random_bytes(16);
+                    $data   = rtrim(strtr(base64_encode($iv.openssl_encrypt((string)$string,$encrypt_method,$kunci[0],OPENSSL_RAW_DATA,$iv)),"+/","-_"),"=");
+                    $output = $data.substr(hash_hmac("sha256",$data,$kunci[1]),0,32);
+                    $ke++;
+                }while(preg_match('/conf|pages/i',$output)&&($ke<50));
                 break;
              case "d":
-                $output = openssl_decrypt(base64_decode((string)$string), $encrypt_method, $key, 0, $iv);
+                $string = (string)$string;
+                if(strlen($string)<=32){
+                    return FALSE;
+                }
+                $tanda  = strtolower(substr($string,-32));
+                $data   = substr($string,0,-32);
+                if(!hash_equals(substr(hash_hmac("sha256",$data,$kunci[1]),0,32),$tanda)){
+                    return FALSE;
+                }
+                $biner  = base64_decode(strtr($data,"-_","+/"),true);
+                if(($biner===false)||(strlen($biner)<32)){
+                    return FALSE;
+                }
+                $output = openssl_decrypt(substr($biner,16),$encrypt_method,$kunci[0],OPENSSL_RAW_DATA,substr($biner,0,16));
                 break;
         }
-        
         return $output;
     }
     
@@ -1296,101 +1274,6 @@
         return ($sekarang>0)&&ctype_digit((string)$berlaku)&&(intval($berlaku)>=$sekarang)&&(intval($berlaku)<=($sekarang+86400));
     }
     
-    function kunciIyemWeb($jenis){
-        static $kunci=array();
-        if(!isset($kunci[$jenis])){
-            $kunci[$jenis]=kunciHybridWeb("iyemweb|".$jenis);
-        }
-        return $kunci[$jenis];
-    }
-
-    function buatIyemWeb($isi){
-        $json=json_encode($isi);
-        if($json===false){
-            return false;
-        }
-        $ke=0;
-        do{
-            $iv=random_bytes(16);
-            $data=rtrim(strtr(base64_encode($iv.openssl_encrypt($json,"AES-256-CBC",kunciIyemWeb("enkripsi"),OPENSSL_RAW_DATA,$iv)),"+/","-_"),"=");
-            $iyem=$data.".".substr(hash_hmac("sha256","iyemweb|".$data,kunciIyemWeb("tanda")),0,32);
-            $ke++;
-        }while(preg_match('/conf|pages/i',$iyem)&&($ke<50));
-        return $iyem;
-    }
-
-    function bukaIyemWeb($iyem){
-        if(!is_string($iyem)){
-            return null;
-        }
-        $titik=strrpos($iyem,".");
-        if($titik===false){
-            return null;
-        }
-        $data =substr($iyem,0,$titik);
-        $tanda=strtolower(substr($iyem,$titik+1));
-        if((strlen($tanda)!==32)||(!hash_equals(substr(hash_hmac("sha256","iyemweb|".$data,kunciIyemWeb("tanda")),0,32),$tanda))){
-            return null;
-        }
-        $biner=base64_decode(strtr($data,"-_","+/"),true);
-        if(($biner===false)||(strlen($biner)<32)){
-            return null;
-        }
-        $isi=json_decode((string)openssl_decrypt(substr($biner,16),"AES-256-CBC",kunciIyemWeb("enkripsi"),OPENSSL_RAW_DATA,substr($biner,0,16)),true);
-        return is_array($isi)?$isi:null;
-    }
-
-    //link halaman modul webapps: parameter selain act dan action dienkripsi dan diberi tanda ke iyem
-    function iyemUrl($url){
-        static $linkjadi=array();
-        $url=(string)$url;
-        if(!isset($linkjadi[$url])){
-            $linkjadi[$url]=buatIyemUrl($url);
-        }
-        return $linkjadi[$url];
-    }
-
-    function buatIyemUrl($url){
-        $tanya=strpos($url,"?");
-        if($tanya===false){
-            return $url;
-        }
-        $alamat=substr($url,0,$tanya);
-        if(preg_match('#^([a-z]+:)?//#i',$alamat)){
-            return $url;
-        }
-        parse_str(str_replace("&amp;","&",substr($url,$tanya+1)),$isi);
-        if(isset($isi["iyemhybrid"])){
-            return $url;
-        }
-        $act=isset($isi["act"])?$isi["act"]:null;
-        $aksi=isset($isi["action"])?$isi["action"]:null;
-        unset($isi["act"],$isi["action"]);
-        foreach($isi as $nilai){
-            if(!is_scalar($nilai)){
-                return $url;
-            }
-        }
-        if(isset($isi["iyem"])){
-            $isilama=bukaIyemWeb($isi["iyem"]);
-            if(is_array($isilama)){
-                if(count($isi)==1){
-                    return $url;
-                }
-                unset($isi["iyem"]);
-                $isi=$isi+$isilama;
-            }
-        }
-        if(count($isi)==0){
-            return $url;
-        }
-        $iyem=buatIyemWeb($isi);
-        if($iyem===false){
-            return $url;
-        }
-        return $alamat."?".(is_scalar($act)?"act=".rawurlencode((string)$act)."&":"").(is_scalar($aksi)?"action=".rawurlencode((string)$aksi)."&":"")."iyem=".$iyem;
-    }
-
     function bukaIyemHybrid($iyem){
         $titik=strrpos($iyem,".");
         if($titik===false){

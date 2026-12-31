@@ -2,6 +2,8 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 <div id="post">
     <div align="center" class="link">
@@ -16,8 +18,8 @@
             <?php
                 echo "";
                 $action   = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $tnj     = validTeks(isset($_GET['tnj'])?$_GET['tnj']:"");
-                $tnj2    = validTeks(isset($_GET['tnj2'])?$_GET['tnj2']:"");
+                $tnj     = validTeks(isset($iyem['tnj'])?$iyem['tnj']:"");
+                $tnj2    = validTeks(isset($iyem['tnj2'])?$iyem['tnj2']:"");
                 echo "<input type=hidden name=tnj  value=$tnj><input type=hidden name=tnj2  value=$tnj2><input type=hidden name=action value=$action>";
             ?>
             <table width="100%" align="center">
@@ -96,7 +98,7 @@
                         echo "<tr class='isi'>
                                 <td>
                                     <center>
-                                      <a href=".iyemUrl("?act=DetailHarianBulanan&action=HAPUS&tnj=".$baris[2]."&tnj2=".$baris[3]."").">[hapus]</a>
+                                      <a href=?act=DetailHarianBulanan&action=HAPUS&iyem=".encrypt_decrypt(json_encode(array("tnj"=>$baris[2],"tnj2"=>$baris[3])),"e").">[hapus]</a>
                                     </center>
                                 </td>
                                 <td>$baris[0]</td>

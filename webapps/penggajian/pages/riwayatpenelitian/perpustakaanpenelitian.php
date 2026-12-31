@@ -2,8 +2,12 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
+    //dibuka langsung dari Khanza dengan keyword polos
+    if(!isset($iyem["keyword"])&&isset($_GET["keyword"])){ $iyem["keyword"]=$_GET["keyword"]; }
     $action      = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-    $keyword     = isset($_GET['keyword'])?str_replace("_"," ",$_GET['keyword']):NULL;
+    $keyword     = isset($iyem['keyword'])?str_replace("_"," ",$iyem['keyword']):NULL;
     $keyword     = validTeks($keyword);
     echo "<input type=hidden name=keyword value=$keyword><input type=hidden name=action value=$action>";
 ?>

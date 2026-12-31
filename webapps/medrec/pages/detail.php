@@ -4,6 +4,8 @@
             exit(header("Location:../index.php"));
         }
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 <div id="post">
     <div class="entry">        
@@ -11,7 +13,7 @@
             <?php
                 echo "";
                 $action  = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $id      = validTeks4((isset($_GET['id'])?$_GET['id']:NULL),15);
+                $id      = validTeks4((isset($iyem['id'])?$iyem['id']:NULL),15);
                 echo "<input type=hidden name=id  value=$id><input type=hidden name=action value=$action>";
                 $datapasien = mysqli_fetch_array(bukaquery("select pasien.nm_pasien,if(pasien.jk='L','Laki-Laki','Perempuan') as jk,pasien.tgl_lahir,pasien.nm_ibu from pasien where pasien.no_rkm_medis='$id'"));
                 echo "<div align='center' class='link'>
@@ -111,7 +113,7 @@
                                                         echo "<b style='color:red'>Gagal menyimpan berkas, silahkan ulangi</b>";
                                                     }
                                                 }
-                                                echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=Detail&action=TAMBAH&id=$id")."'>";
+                                                echo"<meta http-equiv='refresh' content='1;URL=?act=Detail&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$id)),"e")."'>";
                                             } catch(mysqli_sql_exception $e) {
                                                 if($e->getCode()==1062){
                                                     echo "<b style='color:red'>Data retensi sudah ada..!!!</b>";
@@ -153,7 +155,7 @@
                       echo "<tr class='isi'>
                                 <td width='70'>
                                     <center>"; ?>
-                                    <a href="<?php echo iyemUrl("?act=Detail&action=HAPUS&tgl_retensi=".$baris[2]."&id=".$id); ?>" >[hapus]</a>
+                                    <a href="?act=Detail&action=HAPUS&iyem=<?php echo encrypt_decrypt(json_encode(array("tgl_retensi"=>$baris[2],"id"=>$id)),"e"); ?>" >[hapus]</a>
                             <?php
                             echo "</center>
                                 </td>
@@ -178,9 +180,9 @@
         <?php
             if ($action=="HAPUS") {
                 try {
-                    $kondisihapus = "no_rkm_medis ='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' and tgl_retensi ='".validTeks(isset($_GET['tgl_retensi'])?$_GET['tgl_retensi']:"")."'";
+                    $kondisihapus = "no_rkm_medis ='".validTeks(isset($iyem['id'])?$iyem['id']:"")."' and tgl_retensi ='".validTeks(isset($iyem['tgl_retensi'])?$iyem['tgl_retensi']:"")."'";
                     $filehapus    = getOne("select retensi_pasien.lokasi_pdf from retensi_pasien where $kondisihapus");
-                    Hapus(" retensi_pasien ",$kondisihapus,"?act=Detail&action=TAMBAH&id=$id");
+                    Hapus(" retensi_pasien ",$kondisihapus,"?act=Detail&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$id)),"e"));
                     if((!empty($filehapus))&&is_file($filehapus)){
                         unlink($filehapus);
                     }

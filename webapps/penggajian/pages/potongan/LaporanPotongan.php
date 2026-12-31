@@ -11,7 +11,8 @@
  }
  include '../../../conf/conf.php';
  amankanHalaman();
- bukaIyemHalaman();
+ $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+ $iyem = is_array($iyem)?$iyem:array();
 ?>
 <html>
     <head>
@@ -19,7 +20,7 @@
     </head>
     <body>
    <?php
-        $keyword      = isset($_GET['keyword'])?$_GET['keyword']:NULL;
+        $keyword      = isset($iyem['keyword'])?$iyem['keyword']:NULL;
         $keyword      = validTeks($keyword);
         $_sql         = "SELECT * FROM set_tahun";
         $hasil        = bukaquery($_sql);

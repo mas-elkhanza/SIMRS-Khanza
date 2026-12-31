@@ -4,13 +4,17 @@
             exit(header("Location:../index.php"));
         }
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
+    //dibuka langsung dari Khanza dengan keyword polos
+    if(!isset($iyem["keyword"])&&isset($_GET["keyword"])){ $iyem["keyword"]=$_GET["keyword"]; }
 ?>
 <div id="post">        
     <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype="multipart/form-data">
         <?php
             $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
             $keyword            = validTeks(isset($_GET['keyword'])?str_replace("_"," ",$_GET['keyword']):NULL);
-            $kode_ebook         = validTeks4((isset($_GET['kode_ebook'])?str_replace("_"," ",$_GET['kode_ebook']):NULL),10);
+            $kode_ebook         = validTeks4((isset($iyem['kode_ebook'])?str_replace("_"," ",$iyem['kode_ebook']):NULL),10);
             $kode_ebook2        = "";
             $judul_ebook        = "";
             $jml_halaman        = "";
@@ -288,8 +292,8 @@
               echo "<tr class='isi'>
                         <td valign='top'>
                             <center>
-                            <a href='".iyemUrl("?act=List&action=UBAH&kode_ebook=".str_replace(" ","_",$baris[0])."")."'>[edit]</a>
-                            <a href='".iyemUrl("?act=List&action=HAPUS&kode_ebook=".str_replace(" ","_",$baris[0])."")."'>[hapus]</a>
+                            <a href='?act=List&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("kode_ebook"=>str_replace(" ","_",$baris[0]))),"e")."'>[edit]</a>
+                            <a href='?act=List&action=HAPUS&iyem=".encrypt_decrypt(json_encode(array("kode_ebook"=>str_replace(" ","_",$baris[0]))),"e")."'>[hapus]</a>
                             <a target=_blank href=../ebook/pages/upload/".$baris["berkas"].">[File]</a>
                             </center>
                         </td>
@@ -324,7 +328,7 @@
     <?php
         if ($action=="HAPUS") {
             try {
-                $kondisihapus = "kode_ebook='".validTeks4((isset($_GET['kode_ebook'])?$_GET['kode_ebook']:""),10)."'";
+                $kondisihapus = "kode_ebook='".validTeks4((isset($iyem['kode_ebook'])?$iyem['kode_ebook']:""),10)."'";
                 $filehapus    = getOne("select perpustakaan_ebook.berkas from perpustakaan_ebook where $kondisihapus");
                 Hapus(" perpustakaan_ebook ",$kondisihapus,"?act=List&action=TAMBAH");
                 if((!empty($filehapus))&&is_file($filehapus)){

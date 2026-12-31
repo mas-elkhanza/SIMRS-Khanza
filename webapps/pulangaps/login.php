@@ -2,7 +2,6 @@
     include_once "conf/command.php";
     require_once('../conf/conf.php');
     amankanHalaman();
-    bukaIyemHalaman();
     
     $cari    = isset($_GET['iyem'])?trim($_GET['iyem']):NULL;
     $cari    = json_decode(encrypt_decrypt($cari,"d"),true);
@@ -21,5 +20,5 @@
             $url = "index.php?act=Kamera";
         }
     }
-    header("Location:".iyemUrl($url));
+    header("Location:".$url);
 ?>

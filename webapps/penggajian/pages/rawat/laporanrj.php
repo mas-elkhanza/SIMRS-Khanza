@@ -11,7 +11,8 @@
  }
  include '../../../conf/conf.php';
  amankanHalaman();
- bukaIyemHalaman();
+ $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+ $iyem = is_array($iyem)?$iyem:array();
 ?>
 <html>
     <head>
@@ -31,7 +32,7 @@
         }else{
             $bulan = $blnini;
         }	
-        $keyword   = isset($_GET['keyword'])?$_GET['keyword']:NULL;
+        $keyword   = isset($iyem['keyword'])?$iyem['keyword']:NULL;
         $keyword   = validTeks($keyword);
         $_sql      = "SELECT pegawai.id,pegawai.nik,pegawai.nama,pegawai.departemen,sum(rawatjalan.jmlh),sum(rawatjalan.jm) FROM rawatjalan right OUTER JOIN pegawai ON rawatjalan.id=pegawai.id and rawatjalan.tgl like '%".$tahun."-".$bulan."%' 
                       where pegawai.stts_aktif='AKTIF' and pegawai.jbtn like '%dokter spesialis%' and (pegawai.nik like '%".$keyword."%' or pegawai.nama like '%".$keyword."%'

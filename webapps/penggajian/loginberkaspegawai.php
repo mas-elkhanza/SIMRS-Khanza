@@ -2,7 +2,6 @@
     include_once "conf/command.php";
     require_once('../conf/conf.php');
     amankanHalaman();
-    bukaIyemHalaman();
     
     $usere      = isset($_GET['usere'])?trim($_GET['usere']):NULL;
     $passwordte = isset($_GET['passwordte'])?trim($_GET['passwordte']):NULL;
@@ -18,7 +17,7 @@
             session_start();
             if(isset($_COOKIE[session_name()])&&($_COOKIE[session_name()]===session_id())){ session_regenerate_id(true); }
             $_SESSION['ses_admin_kepegawaian']="admin";
-            $url = "index.php?act=DetailBerkasPegawai&action=TAMBAH&nik=".validTeks(isset($_GET['nik'])?$_GET['nik']:"")."&kategori=".validTeks(isset($_GET['kategori'])?$_GET['kategori']:"")."";			
+            $url = "index.php?act=DetailBerkasPegawai&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("nik"=>validTeks(isset($_GET['nik'])?$_GET['nik']:""),"kategori"=>validTeks(isset($_GET['kategori'])?$_GET['kategori']:""))),"e");			
         }else{
             ini_set("session.cookie_httponly","1");
             ini_set("session.cookie_samesite","Lax");
@@ -34,5 +33,5 @@
             $url = "index.php?act=Kontak";
         }
     }
-    header("Location:".iyemUrl($url));
+    header("Location:".$url);
 ?>

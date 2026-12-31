@@ -2,6 +2,8 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 <div id="post">
     <div align="center" class="link">
@@ -15,9 +17,9 @@
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 $action   = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-		$id       = validTeks(isset($_GET['id'])?$_GET['id']:NULL);
-		$nama     = validTeks(isset($_GET['nama'])?str_replace("_"," ",$_GET['nama']):NULL);
-                $tnj      = validangka(isset($_GET['tnj'])?$_GET['tnj']:NULL);
+		$id       = validTeks(isset($iyem['id'])?$iyem['id']:NULL);
+		$nama     = validTeks(isset($iyem['nama'])?str_replace("_"," ",$iyem['nama']):NULL);
+                $tnj      = validangka(isset($iyem['tnj'])?$iyem['tnj']:NULL);
                 echo "<input type=hidden name=id  value=$id><input type=hidden name=action value=$action>";
             ?>
             <table width="100%" align="center">
@@ -48,7 +50,7 @@
                             case "TAMBAH":
                                 try {
                                     Tambah(" master_tunjangan_harian ","'0','$nama','$tnj' "," Master Tunjangan Harian ");
-                                    echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=DetailTunjanganHarian&action=TAMBAH&nama=".str_replace(" ","_",$nama)."")."'>";
+                                    echo"<meta http-equiv='refresh' content='1;URL=?act=DetailTunjanganHarian&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("nama"=>str_replace(" ","_",$nama))),"e")."'>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Data tunjangan sudah ada..!!!</b>";
@@ -60,7 +62,7 @@
                             case "UBAH":
                                 try {
                                     Ubah(" master_tunjangan_harian ","tnj='$tnj',nama='$nama' WHERE id='$id'  "," Master Tunjangan Harian ");
-                                    echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=".iyemUrl("?act=DetailTunjanganHarian&action=TAMBAH&nama=".str_replace(" ","_",$nama)."")."'></head><body></body></html>";
+                                    echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=?act=DetailTunjanganHarian&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("nama"=>str_replace(" ","_",$nama))),"e")."'></head><body></body></html>";
                                 } catch(mysqli_sql_exception $e) {
                                     echo "<b style='color:red'>Gagal mengubah</b>";
                                 }
@@ -88,8 +90,8 @@
                       echo "<tr class='isi'>
                                 <td>
                                   <center>
-				    <a href=".iyemUrl("?act=DetailTunjanganHarian&action=UBAH&id=".$baris[0]."&nama=".urlencode(str_replace(" ","_",$baris[1]))."&tnj=".$baris[2]."").">[edit]</a>
-                                    <a href=".iyemUrl("?act=DetailTunjanganHarian&action=HAPUS&id=".$baris[0]."&nama=".urlencode(str_replace(" ","_",$baris[1]))."").">[hapus]</a>
+				    <a href=?act=DetailTunjanganHarian&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0],"nama"=>str_replace(" ","_",$baris[1]),"tnj"=>$baris[2])),"e").">[edit]</a>
+                                    <a href=?act=DetailTunjanganHarian&action=HAPUS&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0],"nama"=>str_replace(" ","_",$baris[1]))),"e").">[hapus]</a>
                                   </center>
                                 </td>
                                 <td>$baris[1]</td>
@@ -113,7 +115,7 @@
             $aksi=isset($_GET['action'])?$_GET['action']:NULL;
             if ($aksi=="HAPUS") {
                 try {
-                    Hapus(" master_tunjangan_harian "," id ='".$id."' ","?act=DetailTunjanganHarian&action=TAMBAH&nama=".$nama);
+                    Hapus(" master_tunjangan_harian "," id ='".$id."' ","?act=DetailTunjanganHarian&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("nama"=>$nama)),"e"));
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";
                 }

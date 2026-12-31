@@ -1,4 +1,6 @@
 <?php
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"ubah.php")){
         exit(header("Location:index.php"));
     }
@@ -20,11 +22,11 @@
             <?php
                 echo "";
                 $action     = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $id         = validTeks(isset($_GET['id'])?str_replace("_"," ",$_GET['id']):NULL);
-                $jam_datang = preg_replace('/[^0-9: \-]/','',(isset($_GET['jam_datang'])?str_replace("_"," ",$_GET['jam_datang']):""));
+                $id         = validTeks(isset($iyem['id'])?str_replace("_"," ",$iyem['id']):NULL);
+                $jam_datang = preg_replace('/[^0-9: \-]/','',(isset($iyem['jam_datang'])?str_replace("_"," ",$iyem['jam_datang']):""));
 				$keterangan = "";
                 if($action == "TAMBAH"){
-                    $id      = validTeks(isset($_GET['id'])?$_GET['id']:"");
+                    $id      = validTeks(isset($iyem['id'])?$iyem['id']:"");
                 }else if($action == "UBAH"){
                     $_sql         = "SELECT id, keterangan FROM rekap_presensi WHERE id='$id' and jam_datang='$jam_datang'";
                     $hasil        = bukaquery($_sql);
@@ -54,7 +56,7 @@
                     $jam_datang   = preg_replace('/[^0-9: \-]/','',trim(isset($_POST['jam_datang'])?$_POST['jam_datang']:""));   
 				    if ((!empty($id))&&(!empty($keterangan))) {
                                 Ubah(" rekap_presensi "," keterangan='$keterangan'  WHERE id='$id' and jam_datang='$jam_datang'  ", " Keterangan ");
-                                echo"<html><head><title></title><meta http-equiv='refresh' content='1;URL=".iyemUrl("?page=TampilPulang")."'></head><body></body></html>";
+                                echo"<html><head><title></title><meta http-equiv='refresh' content='1;URL=?page=TampilPulang'></head><body></body></html>";
                     }else if (empty($id)||empty($keterangan)){
                         echo '<b>Semua field harus isi..!!</b>';
                     }

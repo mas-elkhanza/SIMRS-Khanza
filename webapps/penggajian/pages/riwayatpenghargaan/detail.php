@@ -4,15 +4,17 @@
             exit(header("Location:../index.php"));
         }
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 <div id="entry">       
     <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
         <?php
             echo "";
             $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-            $id                 = validTeks(isset($_GET['id'])?$_GET['id']:NULL);
+            $id                 = validTeks(isset($iyem['id'])?$iyem['id']:NULL);
             $jenis              = validTeks(isset($_GET['jenis'])?$_GET['jenis']:NULL);
-            $nama_penghargaan   = validTeks(isset($_GET['nama_penghargaan'])?$_GET['nama_penghargaan']:NULL);
+            $nama_penghargaan   = validTeks(isset($iyem['nama_penghargaan'])?$iyem['nama_penghargaan']:NULL);
             echo "<input type=hidden name=id  value=$id><input type=hidden name=action value=$action>";
             $_sql               = "SELECT pegawai.nik,pegawai.nama FROM pegawai where pegawai.id='$id'";
             $hasil              = bukaquery($_sql);
@@ -35,9 +37,9 @@
                 $next = $prev;
             }
             echo "<div align='center' class='link'>
-                    <a href=".iyemUrl("?act=InputRiwayatPenghargaan&action=TAMBAH&id=$prev")."><<--</a>
+                    <a href=?act=InputRiwayatPenghargaan&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$prev)),"e")."><<--</a>
                     <a href=?act=ListRiwayatPenghargaan&action=LIHAT>| List Riwayat Penghargaan |</a>
-                    <a href=".iyemUrl("?act=InputRiwayatPenghargaan&action=TAMBAH&id=$next").">-->></a>
+                    <a href=?act=InputRiwayatPenghargaan&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$next)),"e").">-->></a>
                   </div>";
         ?>
         <table width="100%" align="center" border="0" cellpadding="0" cellspacing="0" class="tbl_form">
@@ -123,7 +125,7 @@
                                                     echo "<b style='color:red'>Gagal menyimpan berkas, silahkan ulangi</b>";
                                                 }
                                             }
-                                            echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=InputRiwayatPenghargaan&action=TAMBAH&id=$id")."'>";
+                                            echo"<meta http-equiv='refresh' content='1;URL=?act=InputRiwayatPenghargaan&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$id)),"e")."'>";
                                         } catch(mysqli_sql_exception $e) {
                                             if($e->getCode()==1062){
                                                 echo "<b style='color:red'>Data riwayat penghargaan sudah ada..!!!</b>";
@@ -170,7 +172,7 @@
                     echo "<tr class='isi'>
                             <td width='70'>
                                 <center>
-                                    <a href=".iyemUrl("?act=InputRiwayatPenghargaan&action=HAPUS&tanggal=".urlencode($baris["tanggal"])."&nama_penghargaan=".urlencode($baris["nama_penghargaan"])."&id=".$id."").">[hapus]</a>
+                                    <a href=?act=InputRiwayatPenghargaan&action=HAPUS&iyem=".encrypt_decrypt(json_encode(array("tanggal"=>$baris["tanggal"],"nama_penghargaan"=>$baris["nama_penghargaan"],"id"=>$id)),"e").">[hapus]</a>
                                 </center>
                             </td>
                             <td>$baris[0]</td>
@@ -203,9 +205,9 @@
     <?php
         if ($action=="HAPUS") {
             try {
-                $kondisihapus = "id ='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' and tanggal ='".validTeks(isset($_GET['tanggal'])?$_GET['tanggal']:"")."' and nama_penghargaan ='".validTeks(isset($_GET['nama_penghargaan'])?$_GET['nama_penghargaan']:"")."'";
+                $kondisihapus = "id ='".validTeks(isset($iyem['id'])?$iyem['id']:"")."' and tanggal ='".validTeks(isset($iyem['tanggal'])?$iyem['tanggal']:"")."' and nama_penghargaan ='".validTeks(isset($iyem['nama_penghargaan'])?$iyem['nama_penghargaan']:"")."'";
                 $filehapus    = getOne("select riwayat_penghargaan.berkas from riwayat_penghargaan where $kondisihapus");
-                Hapus(" riwayat_penghargaan ",$kondisihapus,"?act=InputRiwayatPenghargaan&action=TAMBAH&id=$id");
+                Hapus(" riwayat_penghargaan ",$kondisihapus,"?act=InputRiwayatPenghargaan&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$id)),"e"));
                 if((!empty($filehapus))&&is_file($filehapus)){
                     unlink($filehapus);
                 }

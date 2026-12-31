@@ -2,6 +2,8 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 
    $_sql         = "SELECT * FROM set_tahun";
    $hasil        = bukaquery($_sql);
@@ -23,10 +25,10 @@
             <?php
                 echo "";
                 $action             =isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $id                 =validTeks(isset($_GET['id'])?$_GET['id']:NULL);
+                $id                 =validTeks(isset($iyem['id'])?$iyem['id']:NULL);
                 $tgl                =$tahun."-".$bulan."-01";
-                $jns                =validTeks(isset($_GET['jns'])?$_GET['jns']:NULL);
-                $ktg                =validTeks(isset($_GET['ktg'])?$_GET['ktg']:NULL);
+                $jns                =validTeks(isset($iyem['jns'])?$iyem['jns']:NULL);
+                $ktg                =validTeks(isset($iyem['ktg'])?$iyem['ktg']:NULL);
                 $jml                =validTeks(isset($_GET['jml'])?$_GET['jml']:NULL);
                 echo "<input type=hidden name=id  value=$id><input type=hidden name=tgl value=$tgl><input type=hidden name=action value=$action>";
 		$_sql = "SELECT nik,nama FROM pegawai where id='$id'";
@@ -52,10 +54,10 @@
                 }
 
                 echo "<div align='center' class='link'>
-                      <a href=".iyemUrl("?act=InputTidakHadir&action=TAMBAH&id=$prev")."><<--</a>
+                      <a href=?act=InputTidakHadir&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$prev)),"e")."><<--</a>
                       <a href=?act=ListLampiran&action=LIHAT>| List Lampiran |</a>
                       <a href=?act=HomeAdmin>| Menu Utama |</a>
-                      <a href=".iyemUrl("?act=InputTidakHadir&action=TAMBAH&id=$next").">-->></a>
+                      <a href=?act=InputTidakHadir&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$next)),"e").">-->></a>
                       </div>";
             ?>
             <table width="100%" align="center">
@@ -107,7 +109,7 @@
                             case "TAMBAH":
                                 try {
                                     Tambah(" ketidakhadiran "," '$tgl','$id','$jns','$ktg','$jml' "," ketidakhadiran ");
-                                    echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=InputTidakHadir&action=TAMBAH&id=$id")."'>";
+                                    echo"<meta http-equiv='refresh' content='1;URL=?act=InputTidakHadir&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$id)),"e")."'>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Data ketidakhadiran sudah ada..!!!</b>";
@@ -158,7 +160,7 @@
                   echo "<tr class='isi'>
                             <td width='70'>
                                 <center>"; ?>
-                                <a href="<?php echo iyemUrl("?act=InputTidakHadir&action=HAPUS&tgl=".$baris[0]."&id=".$baris[1]."&jns=".$baris[2]); ?>" >[hapus]</a>
+                                <a href="?act=InputTidakHadir&action=HAPUS&iyem=<?php echo encrypt_decrypt(json_encode(array("tgl"=>$baris[0],"id"=>$baris[1],"jns"=>$baris[2])),"e"); ?>" >[hapus]</a>
                         <?php
                         echo "</center>
                             </td>
@@ -175,7 +177,7 @@
         <?php
             if ($action=="HAPUS") {
                 try {
-                    Hapus(" ketidakhadiran"," id ='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' and tgl ='".validTeks(isset($_GET['tgl'])?$_GET['tgl']:"")."' and jns ='".validTeks(isset($_GET['jns'])?$_GET['jns']:"")."'","?act=InputTidakHadir&action=TAMBAH&id=$id");
+                    Hapus(" ketidakhadiran"," id ='".validTeks(isset($iyem['id'])?$iyem['id']:"")."' and tgl ='".validTeks(isset($iyem['tgl'])?$iyem['tgl']:"")."' and jns ='".validTeks(isset($iyem['jns'])?$iyem['jns']:"")."'","?act=InputTidakHadir&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$id)),"e"));
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";
                 }

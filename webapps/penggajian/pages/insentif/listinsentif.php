@@ -2,6 +2,8 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 
     $_sql         = "SELECT * FROM set_tahun";
     $hasil        = bukaquery($_sql);
@@ -36,7 +38,7 @@
                                 <td>
                                  <center>
 			    <a href=?act=InputInsentif&action=UBAH>[edit]</a>";?>
-                                    <a href="<?php echo iyemUrl("?act=ListInsentif&action=HAPUSINSENTIF&pendapatan=".$baris[0]); ?>" >[hapus]</a>
+                                    <a href="?act=ListInsentif&action=HAPUSINSENTIF&iyem=<?php echo encrypt_decrypt(json_encode(array("pendapatan"=>$baris[0])),"e"); ?>" >[hapus]</a>
                             <?php
                             echo "</center>
                                 </td>
@@ -99,8 +101,8 @@
                         echo "<tr class='isi'>
                                 <td>
                                     <center>
-			        <a href=".iyemUrl("?act=InputIndex&action=UBAH&dep_id=".str_replace(" ","_",$baris[0])."").">[edit]</a>";?>
-                                        <a href="<?php echo iyemUrl("?act=ListInsentif&action=HAPUSINDEX&dep_id=".$baris[0]); ?>" >[hapus]</a>
+			        <a href=?act=InputIndex&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("dep_id"=>str_replace(" ","_",$baris[0]))),"e").">[edit]</a>";?>
+                                        <a href="?act=ListInsentif&action=HAPUSINDEX&iyem=<?php echo encrypt_decrypt(json_encode(array("dep_id"=>$baris[0])),"e"); ?>" >[hapus]</a>
                             <?php
                             echo "  </center>
                                 </td>
@@ -128,14 +130,14 @@
         $aksi = isset($_GET['action'])?$_GET['action']:NULL;
         if ($aksi=="HAPUSINSENTIF") {
             try {
-                Hapus(" set_insentif  "," pendapatan ='".validTeks(isset($_GET['pendapatan'])?$_GET['pendapatan']:"")."' and tahun='$tahun' and bulan='$bulan' ","?act=ListInsentif");
+                Hapus(" set_insentif  "," pendapatan ='".validTeks(isset($iyem['pendapatan'])?$iyem['pendapatan']:"")."' and tahun='$tahun' and bulan='$bulan' ","?act=ListInsentif");
             } catch(mysqli_sql_exception $e) {
                 echo "<b style='color:red'>Gagal menghapus</b>";
             }
         }
         if ($aksi=="HAPUSINDEX") {
             try {
-                Hapus(" indexins "," dep_id ='".validTeks(isset($_GET['dep_id'])?$_GET['dep_id']:"")."'","?act=ListInsentif");
+                Hapus(" indexins "," dep_id ='".validTeks(isset($iyem['dep_id'])?$iyem['dep_id']:"")."'","?act=ListInsentif");
             } catch(mysqli_sql_exception $e) {
                 echo "<b style='color:red'>Gagal menghapus</b>";
             }
@@ -144,7 +146,7 @@
             $iyemlaporan = encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".buatPassHybrid()."\"}","e");
             echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
-                        <td><div align='left'>Data : $jumlah, Ttl Prosen : ".$prosen."%, Ttl Insentif : ".formatDuit($ttl)." | <a target=_blank href=".iyemUrl("../penggajian/pages/insentif/LaporanInsentif.php?iyem=".$iyemlaporan."").">Laporan</a> | <a target=_blank href=".iyemUrl("../penggajian/pages/insentif/LaporanInsentifExel.php?iyem=".$iyemlaporan."").">Excel</a> |</div></td>                        
+                        <td><div align='left'>Data : $jumlah, Ttl Prosen : ".$prosen."%, Ttl Insentif : ".formatDuit($ttl)." | <a target=_blank href=../penggajian/pages/insentif/LaporanInsentif.php?iyem=".$iyemlaporan.">Laporan</a> | <a target=_blank href=../penggajian/pages/insentif/LaporanInsentifExel.php?iyem=".$iyemlaporan.">Excel</a> |</div></td>                        
                     </tr>     
                  </table>");
         }

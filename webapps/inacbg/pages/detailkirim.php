@@ -2,24 +2,26 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 <div id="post">
     <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
     <div class="entry">        
         <?php
             echo "";
-            $codernik       = validTeks(isset($_GET['codernik'])?$_GET['codernik']:NULL);
-            $corona         = validTeks(isset($_GET['corona'])?$_GET['corona']:NULL);
-            $norawat        = validTeks(isset($_GET['norawat'])?$_GET['norawat']:NULL);
-            $tahunawal      = validTeks(isset($_GET['tahunawal'])?$_GET['tahunawal']:NULL);
-            $bulanawal      = validTeks(isset($_GET['bulanawal'])?$_GET['bulanawal']:NULL);
-            $tanggalawal    = validTeks(isset($_GET['tanggalawal'])?$_GET['tanggalawal']:NULL);
-            $tahunakhir     = validTeks(isset($_GET['tahunakhir'])?$_GET['tahunakhir']:NULL);
-            $bulanakhir     = validTeks(isset($_GET['bulanakhir'])?$_GET['bulanakhir']:NULL);
-            $tanggalakhir   = validTeks(isset($_GET['tanggalakhir'])?$_GET['tanggalakhir']:NULL);  
+            $codernik       = validTeks(isset($iyem['codernik'])?$iyem['codernik']:NULL);
+            $corona         = validTeks(isset($iyem['corona'])?$iyem['corona']:NULL);
+            $norawat        = validTeks(isset($iyem['norawat'])?$iyem['norawat']:NULL);
+            $tahunawal      = validTeks(isset($iyem['tahunawal'])?$iyem['tahunawal']:NULL);
+            $bulanawal      = validTeks(isset($iyem['bulanawal'])?$iyem['bulanawal']:NULL);
+            $tanggalawal    = validTeks(isset($iyem['tanggalawal'])?$iyem['tanggalawal']:NULL);
+            $tahunakhir     = validTeks(isset($iyem['tahunakhir'])?$iyem['tahunakhir']:NULL);
+            $bulanakhir     = validTeks(isset($iyem['bulanakhir'])?$iyem['bulanakhir']:NULL);
+            $tanggalakhir   = validTeks(isset($iyem['tanggalakhir'])?$iyem['tanggalakhir']:NULL);  
             $action         = validTeks(isset($_GET['action'])?$_GET['action']:NULL);
-            $carabayar      = validTeks(isset($_GET['carabayar'])?str_replace("_"," ",$_GET['carabayar']):NULL);
-            $statuskirim    = validTeks(isset($_GET['statuskirim'])?str_replace("_"," ",$_GET['statuskirim']):NULL);
+            $carabayar      = validTeks(isset($iyem['carabayar'])?str_replace("_"," ",$iyem['carabayar']):NULL);
+            $statuskirim    = validTeks(isset($iyem['statuskirim'])?str_replace("_"," ",$iyem['statuskirim']):NULL);
             $_sql           = "select reg_periksa.no_reg,reg_periksa.no_rawat,reg_periksa.tgl_registrasi,reg_periksa.jam_reg,
                                reg_periksa.kd_dokter,dokter.nm_dokter,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.jk,
                                pasien.umur,pasien.tgl_lahir,poliklinik.nm_poli,reg_periksa.status_lanjut,reg_periksa.umurdaftar,reg_periksa.sttsumur,
@@ -153,7 +155,7 @@
                   <input type=hidden name=jk value='$jk'>
                   <input type=hidden name=codernik value='$codernik'>";
             echo "<div align='center' class='link'>
-                      <a href='".iyemUrl("?act=KlaimBaruManual2&codernik=$codernik&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&carabayar=".urlencode(str_replace(" ","_",$carabayar))."&statuskirim=".str_replace(" ","_",$statuskirim)."")."'>| List Data |</a>
+                      <a href='?act=KlaimBaruManual2&iyem=".encrypt_decrypt(json_encode(array("codernik"=>$codernik,"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"carabayar"=>str_replace(" ","_",$carabayar),"statuskirim"=>str_replace(" ","_",$statuskirim))),"e")."'>| List Data |</a>
                   </div>";
         ?>
         <input name="carabayar" type="hidden" value="<?php echo $carabayar;?>">
@@ -927,7 +929,7 @@
                             $obat_kronis,$obat_kemoterapi,$alkes,$bmhp,$sewa_alat,$pemulasaraan_jenazah,$kantong_jenazah, 
                             $peti_jenazah,$plastik_erat,$desinfektan_jenazah,$mobil_jenazah,$desinfektan_mobil_jenazah,
                             $covid19_status_cd,$nomor_kartu_t,$episodes,$covid19_cc_ind,$sistole,$diastole,$cara_masuk);
-                        echo "<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=KlaimBaruManual2&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&codernik=$codernik&carabayar=".urlencode(str_replace(" ","_",$carabayar))."&statuskirim=".str_replace(" ","_",$statuskirim)."")."'>";
+                        echo "<meta http-equiv='refresh' content='1;URL=?act=KlaimBaruManual2&iyem=".encrypt_decrypt(json_encode(array("tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"codernik"=>$codernik,"carabayar"=>str_replace(" ","_",$carabayar),"statuskirim"=>str_replace(" ","_",$statuskirim))),"e")."'>";
                     }else if ((empty($norawat))||(empty($nosep))||(empty($nokartu))||(empty($nomor_kartu_t))){
                         echo 'Semua field harus isi..!!!';
                     }
@@ -944,7 +946,7 @@
                                 $radiologi,$laboratorium,$pelayanan_darah,$rehabilitasi,$kamar,$rawat_intensif,$obat,
                                 $obat_kronis,$obat_kemoterapi,$alkes,$bmhp,$sewa_alat,$sistole,$diastole,$cara_masuk
                             )=="Berhasil"){
-                            echo "<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=KlaimBaruManual2&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&codernik=$codernik&carabayar=".urlencode(str_replace(" ","_",$carabayar))."&statuskirim=".str_replace(" ","_",$statuskirim)."")."'>";
+                            echo "<meta http-equiv='refresh' content='1;URL=?act=KlaimBaruManual2&iyem=".encrypt_decrypt(json_encode(array("tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"codernik"=>$codernik,"carabayar"=>str_replace(" ","_",$carabayar),"statuskirim"=>str_replace(" ","_",$statuskirim))),"e")."'>";
                         }   
                     }else if ((empty($norawat))||(empty($nosep))||(empty($nokartu))){
                         echo 'Semua field harus isi..!!!';

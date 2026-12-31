@@ -11,7 +11,8 @@
  }
  include '../../../conf/conf.php';
  amankanHalaman();
- bukaIyemHalaman();
+ $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+ $iyem = is_array($iyem)?$iyem:array();
 ?>
 <html>
     <head>
@@ -19,8 +20,8 @@
     </head>
     <body>
         <?php
-            $tanggal         = validTeks((isset($_GET['tanggal'])?$_GET['tanggal']:""));
-            $id              = validTeks((isset($_GET['id'])?$_GET['id']:""));
+            $tanggal         = validTeks((isset($iyem['tanggal'])?$iyem['tanggal']:""));
+            $id              = validTeks((isset($iyem['id'])?$iyem['id']:""));
             $_sql2           = "SELECT peminjaman_koperasi.id,peminjaman_koperasi.banyak_angsur,peminjaman_koperasi.pinjaman,peminjaman_koperasi.pokok,peminjaman_koperasi.jasa,peminjaman_koperasi.tanggal,peminjaman_koperasi.status FROM peminjaman_koperasi where peminjaman_koperasi.id='$id' and peminjaman_koperasi.tanggal='$tanggal'";
             $hasil2          = bukaquery($_sql2);
             $baris2          = mysqli_fetch_row($hasil2);

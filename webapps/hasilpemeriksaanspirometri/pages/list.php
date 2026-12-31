@@ -4,6 +4,8 @@
             exit(header("Location:../index.php"));
         }
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 
 <div id="post">
@@ -12,7 +14,7 @@
             <?php
                 echo "";
                 $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $no_rawat           = validTeks4((isset($_GET['no_rawat'])?$_GET['no_rawat']:NULL),20);
+                $no_rawat           = validTeks4((isset($iyem['no_rawat'])?$iyem['no_rawat']:NULL),20);
                 $no_rm              = getOne("select reg_periksa.no_rkm_medis from reg_periksa where reg_periksa.no_rawat='$no_rawat'");
                 $nama_pasien        = getOne("select pasien.nm_pasien from pasien where pasien.no_rkm_medis='$no_rm'");
                 echo "<input type=hidden name=no_rawat value=$no_rawat>
@@ -54,7 +56,7 @@
                                                 echo "<b style='color:red'>Gagal menyimpan berkas, silahkan ulangi</b>";
                                             }
                                         }
-                                        echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=List&no_rawat=$no_rawat")."'>";
+                                        echo"<meta http-equiv='refresh' content='1;URL=?act=List&iyem=".encrypt_decrypt(json_encode(array("no_rawat"=>$no_rawat)),"e")."'>";
                                     } catch(mysqli_sql_exception $e) {
                                         if($e->getCode()==1062){
                                             echo "<b style='color:red'>Data gambar sudah ada..!!!</b>";
@@ -92,7 +94,7 @@
                       echo "<tr class='isi'>
                                 <td valign='Top' align='center'>
                                     <center>"; ?>
-                                    <a href="<?php echo iyemUrl("?act=List&action=HAPUS&no_rawat=".$baris[0]); ?>" >[hapus]</a>
+                                    <a href="?act=List&action=HAPUS&iyem=<?php echo encrypt_decrypt(json_encode(array("no_rawat"=>$baris[0])),"e"); ?>" >[hapus]</a>
                             <?php
                             echo "</center>
                                 </td>
@@ -115,9 +117,9 @@
         <?php
             if ($action=="HAPUS") {
                 try {
-                    $kondisihapus = "no_rawat ='".validTeks4((isset($_GET['no_rawat'])?$_GET['no_rawat']:""),20)."'";
+                    $kondisihapus = "no_rawat ='".validTeks4((isset($iyem['no_rawat'])?$iyem['no_rawat']:""),20)."'";
                     $filehapus    = getOne("select hasil_pemeriksaan_spirometri_gambar.photo from hasil_pemeriksaan_spirometri_gambar where $kondisihapus");
-                    Hapus(" hasil_pemeriksaan_spirometri_gambar ",$kondisihapus,"?act=List&action=TAMBAH&no_rawat=$no_rawat");
+                    Hapus(" hasil_pemeriksaan_spirometri_gambar ",$kondisihapus,"?act=List&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("no_rawat"=>$no_rawat)),"e"));
                     if((!empty($filehapus))&&is_file($filehapus)){
                         unlink($filehapus);
                     }

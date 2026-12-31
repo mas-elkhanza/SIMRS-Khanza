@@ -2,19 +2,21 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 <div id="post">
     <div class="entry">
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 $action         = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $id             = validTeks(isset($_GET['id'])?$_GET['id']:NULL);
-                $tanggal        = validTeks(isset($_GET['tanggal'])?$_GET['tanggal']:NULL);
-                $pinjaman       = validangka(isset($_GET['pinjaman'])?$_GET['pinjaman']:NULL);
+                $id             = validTeks(isset($iyem['id'])?$iyem['id']:NULL);
+                $tanggal        = validTeks(isset($iyem['tanggal'])?$iyem['tanggal']:NULL);
+                $pinjaman       = validangka(isset($iyem['pinjaman'])?$iyem['pinjaman']:NULL);
                 $banyak_angsur  = validangka(isset($_GET['banyak_angsur'])?$_GET['banyak_angsur']:NULL);
                 $pokok          = validangka(isset($_GET['pokok'])?$_GET['pokok']:NULL);
                 $jasa           = validangka(isset($_GET['jasa'])?$_GET['jasa']:NULL);
-                $status         = validTeks(isset($_GET['status'])?$_GET['status']:NULL);
+                $status         = validTeks(isset($iyem['status'])?$iyem['status']:NULL);
                 
                 echo "<input type=hidden name=id  value=$id>
                       <input type=hidden name=action value=$action>";
@@ -38,10 +40,10 @@
                 }
 
                 echo "<div align='center' class='link'>
-                        <a href=".iyemUrl("?act=DetailPinjam&action=TAMBAH&id=$prev")."><<--</a>
+                        <a href=?act=DetailPinjam&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$prev)),"e")."><<--</a>
                         <a href=?act=ListPinjam>| List Pinjam |</a>
                         <a href=?act=HomeAdmin>| Menu Utama |</a>
-                        <a href=".iyemUrl("?act=DetailPinjam&action=TAMBAH&id=$next").">-->></a>
+                        <a href=?act=DetailPinjam&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$next)),"e").">-->></a>
                       </div>";
             ?>
             <table width="100%" align="center">
@@ -109,7 +111,7 @@
                             case "TAMBAH":
                                 try {
                                     Tambah(" peminjaman_koperasi "," '$id','$tgl_pinjam','$pinjaman','$banyak_angsur','$pokok','$jasa','$status' "," peminjaman ");
-                                    echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=DetailPinjam&action=TAMBAH&id=$id")."'>";
+                                    echo"<meta http-equiv='refresh' content='1;URL=?act=DetailPinjam&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$id)),"e")."'>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Data peminjaman sudah ada..!!!</b>";
@@ -145,8 +147,8 @@
                       echo "<tr class='isi' title='$baris[1], $baris[2], $baris[3], $baris[4], $baris[5], $baris[6]'>
                                 <td>
                                   <center>
-                                    <a href=".iyemUrl("?act=BayarPinjam&action=TAMBAH&id=".str_replace(" ","_",$baris[0])."&tanggal=".str_replace(" ","_",$baris[1])."").">[Detail]</a>";?>
-                                    <a href="<?php echo iyemUrl("?act=DetailPinjam&action=HAPUS&id=".$baris[0]."&tanggal=".$baris[1]); ?>" >[hapus]</a>
+                                    <a href=?act=BayarPinjam&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>str_replace(" ","_",$baris[0]),"tanggal"=>str_replace(" ","_",$baris[1]))),"e").">[Detail]</a>";?>
+                                    <a href="?act=DetailPinjam&action=HAPUS&iyem=<?php echo encrypt_decrypt(json_encode(array("id"=>$baris[0],"tanggal"=>$baris[1])),"e"); ?>" >[hapus]</a>
                             <?php
                             echo "</center>
                                 </td>
@@ -180,15 +182,15 @@
         <?php
             if ($action=="HAPUS") {
                 try {
-                    $idhapus      = validTeks(isset($_GET["id"])?$_GET["id"]:"");
-                    $tanggalhapus = validTeks(isset($_GET["tanggal"])?$_GET["tanggal"]:"");
+                    $idhapus      = validTeks(isset($iyem["id"])?$iyem["id"]:"");
+                    $tanggalhapus = validTeks(isset($iyem["tanggal"])?$iyem["tanggal"]:"");
                     $_sql  = "select angsuran_koperasi.id,angsuran_koperasi.tanggal_pinjam,angsuran_koperasi.tanggal_angsur,angsuran_koperasi.pokok,angsuran_koperasi.jasa from angsuran_koperasi where angsuran_koperasi.id='$idhapus' and angsuran_koperasi.tanggal_pinjam='$tanggalhapus'";
                     $hasil = bukaquery($_sql);
                     while($baris = mysqli_fetch_array($hasil)) {
                         EditData(" potongan "," angkop='0' WHERE id='".$baris["id"]."' and tahun=year(DATE_SUB('".$baris["tanggal_angsur"]."',INTERVAL 1 MONTH)) and bulan=MONTH(DATE_SUB('".$baris["tanggal_angsur"]."',INTERVAL 1 MONTH)) ");
                     }
                     HapusAll(" angsuran_koperasi where id ='$idhapus' and tanggal_pinjam ='$tanggalhapus'");
-                    Hapus(" peminjaman_koperasi "," id ='$idhapus' and tanggal ='$tanggalhapus'","?act=DetailPinjam&action=TAMBAH&id=$idhapus");
+                    Hapus(" peminjaman_koperasi "," id ='$idhapus' and tanggal ='$tanggalhapus'","?act=DetailPinjam&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$idhapus)),"e"));
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";
                 }
@@ -197,7 +199,7 @@
             if(mysqli_num_rows($hasil)!=0) {
                 echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                         <tr class='head'>
-                            <td><div align='left'>Data : $jumlah <a target=_blank href=".iyemUrl("../penggajian/pages/pinjam/LaporanDetailPinjam.php?&id=$id").">| Laporan |</a></div></td>                        
+                            <td><div align='left'>Data : $jumlah <a target=_blank href=../penggajian/pages/pinjam/LaporanDetailPinjam.php?iyem=".encrypt_decrypt(json_encode(array("id"=>$id)),"e").">| Laporan |</a></div></td>                        
                         </tr>     
                      </table>");
             }

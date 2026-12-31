@@ -64,22 +64,21 @@
                             }
                             while($baris = mysqli_fetch_array($hasil)) {
                                 $ttljm  = $ttljm+$baris[5];
-                                $linkinputrj=iyemUrl("?act=InputRj&action=TAMBAH&id=$baris[0]");
                                 echo "<tr class='isi' title='$baris[1] $baris[2]'>
                                         <td>
                                             <center>
-                                                <a href=$linkinputrj>[Detail]</a>
+                                                <a href=?act=InputRj&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">[Detail]</a>
                                             </center>
                                         </td>
-                                        <td><a href=$linkinputrj>$baris[1]</a></td>
-                                        <td><a href=$linkinputrj>$baris[2]</a></td>
-                                        <td><a href=$linkinputrj>";
+                                        <td><a href=?act=InputRj&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">$baris[1]</a></td>
+                                        <td><a href=?act=InputRj&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">$baris[2]</a></td>
+                                        <td><a href=?act=InputRj&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">";
                                 foreach((isset($datatindakan[$baris[0]])?$datatindakan[$baris[0]]:array()) as $baris2) {
                                     echo "<table width='300px'><tr class='isi3'><td width='200px'>$baris2[0]</td><td>: $baris2[1]</td></tr></table>";
                                 }
                                 echo"&nbsp;</a>
                                         </td>
-                                        <td><a href=".iyemUrl("?act=InputRj&action=TAMBAH&id=$baris[0]").">".formatDuit($baris[5])."</a></td>
+                                        <td><a href=?act=InputRj&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">".formatDuit($baris[5])."</a></td>
                                      </tr>";
                             }
                     echo "</table>";           
@@ -100,7 +99,7 @@
         <?php
             echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
-                        <td><div align='left'>Data : $jumlah, Ttl.JM : ".formatDuit($ttljm)."  <a target=_blank href=".iyemUrl("../penggajian/pages/rawat/laporanrj.php?&keyword=".urlencode($keyword)."").">| Laporan |</a></div></td>                        
+                        <td><div align='left'>Data : $jumlah, Ttl.JM : ".formatDuit($ttljm)."  <a target=_blank href=../penggajian/pages/rawat/laporanrj.php?iyem=".encrypt_decrypt(json_encode(array("keyword"=>$keyword)),"e").">| Laporan |</a></div></td>                        
                     </tr>     
                  </table>");
         ?>

@@ -2,6 +2,8 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 
    $_sql         = "SELECT * FROM set_tahun";
    $hasil        = bukaquery($_sql);
@@ -39,7 +41,7 @@
                         <td>
                             <center>
                             <a href=?act=InputTuslah&action=UBAH>[edit]</a>
-                            <a href=".iyemUrl("?act=ListTuslah&action=HAPUSAKTE&bagian_kry=".$baris[0]."").">[hapus]</a>
+                            <a href=?act=ListTuslah&action=HAPUSAKTE&iyem=".encrypt_decrypt(json_encode(array("bagian_kry"=>$baris[0])),"e").">[hapus]</a>
                             </center>
                         </td>
                         <td>".formatDuit($baris[0])."</td>
@@ -106,8 +108,8 @@
                 echo "<tr class='isi'>
                         <td>
                             <center>
-                                <a href=".iyemUrl("?act=InputPenerimaTuslah&action=UBAH&id=".str_replace(" ","_",$baris[0])."").">[edit]</a>
-                                <a href=".iyemUrl("?act=ListTuslah&action=HAPUSPENERIMA&id=".str_replace(" ","_",$baris[0])."").">[hapus]</a>
+                                <a href=?act=InputPenerimaTuslah&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>str_replace(" ","_",$baris[0]))),"e").">[edit]</a>
+                                <a href=?act=ListTuslah&action=HAPUSPENERIMA&iyem=".encrypt_decrypt(json_encode(array("id"=>str_replace(" ","_",$baris[0]))),"e").">[hapus]</a>
                             </center>
                         </td>
                         <td>$baris[1]</td>
@@ -132,21 +134,21 @@
         $aksi=isset($_GET['action'])?$_GET['action']:NULL;
         if ($aksi=="HAPUSAKTE") {
             try {
-                Hapus(" set_tuslah  "," pendapatan_tuslah ='".validangka(isset($_GET['bagian_kry'])?$_GET['bagian_kry']:"")."' and tahun='$tahun' and bulan='$bulan' ","?act=ListTuslah");
+                Hapus(" set_tuslah  "," pendapatan_tuslah ='".validangka(isset($iyem['bagian_kry'])?$iyem['bagian_kry']:"")."' and tahun='$tahun' and bulan='$bulan' ","?act=ListTuslah");
             } catch(mysqli_sql_exception $e) {
                 echo "<b style='color:red'>Gagal menghapus</b>";
             }
         }
         if ($aksi=="HAPUSPENERIMA") {
             try {
-                Hapus(" pembagian_tuslah "," id ='".validTeks(isset($_GET['id'])?$_GET['id']:"")."'","?act=ListTuslah");
+                Hapus(" pembagian_tuslah "," id ='".validTeks(isset($iyem['id'])?$iyem['id']:"")."'","?act=ListTuslah");
             } catch(mysqli_sql_exception $e) {
                 echo "<b style='color:red'>Gagal menghapus</b>";
             }
         }
         echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                 <tr class='head'>
-                    <td><div align='left'>Data : $jumlah, Ttl Prosen : ".$prosen."%, Ttl Bagian : ".formatDuit($ttl)." | <a target=_blank href=".iyemUrl("../penggajian/pages/tuslah/LaporanTuslah.php?&keyword=".urlencode($keyword)."").">Laporan</a> | <a target=_blank href=".iyemUrl("../penggajian/pages/tuslah/LaporanTuslahExel.php?&keyword=".urlencode($keyword)."").">Excel</a> |</div></td>                        
+                    <td><div align='left'>Data : $jumlah, Ttl Prosen : ".$prosen."%, Ttl Bagian : ".formatDuit($ttl)." | <a target=_blank href=../penggajian/pages/tuslah/LaporanTuslah.php?iyem=".encrypt_decrypt(json_encode(array("keyword"=>$keyword)),"e").">Laporan</a> | <a target=_blank href=../penggajian/pages/tuslah/LaporanTuslahExel.php?iyem=".encrypt_decrypt(json_encode(array("keyword"=>$keyword)),"e").">Excel</a> |</div></td>                        
                 </tr>     
              </table>");
     ?>

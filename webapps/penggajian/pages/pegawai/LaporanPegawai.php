@@ -11,7 +11,8 @@
  }
    include '../../../conf/conf.php';
    amankanHalaman();
-   bukaIyemHalaman();
+   $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+   $iyem = is_array($iyem)?$iyem:array();
    $_sql      = "SELECT * FROM set_tahun";
    $hasil     = bukaquery($_sql);
    $baristhn  = mysqli_fetch_row($hasil);
@@ -39,9 +40,9 @@
     <body>
 
     <?php
-        $keyword = isset($_GET['keyword'])?$_GET['keyword']:NULL;
+        $keyword = isset($iyem['keyword'])?$iyem['keyword']:NULL;
         $keyword = validTeks($keyword);
-        $status  = validTeks(isset($_GET['status'])?trim($_GET['status']):"AKTIF");
+        $status  = validTeks(isset($iyem['status'])?trim($iyem['status']):"AKTIF");
         $_sql    = "select pegawai.id,pegawai.nik,pegawai.nama,pegawai.jk,pegawai.jbtn,jnj_jabatan.nama as jnj_jabatan,kelompok_jabatan.nama_kelompok,
                     resiko_kerja.nama_resiko,departemen.nama as departemen,pegawai.bidang,emergency_index.nama_emergency,stts_wp.ktg as stts_wp,
                     stts_kerja.ktg as stts_kerja,pegawai.npwp,pegawai.pendidikan,pegawai.gapok,pegawai.tmp_lahir,pegawai.tgl_lahir,

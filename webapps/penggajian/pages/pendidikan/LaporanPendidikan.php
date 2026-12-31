@@ -11,7 +11,8 @@
  }
  include '../../../conf/conf.php';
  amankanHalaman();
- bukaIyemHalaman();
+ $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+ $iyem = is_array($iyem)?$iyem:array();
 ?>
 <html>
     <head>
@@ -19,7 +20,7 @@
     </head>
     <body>
    <?php
-        $keyword = validTeks((isset($_GET['keyword'])?$_GET['keyword']:""));
+        $keyword = validTeks((isset($iyem['keyword'])?$iyem['keyword']:""));
         $_sql    = "SELECT pendidikan.tingkat,pendidikan.indek,pendidikan.gapok1,pendidikan.kenaikan,pendidikan.maksimal FROM pendidikan where pendidikan.tingkat like '%".$keyword."%' ORDER BY pendidikan.indek DESC,pendidikan.tingkat ";
         $hasil   = bukaquery($_sql);
         $jumlah  = mysqli_num_rows($hasil);

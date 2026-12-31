@@ -2,6 +2,8 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 <div id="post">
      <div align="center" class="link">
@@ -15,10 +17,10 @@
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 $action   = isset($_GET['action'])?validTeks($_GET['action']):NULL;				
-		$id       = validTeks(isset($_GET['id'])?$_GET['id']:NULL);
-		$nama     = validTeks(isset($_GET['nama'])?str_replace("_"," ",$_GET['nama']):NULL);
-		$jm       = validangka(isset($_GET['jm'])?$_GET['jm']:NULL);
-                $jns      = validTeks(isset($_GET['jns'])?str_replace("_"," ",$_GET['jns']):NULL);
+		$id       = validTeks(isset($iyem['id'])?$iyem['id']:NULL);
+		$nama     = validTeks(isset($iyem['nama'])?str_replace("_"," ",$iyem['nama']):NULL);
+		$jm       = validangka(isset($iyem['jm'])?$iyem['jm']:NULL);
+                $jns      = validTeks(isset($iyem['jns'])?str_replace("_"," ",$iyem['jns']):NULL);
                 echo "<input type=hidden name=id  value=$id><input type=hidden name=action value=$action>";
             ?>
             <table width="100%" align="center">
@@ -66,7 +68,7 @@
                             case "TAMBAH":
                                 try {
                                     Tambah(" master_tindakan ","'0','$nama','$jm','$jns' "," Master Tindakan ");
-                                    echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=DetailTindakan&action=TAMBAH&nama=".str_replace(" ","_",$nama)."")."'>";
+                                    echo"<meta http-equiv='refresh' content='1;URL=?act=DetailTindakan&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("nama"=>str_replace(" ","_",$nama))),"e")."'>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Data tindakan sudah ada..!!!</b>";
@@ -78,7 +80,7 @@
                             case "UBAH":
                                 try {
                                     Ubah(" master_tindakan ","nama='$nama',jm='$jm',jns='$jns' WHERE id='$id'  "," Master Tindakan ");
-                                    echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=".iyemUrl("?act=DetailTindakan&action=TAMBAH&nama=".urlencode($nama)."&jns=$jns")."'></head><body></body></html>";
+                                    echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=?act=DetailTindakan&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("nama"=>$nama,"jns"=>$jns)),"e")."'></head><body></body></html>";
                                 } catch(mysqli_sql_exception $e) {
                                     echo "<b style='color:red'>Gagal mengubah</b>";
                                 }
@@ -106,8 +108,8 @@
                       echo "<tr class='isi'>
                                 <td>
                                     <center>
-				      <a href=".iyemUrl("?act=DetailTindakan&action=UBAH&id=".$baris[0]."&nama=".urlencode(str_replace(" ","_",$baris[1]))."&jm=".$baris[2]."&jns=".str_replace(" ","_",$baris[3])."").">[edit]</a>
-                                      <a href=".iyemUrl("?act=DetailTindakan&action=HAPUS&id=".$baris[0]."").">[hapus]</a>
+				      <a href=?act=DetailTindakan&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0],"nama"=>str_replace(" ","_",$baris[1]),"jm"=>$baris[2],"jns"=>str_replace(" ","_",$baris[3]))),"e").">[edit]</a>
+                                      <a href=?act=DetailTindakan&action=HAPUS&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">[hapus]</a>
                                     </center>
                                 </td>
                                 <td>$baris[1]</td>
@@ -132,7 +134,7 @@
         <?php
             if ($action=="HAPUS") {
                 try {
-                    Hapus(" master_tindakan "," id ='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' ","?act=DetailTindakan&action=TAMBAH&nama=".urlencode($nama)."");
+                    Hapus(" master_tindakan "," id ='".validTeks(isset($iyem['id'])?$iyem['id']:"")."' ","?act=DetailTindakan&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("nama"=>$nama)),"e"));
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";
                 }

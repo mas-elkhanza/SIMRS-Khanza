@@ -2,6 +2,8 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 <div id="post">
     <div align="center" class="link">
@@ -13,7 +15,7 @@
             <?php
                 echo "";
                 $action   =isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $tnj      =validTeks(isset($_GET['tnj'])?$_GET['tnj']:NULL);
+                $tnj      =validTeks(isset($iyem['tnj'])?$iyem['tnj']:NULL);
                 echo "<input type=hidden name=tnj  value=$tnj><input type=hidden name=action value=$action>";
             ?>
             <table width="100%" align="center">
@@ -34,7 +36,7 @@
                             case "TAMBAH":
                                 try {
                                     Tambah(" set_lemburhb   ","'$tnj' "," Set lebur hari biasa ");
-                                    echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=InputSetLemburHB&action=TAMBAH&tnj=$tnj")."'>";
+                                    echo"<meta http-equiv='refresh' content='1;URL=?act=InputSetLemburHB&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("tnj"=>$tnj)),"e")."'>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Data tunjangan lembur sudah ada..!!!</b>";
@@ -63,7 +65,7 @@
                       echo "<tr class='isi'>
                                 <td>
                                    <center>";?>
-                                    <a href="<?php echo iyemUrl("?act=InputSetLemburHB&action=HAPUS&tnj=".$baris[0]); ?>" >[hapus]</a>
+                                    <a href="?act=InputSetLemburHB&action=HAPUS&iyem=<?php echo encrypt_decrypt(json_encode(array("tnj"=>$baris[0])),"e"); ?>" >[hapus]</a>
                             <?php
                             echo "</center>
                                 </td>
@@ -77,7 +79,7 @@
         <?php
             if ($action=="HAPUS") {
                 try {
-                    Hapus(" set_lemburhb   "," tnj ='".$tnj."' ","?act=InputSetLemburHB&action=TAMBAH&tnj=".$tnj);
+                    Hapus(" set_lemburhb   "," tnj ='".$tnj."' ","?act=InputSetLemburHB&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("tnj"=>$tnj)),"e"));
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";
                 }

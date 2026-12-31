@@ -2,6 +2,8 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 
     $_sql      = "SELECT * FROM set_tahun";
     $hasil     = bukaquery($_sql);
@@ -22,14 +24,14 @@
             <?php
                 echo "";
                 $action      = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $id          = validTeks(isset($_GET['id'])?$_GET['id']:NULL);
+                $id          = validTeks(isset($iyem['id'])?$iyem['id']:NULL);
                 $tgl         = $tahun."-".$bulan."-01 00:00:00";
-                $tnd         = validTeks(isset($_GET['tnd'])?$_GET['tnd']:NULL);
-                $jm          = validangka(isset($_GET['jm'])?$_GET['jm']:NULL);
-                $nm_pasien   = validTeks(isset($_GET['nm_pasien'])?$_GET['nm_pasien']:NULL);
+                $tnd         = validTeks(isset($iyem['tnd'])?$iyem['tnd']:NULL);
+                $jm          = validangka(isset($iyem['jm'])?$iyem['jm']:NULL);
+                $nm_pasien   = validTeks(isset($iyem['nm_pasien'])?$iyem['nm_pasien']:NULL);
                 $kamar       = validTeks(isset($_GET['kamar'])?$_GET['kamar']:NULL);
                 $diagnosa    = validTeks(isset($_GET['diagnosa'])?$_GET['diagnosa']:NULL);
-                $jmlh        = validangka(isset($_GET['jmlh'])?$_GET['jmlh']:NULL);
+                $jmlh        = validangka(isset($iyem['jmlh'])?$iyem['jmlh']:NULL);
                 echo "<input type=hidden name=id  value=$id><input type=hidden name=tgl value=$tgl><input type=hidden name=tgl value=$tnd><input type=hidden name=action value=$action>";
 		$_sql        = "SELECT pegawai.nik,pegawai.nama FROM pegawai where pegawai.id='$id'";
                 $hasil       = bukaquery($_sql);
@@ -49,10 +51,10 @@
                     $prev=$next;
                 }
                 echo "<div align='center' class='link'>
-                          <a href=".iyemUrl("?act=InputRj&action=TAMBAH&id=$prev")."><<--</a>
+                          <a href=?act=InputRj&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$prev)),"e")."><<--</a>
                           <a href=?act=ListRj>| Tindakan Spesialis |</a>
                           <a href=?act=HomeAdmin>| Menu Utama |</a>
-                          <a href=".iyemUrl("?act=InputRj&action=TAMBAH&id=$next").">-->></a>
+                          <a href=?act=InputRj&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$next)),"e").">-->></a>
                       </div>";
             ?>
             <table width="100%" align="center">
@@ -119,7 +121,7 @@
                             case "TAMBAH":
                                 try {
                                     Tambah(" rawatjalan  "," '$tgl','$id','$tnd','$ttljm','-','-','-','$jmlh' "," detail tindakan ");
-                                    echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=InputRj&action=TAMBAH&id=$id")."'>";
+                                    echo"<meta http-equiv='refresh' content='1;URL=?act=InputRj&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$id)),"e")."'>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Data tindakan sudah ada..!!!</b>";
@@ -130,8 +132,8 @@
                                 break;
                             case "UBAH":
                                 try {
-                                    Ubah(" rawatjalan ","jmlh='$jmlh',jm='$ttljm' WHERE id ='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' and tgl ='".preg_replace('/[^0-9: \-]/','',(isset($_GET['tgl'])?$_GET['tgl']:""))."' and tnd ='".validTeks(isset($_GET['tnd'])?$_GET['tnd']:"")."' "," rawat jalan ");
-                                    echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=InputRj&action=TAMBAH&id=$id")."'>";
+                                    Ubah(" rawatjalan ","jmlh='$jmlh',jm='$ttljm' WHERE id ='".validTeks(isset($iyem['id'])?$iyem['id']:"")."' and tgl ='".preg_replace('/[^0-9: \-]/','',(isset($iyem['tgl'])?$iyem['tgl']:""))."' and tnd ='".validTeks(isset($iyem['tnd'])?$iyem['tnd']:"")."' "," rawat jalan ");
+                                    echo"<meta http-equiv='refresh' content='1;URL=?act=InputRj&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$id)),"e")."'>";
                                 } catch(mysqli_sql_exception $e) {
                                     echo "<b style='color:red'>Gagal mengubah</b>";
                                 }
@@ -162,8 +164,8 @@
                         echo "<tr class='isi'>
                                 <td>
                                     <center>
-                                       <a href=".iyemUrl("?act=InputRj&action=UBAH&&tgl=".substr($baris[0],0,10)."&id=".$baris[1]."&tnd=".$baris[2]."&jmlh=".$baris[8]."").">[edit]</a>
-                                       <a href='".iyemUrl("?act=InputRj&action=HAPUS&tgl=".urlencode($baris[0])."&tnd=".$baris[2]."&id=".$baris[1]."")."'>[hapus]</a>
+                                       <a href=?act=InputRj&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("tgl"=>substr($baris[0],0,10),"id"=>$baris[1],"tnd"=>$baris[2],"jmlh"=>$baris[8])),"e").">[edit]</a>
+                                       <a href='?act=InputRj&action=HAPUS&iyem=".encrypt_decrypt(json_encode(array("tgl"=>$baris[0],"tnd"=>$baris[2],"id"=>$baris[1])),"e")."'>[hapus]</a>
                                     </center>
                                 </td>
                                 <td>$baris[3]</td>
@@ -188,14 +190,14 @@
         <?php
             if ($action=="HAPUS") {
                 try {
-                    Hapus(" rawatjalan "," id ='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' and tgl ='".preg_replace('/[^0-9: \-]/','',(isset($_GET['tgl'])?$_GET['tgl']:""))."' and tnd ='".validTeks(isset($_GET['tnd'])?$_GET['tnd']:"")."'","?act=InputRj&action=TAMBAH&id=$id");
+                    Hapus(" rawatjalan "," id ='".validTeks(isset($iyem['id'])?$iyem['id']:"")."' and tgl ='".preg_replace('/[^0-9: \-]/','',(isset($iyem['tgl'])?$iyem['tgl']:""))."' and tnd ='".validTeks(isset($iyem['tnd'])?$iyem['tnd']:"")."'","?act=InputRj&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$id)),"e"));
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";
                 }
             }
             echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
-                        <td><div align='left'>Data : $jumlah, Ttl.JM : ".formatDuit($ttljm)." <a target=_blank href=".iyemUrl("../penggajian/pages/rawat/laporandetailrj.php?&id=$id").">| Laporan |</a></div></td>                        
+                        <td><div align='left'>Data : $jumlah, Ttl.JM : ".formatDuit($ttljm)." <a target=_blank href=../penggajian/pages/rawat/laporandetailrj.php?iyem=".encrypt_decrypt(json_encode(array("id"=>$id)),"e").">| Laporan |</a></div></td>                        
                     </tr>     
                  </table>");
         ?>

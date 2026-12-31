@@ -2,6 +2,8 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 <div id="post">
     <div class="entry"> 
@@ -45,8 +47,8 @@
                             echo "<tr class='isi'>
                                     <td>
                                         <center>
-                                            <a href=".iyemUrl("?act=InputSttskerja&action=UBAH&stts=".urlencode(str_replace(" ","_",$baris[0]))."").">[edit]</a>
-                                            <a href=".iyemUrl("?act=ListSttskerja&action=HAPUS&stts=".urlencode(str_replace(" ","_",$baris[0]))."").">[hapus]</a>
+                                            <a href=?act=InputSttskerja&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("stts"=>str_replace(" ","_",$baris[0]))),"e").">[edit]</a>
+                                            <a href=?act=ListSttskerja&action=HAPUS&iyem=".encrypt_decrypt(json_encode(array("stts"=>str_replace(" ","_",$baris[0]))),"e").">[hapus]</a>
                                     </center>
                                     </td>
                                     <td>$baris[0]</td>
@@ -71,7 +73,7 @@
             $aksi=isset($_GET['action'])?$_GET['action']:NULL;
             if ($aksi=="HAPUS") {
                 try {
-                    Hapus(" stts_kerja "," stts ='".validTeks(str_replace("_"," ",(isset($_GET['stts'])?$_GET['stts']:"")))."' ","?act=ListSttskerja");
+                    Hapus(" stts_kerja "," stts ='".validTeks(str_replace("_"," ",(isset($iyem['stts'])?$iyem['stts']:"")))."' ","?act=ListSttskerja");
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";
                 }
@@ -81,7 +83,7 @@
         <?php
             echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
-                        <td><div align='left'>Data : $jumlah | <a target=_blank href=".iyemUrl("../penggajian/pages/statuskerja/LaporanStatusKerja.php?&keyword=".urlencode($keyword)."").">Laporan</a> | <a target=_blank href=".iyemUrl("../penggajian/pages/statuskerja/LaporanStatusKerjaExel.php?&keyword=".urlencode($keyword)."").">Excel</a> |</div></td>                        
+                        <td><div align='left'>Data : $jumlah | <a target=_blank href=../penggajian/pages/statuskerja/LaporanStatusKerja.php?iyem=".encrypt_decrypt(json_encode(array("keyword"=>$keyword)),"e").">Laporan</a> | <a target=_blank href=../penggajian/pages/statuskerja/LaporanStatusKerjaExel.php?iyem=".encrypt_decrypt(json_encode(array("keyword"=>$keyword)),"e").">Excel</a> |</div></td>                        
                     </tr>     
                  </table>");
         ?>

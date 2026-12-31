@@ -35,6 +35,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
@@ -57,7 +58,7 @@ public class DlgDataBatch extends javax.swing.JDialog {
     private int i = 0,row=0;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
-    private String pengaturanharga=Sequel.cariIsi("select set_harga_obat.setharga from set_harga_obat"),kodejenis="";
+    private String pengaturanharga=Sequel.cariIsi("select set_harga_obat.setharga from set_harga_obat"),kodejenis="",kadaluarsakosong="";
     private DlgBarang barang;
     
     public DlgDataBatch(java.awt.Frame parent, boolean modal) {
@@ -1166,7 +1167,7 @@ public class DlgDataBatch extends javax.swing.JDialog {
         } else {
             if(tbDokter.getSelectedRow()!= -1){
                 if(Sequel.mengedittf("data_batch","no_batch=? and kode_brng=? and no_faktur=?","no_batch=?,kode_brng=?,tgl_beli=?,tgl_kadaluarsa=?,asal=?,no_faktur=?,dasar=?,h_beli=?,ralan=?,kelas1=?,kelas2=?,kelas3=?,utama=?,vip=?,vvip=?,beliluar=?,jualbebas=?,karyawan=?,jumlahbeli=?,sisa=?",23,new String[]{
-                        NoBatch.getText(),Kd.getText(),Valid.SetTgl(TanggalDatang.getSelectedItem()+ ""),Valid.SetTgl(DTPExpired.getSelectedItem() + ""),
+                        NoBatch.getText(),Kd.getText(),Valid.SetTgl(TanggalDatang.getSelectedItem()+ ""),(kadaluarsakosong.equals(DTPExpired.getSelectedItem()+"")?"0000-00-00":Valid.SetTgl(DTPExpired.getSelectedItem() + "")),
                         AsalBarang.getSelectedItem().toString(),NoFaktur.getText(),dasar.getText(),beli.getText(),ralan.getText(),kelas1.getText(),kelas2.getText(), 
                         kelas3.getText(),utama.getText(),kelasvip.getText(),kelasvvip.getText(),beliluar.getText(),jualbebas.getText(),karyawan.getText(),
                         JmlBeli.getText(),Sisa.getText(),tbDokter.getValueAt(tbDokter.getSelectedRow(), 3).toString(),tbDokter.getValueAt(tbDokter.getSelectedRow(), 1).toString(),
@@ -2082,7 +2083,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                     tabMode.addRow(new Object[]{
                         false, rs.getString("kode_brng"),rs.getString("nama_brng"),
                         rs.getString("no_batch"),rs.getString("no_faktur"),
-                        rs.getString("tgl_beli"),rs.getString("tgl_kadaluarsa"),rs.getDouble("dasar"),
+                        rs.getString("tgl_beli"),Objects.toString(rs.getString("tgl_kadaluarsa"),""),rs.getDouble("dasar"),
                         rs.getDouble("h_beli"),rs.getDouble("ralan"),rs.getDouble("kelas1"),
                         rs.getDouble("kelas2"),rs.getDouble("kelas3"),rs.getDouble("utama"),
                         rs.getDouble("vip"),rs.getDouble("vvip"),rs.getDouble("beliluar"),
@@ -2126,6 +2127,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
         JmlBeli.setText("0");
         NoFaktur.setText("");
         NoBatch.setText("");
+        kadaluarsakosong="";
         BtnIF.requestFocus();
     }
 
@@ -2138,6 +2140,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
             NoFaktur.setText(tbDokter.getValueAt(row, 4).toString());
             Valid.SetTgl(TanggalDatang, tbDokter.getValueAt(row,5).toString());
             Valid.SetTgl(DTPExpired, tbDokter.getValueAt(row,6).toString());
+            kadaluarsakosong=(tbDokter.getValueAt(row,6).toString().equals("")?DTPExpired.getSelectedItem()+"":"");
             dasar.setText(Double.toString(Double.parseDouble(tbDokter.getValueAt(row, 7).toString())));
             beli.setText(Double.toString(Double.parseDouble(tbDokter.getValueAt(row, 8).toString())));
             ralan.setText(Double.toString(Double.parseDouble(tbDokter.getValueAt(row, 9).toString())));

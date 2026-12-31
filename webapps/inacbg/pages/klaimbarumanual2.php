@@ -2,24 +2,26 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 <div id="post">
     <div class="entry">   
 	<form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
         <?php
                 echo "";
-                $tahunawal      = validTeks4((isset($_GET['tahunawal'])?$_GET['tahunawal']:NULL),4);
-                $bulanawal      = validTeks4((isset($_GET['bulanawal'])?$_GET['bulanawal']:NULL),2);
-                $tanggalawal    = validTeks4((isset($_GET['tanggalawal'])?$_GET['tanggalawal']:NULL),2);
-                $tahunakhir     = validTeks4((isset($_GET['tahunakhir'])?$_GET['tahunakhir']:NULL),4);
-                $bulanakhir     = validTeks4((isset($_GET['bulanakhir'])?$_GET['bulanakhir']:NULL),2);
-                $tanggalakhir   = validTeks4((isset($_GET['tanggalakhir'])?$_GET['tanggalakhir']:NULL),2);  
+                $tahunawal      = validTeks4((isset($iyem['tahunawal'])?$iyem['tahunawal']:NULL),4);
+                $bulanawal      = validTeks4((isset($iyem['bulanawal'])?$iyem['bulanawal']:NULL),2);
+                $tanggalawal    = validTeks4((isset($iyem['tanggalawal'])?$iyem['tanggalawal']:NULL),2);
+                $tahunakhir     = validTeks4((isset($iyem['tahunakhir'])?$iyem['tahunakhir']:NULL),4);
+                $bulanakhir     = validTeks4((isset($iyem['bulanakhir'])?$iyem['bulanakhir']:NULL),2);
+                $tanggalakhir   = validTeks4((isset($iyem['tanggalakhir'])?$iyem['tanggalakhir']:NULL),2);  
                 $action         = validTeks(isset($_GET['action'])?$_GET['action']:NULL);
-                $norawat        = validTeks4((isset($_GET['norawat'])?$_GET['norawat']:NULL),20);
-                $codernik       = validTeks4((isset($_GET['codernik'])?$_GET['codernik']:NULL),30);
-                $carabayar      = validTeks4((isset($_GET['carabayar'])?str_replace("_"," ",$_GET['carabayar']):NULL),40);
-                $keyword        = validTeks4((isset($_GET['keyword'])?$_GET['keyword']:NULL),20);
-                $statuskirim    = validTeks(isset($_GET['statuskirim'])?str_replace("_"," ",$_GET['statuskirim']):NULL);
+                $norawat        = validTeks4((isset($iyem['norawat'])?$iyem['norawat']:NULL),20);
+                $codernik       = validTeks4((isset($iyem['codernik'])?$iyem['codernik']:NULL),30);
+                $carabayar      = validTeks4((isset($iyem['carabayar'])?str_replace("_"," ",$iyem['carabayar']):NULL),40);
+                $keyword        = validTeks4((isset($iyem['keyword'])?$iyem['keyword']:NULL),20);
+                $statuskirim    = validTeks(isset($iyem['statuskirim'])?str_replace("_"," ",$iyem['statuskirim']):NULL);
                 echo "<input type=hidden name=codernik  value=$codernik><input type=hidden name=keyword value=$keyword>";
         ?>
         <div style="width: 100%; height: 85%; overflow: auto;">
@@ -89,10 +91,10 @@
                                 $aksi="PasienCorona";
                             }*/
 
-                            $status="<a href='".iyemUrl("?act=DetailKirim&corona=$aksi&norawat=".$baris["no_rawat"]."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&codernik=$codernik&keyword=".urlencode($keyword)."&carabayar=".urlencode($carabayarurl)."&statuskirim=$statuskirimurl")."'>[Kirim]</a>";
+                            $status="<a href='?act=DetailKirim&iyem=".encrypt_decrypt(json_encode(array("corona"=>$aksi,"norawat"=>$baris["no_rawat"],"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"codernik"=>$codernik,"keyword"=>$keyword,"carabayar"=>$carabayarurl,"statuskirim"=>$statuskirimurl)),"e")."'>[Kirim]</a>";
                             $statusdata="Belum Terkirim";
                             if($baris["jmlterkirim"]>0){
-                                $status="<a href='".iyemUrl("?act=DetailKirim&corona=$aksi&norawat=".$baris["no_rawat"]."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&codernik=$codernik&keyword=".urlencode($keyword)."&carabayar=".urlencode($carabayarurl)."&statuskirim=$statuskirimurl")."'>[Kirim Ulang]</a>";
+                                $status="<a href='?act=DetailKirim&iyem=".encrypt_decrypt(json_encode(array("corona"=>$aksi,"norawat"=>$baris["no_rawat"],"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"codernik"=>$codernik,"keyword"=>$keyword,"carabayar"=>$carabayarurl,"statuskirim"=>$statuskirimurl)),"e")."'>[Kirim Ulang]</a>";
                                 $statusdata="Sudah Terkirim";
                             }
                             if(($statuskirim=="Semua")||($statuskirim==$statusdata)){
@@ -106,10 +108,10 @@
                                         echo $baris["rk_prosedur"];
                                  echo  "</td>
                                         <td valign='center' align='center'>
-                                            <!-- <a href='".iyemUrl("?act=KlaimBaruManual2&action=InputCorona&norawat=".$baris["no_rawat"]."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&codernik=$codernik&keyword=".urlencode($keyword)."&carabayar=".urlencode($carabayar)."&statuskirim=$statuskirimurl")."'>[$statuscovid]</a><br> -->
-                                            <a href='".iyemUrl("?act=KlaimBaruManual2&action=RiwayatPerawatan&norawat=".$baris["no_rawat"]."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&codernik=$codernik&keyword=".urlencode($keyword)."&carabayar=".urlencode($carabayar)."&statuskirim=$statuskirimurl")."'>[Riwayat Perawatan]</a><br>
-                                            <a href='".iyemUrl("?act=KlaimBaruManual2&action=DataBilling&norawat=".$baris["no_rawat"]."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&codernik=$codernik&keyword=".urlencode($keyword)."&carabayar=".urlencode($carabayar)."&statuskirim=$statuskirimurl")."'>[Billing]</a><br>
-                                            <a href='".iyemUrl("?act=KlaimBaruManual2&action=InputDiagnosa&norawat=".$baris["no_rawat"]."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&codernik=$codernik&keyword=".urlencode($keyword)."&carabayar=".urlencode($carabayar)."&statuskirim=$statuskirimurl")."'>[Input Diagnosa]</a><br>
+                                            <!-- <a href='?act=KlaimBaruManual2&action=InputCorona&iyem=".encrypt_decrypt(json_encode(array("norawat"=>$baris["no_rawat"],"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"codernik"=>$codernik,"keyword"=>$keyword,"carabayar"=>$carabayar,"statuskirim"=>$statuskirimurl)),"e")."'>[$statuscovid]</a><br> -->
+                                            <a href='?act=KlaimBaruManual2&action=RiwayatPerawatan&iyem=".encrypt_decrypt(json_encode(array("norawat"=>$baris["no_rawat"],"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"codernik"=>$codernik,"keyword"=>$keyword,"carabayar"=>$carabayar,"statuskirim"=>$statuskirimurl)),"e")."'>[Riwayat Perawatan]</a><br>
+                                            <a href='?act=KlaimBaruManual2&action=DataBilling&iyem=".encrypt_decrypt(json_encode(array("norawat"=>$baris["no_rawat"],"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"codernik"=>$codernik,"keyword"=>$keyword,"carabayar"=>$carabayar,"statuskirim"=>$statuskirimurl)),"e")."'>[Billing]</a><br>
+                                            <a href='?act=KlaimBaruManual2&action=InputDiagnosa&iyem=".encrypt_decrypt(json_encode(array("norawat"=>$baris["no_rawat"],"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"codernik"=>$codernik,"keyword"=>$keyword,"carabayar"=>$carabayar,"statuskirim"=>$statuskirimurl)),"e")."'>[Input Diagnosa]</a><br>
                                             ".$status."
                                         </td>                                
                                      </tr>";
@@ -132,7 +134,7 @@
             if(($action=="InputDiagnosa")||($action=="InputCorona")||($action=="RiwayatPerawatan")||($action=="DataBilling")) {
                 HapusAll("temppanggilnorawat");
                 InsertData2("temppanggilnorawat","'$norawat'");
-                echo "<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=KlaimBaruManual2&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&codernik=$codernik&action=no&keyword=".urlencode($keyword)."&carabayar=".urlencode($carabayar)."&statuskirim=$statuskirimurl")."'>";
+                echo "<meta http-equiv='refresh' content='1;URL=?act=KlaimBaruManual2&action=no&iyem=".encrypt_decrypt(json_encode(array("tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"codernik"=>$codernik,"keyword"=>$keyword,"carabayar"=>$carabayar,"statuskirim"=>$statuskirimurl)),"e")."'>";
             }
 
             $BtnKeluar=isset($_POST['BtnKeluar'])?$_POST['BtnKeluar']:NULL;

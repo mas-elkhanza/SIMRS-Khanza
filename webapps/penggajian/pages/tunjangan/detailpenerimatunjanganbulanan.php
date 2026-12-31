@@ -2,14 +2,16 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 <div id="post">
     <div class="entry">
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 $action      = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-		$id          = validTeks(isset($_GET['id'])?$_GET['id']:NULL);
-                $id_tnj      = validTeks(isset($_GET['id_tnj'])?$_GET['id_tnj']:NULL);
+		$id          = validTeks(isset($iyem['id'])?$iyem['id']:NULL);
+                $id_tnj      = validTeks(isset($iyem['id_tnj'])?$iyem['id_tnj']:NULL);
                 echo "<input type=hidden name=id  value=$id><input type=hidden name=action value=$action>";
 		$_sql        = "SELECT pegawai.nik,pegawai.nama FROM pegawai where pegawai.id='$id'";
                 $hasil       = bukaquery($_sql);
@@ -32,10 +34,10 @@
                     $next=$prev;
                 }
                 echo "<div align='center' class='link'>
-                          <a href=".iyemUrl("?act=DetailPenerimaTunjanganBulanan&action=TAMBAH&id=$prev")."><<--</a>
+                          <a href=?act=DetailPenerimaTunjanganBulanan&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$prev)),"e")."><<--</a>
                           <a href=?act=ListTunjangan>| List Penerima |</a>
                           <a href=?act=HomeAdmin>| Menu Utama |</a>
-                          <a href=".iyemUrl("?act=DetailPenerimaTunjanganBulanan&action=TAMBAH&id=$next").">-->></a>
+                          <a href=?act=DetailPenerimaTunjanganBulanan&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$next)),"e").">-->></a>
                       </div>";
             ?>
             <table width="100%" align="center">
@@ -74,7 +76,7 @@
                             case "TAMBAH":
                                 try {
                                     Tambah(" pnm_tnj_bulanan ","'$id','$id_tnj' "," Detail tunjangan bulanan diterima ");
-                                    echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=DetailPenerimaTunjanganBulanan&action=TAMBAH&id=$id")."'>";
+                                    echo"<meta http-equiv='refresh' content='1;URL=?act=DetailPenerimaTunjanganBulanan&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$id)),"e")."'>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Data tunjangan sudah ada..!!!</b>";
@@ -105,7 +107,7 @@
                       echo "<tr class='isi'>
                                 <td>
                                     <center>
-                                        <a href=".iyemUrl("?act=DetailPenerimaTunjanganBulanan&action=HAPUS&id=".$baris[0]."&id_tnj=".$baris[1]."").">[hapus]</a>
+                                        <a href=?act=DetailPenerimaTunjanganBulanan&action=HAPUS&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0],"id_tnj"=>$baris[1])),"e").">[hapus]</a>
                                     </center>
                                 </td>
                                 <td>$baris[2]</td>
@@ -128,7 +130,7 @@
         <?php
             if ($action=="HAPUS") {
                 try {
-                    Hapus(" pnm_tnj_bulanan "," id ='".$id."' and id_tnj='".$id_tnj."'  ","?act=DetailPenerimaTunjanganBulanan&action=TAMBAH&id=".$id);
+                    Hapus(" pnm_tnj_bulanan "," id ='".$id."' and id_tnj='".$id_tnj."'  ","?act=DetailPenerimaTunjanganBulanan&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$id)),"e"));
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";
                 }

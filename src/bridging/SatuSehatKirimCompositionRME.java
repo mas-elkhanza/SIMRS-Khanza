@@ -27,6 +27,7 @@ import java.io.FileWriter;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.util.Objects;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
@@ -59206,7 +59207,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                         rs.getString("kondisi_medis_lain"),rs.getString("faktor_industri"),rs.getString("lain_lain"),rs.getString("ket_lain_lain"),rs.getString("id_observation_penyakit_lain"),
                         rs.getString("masalah_mutu"),rs.getString("id_observation_masalah_mutu"),rs.getString("kesudahan_eso"),rs.getString("tgl_kesudahan_eso"),
                         rs.getString("id_observation_kesudahan_eso"),rs.getString("riwayat_eso"),rs.getString("id_observation_riwayat_eso"),rs.getString("keterangan_tambahan"),
-                        rs.getString("id_observation_keterangan_tambahan"),rs.getString("data_laboratorium"),rs.getString("tgl_pemeriksaan_lab"),rs.getString("id_observation_laboratorium"),
+                        rs.getString("id_observation_keterangan_tambahan"),rs.getString("data_laboratorium"),Objects.toString(rs.getString("tgl_pemeriksaan_lab"),"-"),rs.getString("id_observation_laboratorium"),
                         rs.getString("naranjo_1"),rs.getString("skor_naranjo_1"),rs.getString("id_observation_naranjo1"),rs.getString("naranjo_2"),rs.getString("skor_naranjo_2"),
                         rs.getString("id_observation_naranjo2"),rs.getString("naranjo_3"),rs.getString("skor_naranjo_3"),rs.getString("id_observation_naranjo3"),rs.getString("naranjo_4"),
                         rs.getString("skor_naranjo_4"),rs.getString("id_observation_naranjo4"),rs.getString("naranjo_5"),rs.getString("skor_naranjo_5"),rs.getString("id_observation_naranjo5"),

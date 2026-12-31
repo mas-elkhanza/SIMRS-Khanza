@@ -1,7 +1,6 @@
 <?php
     include '../conf/conf.php';
     amankanHalaman();
-    bukaIyemHalaman();
     include '../phpqrcode/qrlib.php'; 
     
     $kodedokter = validTeks(str_replace("_"," ",(isset($_GET['kodedokter'])?$_GET['kodedokter']:"")));

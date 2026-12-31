@@ -97,8 +97,8 @@
                                 echo "<tr class='isi'>
                                        <td valign='midle'>
                                             <center>
-                                                <a target=_blank href=".iyemUrl("../berkasrawat/pages/tampilpdf.php?iyem=".$iyembaris."").">[Gabung]</a><br>
-                                                <a target=_blank href=".iyemUrl("../berkasrawat/pages/billing.php?iyem=".$iyembaris."").">[Billing]</a>
+                                                <a target=_blank href=../berkasrawat/pages/tampilpdf.php?iyem=".$iyembaris.">[Gabung]</a><br>
+                                                <a target=_blank href=../berkasrawat/pages/billing.php?iyem=".$iyembaris.">[Billing]</a>
                                             </center>
                                        </td>
                                        <td bgcolor='#FFFFFF' valign='top'>

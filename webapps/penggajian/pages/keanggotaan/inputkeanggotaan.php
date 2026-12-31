@@ -2,12 +2,14 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 <div id="post">
     <div class="entry">
         <form name="frm_lokasi" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
-                $id     = validTeks(isset($_GET['id'])?$_GET['id']:NULL);
+                $id     = validTeks(isset($iyem['id'])?$iyem['id']:NULL);
                 $action = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $_sql   = "SELECT keanggotaan.id,keanggotaan.koperasi,keanggotaan.jamsostek,keanggotaan.bpjs FROM keanggotaan WHERE keanggotaan.id='$id'";
                 $hasil  = bukaquery($_sql);
@@ -49,10 +51,10 @@
                 }
 
                 echo "<div align='center' class='link'>
-                      <a href=".iyemUrl("?act=InputKeanggotaan&action=$action&id=$prev")."><<--</a>
+                      <a href=?act=InputKeanggotaan&action=$action&iyem=".encrypt_decrypt(json_encode(array("id"=>$prev)),"e")."><<--</a>
                       <a href=?act=ListKeanggotaan>| List Keanggotaan |</a>
                       <a href=?act=HomeAdmin>| Menu Utama |</a>
-                      <a href=".iyemUrl("?act=InputKeanggotaan&action=$action&id=$next").">-->></a>
+                      <a href=?act=InputKeanggotaan&action=$action&iyem=".encrypt_decrypt(json_encode(array("id"=>$next)),"e").">-->></a>
                       </div>";
             ?>
             <table width="100%" align="center">
@@ -126,7 +128,7 @@
                             case "TAMBAH":
                                 try {
                                     Tambah(" keanggotaan "," '$id','$koperasi','$jamsostek','$bpjs' "," Keanggotaan ");
-                                    echo"<html><head><title></title><meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=InputKeanggotaan&id=$id")."'></head><body></body></html>";
+                                    echo"<html><head><title></title><meta http-equiv='refresh' content='1;URL=?act=InputKeanggotaan&iyem=".encrypt_decrypt(json_encode(array("id"=>$id)),"e")."'></head><body></body></html>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Data keanggotaan sudah ada..!!!</b>";
@@ -137,8 +139,8 @@
                                 break;
                             case "UBAH":
                                 try {
-                                    Ubah(" keanggotaan "," koperasi='$koperasi',jamsostek='$jamsostek',bpjs='$bpjs' WHERE id='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' "," Keanggotaan ");
-                                    echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=".iyemUrl("?act=InputKeanggotaan&id=$id")."'></head><body></body></html>";
+                                    Ubah(" keanggotaan "," koperasi='$koperasi',jamsostek='$jamsostek',bpjs='$bpjs' WHERE id='".validTeks(isset($iyem['id'])?$iyem['id']:"")."' "," Keanggotaan ");
+                                    echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=?act=InputKeanggotaan&iyem=".encrypt_decrypt(json_encode(array("id"=>$id)),"e")."'></head><body></body></html>";
                                 } catch(mysqli_sql_exception $e) {
                                     echo "<b style='color:red'>Gagal mengubah</b>";
                                 }

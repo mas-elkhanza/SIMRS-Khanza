@@ -1,7 +1,8 @@
 <?php
  include '../../../conf/conf.php';
  amankanHalaman();
- bukaIyemHalaman();
+ $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+ $iyem = is_array($iyem)?$iyem:array();
  ini_set("session.cookie_httponly","1");
  ini_set("session.cookie_samesite","Lax");
  ini_set("session.use_strict_mode","1");
@@ -36,7 +37,7 @@
     <body>
 	
    <?php
-        $id=validTeks((isset($_GET['id'])?$_GET['id']:""));
+        $id=validTeks((isset($iyem['id'])?$iyem['id']:""));
         
         $_sqlthnini  = "SELECT DAY(LAST_DAY('$tahun-$bulan-01')) ";
         $hasilthnini = bukaquery($_sqlthnini);

@@ -2,7 +2,6 @@
     require_once '../conf/wsinacbg2.php';
     require_once '../../conf/conf.php';
     amankanHalaman();
-    bukaIyemHalaman();
     
     $usere      = isset($_GET['usere'])?trim($_GET['usere']):NULL;
     $passwordte = isset($_GET['passwordte'])?trim($_GET['passwordte']):NULL;

@@ -11,7 +11,8 @@
  }
     include '../../../conf/conf.php';
     amankanHalaman();
-    bukaIyemHalaman();
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
     header("Content-type: application/x-msdownload");
     header("Content-Disposition: attachment; filename=LaporanIndex.xls");
     header("Pragma: no-cache");
@@ -38,9 +39,9 @@
             $bulan=$blnini;
         }
 
-        $keyword = isset($_GET['keyword'])?$_GET['keyword']:"";
+        $keyword = isset($iyem['keyword'])?$iyem['keyword']:"";
         $keyword = validTeks($keyword);
-        $status  = validTeks(isset($_GET['status'])?trim($_GET['status']):"AKTIF");
+        $status  = validTeks(isset($iyem['status'])?trim($iyem['status']):"AKTIF");
         $_sql = "select pegawai.id,pegawai.nik,pegawai.nama,pegawai.jbtn,pegawai.pendidikan,pegawai.mulai_kerja,
                 kelompok_jabatan.indek as indekkelompok,resiko_kerja.indek as indekresiko,emergency_index.indek as indekemergency,
                 jnj_jabatan.indek as indekjabatan,CONCAT(FLOOR(PERIOD_DIFF(DATE_FORMAT('$tahun-$bulan-$hari', '%Y%m'),

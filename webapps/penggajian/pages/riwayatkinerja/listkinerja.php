@@ -43,18 +43,17 @@
                                 $datakinerja[$barisprefetch["idpegawai"]][] = $barisprefetch;
                             }
                             while($baris = mysqli_fetch_array($hasil)) {
-                                $linkinputriwayatkinerja=iyemUrl("?act=InputRiwayatKinerja&action=TAMBAH&id=$baris[0]");
                                 echo "<tr class='isi' title='$baris[1] $baris[2]'>
                                         <td>
                                             <center>
-                                                <a href=$linkinputriwayatkinerja>[Detail]</a>
+                                                <a href=?act=InputRiwayatKinerja&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">[Detail]</a>
                                             </center>
                                         </td>
-                                        <td><a href=$linkinputriwayatkinerja>$baris[1]</a></td>
-                                        <td><a href=$linkinputriwayatkinerja>$baris[2]</a></td>
-                                        <td><a href=$linkinputriwayatkinerja>$baris[3]</a></td>
+                                        <td><a href=?act=InputRiwayatKinerja&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">$baris[1]</a></td>
+                                        <td><a href=?act=InputRiwayatKinerja&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">$baris[2]</a></td>
+                                        <td><a href=?act=InputRiwayatKinerja&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">$baris[3]</a></td>
                                         <td>
-                                            <a href=$linkinputriwayatkinerja>";
+                                            <a href=?act=InputRiwayatKinerja&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">";
                                 $bariskinerjapegawai = isset($datakinerja[$baris[0]])?$datakinerja[$baris[0]]:array();
                                 if(count($bariskinerjapegawai)!=0) {
                                     echo "  <table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>

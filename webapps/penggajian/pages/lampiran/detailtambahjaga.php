@@ -2,6 +2,8 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 
    $_sql         = "SELECT * FROM set_tahun";
    $hasil        = bukaquery($_sql);
@@ -24,7 +26,7 @@
             <?php
                 echo "";
                 $action             =isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $id                 =validTeks(isset($_GET['id'])?$_GET['id']:NULL);
+                $id                 =validTeks(isset($iyem['id'])?$iyem['id']:NULL);
                 $TglPres            =validTeks(isset($_GET['TglPres'])?$_GET['TglPres']:date('d'));
                 $tgl                =$tahun."-".$bulan."-".$TglPres;
                 $jml                = validangka(isset($_GET['jml'])?$_GET['jml']:NULL);
@@ -52,10 +54,10 @@
                 }
 
                 echo "<div align='center' class='link'>
-                      <a href=".iyemUrl("?act=InputTambahJaga&action=TAMBAH&id=$prev")."><<--</a>
+                      <a href=?act=InputTambahJaga&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$prev)),"e")."><<--</a>
                       <a href=?act=ListLampiran&action=LIHAT>| List Lampiran |</a>
                       <a href=?act=HomeAdmin>| Menu Utama |</a>
-                      <a href=".iyemUrl("?act=InputTambahJaga&action=TAMBAH&id=$next").">-->></a>
+                      <a href=?act=InputTambahJaga&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$next)),"e").">-->></a>
                       </div>";
             ?>
             <table width="100%" align="center">
@@ -86,7 +88,7 @@
                             case "TAMBAH":
                                 try {
                                     Tambah(" tambahjaga "," '$tgl','$id','$jml' "," Tambahan Jaga ");
-                                    echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=InputTambahJaga&action=TAMBAH&id=$id")."'>";
+                                    echo"<meta http-equiv='refresh' content='1;URL=?act=InputTambahJaga&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$id)),"e")."'>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Data tambahan jaga sudah ada..!!!</b>";
@@ -116,7 +118,7 @@
                   echo "<tr class='isi'>
                             <td width='70'>
                                 <center>"; ?>
-                                <a href="<?php echo iyemUrl("?act=InputTambahJaga&action=HAPUS&tgl=".$baris[0]."&id=".$baris[1]); ?>" >[hapus]</a>
+                                <a href="?act=InputTambahJaga&action=HAPUS&iyem=<?php echo encrypt_decrypt(json_encode(array("tgl"=>$baris[0],"id"=>$baris[1])),"e"); ?>" >[hapus]</a>
                         <?php
                         echo "</center>
                             </td>
@@ -131,14 +133,14 @@
         <?php
             if ($action=="HAPUS") {
                 try {
-                    Hapus(" tambahjaga "," id ='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' and tgl ='".validTeks(isset($_GET['tgl'])?$_GET['tgl']:"")."'","?act=InputTambahJaga&action=TAMBAH&id=$id");
+                    Hapus(" tambahjaga "," id ='".validTeks(isset($iyem['id'])?$iyem['id']:"")."' and tgl ='".validTeks(isset($iyem['tgl'])?$iyem['tgl']:"")."'","?act=InputTambahJaga&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$id)),"e"));
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";
                 }
             }
             echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
-                        <td><div align='left'>Data : $jumlah <a target=_blank href=".iyemUrl("pages/lampiran/LaporanTambahJaga.php?id=$id&tahun=$tahun&bulan=$bulan").">| Laporan |</a></div></td>                        
+                        <td><div align='left'>Data : $jumlah <a target=_blank href=pages/lampiran/LaporanTambahJaga.php?iyem=".encrypt_decrypt(json_encode(array("id"=>$id,"tahun"=>$tahun,"bulan"=>$bulan)),"e").">| Laporan |</a></div></td>                        
                     </tr>     
                  </table>");
         ?>

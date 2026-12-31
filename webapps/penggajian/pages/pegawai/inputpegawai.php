@@ -4,18 +4,20 @@
             exit(header("Location:../index.php"));
         }
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 <div id="post">
     <div class="entry">
         <form name="frm_unit" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 $action      =isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $id          =validTeks4((isset($_GET['id'])?$_GET['id']:NULL),11);
-                $nik2        =validTeks4((isset($_GET['nik'])?$_GET['nik']:NULL),20);
+                $id          =validTeks4((isset($iyem['id'])?$iyem['id']:NULL),11);
+                $nik2        =validTeks4((isset($iyem['nik'])?$iyem['nik']:NULL),20);
 
                 if($action == "TAMBAH"){
                     $nik        ='';
-                    $goto       =validTeks(isset($_GET['id'])?$_GET['id']:NULL);
+                    $goto       =validTeks(isset($iyem['id'])?$iyem['id']:NULL);
                 }else if($action == "UBAH"){
                     $_sql           = "SELECT `id`, `nik`, `nama`, `jk`, `jbtn`, `jnj_jabatan`, `departemen`, `bidang`, `stts_wp`, `stts_kerja`, `npwp`, `pendidikan`, `gapok`, `tmp_lahir`, `tgl_lahir`, `alamat`, `kota`, `mulai_kerja`, `ms_kerja`, `indexins`, `bpd`, `rekening`, `stts_aktif`, `wajibmasuk`, `pengurang`, `indek`, `mulai_kontrak`, `cuti_diambil`,`photo`,no_ktp,`kode_kelompok`, `kode_resiko`, `kode_emergency` FROM pegawai WHERE id='$id'";
                     $hasil          = bukaquery($_sql);
@@ -101,12 +103,12 @@
                     }
 
                     echo "<div align='center' class='link'>
-                          <a href=".iyemUrl("?act=InputPegawai&action=UBAH&id=$prev")."><<--</a>
+                          <a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$prev)),"e")."><<--</a>
                           <a href=?act=InputPegawai&action=TAMBAH>| Input Data |</a>
                           <a href=?act=ListCariPegawai>| List Data |</a>
                           <a href=?act=ListIndexPegawai>| Index Pegawai |</a>
                           <a href=?act=HomeAdmin>| Menu Utama |</a>
-                          <a href=".iyemUrl("?act=InputPegawai&action=UBAH&id=$next").">-->></a>
+                          <a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$next)),"e").">-->></a>
                           </div>";
             ?>
             <div style="width: 100%; height: 88%; overflow: auto;">
@@ -665,7 +667,7 @@
                                                     }
                                                 }
                                                 if(empty($gagalphoto)){
-                                                    echo"<html><head><title></title><meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=InputPegawai&action=UBAH&id=$id")."'></head><body></body></html>";
+                                                    echo"<html><head><title></title><meta http-equiv='refresh' content='1;URL=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$id)),"e")."'></head><body></body></html>";
                                                 }
                                             } catch(mysqli_sql_exception $e) {
                                                 echo "<b style='color:red'>Gagal mengubah</b>";

@@ -2,6 +2,8 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 <div id="post">
     <div align="center" class="link">
@@ -13,8 +15,8 @@
             <?php
                 echo "";
                 $action     =isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $tnj        =validTeks(isset($_GET['tnj'])?$_GET['tnj']:NULL);
-                $pendidikan =validTeks(isset($_GET['pendidikan'])?$_GET['pendidikan']:NULL);
+                $tnj        =validTeks(isset($iyem['tnj'])?$iyem['tnj']:NULL);
+                $pendidikan =validTeks(isset($iyem['pendidikan'])?$iyem['pendidikan']:NULL);
                 echo "<input type=hidden name=pendidikan  value=$pendidikan><input type=hidden name=action value=$action>";
             ?>
             <table width="100%" align="center">
@@ -52,7 +54,7 @@
                             case "TAMBAH":
                                 try {
                                     Tambah(" set_jgtambah  ","'$tnj','$pendidikan' "," Set tambah jaga ");
-                                    echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=InputSetTambahJaga&action=TAMBAH&pendidikan=".urlencode($pendidikan)."")."'>";
+                                    echo"<meta http-equiv='refresh' content='1;URL=?act=InputSetTambahJaga&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("pendidikan"=>$pendidikan)),"e")."'>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Data sudah ada..!!!</b>";
@@ -82,7 +84,7 @@
                   echo "<tr class='isi'>
                             <td>
                                <center>";?>
-                                <a href="<?php echo iyemUrl("?act=InputSetTambahJaga&action=HAPUS&pendidikan=".(urlencode($baris[1]))); ?>" >[hapus]</a>
+                                <a href="?act=InputSetTambahJaga&action=HAPUS&iyem=<?php echo encrypt_decrypt(json_encode(array("pendidikan"=>$baris[1])),"e"); ?>" >[hapus]</a>
                         <?php
                         echo "</center>
                             </td>
@@ -97,7 +99,7 @@
         <?php
             if ($action=="HAPUS") {
                 try {
-                    Hapus(" set_jgtambah  "," pendidikan ='".$pendidikan."' ","?act=InputSetTambahJaga&action=TAMBAH&tnj=".$tnj);
+                    Hapus(" set_jgtambah  "," pendidikan ='".$pendidikan."' ","?act=InputSetTambahJaga&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("tnj"=>$tnj)),"e"));
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";
                 }

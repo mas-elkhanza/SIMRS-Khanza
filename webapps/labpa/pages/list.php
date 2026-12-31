@@ -4,6 +4,8 @@
             exit(header("Location:../index.php"));
         }
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 <div id="post">
     <div class="entry">        
@@ -11,10 +13,10 @@
             <?php
                 echo "";
                 $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $no_rawat           = validTeks4((isset($_GET['no_rawat'])?$_GET['no_rawat']:NULL),20);
-                $tanggal            = validTeks4((isset($_GET['tanggal'])?$_GET['tanggal']:NULL),14);
-                $jam                = validTeks5((isset($_GET['jam'])?$_GET['jam']:NULL),14);
-                $kd_jenis_prw       = validTeks4((isset($_GET['kd_jenis_prw'])?$_GET['kd_jenis_prw']:NULL),20);
+                $no_rawat           = validTeks4((isset($iyem['no_rawat'])?$iyem['no_rawat']:NULL),20);
+                $tanggal            = validTeks4((isset($iyem['tanggal'])?$iyem['tanggal']:NULL),14);
+                $jam                = validTeks5((isset($iyem['jam'])?$iyem['jam']:NULL),14);
+                $kd_jenis_prw       = validTeks4((isset($iyem['kd_jenis_prw'])?$iyem['kd_jenis_prw']:NULL),20);
                 $no_rm              = getOne("select reg_periksa.no_rkm_medis from reg_periksa where reg_periksa.no_rawat='$no_rawat'");
                 $nama_pasien        = getOne("select pasien.nm_pasien from pasien where pasien.no_rkm_medis='$no_rm'");
                 $nm_perawatan       = getOne("select nm_perawatan from jns_perawatan_lab where kd_jenis_prw='$kd_jenis_prw'");
@@ -71,7 +73,7 @@
                                                 echo "<b style='color:red'>Gagal menyimpan berkas, silahkan ulangi</b>";
                                             }
                                         }
-                                        echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=List&no_rawat=$no_rawat&tanggal=$tanggal&jam=$jam&kd_jenis_prw=$kd_jenis_prw")."'>";
+                                        echo"<meta http-equiv='refresh' content='1;URL=?act=List&iyem=".encrypt_decrypt(json_encode(array("no_rawat"=>$no_rawat,"tanggal"=>$tanggal,"jam"=>$jam,"kd_jenis_prw"=>$kd_jenis_prw)),"e")."'>";
                                     } catch(mysqli_sql_exception $e) {
                                         if($e->getCode()==1062){
                                             echo "<b style='color:red'>Data gambar sudah ada..!!!</b>";
@@ -109,7 +111,7 @@
                       echo "<tr class='isi'>
                                 <td valign='Top' align='center'>
                                     <center>"; ?>
-                                    <a href="<?php echo iyemUrl("?act=List&action=HAPUS&no_rawat=".$baris["no_rawat"]."&tanggal=".$baris["tgl_periksa"]."&jam=".$baris["jam"]."&gambar=".$baris["photo"]."&kd_jenis_prw=".$baris["kd_jenis_prw"]); ?>" >[hapus]</a>
+                                    <a href="?act=List&action=HAPUS&iyem=<?php echo encrypt_decrypt(json_encode(array("no_rawat"=>$baris["no_rawat"],"tanggal"=>$baris["tgl_periksa"],"jam"=>$baris["jam"],"gambar"=>$baris["photo"],"kd_jenis_prw"=>$baris["kd_jenis_prw"])),"e"); ?>" >[hapus]</a>
                             <?php
                             echo "</center>
                                 </td>
@@ -125,9 +127,9 @@
         <?php
             if ($action=="HAPUS") {
                 try {
-                    $kondisihapus = "no_rawat ='".validTeks4((isset($_GET['no_rawat'])?$_GET['no_rawat']:""),20)."' and tgl_periksa ='".validTeks4((isset($_GET['tanggal'])?$_GET['tanggal']:""),14)."' and jam ='".validTeks4((isset($_GET['jam'])?$_GET['jam']:""),14)."' and photo ='".validTeks(isset($_GET['gambar'])?$_GET['gambar']:"")."' and kd_jenis_prw ='".validTeks4((isset($_GET['kd_jenis_prw'])?$_GET['kd_jenis_prw']:""),20)."'";
+                    $kondisihapus = "no_rawat ='".validTeks4((isset($iyem['no_rawat'])?$iyem['no_rawat']:""),20)."' and tgl_periksa ='".validTeks4((isset($iyem['tanggal'])?$iyem['tanggal']:""),14)."' and jam ='".validTeks4((isset($iyem['jam'])?$iyem['jam']:""),14)."' and photo ='".validTeks(isset($iyem['gambar'])?$iyem['gambar']:"")."' and kd_jenis_prw ='".validTeks4((isset($iyem['kd_jenis_prw'])?$iyem['kd_jenis_prw']:""),20)."'";
                     $filehapus    = getOne("select detail_periksa_labpa_gambar.photo from detail_periksa_labpa_gambar where $kondisihapus");
-                    Hapus(" detail_periksa_labpa_gambar ",$kondisihapus,"?act=List&action=TAMBAH&no_rawat=$no_rawat&tanggal=$tanggal&jam=$jam&kd_jenis_prw=$kd_jenis_prw");
+                    Hapus(" detail_periksa_labpa_gambar ",$kondisihapus,"?act=List&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("no_rawat"=>$no_rawat,"tanggal"=>$tanggal,"jam"=>$jam,"kd_jenis_prw"=>$kd_jenis_prw)),"e"));
                     if((!empty($filehapus))&&is_file($filehapus)){
                         unlink($filehapus);
                     }

@@ -8,7 +8,6 @@
     session_start();
     require_once("../conf/conf.php");
     amankanHalaman();
-    bukaIyemHalaman();
     header("Content-type: image/png");
     $_SESSION["Capcay_berkasrawat"]     = "";
     $gbr                    = imagecreate(200, 50);

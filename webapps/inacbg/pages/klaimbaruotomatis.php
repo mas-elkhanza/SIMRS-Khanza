@@ -2,19 +2,21 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 <div id="post">
     <div class="entry">   
 	<form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
         <?php
                 echo "";
-                $tahunawal      = validTeks4((isset($_GET['tahunawal'])?$_GET['tahunawal']:NULL),4);
-                $bulanawal      = validTeks4((isset($_GET['bulanawal'])?$_GET['bulanawal']:NULL),2);
-                $tanggalawal    = validTeks4((isset($_GET['tanggalawal'])?$_GET['tanggalawal']:NULL),2);
-                $tahunakhir     = validTeks4((isset($_GET['tahunakhir'])?$_GET['tahunakhir']:NULL),4);
-                $bulanakhir     = validTeks4((isset($_GET['bulanakhir'])?$_GET['bulanakhir']:NULL),2);
-                $tanggalakhir   = validTeks4((isset($_GET['tanggalakhir'])?$_GET['tanggalakhir']:NULL),2);    
-                $codernik       = validTeks4((isset($_GET['codernik'])?$_GET['codernik']:NULL),30);
+                $tahunawal      = validTeks4((isset($iyem['tahunawal'])?$iyem['tahunawal']:NULL),4);
+                $bulanawal      = validTeks4((isset($iyem['bulanawal'])?$iyem['bulanawal']:NULL),2);
+                $tanggalawal    = validTeks4((isset($iyem['tanggalawal'])?$iyem['tanggalawal']:NULL),2);
+                $tahunakhir     = validTeks4((isset($iyem['tahunakhir'])?$iyem['tahunakhir']:NULL),4);
+                $bulanakhir     = validTeks4((isset($iyem['bulanakhir'])?$iyem['bulanakhir']:NULL),2);
+                $tanggalakhir   = validTeks4((isset($iyem['tanggalakhir'])?$iyem['tanggalakhir']:NULL),2);    
+                $codernik       = validTeks4((isset($iyem['codernik'])?$iyem['codernik']:NULL),30);
                 echo "<input type=hidden name=codernik  value=$codernik>";           
         ?>
         <div style="width: 100%; height: 90%; overflow: auto;">
@@ -514,5 +516,5 @@
     </div>
 </div>
 <?php 
-   echo "<meta http-equiv='refresh' content='600;URL=".iyemUrl("?act=KlaimBaruOtomatis&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&codernik=$codernik")."'>";
+   echo "<meta http-equiv='refresh' content='600;URL=?act=KlaimBaruOtomatis&iyem=".encrypt_decrypt(json_encode(array("tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"codernik"=>$codernik)),"e")."'>";
 ?>

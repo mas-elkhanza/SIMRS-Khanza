@@ -2,13 +2,15 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 <div id="post">
     <div class="entry">
         <?php
             $action         = validTeks(isset($_GET['action'])?$_GET['action']:NULL);
-            $tanggal        = validTeks(isset($_GET['tanggal'])?$_GET['tanggal']:NULL);
-            $id             = validTeks(isset($_GET['id'])?$_GET['id']:NULL);
+            $tanggal        = validTeks(isset($iyem['tanggal'])?$iyem['tanggal']:NULL);
+            $id             = validTeks(isset($iyem['id'])?$iyem['id']:NULL);
             $_sql2          = "SELECT peminjaman_koperasi.id,peminjaman_koperasi.banyak_angsur,peminjaman_koperasi.pinjaman,peminjaman_koperasi.pokok,peminjaman_koperasi.jasa,
                                peminjaman_koperasi.tanggal,peminjaman_koperasi.status FROM peminjaman_koperasi where peminjaman_koperasi.id='$id' and peminjaman_koperasi.tanggal='$tanggal'";
             $hasil2         = bukaquery($_sql2);
@@ -31,7 +33,7 @@
             @$sisa_pinjam   = $pinjaman-($jml_sdh_angsur*$pokok);
         ?>
         <div align='center' class='link'>                          
-            <a href=<?php echo iyemUrl("?act=DetailPinjam&action=TAMBAH&id=".$id); ?>>| List History Pinjam |</a>
+            <a href=?act=DetailPinjam&action=TAMBAH&iyem=<?php echo encrypt_decrypt(json_encode(array("id"=>$id)),"e"); ?>>| List History Pinjam |</a>
             <a href=?act=HomeAdmin>| Menu Utama |</a>
         </div>
         <table width="100%" align="center">
@@ -133,7 +135,7 @@
                 }
             }
             EditData(" peminjaman_koperasi "," status=if(pinjaman<=(select ifnull(sum(angsuran_koperasi.pokok),0) from angsuran_koperasi where angsuran_koperasi.id='$id' and angsuran_koperasi.tanggal_pinjam='$tanggal'),'Lunas','Belum Lunas') WHERE id='$id' and tanggal='$tanggal' ");
-            echo "<html><head><title></title><meta http-equiv='refresh' content='2;URL=".iyemUrl("?act=BayarPinjam&action=TAMBAH&id=$id&tanggal=$tanggal")."'></head><body></body></html>";
+            echo "<html><head><title></title><meta http-equiv='refresh' content='2;URL=?act=BayarPinjam&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$id,"tanggal"=>$tanggal)),"e")."'></head><body></body></html>";
          }
     ?>
     <div style="width: 100%; height: 29%; overflow: auto;">  
@@ -156,7 +158,7 @@
               echo "<tr class='isi' title='$baris[2], $baris[3], $baris[4]'>
                         <td>
                             <center>";?>
-                            <a href="<?php echo iyemUrl("?act=BayarPinjam&action=HAPUS&pinjaman=".$pinjaman."&id=".$baris[0]."&tanggal_pinjam=".$baris[1]."&tanggal_angsur=".$baris[2]); ?>" >[hapus]</a>
+                            <a href="?act=BayarPinjam&action=HAPUS&iyem=<?php echo encrypt_decrypt(json_encode(array("pinjaman"=>$pinjaman,"id"=>$baris[0],"tanggal_pinjam"=>$baris[1],"tanggal_angsur"=>$baris[2])),"e"); ?>" >[hapus]</a>
                     <?php
                     echo "</center>
                         </td>
@@ -185,17 +187,17 @@
     <?php
         if ($action=="HAPUS") {
             try {
-                $idhapus       = validTeks(isset($_GET["id"])?$_GET["id"]:"");
-                $tanggalangsur = validTeks(isset($_GET["tanggal_angsur"])?$_GET["tanggal_angsur"]:"");
-                $tanggalpinjam = validTeks(isset($_GET["tanggal_pinjam"])?$_GET["tanggal_pinjam"]:"");
+                $idhapus       = validTeks(isset($iyem["id"])?$iyem["id"]:"");
+                $tanggalangsur = validTeks(isset($iyem["tanggal_angsur"])?$iyem["tanggal_angsur"]:"");
+                $tanggalpinjam = validTeks(isset($iyem["tanggal_pinjam"])?$iyem["tanggal_pinjam"]:"");
                 HapusAll(" angsuran_koperasi where id ='$idhapus' and tanggal_angsur='$tanggalangsur' ");	
                 EditData(" potongan "," angkop='0' WHERE id='$idhapus' and tahun=year(DATE_SUB('$tanggalangsur',INTERVAL 1 MONTH)) and bulan=MONTH(DATE_SUB('$tanggalangsur',INTERVAL 1 MONTH)) ");	
-                if(validangka(isset($_GET["pinjaman"])?$_GET["pinjaman"]:"")<=getOne("select sum(pokok) from angsuran_koperasi where id ='$idhapus' and tanggal_pinjam='$tanggalpinjam'  group by id")){
+                if(validangka(isset($iyem["pinjaman"])?$iyem["pinjaman"]:"")<=getOne("select sum(pokok) from angsuran_koperasi where id ='$idhapus' and tanggal_pinjam='$tanggalpinjam'  group by id")){
                     Ubah(" peminjaman_koperasi "," status='Lunas' WHERE id ='$idhapus' and tanggal='$tanggalpinjam' "," Potongan ");
                 }else{
                     Ubah(" peminjaman_koperasi "," status='Belum Lunas' WHERE id ='$idhapus' and tanggal='$tanggalpinjam' "," Potongan ");
                 }
-                echo "<html><head><title></title><meta http-equiv='refresh' content='2;URL=".iyemUrl("?act=BayarPinjam&action=TAMBAH&id=$idhapus&tanggal=$tanggalpinjam")."'></head><body></body></html>";
+                echo "<html><head><title></title><meta http-equiv='refresh' content='2;URL=?act=BayarPinjam&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$idhapus,"tanggal"=>$tanggalpinjam)),"e")."'></head><body></body></html>";
             } catch(mysqli_sql_exception $e) {
                 echo "<b style='color:red'>Gagal menghapus</b>";
             }
@@ -203,7 +205,7 @@
 
         echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                 <tr class='head'>
-                    <td><div align='left'>Data : $jumlah <a target=_blank href=".iyemUrl("../penggajian/pages/pinjam/LaporanBayarPinjam.php?id=$id&tanggal=$tanggal").">| Laporan |</a> </div></td>                        
+                    <td><div align='left'>Data : $jumlah <a target=_blank href=../penggajian/pages/pinjam/LaporanBayarPinjam.php?iyem=".encrypt_decrypt(json_encode(array("id"=>$id,"tanggal"=>$tanggal)),"e").">| Laporan |</a> </div></td>                        
                 </tr>     
              </table>");
     ?>

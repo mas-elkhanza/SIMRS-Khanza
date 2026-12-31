@@ -6,7 +6,7 @@
 <div id="post">
     <h1 class="title">::[ Login Petugas Presensi ]::</h1>
     <div class="entry">
-        <form name="frm_login" method="post" action="<?php echo iyemUrl("index.php?page=Login"); ?>" autocomplete="off">
+        <form name="frm_login" method="post" action="index.php?page=Login" autocomplete="off">
             <table width="100%" align="center">
                 <tr class="head">
                     <td width="31%">User</td><td>:</td>

@@ -4,18 +4,20 @@
             exit(header("Location:../index.php"));
         }
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 <div id="post">
     <div class="entry">   
 	<form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
         <?php
-            $tgl1     = validTeks(isset($_GET['tgl1'])?$_GET['tgl1']:NULL);
-            $tgl2     = validTeks(isset($_GET['tgl2'])?$_GET['tgl2']:NULL);
+            $tgl1     = validTeks(isset($iyem['tgl1'])?$iyem['tgl1']:NULL);
+            $tgl2     = validTeks(isset($iyem['tgl2'])?$iyem['tgl2']:NULL);
             $action   = validTeks(isset($_GET['action'])?$_GET['action']:NULL);
-            $keyword  = validTeks(isset($_GET['keyword'])?str_replace("_"," ",$_GET['keyword']):NULL);
-            $ruang    = validTeks(isset($_GET['ruang'])?str_replace("_"," ",$_GET['ruang']):NULL);
-            $sttssurat= validTeks(isset($_GET['sttssurat'])?str_replace("_"," ",$_GET['sttssurat']):NULL);
-            $sttsbalas= validTeks(isset($_GET['sttsbalas'])?str_replace("_"," ",$_GET['sttsbalas']):NULL);
+            $keyword  = validTeks(isset($iyem['keyword'])?str_replace("_"," ",$iyem['keyword']):NULL);
+            $ruang    = validTeks(isset($iyem['ruang'])?str_replace("_"," ",$iyem['ruang']):NULL);
+            $sttssurat= validTeks(isset($iyem['sttssurat'])?str_replace("_"," ",$iyem['sttssurat']):NULL);
+            $sttsbalas= validTeks(isset($iyem['sttsbalas'])?str_replace("_"," ",$iyem['sttsbalas']):NULL);
         ?>
     <div style="width: 100%; height: 99.9%; overflow: auto;">
     <?php        
@@ -67,7 +69,7 @@
                     while($baris = mysqli_fetch_array($hasil)) {                        
                         echo "<tr class='isi'>
                                 <td align='center'>
-                                   <a href=".iyemUrl("?act=List2&action=HAPUS&no_urut=".$baris["no_urut"]."&tgl1=".validTeks(isset($_GET["tgl1"])?$_GET["tgl1"]:"")."&tgl2=".validTeks(isset($_GET["tgl2"])?$_GET["tgl2"]:"")."&ruang=".urlencode(validTeks(isset($_GET["ruang"])?$_GET["ruang"]:""))."&sttssurat=".validTeks(isset($_GET["sttssurat"])?$_GET["sttssurat"]:"")."&sttsbalas=".validTeks(isset($_GET["sttsbalas"])?$_GET["sttsbalas"]:"")."&keyword=".urlencode(validTeks(isset($_GET["keyword"])?$_GET["keyword"]:""))."").">[Hapus]</a>
+                                   <a href=?act=List2&action=HAPUS&iyem=".encrypt_decrypt(json_encode(array("no_urut"=>$baris["no_urut"],"tgl1"=>validTeks(isset($iyem["tgl1"])?$iyem["tgl1"]:""),"tgl2"=>validTeks(isset($iyem["tgl2"])?$iyem["tgl2"]:""),"ruang"=>validTeks(isset($iyem["ruang"])?$iyem["ruang"]:""),"sttssurat"=>validTeks(isset($iyem["sttssurat"])?$iyem["sttssurat"]:""),"sttsbalas"=>validTeks(isset($iyem["sttsbalas"])?$iyem["sttsbalas"]:""),"keyword"=>validTeks(isset($iyem["keyword"])?$iyem["keyword"]:""))),"e").">[Hapus]</a>
                                    <a target=_blank href=../surat/pages/upload/".$baris["file_url"].">[Berkas]</a>
                                 </td>
                                 <td align='left'>".$baris["no_urut"]."</td>
@@ -119,9 +121,9 @@
         
         if ($action=="HAPUS") {
             try {
-                $kondisihapus = "no_urut ='".validTeks(isset($_GET['no_urut'])?$_GET['no_urut']:"")."'";
+                $kondisihapus = "no_urut ='".validTeks(isset($iyem['no_urut'])?$iyem['no_urut']:"")."'";
                 $filehapus    = getOne("select surat_keluar.file_url from surat_keluar where $kondisihapus");
-                Hapus(" surat_keluar ",$kondisihapus,"?act=List2&tgl1=".validTeks(isset($_GET['tgl1'])?$_GET['tgl1']:"")."&tgl2=".validTeks(isset($_GET['tgl2'])?$_GET['tgl2']:"")."&ruang=".urlencode(validTeks(isset($_GET['ruang'])?$_GET['ruang']:""))."&sttssurat=".validTeks(isset($_GET['sttssurat'])?$_GET['sttssurat']:"")."&sttsbalas=".validTeks(isset($_GET['sttsbalas'])?$_GET['sttsbalas']:"")."&keyword=".validTeks(isset($_GET['keyword'])?$_GET['keyword']:""));
+                Hapus(" surat_keluar ",$kondisihapus,"?act=List2&iyem=".encrypt_decrypt(json_encode(array("tgl1"=>validTeks(isset($iyem['tgl1'])?$iyem['tgl1']:""),"tgl2"=>validTeks(isset($iyem['tgl2'])?$iyem['tgl2']:""),"ruang"=>validTeks(isset($iyem['ruang'])?$iyem['ruang']:""),"sttssurat"=>validTeks(isset($iyem['sttssurat'])?$iyem['sttssurat']:""),"sttsbalas"=>validTeks(isset($iyem['sttsbalas'])?$iyem['sttsbalas']:""),"keyword"=>validTeks(isset($iyem['keyword'])?$iyem['keyword']:""))),"e"));
                 if((!empty($filehapus))&&is_file($filehapus)){
                     unlink($filehapus);
                 }

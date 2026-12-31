@@ -2,6 +2,8 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 
    $_sql         = "SELECT * FROM set_tahun";
    $hasil        = bukaquery($_sql);
@@ -15,10 +17,10 @@
             <?php
                 echo "";
                 $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $id                 = validTeks(isset($_GET['id'])?$_GET['id']:NULL);
+                $id                 = validTeks(isset($iyem['id'])?$iyem['id']:NULL);
                 $tahun              = $tahun;
                 $bulan              = $bulan;
-                $kode_evaluasi      = validTeks(isset($_GET['kode_evaluasi'])?$_GET['kode_evaluasi']:NULL);
+                $kode_evaluasi      = validTeks(isset($iyem['kode_evaluasi'])?$iyem['kode_evaluasi']:NULL);
                 $keterangan         = validTeks(isset($_GET['keterangan'])?$_GET['keterangan']:NULL);
                 
                 echo "<input type=hidden name=id  value=$id><input type=hidden name=action value=$action>";
@@ -49,9 +51,9 @@
                 }
 
                 echo "<div align='center' class='link'>
-                      <a href=".iyemUrl("?act=DetailEvaluasiKinerja&action=TAMBAH&id=$prev")."><<--</a>
+                      <a href=?act=DetailEvaluasiKinerja&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$prev)),"e")."><<--</a>
                       <a href=?act=ListIndexPegawai>| Index Pegawai |</a>
-                      <a href=".iyemUrl("?act=DetailEvaluasiKinerja&action=TAMBAH&id=$next").">-->></a>
+                      <a href=?act=DetailEvaluasiKinerja&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$next)),"e").">-->></a>
                       </div>";
             ?>
             <table width="100%" align="center">
@@ -109,7 +111,7 @@
                             case "TAMBAH":
                                 try {
                                     Tambah(" evaluasi_kinerja_pegawai "," '$id','$kode_evaluasi','$tahun','$bulan','$keterangan' "," Evaluasi Kinerja ");
-                                    echo"<meta http-equiv='refresh' content='1;URL=".iyemUrl("?act=DetailEvaluasiKinerja&action=TAMBAH&id=$id")."'>";
+                                    echo"<meta http-equiv='refresh' content='1;URL=?act=DetailEvaluasiKinerja&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$id)),"e")."'>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Data evaluasi kinerja sudah ada..!!!</b>";
@@ -147,7 +149,7 @@
                       echo "<tr class='isi'>
                                 <td>
                                     <center>"; ?>
-                                    <a href="<?php echo iyemUrl("?act=DetailEvaluasiKinerja&action=HAPUS&id=".$baris["id"]."&kode_evaluasi=".$baris["kode_evaluasi"]); ?>" >[hapus]</a>
+                                    <a href="?act=DetailEvaluasiKinerja&action=HAPUS&iyem=<?php echo encrypt_decrypt(json_encode(array("id"=>$baris["id"],"kode_evaluasi"=>$baris["kode_evaluasi"])),"e"); ?>" >[hapus]</a>
                             <?php
                             echo "</center>
                                 </td>
@@ -175,7 +177,7 @@
         <?php
             if ($action=="HAPUS") {
                 try {
-                    Hapus(" evaluasi_kinerja_pegawai "," id ='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' and tahun ='".$tahun."' and bulan ='".$bulan."' and kode_evaluasi ='".validTeks(isset($_GET['kode_evaluasi'])?$_GET['kode_evaluasi']:"")."'","?act=DetailEvaluasiKinerja&action=TAMBAH&id=$id");
+                    Hapus(" evaluasi_kinerja_pegawai "," id ='".validTeks(isset($iyem['id'])?$iyem['id']:"")."' and tahun ='".$tahun."' and bulan ='".$bulan."' and kode_evaluasi ='".validTeks(isset($iyem['kode_evaluasi'])?$iyem['kode_evaluasi']:"")."'","?act=DetailEvaluasiKinerja&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$id)),"e"));
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";
                 }

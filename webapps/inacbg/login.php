@@ -2,7 +2,6 @@
     include_once "conf/command.php";
     require_once('../conf/conf.php');
     amankanHalaman();
-    bukaIyemHalaman();
     
     $usere      = isset($_GET['usere'])?trim($_GET['usere']):NULL;
     $passwordte = isset($_GET['passwordte'])?trim($_GET['passwordte']):NULL;
@@ -21,11 +20,11 @@
             $codernik= validTeks4((isset($_GET['codernik'])?$_GET['codernik']:""),30);
             $page    = isset($_GET['page'])?$_GET['page']:"";
             if(($page=="KlaimBaruOtomatis")){
-                $url = "index.php?act=KlaimBaruOtomatis&codernik=".$codernik;	
+                $url = "index.php?act=KlaimBaruOtomatis&iyem=".encrypt_decrypt(json_encode(array("codernik"=>$codernik)),"e");	
             }else if(($page=="KlaimBaruManual")){
-                $url = "index.php?act=KlaimBaruManual&action=no&codernik=".$codernik;	
+                $url = "index.php?act=KlaimBaruManual&action=no&iyem=".encrypt_decrypt(json_encode(array("codernik"=>$codernik)),"e");	
             }else if(($page=="KlaimBaruManual2")){
-                $url = "index.php?act=KlaimBaruManual2&action=no&codernik=".$codernik;	
+                $url = "index.php?act=KlaimBaruManual2&action=no&iyem=".encrypt_decrypt(json_encode(array("codernik"=>$codernik)),"e");	
             }                 		
         }else{
             ini_set("session.cookie_httponly","1");
@@ -42,5 +41,5 @@
             $url = "index.php?act=HomeAdmin";
         }
     }
-    header("Location:".iyemUrl($url));
+    header("Location:".$url);
 ?>

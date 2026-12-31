@@ -2,6 +2,8 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 
    $_sql         = "SELECT * FROM set_tahun";
    $hasil        = bukaquery($_sql);
@@ -19,7 +21,7 @@
         <form name="frm_pelatihan" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 $action            = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $pendapatan_warung = validTeks(isset($_GET['pendapatan_warung'])?str_replace("_"," ",$_GET['pendapatan_warung']):NULL);
+                $pendapatan_warung = validTeks(isset($iyem['pendapatan_warung'])?str_replace("_"," ",$iyem['pendapatan_warung']):NULL);
                 if($action != "UBAH"){
                     $persen_rs       = "";
 		    $bagian_rs       = "";

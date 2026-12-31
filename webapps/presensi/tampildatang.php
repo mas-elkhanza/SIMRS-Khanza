@@ -1,4 +1,6 @@
 <?php
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"tampildatang.php")){
         exit(header("Location:index.php"));
     }
@@ -10,7 +12,7 @@
     <div class="entry">    
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" enctype=multipart/form-data>
         <?php
-                $keyword      =cleankar(isset($_GET['keyword'])?$_GET['keyword']:NULL);
+                $keyword      =cleankar(isset($iyem['keyword'])?$iyem['keyword']:NULL);
                 echo "<input type=hidden name=keyword value=$keyword>";
         ?>
             <table width="100%" align="center">
@@ -27,7 +29,7 @@
 
     <?php
        
-        $order=isset($_GET['order'])?cleankar($_GET['order']):NULL; 
+        $order=isset($iyem['order'])?cleankar($iyem['order']):NULL; 
         if (empty($order)) $order=1;
         
         $urut="pegawai.nik asc";
@@ -89,14 +91,14 @@
             echo "<table width='1500px' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
                         <td width='20px'><div align='center'><font size='2' face='Comic Sans Ms'><strong>No</strong></font></div></td>
-                        <td width='100px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='".iyemUrl("?page=TampilDatang&order=1")."'> < </a> NIK<a href='".iyemUrl("?page=TampilDatang&order=2")."'> > </a> </strong></font></div></td>
-                        <td width='200px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='".iyemUrl("?page=TampilDatang&order=3")."'> < </a> Nama <a href='".iyemUrl("?page=TampilDatang&order=4")."'> > </a> </strong></font></div></td>
-                        <td width='70px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='".iyemUrl("?page=TampilDatang&order=5")."'> < </a> Shift <a href='".iyemUrl("?page=TampilDatang&order=6")."'> > </a> </strong></font></div></td>
-                        <td width='100px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='".iyemUrl("?page=TampilDatang&order=7")."'> < </a> Jam Datang <a href='".iyemUrl("?page=TampilDatang&order=8")."'> > </a> </strong></font></div></td>
-                        <td width='100px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='".iyemUrl("?page=TampilDatang&order=9")."'> < </a> Jam Pulang <a href='".iyemUrl("?page=TampilDatang&order=10")."'> > </a> </strong></font></div></td>
-                        <td width='100px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='".iyemUrl("?page=TampilDatang&order=11")."'> < </a> Status <a href='".iyemUrl("?page=TampilDatang&order=12")."'> > </a> </strong></font></div></td>
-                        <td width='100px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='".iyemUrl("?page=TampilDatang&order=13")."'> < </a> Keterlambatan<a href='".iyemUrl("?page=TampilDatang&order=14")."'> > </a> </strong></font></div></td>
-                        <td width='100px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='".iyemUrl("?page=TampilDatang&order=15")."'> < </a> Durasi <a href='".iyemUrl("?page=TampilDatang&order=16")."'> > </a> </strong></font></div></td>
+                        <td width='100px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='?page=TampilDatang&iyem=".encrypt_decrypt(json_encode(array("order"=>"1")),"e")."'> < </a> NIK<a href='?page=TampilDatang&iyem=".encrypt_decrypt(json_encode(array("order"=>"2")),"e")."'> > </a> </strong></font></div></td>
+                        <td width='200px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='?page=TampilDatang&iyem=".encrypt_decrypt(json_encode(array("order"=>"3")),"e")."'> < </a> Nama <a href='?page=TampilDatang&iyem=".encrypt_decrypt(json_encode(array("order"=>"4")),"e")."'> > </a> </strong></font></div></td>
+                        <td width='70px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='?page=TampilDatang&iyem=".encrypt_decrypt(json_encode(array("order"=>"5")),"e")."'> < </a> Shift <a href='?page=TampilDatang&iyem=".encrypt_decrypt(json_encode(array("order"=>"6")),"e")."'> > </a> </strong></font></div></td>
+                        <td width='100px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='?page=TampilDatang&iyem=".encrypt_decrypt(json_encode(array("order"=>"7")),"e")."'> < </a> Jam Datang <a href='?page=TampilDatang&iyem=".encrypt_decrypt(json_encode(array("order"=>"8")),"e")."'> > </a> </strong></font></div></td>
+                        <td width='100px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='?page=TampilDatang&iyem=".encrypt_decrypt(json_encode(array("order"=>"9")),"e")."'> < </a> Jam Pulang <a href='?page=TampilDatang&iyem=".encrypt_decrypt(json_encode(array("order"=>"10")),"e")."'> > </a> </strong></font></div></td>
+                        <td width='100px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='?page=TampilDatang&iyem=".encrypt_decrypt(json_encode(array("order"=>"11")),"e")."'> < </a> Status <a href='?page=TampilDatang&iyem=".encrypt_decrypt(json_encode(array("order"=>"12")),"e")."'> > </a> </strong></font></div></td>
+                        <td width='100px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='?page=TampilDatang&iyem=".encrypt_decrypt(json_encode(array("order"=>"13")),"e")."'> < </a> Keterlambatan<a href='?page=TampilDatang&iyem=".encrypt_decrypt(json_encode(array("order"=>"14")),"e")."'> > </a> </strong></font></div></td>
+                        <td width='100px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> <a href='?page=TampilDatang&iyem=".encrypt_decrypt(json_encode(array("order"=>"15")),"e")."'> < </a> Durasi <a href='?page=TampilDatang&iyem=".encrypt_decrypt(json_encode(array("order"=>"16")),"e")."'> > </a> </strong></font></div></td>
                         <td width='100px'><div align='center'><font size='2' face='Comic Sans Ms'><strong> Photo </strong></font></div></td>
                     </tr>";
                     while($baris = mysqli_fetch_array($hasil)) {            

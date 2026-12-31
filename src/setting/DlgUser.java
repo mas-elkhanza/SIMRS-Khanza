@@ -924,7 +924,10 @@ public class DlgUser extends javax.swing.JDialog {
                 case 418 -> column.setPreferredWidth(98);
                 case 419 -> column.setPreferredWidth(166);
                 case 420 -> column.setPreferredWidth(106);
-                case 421 -> column.setPreferredWidth(148);
+                case 421 -> {
+                    column.setMinWidth(0);
+                    column.setMaxWidth(0);
+                }
                 case 422 -> column.setPreferredWidth(135);
                 case 423 -> column.setPreferredWidth(67);
                 case 424 -> column.setPreferredWidth(120);

@@ -2,6 +2,8 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 <div id="post">
    <div align="center" class="link">
@@ -14,7 +16,7 @@
             <?php
                 echo "";
                 $action      = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $nama        = validTeks(isset($_GET['nama'])?$_GET['nama']:NULL);
+                $nama        = validTeks(isset($iyem['nama'])?$iyem['nama']:NULL);
                 if($action == "TAMBAH"){
                 }else if($action == "UBAH"){
                     $_sql      = "SELECT bidang.nama FROM bidang WHERE bidang.nama='$nama'";
@@ -57,7 +59,7 @@
                                 break;
                             case "UBAH":
                                 try {
-                                    Ubah(" bidang "," nama='$nama' WHERE nama='".validTeks(isset($_GET['nama'])?$_GET['nama']:"")."' ","bidang");
+                                    Ubah(" bidang "," nama='$nama' WHERE nama='".validTeks(isset($iyem['nama'])?$iyem['nama']:"")."' ","bidang");
                                     echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=?act=ListBidang'></head><body></body></html>";
                                 } catch(mysqli_sql_exception $e) {
                                     echo "<b style='color:red'>Gagal mengubah</b>";
