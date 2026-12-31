@@ -3225,15 +3225,17 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
     }
 
     private boolean cekData() {
+        if(ceksukses==true){
+            JOptionPane.showMessageDialog(null,"Maaf, proses ke Satu Sehat masih berjalan. Silahkan tunggu sampai selesai..!!");
+            return false;
+        }
         if((!TNoRM.getText().equals(""))&&IDPasien.getText().trim().equals("")){
             tampilIDPasien();
         }
         if((!KdDokter.getText().equals(""))&&IDDokter.getText().trim().equals("")){
             tampilIDDokter();
         }
-        if(ceksukses==true){
-            JOptionPane.showMessageDialog(null,"Maaf, proses ke Satu Sehat masih berjalan. Silahkan tunggu sampai selesai..!!");
-        }else if(TNoRw.getText().trim().equals("")||TPasien.getText().trim().equals("")){
+        if(TNoRw.getText().trim().equals("")||TPasien.getText().trim().equals("")){
             Valid.textKosong(TNoRw,"Pasien");
         }else if(Status.getText().startsWith("Terkirim")){
             JOptionPane.showMessageDialog(null,"Maaf, rujukan pasien ini sudah terkirim ke Satu Sehat..!!");

@@ -1657,6 +1657,10 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
+        if(ceksukses==true){
+            JOptionPane.showMessageDialog(null,"Maaf, proses ke server PCare masih berjalan. Silahkan tunggu sampai selesai..!!");
+            return;
+        }
         if((!TNoRM.getText().equals(""))&&IDPasien.getText().trim().equals("")){
             tampilIDPasien();
         }
@@ -1868,6 +1872,8 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
             JOptionPane.showMessageDialog(null,"Silahkan pilih dulu data yang mau dihapus di Data Rujukan..!!");
             TabRawat.setSelectedIndex(1);
             runBackground(() ->tampil());
+        }else if(ceksukses==true){
+            JOptionPane.showMessageDialog(null,"Maaf, proses ke server PCare masih berjalan. Silahkan tunggu sampai selesai..!!");
         }else if(tbObat.getSelectedRow()!= -1){
             int reply = JOptionPane.showConfirmDialog(rootPane,"Eeiiiiiits, udah bener belum data yang mau dihapus..??","Konfirmasi",JOptionPane.YES_NO_OPTION);
             if (reply == JOptionPane.YES_OPTION) {

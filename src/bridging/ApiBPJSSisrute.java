@@ -28,6 +28,7 @@ import javax.net.ssl.X509TrustManager;
 import org.apache.http.client.methods.HttpUriRequest;
 import org.apache.http.conn.scheme.Scheme;
 import org.apache.http.conn.ssl.SSLSocketFactory;
+import org.apache.http.params.HttpConnectionParams;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.client.ClientHttpResponse;
@@ -132,6 +133,9 @@ public class ApiBPJSSisrute {
             };
             factory.getHttpClient().getConnectionManager().getSchemeRegistry().register(scheme);
             factory.getHttpClient().getParams().setParameter("http.protocol.cookie-policy","ignoreCookies");
+            //permintaan yang menggantung dihentikan supaya form tidak terus menunggu
+            HttpConnectionParams.setConnectionTimeout(factory.getHttpClient().getParams(),30000);
+            HttpConnectionParams.setSoTimeout(factory.getHttpClient().getParams(),90000);
             rest=new RestTemplate(factory);
             rest.setErrorHandler(new DefaultResponseErrorHandler(){
                 @Override

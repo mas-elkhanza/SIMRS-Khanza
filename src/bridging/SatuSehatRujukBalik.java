@@ -730,12 +730,14 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
+        if(ceksukses==true){
+            JOptionPane.showMessageDialog(null,"Maaf, proses ke Satu Sehat masih berjalan. Silahkan tunggu sampai selesai..!!");
+            return;
+        }
         if((!TNoRM.getText().equals(""))&&IDPasien.getText().trim().equals("")){
             tampilIDPasien();
         }
-        if(ceksukses==true){
-            JOptionPane.showMessageDialog(null,"Maaf, proses ke Satu Sehat masih berjalan. Silahkan tunggu sampai selesai..!!");
-        }else if(TNoRw.getText().trim().equals("")||TPasien.getText().trim().equals("")){
+        if(TNoRw.getText().trim().equals("")||TPasien.getText().trim().equals("")){
             Valid.textKosong(TNoRw,"Pasien");
         }else if(IDEncounter.getText().trim().equals("")){
             Valid.textKosong(IDEncounter,"ID Encounter Satu Sehat");
