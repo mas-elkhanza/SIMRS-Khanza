@@ -202,8 +202,7 @@ print isset($header)?$header:NULL;*/
                           $ttltotal=$ttltotal+$total;
 
                          $_sql2         = "SELECT normal-$jumlahlibur,jmlhr,normal FROM set_tahun";
-			 $hasil2        = bukaquery($_sql2);
-			 $baris2        = mysqli_fetch_row($hasil2);
+			 $baris2        = getBarisCache($_sql2);
 			 $jmlmsk         = isset($baris2[0])?$baris2[0]:0;
                              if($baris["wajibmasuk"]==-1){
                                  $jmlmsk=0;
@@ -320,8 +319,7 @@ print isset($header)?$header:NULL;*/
                             $ttltnjjbtn=$ttltnjjbtn+$tnjjbtn;
 
                             $_sql17  ="SELECT tnj from set_jgmlm ";
-			    $hasil17 =bukaquery($_sql17);
-			    $baris17 = mysqli_fetch_array($hasil17);
+			    $baris17 = getBarisCache($_sql17);
                 $tmbhjgmlm = $sisamlm*$baris17[0];
                             $ttltmbhjgmlm=$ttltmbhjgmlm+$tmbhjgmlm;
 
@@ -335,8 +333,7 @@ print isset($header)?$header:NULL;*/
                             $ttltmbahanjg=$ttltmbahanjg+$tmbahanjg;
 
 			    $_sql19  ="SELECT tnj from set_hadir ";
-			    $hasil19 =bukaquery($_sql19);
-			    $baris19 = mysqli_fetch_array($hasil19);
+			    $baris19 = getBarisCache($_sql19);
 			    $tnjhadir =0;
 			    if(($ttln>=$jmlmsk)&&($jmlmsk!=0)){
                     $tnjhadir=(isset($baris19[0])?$baris19[0]:0);
@@ -350,14 +347,12 @@ print isset($header)?$header:NULL;*/
                             }
 
                             $_sql20  ="SELECT tnj from set_lemburhb";
-			    $hasil20 =bukaquery($_sql20);
-			    $baris20 = mysqli_fetch_array($hasil20);
+			    $baris20 = getBarisCache($_sql20);
                 $lemburhb=$hb*(isset($baris20[0])?$baris20[0]:0);
                             $ttllemburhb=$ttllemburhb+$lemburhb;
 
                             $_sql21  ="SELECT tnj from set_lemburhr";
-			    $hasil21 =bukaquery($_sql21);
-			    $baris21 = mysqli_fetch_array($hasil21);
+			    $baris21 = getBarisCache($_sql21);
                 $lemburhr=$hr*(isset($baris21[0])?$baris21[0]:0);
                             $ttllemburhr=$ttllemburhr+$lemburhr;
 
@@ -375,8 +370,7 @@ print isset($header)?$header:NULL;*/
 
 			    $_sqlpassum  ="select sum(jumpasien.jml) from jumpasien  
                                  where thn='".$tahun."' and bln='".$bulanindex."'";
-                            $hasilpassum =bukaquery($_sqlpassum);
-                            $barispassum = mysqli_fetch_array($hasilpassum);
+                            $barispassum = getBarisCache($_sqlpassum);
                             $indexpassum=$barispassum[0];
                             $indexpas=0;
                             

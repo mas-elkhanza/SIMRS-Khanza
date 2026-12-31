@@ -10,14 +10,14 @@
    $_sql         = "SELECT * FROM set_tahun";
    $hasil        = bukaquery($_sql);
    $baris        = mysqli_fetch_row($hasil);
-   $tahun         = $baris[0];
-   $bln_leng=strlen($baris[1]);
-   $bulan="0";
-   $bulanindex=$baris[1];
+   $tahun         = empty($baris[0])?date("Y"):$baris[0];
+   $bulanindex    = empty($baris[1])?date("m"):$baris[1];
+   $bln_leng      = strlen($bulanindex);
+   $bulan         = "0";
    if ($bln_leng==1){
-    	$bulan="0".$baris[1];
+       $bulan="0".$bulanindex;
    }else{
-	$bulan=$baris[1];
+       $bulan=$bulanindex;
    }
    $action      =validTeks(isset($_GET['action'])?$_GET['action']:"");
 

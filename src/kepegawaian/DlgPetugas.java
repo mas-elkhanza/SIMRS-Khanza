@@ -64,6 +64,7 @@ public final class DlgPetugas extends javax.swing.JDialog {
     private ResultSet rs;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private boolean resetfilter=false;
     private DlgCariJabatan jabatan;
     private DlgCariPegawai pegawai;
     
@@ -1205,10 +1206,12 @@ public final class DlgPetugas extends javax.swing.JDialog {
 }//GEN-LAST:event_BtnKeluarKeyPressed
 
     private void BtnAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAllActionPerformed
+        resetfilter=true;
         CmbCrStts.setSelectedIndex(0);
         cmbCrJk.setSelectedIndex(0);
         CmbCrGd.setSelectedIndex(0);
         TCari.setText("");
+        resetfilter=false;
         runBackground(() ->tampil());
 }//GEN-LAST:event_BtnAllActionPerformed
 
@@ -1282,7 +1285,9 @@ public final class DlgPetugas extends javax.swing.JDialog {
 }//GEN-LAST:event_BtnCariKeyPressed
 
     private void cmbCrJkItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbCrJkItemStateChanged
-        runBackground(() ->tampil());
+        if(resetfilter==false){
+            runBackground(() ->tampil());
+        }
 }//GEN-LAST:event_cmbCrJkItemStateChanged
 
     private void cmbCrJkKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_cmbCrJkKeyPressed
