@@ -354,7 +354,7 @@ public final class SatuSehatRujukanMasuk extends javax.swing.JDialog {
 
         jLabel5.setText("Jenis :");
         jLabel5.setName("jLabel5"); // NOI18N
-        jLabel5.setPreferredSize(new java.awt.Dimension(38, 23));
+        jLabel5.setPreferredSize(new java.awt.Dimension(40, 23));
         panelGlass9.add(jLabel5);
 
         CmbJenis.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Semua", "IGD", "Ranap", "Ralan", "Rujuk Balik" }));
@@ -364,7 +364,7 @@ public final class SatuSehatRujukanMasuk extends javax.swing.JDialog {
 
         jLabel6.setText("Jawaban :");
         jLabel6.setName("jLabel6"); // NOI18N
-        jLabel6.setPreferredSize(new java.awt.Dimension(55, 23));
+        jLabel6.setPreferredSize(new java.awt.Dimension(57, 23));
         panelGlass9.add(jLabel6);
 
         CmbJawaban.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Semua", "Menunggu", "Diterima", "Ditolak", "Tidak Dijawab", "Dibatalkan" }));
@@ -374,11 +374,11 @@ public final class SatuSehatRujukanMasuk extends javax.swing.JDialog {
 
         jLabel7.setText("Key Word :");
         jLabel7.setName("jLabel7"); // NOI18N
-        jLabel7.setPreferredSize(new java.awt.Dimension(60, 23));
+        jLabel7.setPreferredSize(new java.awt.Dimension(62, 23));
         panelGlass9.add(jLabel7);
 
         TCari.setName("TCari"); // NOI18N
-        TCari.setPreferredSize(new java.awt.Dimension(170, 23));
+        TCari.setPreferredSize(new java.awt.Dimension(150, 23));
         TCari.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
                 TCariKeyPressed(evt);
@@ -440,7 +440,7 @@ public final class SatuSehatRujukanMasuk extends javax.swing.JDialog {
         });
         panelGlass8.add(BtnDetail);
 
-        BtnTerima.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
+        BtnTerima.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
         BtnTerima.setMnemonic('R');
         BtnTerima.setText("Terima");
         BtnTerima.setToolTipText("Alt+R");

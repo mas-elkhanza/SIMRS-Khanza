@@ -347,8 +347,6 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
         jLabel22 = new widget.Label();
         TCari = new widget.TextBox();
         BtnCari = new widget.Button();
-        jLabel23 = new widget.Label();
-        LCount = new widget.Label();
         panelGlass8 = new widget.panelisi();
         BtnSimpan = new widget.Button();
         BtnBatal = new widget.Button();
@@ -356,6 +354,8 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
         BtnEdit = new widget.Button();
         BtnPrint = new widget.Button();
         BtnAll = new widget.Button();
+        jLabel23 = new widget.Label();
+        LCount = new widget.Label();
         BtnKeluar = new widget.Button();
 
         LoadHTML.setBorder(null);
@@ -936,7 +936,7 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
         panelGlass9.add(jLabel20);
 
         DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "31-12-2026" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "01-01-2027" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
         DTPCari1.setPreferredSize(new java.awt.Dimension(90, 23));
@@ -948,7 +948,7 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
         panelGlass9.add(jLabel21);
 
         DTPCari2.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "31-12-2026" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "01-01-2027" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
         DTPCari2.setPreferredSize(new java.awt.Dimension(90, 23));
@@ -956,7 +956,7 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
 
         jLabel24.setText("Jenis :");
         jLabel24.setName("jLabel24"); // NOI18N
-        jLabel24.setPreferredSize(new java.awt.Dimension(38, 23));
+        jLabel24.setPreferredSize(new java.awt.Dimension(41, 23));
         panelGlass9.add(jLabel24);
 
         CmbJenis.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Semua", "IGD", "Ranap" }));
@@ -966,7 +966,7 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
 
         jLabel25.setText("Status :");
         jLabel25.setName("jLabel25"); // NOI18N
-        jLabel25.setPreferredSize(new java.awt.Dimension(44, 23));
+        jLabel25.setPreferredSize(new java.awt.Dimension(47, 23));
         panelGlass9.add(jLabel25);
 
         CmbStatus.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Semua", "Belum Dikirim", "Menunggu", "Diterima", "Ditolak", "Tidak Dijawab", "Dibatalkan", "Terkirim" }));
@@ -976,7 +976,7 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
 
         jLabel22.setText("Key Word :");
         jLabel22.setName("jLabel22"); // NOI18N
-        jLabel22.setPreferredSize(new java.awt.Dimension(59, 23));
+        jLabel22.setPreferredSize(new java.awt.Dimension(62, 23));
         panelGlass9.add(jLabel22);
 
         TCari.setName("TCari"); // NOI18N
@@ -1004,17 +1004,6 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
             }
         });
         panelGlass9.add(BtnCari);
-
-        jLabel23.setText("Record :");
-        jLabel23.setName("jLabel23"); // NOI18N
-        jLabel23.setPreferredSize(new java.awt.Dimension(47, 23));
-        panelGlass9.add(jLabel23);
-
-        LCount.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        LCount.setText("0");
-        LCount.setName("LCount"); // NOI18N
-        LCount.setPreferredSize(new java.awt.Dimension(50, 23));
-        panelGlass9.add(LCount);
 
         internalFrame3.add(panelGlass9, java.awt.BorderLayout.PAGE_END);
 
@@ -1133,6 +1122,17 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
             }
         });
         panelGlass8.add(BtnAll);
+
+        jLabel23.setText("Record :");
+        jLabel23.setName("jLabel23"); // NOI18N
+        jLabel23.setPreferredSize(new java.awt.Dimension(58, 23));
+        panelGlass8.add(jLabel23);
+
+        LCount.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        LCount.setText("0");
+        LCount.setName("LCount"); // NOI18N
+        LCount.setPreferredSize(new java.awt.Dimension(50, 23));
+        panelGlass8.add(LCount);
 
         BtnKeluar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
         BtnKeluar.setMnemonic('K');
