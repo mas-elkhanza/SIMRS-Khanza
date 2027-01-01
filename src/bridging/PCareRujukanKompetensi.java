@@ -62,7 +62,7 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
     private ResultSet rs;
     private int i=0;
     private ApiBPJSSisrute api=new ApiBPJSSisrute(koneksiDB.SECRETKEYAPIPCARE(),koneksiDB.CONSIDAPIPCARE());
-    private ApiSatuSehatRujukan cekViaSatuSehat=new ApiSatuSehatRujukan();
+    private SatuSehatCekNIK cekViaSatuSehat=new SatuSehatCekNIK();
     private String URL="",requestJson="",link="",utc="",idkriteria="",idfaskes="",pencarianfaskes="",alamattujuan="",stratatujuan="",nokunjungan="",nokunjunganlama="",rujukanlama="",otorisasi="",statusdiagnosa1="",statusdiagnosa2="",statusdiagnosa3="";
     private HttpHeaders headers;
     private HttpEntity requestEntity;
@@ -113,7 +113,7 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
 
         tabMode=new DefaultTableModel(null,new Object[]{
             "No.Rawat","No.Kunjungan","No.Rujukan Nasional","No.RM","Nama Pasien","No.Kartu",
-            "Tgl.Daftar","Est.Rujuk","Kode PPK","Nama PPK Rujukan","Kode Diagnosa","Nama Diagnosa",
+            "Tgl.Rujukan","Est.Rujuk","Kode PPK","Nama PPK Rujukan","Kode Diagnosa","Nama Diagnosa",
             "Kode Subspesialis","Nama Subspesialis","Kelompok Layanan","Tenaga Medis","Keterangan Rujukan","ID Service Request"
         }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
@@ -1478,9 +1478,9 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
         panelGlass9.setPreferredSize(new java.awt.Dimension(44, 44));
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
-        jLabel44.setText("Tgl.Daftar :");
+        jLabel44.setText("Tgl.Rujukan :");
         jLabel44.setName("jLabel44"); // NOI18N
-        jLabel44.setPreferredSize(new java.awt.Dimension(61, 23));
+        jLabel44.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel44);
 
         DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
@@ -1856,7 +1856,7 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
             JOptionPane.showMessageDialog(null,"Silahkan pilih dulu data yang mau diganti di Data Rujukan..!!");
             TabRawat.setSelectedIndex(1);
             runBackground(() ->tampil());
-        }else if(!rujukanlama.equals(getRujukan())){
+        }else if(!rujukanlama.equals(KdTenagaMedis.getText()+"|"+KdPpkRujukan.getText()+"|"+Keterangan.getText()+"|"+Instruksi.getText()+"|"+getPencarian())){
             JOptionPane.showMessageDialog(null,"Maaf, dokter, diagnosa 1, kelompok layanan, subspesialis, sarana, tanggal rujuk, kriteria, wilayah, PPK rujukan, keterangan dan instruksi\ntidak bisa diganti karena sudah terkirim ke Satu Sehat. Silahkan hapus lalu kirim ulang rujukannya..!!");
         }else if(cekData()==true){
             int reply = JOptionPane.showConfirmDialog(rootPane,"Kunjungan "+nokunjunganlama+" akan diubah di server PCare. Data yang mau diganti sudah benar..??","Konfirmasi",JOptionPane.YES_NO_OPTION);
@@ -1942,7 +1942,7 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Kartu</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Daftar</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Rujukan</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Est.Rujuk</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode PPK</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama PPK Rujukan</b></td>").
@@ -2012,7 +2012,7 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Kartu</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Daftar</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Rujukan</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Est.Rujuk</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode PPK</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama PPK Rujukan</b></td>").
@@ -2082,7 +2082,7 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Kartu</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Daftar</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Rujukan</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Est.Rujuk</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode PPK</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama PPK Rujukan</b></td>").
@@ -2138,7 +2138,7 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"No.Rawat\";\"No.Kunjungan\";\"No.Rujukan Nasional\";\"No.RM\";\"Nama Pasien\";\"No.Kartu\";\"Tgl.Daftar\";\"Est.Rujuk\";\"Kode PPK\";\"Nama PPK Rujukan\";\"Kode Diagnosa\";\"Nama Diagnosa\";\"Kode Subspesialis\";\"Nama Subspesialis\";\"Kelompok Layanan\";\"Tenaga Medis\";\"Keterangan Rujukan\";\"ID Service Request\"\n"
+                            "\"No.Rawat\";\"No.Kunjungan\";\"No.Rujukan Nasional\";\"No.RM\";\"Nama Pasien\";\"No.Kartu\";\"Tgl.Rujukan\";\"Est.Rujuk\";\"Kode PPK\";\"Nama PPK Rujukan\";\"Kode Diagnosa\";\"Nama Diagnosa\";\"Kode Subspesialis\";\"Nama Subspesialis\";\"Kelompok Layanan\";\"Tenaga Medis\";\"Keterangan Rujukan\";\"ID Service Request\"\n"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append("\"").append(tbObat.getValueAt(i,0).toString()).append("\";\"").append(tbObat.getValueAt(i,1).toString()).append("\";\"").append(tbObat.getValueAt(i,2).toString()).append("\";\"").append(tbObat.getValueAt(i,3).toString()).append("\";\"").append(tbObat.getValueAt(i,4).toString()).append("\";\"").append(tbObat.getValueAt(i,5).toString()).append("\";\"").append(tbObat.getValueAt(i,6).toString()).append("\";\"").append(tbObat.getValueAt(i,7).toString()).append("\";\"").append(tbObat.getValueAt(i,8).toString()).append("\";\"").append(tbObat.getValueAt(i,9).toString()).append("\";\"").append(tbObat.getValueAt(i,10).toString()).append("\";\"").append(tbObat.getValueAt(i,11).toString()).append("\";\"").append(tbObat.getValueAt(i,12).toString()).append("\";\"").append(tbObat.getValueAt(i,13).toString()).append("\";\"").append(tbObat.getValueAt(i,14).toString()).append("\";\"").append(tbObat.getValueAt(i,15).toString()).append("\";\"").append(tbObat.getValueAt(i,16).toString()).append("\";\"").append(tbObat.getValueAt(i,17).toString()).append("\"\n");
@@ -2237,7 +2237,23 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
     private void MnSuratRujukanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnSuratRujukanActionPerformed
         if(tbObat.getSelectedRow()!= -1){
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-            cetakSurat(tbObat.getValueAt(tbObat.getSelectedRow(),0).toString(),tbObat.getValueAt(tbObat.getSelectedRow(),3).toString(),Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()));
+            Map<String, Object> param = new HashMap<>();
+            param.put("namars",akses.getnamars());
+            param.put("alamatrs",akses.getalamatrs());
+            param.put("kotars",akses.getkabupatenrs());
+            param.put("propinsirs",akses.getpropinsirs());
+            param.put("kontakrs",akses.getkontakrs());
+            param.put("emailrs",akses.getemailrs());
+            param.put("divreg",koneksiDB.DIVREGPCARE());
+            param.put("kacab",koneksiDB.KACABPCARE());
+            param.put("userpcare",koneksiDB.USERPCARE());
+            param.put("lahir",Sequel.cariIsi2("select pasien.tgl_lahir from pasien where pasien.no_rkm_medis='"+tbObat.getValueAt(tbObat.getSelectedRow(),3).toString()+"'"));
+            param.put("jk",Sequel.cariIsi("select pasien.jk from pasien where pasien.no_rkm_medis=?",tbObat.getValueAt(tbObat.getSelectedRow(),3).toString()));
+            param.put("umur",Sequel.cariIsi("select concat(reg_periksa.umurdaftar,' ',reg_periksa.sttsumur) from reg_periksa where reg_periksa.no_rawat=?",tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()).replaceAll("Th","Tahun").replaceAll("Bl","Bulan").replaceAll("Hr","Hari"));
+            param.put("tanggal",Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()));
+            param.put("logo",cachelogo.getLogoBPJS());
+            param.put("no_rawat",tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
+            Valid.MyReport("rptRujukanPCare.jasper","report","::[ Cetak Rujukan PCare ]::",param);
             this.setCursor(Cursor.getDefaultCursor());
         }else{
             JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data rujukan yang mau dicetak...!!!!");
@@ -2442,7 +2458,11 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
                     if(dokter.getTable().getSelectedRow()!= -1){
                         KdTenagaMedis.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),1).toString());
                         NmTenagaMedis.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),2).toString());
-                        tampilIDDokter();
+                        IDDokter.setText("");
+                        String nikdokter=Sequel.cariIsi("select pegawai.no_ktp from pegawai inner join maping_dokter_pcare on maping_dokter_pcare.kd_dokter=pegawai.nik where pegawai.no_ktp<>'' and maping_dokter_pcare.kd_dokter_pcare=?",KdTenagaMedis.getText());
+                        if(!nikdokter.equals("")){
+                            IDDokter.setText(cekViaSatuSehat.tampilIDParktisi(nikdokter));
+                        }
                     }
                     BtnTenagaMedis.requestFocus();
                     dokter=null;
@@ -3179,14 +3199,14 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
         try{
             ps=koneksi.prepareStatement(
                     "select pcare_rujuk_subspesialis.no_rawat,pcare_rujuk_subspesialis.noKunjungan,pcare_rujuk_kompetensi.no_rujukan_satusehat,pcare_rujuk_subspesialis.no_rkm_medis,pcare_rujuk_subspesialis.nm_pasien,pcare_rujuk_subspesialis.noKartu,"+
-                    "pcare_rujuk_subspesialis.tglDaftar,pcare_rujuk_subspesialis.tglEstRujuk,pcare_rujuk_subspesialis.kdPPK,pcare_rujuk_subspesialis.nmPPK,pcare_rujuk_subspesialis.kdDiag1,pcare_rujuk_subspesialis.nmDiag1,"+
+                    "pcare_rujuk_subspesialis.tglPulang,pcare_rujuk_subspesialis.tglEstRujuk,pcare_rujuk_subspesialis.kdPPK,pcare_rujuk_subspesialis.nmPPK,pcare_rujuk_subspesialis.kdDiag1,pcare_rujuk_subspesialis.nmDiag1,"+
                     "pcare_rujuk_subspesialis.kdSubSpesialis,pcare_rujuk_subspesialis.nmSubSpesialis,pcare_rujuk_kompetensi.nm_kelompok_layanan,pcare_rujuk_subspesialis.nmDokter,"+
                     "pcare_rujuk_kompetensi.keterangan,pcare_rujuk_kompetensi.id_servicerequest from pcare_rujuk_kompetensi inner join pcare_rujuk_subspesialis "+
-                    "on pcare_rujuk_subspesialis.no_rawat=pcare_rujuk_kompetensi.no_rawat where pcare_rujuk_subspesialis.tglDaftar between ? and ? "+
+                    "on pcare_rujuk_subspesialis.no_rawat=pcare_rujuk_kompetensi.no_rawat where pcare_rujuk_subspesialis.tglPulang between ? and ? "+
                     (TCari.getText().trim().equals("")?"":"and (pcare_rujuk_subspesialis.no_rawat like ? or pcare_rujuk_subspesialis.noKunjungan like ? or pcare_rujuk_kompetensi.no_rujukan_satusehat like ? or "+
                     "pcare_rujuk_subspesialis.no_rkm_medis like ? or pcare_rujuk_subspesialis.nm_pasien like ? or pcare_rujuk_subspesialis.noKartu like ? or pcare_rujuk_subspesialis.nmPPK like ? or "+
                     "pcare_rujuk_subspesialis.kdDiag1 like ? or pcare_rujuk_subspesialis.nmDiag1 like ? or pcare_rujuk_subspesialis.nmSubSpesialis like ?) ")+
-                    "order by pcare_rujuk_subspesialis.tglDaftar,pcare_rujuk_subspesialis.no_rawat");
+                    "order by pcare_rujuk_subspesialis.tglPulang,pcare_rujuk_subspesialis.no_rawat");
             try {
                 ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+""));
                 ps.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+""));
@@ -3206,7 +3226,7 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
                 while(rs.next()){
                     tabMode.addRow(new Object[]{
                         rs.getString("no_rawat"),rs.getString("noKunjungan"),rs.getString("no_rujukan_satusehat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),rs.getString("noKartu"),
-                        rs.getString("tglDaftar"),rs.getString("tglEstRujuk"),rs.getString("kdPPK"),rs.getString("nmPPK"),rs.getString("kdDiag1"),rs.getString("nmDiag1"),
+                        rs.getString("tglPulang"),rs.getString("tglEstRujuk"),rs.getString("kdPPK"),rs.getString("nmPPK"),rs.getString("kdDiag1"),rs.getString("nmDiag1"),
                         rs.getString("kdSubSpesialis"),rs.getString("nmSubSpesialis"),rs.getString("nm_kelompok_layanan"),rs.getString("nmDokter"),rs.getString("keterangan"),rs.getString("id_servicerequest")
                     });
                 }
@@ -3267,7 +3287,22 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
                     });
                 }
                 jejaringwilayah=response.path("JejaringWilayah");
-                tampilPropinsi();
+                Propinsi.removeAllItems();
+                for(JsonNode wilayah:jejaringwilayah){
+                    for(JsonNode list:wilayah.path("item")){
+                        if(list.path("linkId").asText().equals("1.1")){
+                            for(JsonNode pilihan:list.path("answerOption")){
+                                Propinsi.addItem(pilihan.path("valueCoding").path("code").asText()+" - "+pilihan.path("valueCoding").path("display").asText());
+                            }
+                        }
+                    }
+                }
+                for(int r=0;r<Propinsi.getItemCount();r++){
+                    if(Propinsi.getItemAt(r).toString().startsWith(koneksiDB.PROPINSISATUSEHAT()+" - ")){
+                        Propinsi.setSelectedIndex(r);
+                    }
+                }
+                tampilKabupaten();
             }else {
                 JOptionPane.showMessageDialog(null,nameNode.path("message").asText());
             }
@@ -3279,25 +3314,6 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
                 JOptionPane.showMessageDialog(null,"Kriteria rujukan gagal diambil dari server PCare...!");
             }
         }
-    }
-
-    private void tampilPropinsi() {
-        Propinsi.removeAllItems();
-        for(JsonNode wilayah:jejaringwilayah){
-            for(JsonNode list:wilayah.path("item")){
-                if(list.path("linkId").asText().equals("1.1")){
-                    for(JsonNode pilihan:list.path("answerOption")){
-                        Propinsi.addItem(pilihan.path("valueCoding").path("code").asText()+" - "+pilihan.path("valueCoding").path("display").asText());
-                    }
-                }
-            }
-        }
-        for(int r=0;r<Propinsi.getItemCount();r++){
-            if(Propinsi.getItemAt(r).toString().startsWith(koneksiDB.PROPINSISATUSEHAT()+" - ")){
-                Propinsi.setSelectedIndex(r);
-            }
-        }
-        tampilKabupaten();
     }
 
     private void tampilKabupaten() {
@@ -3390,32 +3406,10 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
         }
     }
 
-    private synchronized void tampilIDDokter() {
-        String nik=Sequel.cariIsi("select pegawai.no_ktp from pegawai inner join maping_dokter_pcare on maping_dokter_pcare.kd_dokter=pegawai.nik where maping_dokter_pcare.kd_dokter_pcare=?",KdTenagaMedis.getText());
-        IDDokter.setText("");
-        if((nik!=null)&&(nik.trim().length()==16)){
-            IDDokter.setText(cekViaSatuSehat.tampilIDPraktisi(nik.trim()));
-        }
-    }
-
-    private synchronized void tampilIDPasien() {
-        String nik=Sequel.cariIsi("select pasien.no_ktp from pasien where pasien.no_rkm_medis=?",TNoRM.getText());
-        IDPasien.setText("");
-        if((nik!=null)&&(nik.trim().length()==16)){
-            IDPasien.setText(cekViaSatuSehat.tampilIDPasien(nik.trim()));
-        }
-    }
-
     private boolean cekData() {
         if(ceksukses==true){
             JOptionPane.showMessageDialog(null,"Maaf, proses ke server PCare masih berjalan. Silahkan tunggu sampai selesai..!!");
             return false;
-        }
-        if((!TNoRM.getText().equals(""))&&IDPasien.getText().trim().equals("")){
-            tampilIDPasien();
-        }
-        if((!KdTenagaMedis.getText().equals(""))&&IDDokter.getText().trim().equals("")){
-            tampilIDDokter();
         }
         if(TNoRw.getText().trim().equals("")){
             Valid.textKosong(TNoRw,"Pasien");
@@ -3533,11 +3527,6 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
 
     private String getPencarian() {
         return IDEncounter.getText()+"|"+KdDiagnosa1.getText()+"|"+KdKelompok.getText()+"|"+KdSubSpesialis.getText()+"|"+KdSarana.getText()+"|"+TanggalEstRujuk.getSelectedItem()+"|"+getKriteria()+"|"+Propinsi.getSelectedItem()+"|"+Kabupaten.getSelectedItem();
-    }
-
-    //bagian yang sudah terkirim ke Satu Sehat
-    private String getRujukan() {
-        return KdTenagaMedis.getText()+"|"+KdPpkRujukan.getText()+"|"+Keterangan.getText()+"|"+Instruksi.getText()+"|"+getPencarian();
     }
 
     private String getKode(widget.ComboBox pilihan) {
@@ -3716,26 +3705,6 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
         this.setCursor(Cursor.getDefaultCursor());
     }
 
-    private void cetakSurat(String norawat,String norm,String tanggaldaftar) {
-        Map<String, Object> param = new HashMap<>();
-        param.put("namars",akses.getnamars());
-        param.put("alamatrs",akses.getalamatrs());
-        param.put("kotars",akses.getkabupatenrs());
-        param.put("propinsirs",akses.getpropinsirs());
-        param.put("kontakrs",akses.getkontakrs());
-        param.put("emailrs",akses.getemailrs());
-        param.put("divreg",koneksiDB.DIVREGPCARE());
-        param.put("kacab",koneksiDB.KACABPCARE());
-        param.put("userpcare",koneksiDB.USERPCARE());
-        param.put("lahir",Sequel.cariIsi2("select pasien.tgl_lahir from pasien where pasien.no_rkm_medis='"+norm+"'"));
-        param.put("jk",Sequel.cariIsi("select pasien.jk from pasien where pasien.no_rkm_medis=?",norm));
-        param.put("umur",Sequel.cariIsi("select concat(reg_periksa.umurdaftar,' ',reg_periksa.sttsumur) from reg_periksa where reg_periksa.no_rawat=?",norawat).replaceAll("Th","Tahun").replaceAll("Bl","Bulan").replaceAll("Hr","Hari"));
-        param.put("tanggal",tanggaldaftar);
-        param.put("logo",cachelogo.getLogoBPJS());
-        param.put("no_rawat",norawat);
-        Valid.MyReport("rptRujukanPCare.jasper","report","::[ Cetak Rujukan PCare ]::",param);
-    }
-
     private void tampilResume(String norawat) {
         String alasan="";
         try {
@@ -3760,7 +3729,7 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
             }
 
             ps=koneksi.prepareStatement(
-                    "select pcare_rujuk_subspesialis.noKunjungan as no_sep,pcare_rujuk_subspesialis.no_rawat,date_format(pcare_rujuk_subspesialis.tglDaftar,'%d-%m-%Y') as tanggal,pcare_rujuk_subspesialis.kdPPK as kodetujuan,"+
+                    "select pcare_rujuk_subspesialis.noKunjungan as no_sep,pcare_rujuk_subspesialis.no_rawat,date_format(pcare_rujuk_subspesialis.tglPulang,'%d-%m-%Y') as tanggal,pcare_rujuk_subspesialis.kdPPK as kodetujuan,"+
                     "pcare_rujuk_subspesialis.nmPPK as namatujuan,'Ralan' as status,pcare_rujuk_subspesialis.kdDiag1 as kodediagnosa,pcare_rujuk_subspesialis.nmDiag1 as namadiagnosa,"+
                     "pcare_rujuk_kompetensi.no_rujukan_satusehat,pcare_rujuk_kompetensi.alamat_tujuan,reg_periksa.kd_dokter "+
                     "from pcare_rujuk_kompetensi inner join pcare_rujuk_subspesialis on pcare_rujuk_subspesialis.no_rawat=pcare_rujuk_kompetensi.no_rawat "+
@@ -3926,13 +3895,11 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
         } catch (Exception e) {
             System.out.println("Notifikasi : "+e);
         }
-        //suhu tidak disimpan di data rujukan, diambil dari pemeriksaan terakhir
         TSuhu.setText(Sequel.cariIsi("select pemeriksaan_ralan.suhu_tubuh from pemeriksaan_ralan where pemeriksaan_ralan.no_rawat=? order by pemeriksaan_ralan.tgl_perawatan desc,pemeriksaan_ralan.jam_rawat desc limit 1",TNoRw.getText()));
         pencarianfaskes=getPencarian();
-        rujukanlama=getRujukan();
+        rujukanlama=KdTenagaMedis.getText()+"|"+KdPpkRujukan.getText()+"|"+Keterangan.getText()+"|"+Instruksi.getText()+"|"+getPencarian();
     }
 
-    //PCare tidak menyediakan ubah rujukan Satu Sehat, yang diubah hanya data kunjungannya
     private void ganti() {
         try {
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
@@ -4001,6 +3968,7 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
                         KdAlergiMakanan.getText(),NmAlergiMakanan.getText(),KdAlergiUdara.getText(),NmAlergiUdara.getText(),KdAlergiObat.getText(),NmAlergiObat.getText(),KdPrognosa.getText(),NmPrognosa.getText(),
                         BridgingLogAPI.teks(TerapiNonObat.getText(),2000),BridgingLogAPI.teks(BMHP.getText(),2000),TNoRw.getText()
                     })==true){
+                    Sequel.mengedit("rujukan_resume_klinis","no_rawat=? and jenis='Rujukan'","tanggal=?",2,new String[]{Valid.SetTgl(TanggalPulang.getSelectedItem()+""),TNoRw.getText()});
                     JOptionPane.showMessageDialog(null,"Kunjungan "+nokunjunganlama+" berhasil diganti..!!");
                     emptTeks();
                     TabRawat.setSelectedIndex(1);
@@ -4128,9 +4096,15 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
         statusdiagnosa1="";
         statusdiagnosa2="";
         statusdiagnosa3="";
+        String nikpasien=Sequel.cariIsi("select pasien.no_ktp from pasien where pasien.no_ktp<>'' and pasien.no_rkm_medis=?",TNoRM.getText());
+        String nikdokter=Sequel.cariIsi("select pegawai.no_ktp from pegawai inner join maping_dokter_pcare on maping_dokter_pcare.kd_dokter=pegawai.nik where pegawai.no_ktp<>'' and maping_dokter_pcare.kd_dokter_pcare=?",KdTenagaMedis.getText());
         runBackground(() ->{
-            tampilIDPasien();
-            tampilIDDokter();
+            if(!nikpasien.equals("")){
+                IDPasien.setText(cekViaSatuSehat.tampilIDPasien(nikpasien));
+            }
+            if(!nikdokter.equals("")){
+                IDDokter.setText(cekViaSatuSehat.tampilIDParktisi(nikdokter));
+            }
         });
         if(cekKunjungan(TNoRw.getText())==true){
             if(IDEncounter.getText().equals("")){

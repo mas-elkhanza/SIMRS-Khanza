@@ -36,7 +36,7 @@ public class frmUtama extends javax.swing.JFrame {
     private  Connection koneksi=koneksiDB.condb();
     private  sekuel Sequel=new sekuel();
     private  String URL="",respon="";
-    private  SPDGTApi api;
+    private final SPDGTApi api=new SPDGTApi();
     private  HttpHeaders headers;
     private  HttpEntity requestEntity;
     private  JsonNode root;
@@ -178,7 +178,6 @@ public class frmUtama extends javax.swing.JFrame {
                         TeksArea.setText("");
                     }
                       
-                    api=new SPDGTApi();
                     try {
                         koneksi=koneksiDB.condb();
                         TeksArea.append("Memulai update SPDGT\n");

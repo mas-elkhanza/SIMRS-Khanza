@@ -47,9 +47,9 @@ public class ApiPcare {
         }        
     }
     
-    public String getHmac() {        
-        long GetUTCdatetimeAsString = GetUTCdatetimeAsString();
-        salt = Consid +"&"+String.valueOf(GetUTCdatetimeAsString);
+    //tanda tangan memakai waktu yang sama dengan X-timestamp, bila dihitung ulang bisa beda 1 detik dan ditolak BPJS
+    public String getHmac(String utc) {        
+        salt = Consid +"&"+utc;
         generateHmacSHA256Signature = null;
 	try {
 	    generateHmacSHA256Signature = generateHmacSHA256Signature(salt,Key);

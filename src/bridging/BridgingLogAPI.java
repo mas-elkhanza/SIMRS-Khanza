@@ -15,10 +15,8 @@ import java.sql.PreparedStatement;
  * @author perpustakaan
  */
 public class BridgingLogAPI {
-    //header tidak ikut dicatat karena berisi token, user key dan password
     public static void catat(String sistem,String method,String url,String kode,boolean berhasil,long mulai,String request,String response) {
         try {
-            //koneksi diambil setiap mencatat karena koneksi lama bisa sudah terputus
             Connection koneksi=koneksiDB.condb();
             PreparedStatement ps=koneksi.prepareStatement(
                     "insert into bridging_log_api(waktu,sistem,method,url,kode,status,durasi,request,response,nip) values(now(),?,?,?,?,?,?,?,?,?)");
@@ -43,7 +41,6 @@ public class BridgingLogAPI {
         }
     }
 
-    //isian hasil tempel bisa lebih panjang dari kolom atau berisi karakter yang tidak dikenal latin1, database menolak menyimpannya padahal data sudah terkirim
     public static String teks(String isi,int panjang) {
         if(isi==null){
             return "";

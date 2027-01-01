@@ -771,7 +771,10 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 int jumlahpasien,totaljumlahpasien=0;
                 double jasadokter;
                 while(rs.next()){
-                    jumlahpasien=jumlahdokter.getOrDefault(rs.getString("kd_dokter"),0);
+                    jumlahpasien=0;
+                    if(jumlahdokter.get(rs.getString("kd_dokter"))!=null){
+                        jumlahpasien=jumlahdokter.get(rs.getString("kd_dokter"));
+                    }
                     totaljumlahpasien=totaljumlahpasien+jumlahpasien;
                     jasadokter=feeperujukranap.getFeePerujukRanap()*jumlahpasien;
                     tabMode.addRow(new Object[]{

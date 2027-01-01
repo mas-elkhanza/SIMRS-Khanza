@@ -50,10 +50,10 @@ public final class DlgDkkSurveilansRalan extends javax.swing.JDialog {
     private Connection koneksi=koneksiDB.condb();
     private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
-    private PreparedStatement ps,ps2;
+    private PreparedStatement ps,ps2,ps3;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
-    private ResultSet rs,rs2;
+    private ResultSet rs,rs2,rs3;
     private int i=0,hr0s7=0,hr8s28=0,kr1th=0,th1s4=0,th5s9=0,th10s14=0,th15s19=0,th20s44=0,th45s54=0,th55s59=0,
                 th60s69=0,th70plus=0,laki=0,per=0,jml=0,ttl=0,jmltotal;
     /** Creates new form DlgLhtBiaya
@@ -640,6 +640,28 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
             jmltotal=0;
             while(rs.next()){
                 hr0s7=0;hr8s28=0;kr1th=0;th1s4=0;th5s9=0;th10s14=0;th15s19=0;th20s44=0;th45s54=0;th55s59=0;th60s69=0;th70plus=0;laki=0;per=0;jml=0;ttl=0;
+                HashMap<String,Integer> kunjungan=new HashMap<>();
+                ps3=koneksi.prepareStatement(
+                        "select reg_periksa.no_rkm_medis,count(diagnosa_pasien.no_rawat) as kunjungan from reg_periksa inner join diagnosa_pasien on reg_periksa.no_rawat=diagnosa_pasien.no_rawat where "+
+                        "diagnosa_pasien.status='Ralan' and reg_periksa.tgl_registrasi between ? and ? and diagnosa_pasien.kd_penyakit=? group by reg_periksa.no_rkm_medis");
+                try {
+                    ps3.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                    ps3.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                    ps3.setString(3,rs.getString("kd_penyakit"));
+                    rs3=ps3.executeQuery();
+                    while(rs3.next()){
+                        kunjungan.put(rs3.getString("no_rkm_medis"),rs3.getInt("kunjungan"));
+                    }
+                } catch (Exception e) {
+                    System.out.println("Notif : "+e);
+                } finally{
+                    if(rs3!=null){
+                        rs3.close();
+                    }
+                    if(ps3!=null){
+                        ps3.close();
+                    }
+                }
                 ps2.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+""));
                 ps2.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+""));
                 ps2.setString(3,rs.getString("kd_penyakit"));
@@ -647,11 +669,7 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                 while(rs2.next()){            
                     ttl=ttl+1;
                     jmltotal=jmltotal+1;
-                    if(Sequel.cariInteger("select count(diagnosa_pasien.no_rawat) from reg_periksa inner join diagnosa_pasien "+
-                        "on reg_periksa.no_rawat=diagnosa_pasien.no_rawat where "+
-                        "diagnosa_pasien.status='Ralan' and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and "+
-                        "'"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and diagnosa_pasien.kd_penyakit='"+rs.getString("kd_penyakit")+"' "+
-                        "and reg_periksa.no_rkm_medis='"+rs2.getString("no_rkm_medis")+"'")==1){
+                    if(kunjungan.getOrDefault(rs2.getString("no_rkm_medis"),0)==1){
                             switch (rs2.getString("jk")) {
                                 case "L":
                                     laki=laki+1;

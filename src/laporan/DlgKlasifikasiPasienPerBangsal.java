@@ -28,8 +28,8 @@ public class DlgKlasifikasiPasienPerBangsal extends javax.swing.JDialog {
     private final sekuel Sequel=new sekuel();
     private final validasi Valid=new validasi();
     private final Connection koneksi=koneksiDB.condb();
-    private PreparedStatement ps;
-    private ResultSet rs;
+    private PreparedStatement ps,ps2;
+    private ResultSet rs,rs2;
     private StringBuilder htmlContent;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
@@ -465,11 +465,31 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                     if((!rs.getString("nm_bangsal").toLowerCase().contains("apotek"))&&(!rs.getString("nm_bangsal").toLowerCase().contains("gudang"))&&(!rs.getString("nm_bangsal").toLowerCase().contains("depo"))&&(!rs.getString("nm_bangsal").toLowerCase().contains("farmasi"))){
                         pasien=Sequel.cariInteger("select count(DISTINCT data_klasifikasi_pasien_ranap.no_rawat) from data_klasifikasi_pasien_ranap inner join kamar inner join bangsal on data_klasifikasi_pasien_ranap.kd_kamar=kamar.kd_kamar and kamar.kd_bangsal=bangsal.kd_bangsal where data_klasifikasi_pasien_ranap.tanggal between ? and ? and kamar.kd_bangsal=?",Valid.SetTgl(Tgl1.getSelectedItem()+""),Valid.SetTgl(Tgl2.getSelectedItem()+""),rs.getString("kd_bangsal"));
                         jmlpasien=jmlpasien+pasien;
-                        Minimal=Sequel.cariInteger("select count(data_klasifikasi_pasien_ranap.Minimal) from data_klasifikasi_pasien_ranap inner join kamar inner join bangsal on data_klasifikasi_pasien_ranap.kd_kamar=kamar.kd_kamar and kamar.kd_bangsal=bangsal.kd_bangsal where data_klasifikasi_pasien_ranap.Minimal='IYA' and data_klasifikasi_pasien_ranap.tanggal between ? and ? and kamar.kd_bangsal=?",Valid.SetTgl(Tgl1.getSelectedItem()+""),Valid.SetTgl(Tgl2.getSelectedItem()+""),rs.getString("kd_bangsal"));
+                        ps2=koneksi.prepareStatement(
+                                "select sum(data_klasifikasi_pasien_ranap.Minimal='IYA') as Minimal,sum(data_klasifikasi_pasien_ranap.Partial='IYA') as Partial,sum(data_klasifikasi_pasien_ranap.Total='IYA') as Total "+
+                                "from data_klasifikasi_pasien_ranap inner join kamar inner join bangsal on data_klasifikasi_pasien_ranap.kd_kamar=kamar.kd_kamar and kamar.kd_bangsal=bangsal.kd_bangsal where data_klasifikasi_pasien_ranap.tanggal between ? and ? and kamar.kd_bangsal=?");
+                        try {
+                            ps2.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                            ps2.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                            ps2.setString(3,rs.getString("kd_bangsal"));
+                            rs2=ps2.executeQuery();
+                            if(rs2.next()){
+                                Minimal=rs2.getInt("Minimal");
+                                Partial=rs2.getInt("Partial");
+                                Total=rs2.getInt("Total");
+                            }
+                        } catch (Exception e) {
+                            System.out.println("Notif : "+e);
+                        } finally{
+                            if(rs2!=null){
+                                rs2.close();
+                            }
+                            if(ps2!=null){
+                                ps2.close();
+                            }
+                        }
                         jmlMinimal=jmlMinimal+Minimal;
-                        Partial=Sequel.cariInteger("select count(data_klasifikasi_pasien_ranap.Partial) from data_klasifikasi_pasien_ranap inner join kamar inner join bangsal on data_klasifikasi_pasien_ranap.kd_kamar=kamar.kd_kamar and kamar.kd_bangsal=bangsal.kd_bangsal where data_klasifikasi_pasien_ranap.Partial='IYA' and data_klasifikasi_pasien_ranap.tanggal between ? and ? and kamar.kd_bangsal=?",Valid.SetTgl(Tgl1.getSelectedItem()+""),Valid.SetTgl(Tgl2.getSelectedItem()+""),rs.getString("kd_bangsal"));
                         jmlPartial=jmlPartial+Partial;
-                        Total=Sequel.cariInteger("select count(data_klasifikasi_pasien_ranap.Total) from data_klasifikasi_pasien_ranap inner join kamar inner join bangsal on data_klasifikasi_pasien_ranap.kd_kamar=kamar.kd_kamar and kamar.kd_bangsal=bangsal.kd_bangsal where data_klasifikasi_pasien_ranap.Total='IYA' and data_klasifikasi_pasien_ranap.tanggal between ? and ? and kamar.kd_bangsal=?",Valid.SetTgl(Tgl1.getSelectedItem()+""),Valid.SetTgl(Tgl2.getSelectedItem()+""),rs.getString("kd_bangsal"));
                         jmlTotal=jmlTotal+Total;
                         htmlContent.append("<tr class='isi'>").
                                         append("<td valign='middle' align='center'>").append(i).append("</td>").

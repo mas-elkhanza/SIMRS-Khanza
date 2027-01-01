@@ -62,7 +62,7 @@ public final class BPJSRujukanKompetensi extends javax.swing.JDialog {
     private ResultSet rs;
     private int i=0;
     private ApiBPJSSisrute api=new ApiBPJSSisrute();
-    private ApiSatuSehatRujukan cekViaSatuSehat=new ApiSatuSehatRujukan();
+    private SatuSehatCekNIK cekViaSatuSehat=new SatuSehatCekNIK();
     private String URL="",requestJson="",user="",link="",utc="",idkriteria="",idfaskes="",pencarianfaskes="",alamattujuan="",stratatujuan="",norujukan="",norujukanlama="";
     private HttpHeaders headers;
     private HttpEntity requestEntity;
@@ -1616,7 +1616,15 @@ public final class BPJSRujukanKompetensi extends javax.swing.JDialog {
     private void MnSuratRujukanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnSuratRujukanActionPerformed
         if(tbObat.getSelectedRow()!= -1){
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-            cetakSurat(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString());
+            Map<String, Object> param = new HashMap<>();
+            param.put("namars",akses.getnamars());
+            param.put("alamatrs",akses.getalamatrs());
+            param.put("kotars",akses.getkabupatenrs());
+            param.put("propinsirs",akses.getpropinsirs());
+            param.put("kontakrs",akses.getkontakrs());
+            param.put("norujuk",tbObat.getValueAt(tbObat.getSelectedRow(),6).toString());
+            param.put("logo",cachelogo.getLogoBPJS());
+            Valid.MyReport("rptBridgingRujukanBPJS.jasper",param,"::[ Surat Rujukan Keluar Berbasis Kompetensi ]::");
             this.setCursor(Cursor.getDefaultCursor());
         }else{
             JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data rujukan yang mau dicetak...!!!!");
@@ -1643,7 +1651,11 @@ public final class BPJSRujukanKompetensi extends javax.swing.JDialog {
                     if(dokter.getTable().getSelectedRow()!= -1){
                         KdDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),0).toString());
                         NmDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),1).toString());
-                        tampilIDDokter();
+                        IDDokter.setText("");
+                        String nikdokter=Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.no_ktp<>'' and pegawai.nik=?",KdDokter.getText());
+                        if(!nikdokter.equals("")){
+                            IDDokter.setText(cekViaSatuSehat.tampilIDParktisi(nikdokter));
+                        }
                     }
                     BtnDokter.requestFocus();
                     dokter=null;
@@ -2182,7 +2194,22 @@ public final class BPJSRujukanKompetensi extends javax.swing.JDialog {
                     });
                 }
                 jejaringwilayah=response.path("JejaringWilayah");
-                tampilPropinsi();
+                Propinsi.removeAllItems();
+                for(JsonNode wilayah:jejaringwilayah){
+                    for(JsonNode list:wilayah.path("item")){
+                        if(list.path("linkId").asText().equals("1.1")){
+                            for(JsonNode pilihan:list.path("answerOption")){
+                                Propinsi.addItem(pilihan.path("valueCoding").path("code").asText()+" - "+pilihan.path("valueCoding").path("display").asText());
+                            }
+                        }
+                    }
+                }
+                for(int r=0;r<Propinsi.getItemCount();r++){
+                    if(Propinsi.getItemAt(r).toString().startsWith(koneksiDB.PROPINSISATUSEHAT()+" - ")){
+                        Propinsi.setSelectedIndex(r);
+                    }
+                }
+                tampilKabupaten();
             }else {
                 JOptionPane.showMessageDialog(null,nameNode.path("message").asText());
             }
@@ -2194,25 +2221,6 @@ public final class BPJSRujukanKompetensi extends javax.swing.JDialog {
                 JOptionPane.showMessageDialog(null,"Kriteria rujukan gagal diambil dari server BPJS...!");
             }
         }
-    }
-
-    private void tampilPropinsi() {
-        Propinsi.removeAllItems();
-        for(JsonNode wilayah:jejaringwilayah){
-            for(JsonNode list:wilayah.path("item")){
-                if(list.path("linkId").asText().equals("1.1")){
-                    for(JsonNode pilihan:list.path("answerOption")){
-                        Propinsi.addItem(pilihan.path("valueCoding").path("code").asText()+" - "+pilihan.path("valueCoding").path("display").asText());
-                    }
-                }
-            }
-        }
-        for(int r=0;r<Propinsi.getItemCount();r++){
-            if(Propinsi.getItemAt(r).toString().startsWith(koneksiDB.PROPINSISATUSEHAT()+" - ")){
-                Propinsi.setSelectedIndex(r);
-            }
-        }
-        tampilKabupaten();
     }
 
     private void tampilKabupaten() {
@@ -2303,32 +2311,10 @@ public final class BPJSRujukanKompetensi extends javax.swing.JDialog {
         }
     }
 
-    private synchronized void tampilIDDokter() {
-        String nik=Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?",KdDokter.getText());
-        IDDokter.setText("");
-        if((nik!=null)&&(nik.trim().length()==16)){
-            IDDokter.setText(cekViaSatuSehat.tampilIDPraktisi(nik.trim()));
-        }
-    }
-
-    private synchronized void tampilIDPasien() {
-        String nik=Sequel.cariIsi("select pasien.no_ktp from pasien where pasien.no_rkm_medis=?",TNoRM.getText());
-        IDPasien.setText("");
-        if((nik!=null)&&(nik.trim().length()==16)){
-            IDPasien.setText(cekViaSatuSehat.tampilIDPasien(nik.trim()));
-        }
-    }
-
     private boolean cekData() {
         if(ceksukses==true){
             JOptionPane.showMessageDialog(null,"Maaf, proses ke server BPJS masih berjalan. Silahkan tunggu sampai selesai..!!");
             return false;
-        }
-        if((!TNoRM.getText().equals(""))&&IDPasien.getText().trim().equals("")){
-            tampilIDPasien();
-        }
-        if((!KdDokter.getText().equals(""))&&IDDokter.getText().trim().equals("")){
-            tampilIDDokter();
         }
         if(TNoRw.getText().trim().equals("")||TPasien.getText().trim().equals("")){
             Valid.textKosong(TNoRw,"Pasien");
@@ -2441,7 +2427,6 @@ public final class BPJSRujukanKompetensi extends javax.swing.JDialog {
         }
     }
 
-    //rujukan baru dikirim ke Insert, rujukan yang dipilih dari Data Rujukan dikirim ke Update
     private void kirim() {
         try {
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
@@ -2541,7 +2526,6 @@ public final class BPJSRujukanKompetensi extends javax.swing.JDialog {
 
     private boolean ganti() {
         String nomorlama=Sequel.cariIsi("select bridging_rujukan_kompetensi.no_rujukan_satusehat from bridging_rujukan_kompetensi where bridging_rujukan_kompetensi.no_rujukan=?",norujukanlama),nomorbaru="",idservicerequest="";
-        //respon Update tidak selalu berisi nomor nasional, bila kosong nomor lama tetap dipakai
         try {
             response = root.path("response");
             if(response.isTextual()){
@@ -2580,7 +2564,6 @@ public final class BPJSRujukanKompetensi extends javax.swing.JDialog {
         if(hasil==true){
             Sequel.meghapus("bridging_rujukan_kompetensi_kriteria","no_rujukan",norujukanlama);
             hasil=simpanKriteria(norujukanlama);
-            //tujuan pada resume klinis yang sudah dibuat ikut diganti
             Sequel.mengedittf("rujukan_resume_klinis","no_rawat=? and jenis='Rujukan' and no_rujukan=?","no_rujukan=?,alamat_tujuan=?,tanggal=?,kd_faskes_tujuan=?,nm_faskes_tujuan=?",7,new String[]{
                 nomorbaru,BridgingLogAPI.teks(alamattujuan,250),Valid.SetTgl(TanggalRujukan.getSelectedItem()+""),KdPpkRujukan.getText(),BridgingLogAPI.teks(NmPpkRujukan.getText(),200),TNoRw.getText(),nomorlama
             });
@@ -2750,18 +2733,6 @@ public final class BPJSRujukanKompetensi extends javax.swing.JDialog {
             }
         }
         this.setCursor(Cursor.getDefaultCursor());
-    }
-
-    private void cetakSurat(String norujuk) {
-        Map<String, Object> param = new HashMap<>();
-        param.put("namars",akses.getnamars());
-        param.put("alamatrs",akses.getalamatrs());
-        param.put("kotars",akses.getkabupatenrs());
-        param.put("propinsirs",akses.getpropinsirs());
-        param.put("kontakrs",akses.getkontakrs());
-        param.put("norujuk",norujuk);
-        param.put("logo",cachelogo.getLogoBPJS());
-        Valid.MyReport("rptBridgingRujukanBPJS.jasper",param,"::[ Surat Rujukan Keluar Berbasis Kompetensi ]::");
     }
 
     private void tampilResume(String norujuk) {
@@ -3058,9 +3029,15 @@ public final class BPJSRujukanKompetensi extends javax.swing.JDialog {
                 }
             }
 
+            String nikpasien=Sequel.cariIsi("select pasien.no_ktp from pasien where pasien.no_ktp<>'' and pasien.no_rkm_medis=?",TNoRM.getText());
+            String nikdokter=Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.no_ktp<>'' and pegawai.nik=?",KdDokter.getText());
             runBackground(() ->{
-                tampilIDPasien();
-                tampilIDDokter();
+                if(!nikpasien.equals("")){
+                    IDPasien.setText(cekViaSatuSehat.tampilIDPasien(nikpasien));
+                }
+                if(!nikdokter.equals("")){
+                    IDDokter.setText(cekViaSatuSehat.tampilIDParktisi(nikdokter));
+                }
             });
             TCari.setText(TNoRw.getText());
             if(IDEncounter.getText().equals("")){

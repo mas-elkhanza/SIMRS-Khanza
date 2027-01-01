@@ -689,7 +689,10 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 i=1;   
                 ttlbatal=0;ttlperiksa=0;ttltotal=0;
                 while(rs.next()){
-                    jumlah=jumlahdokter.getOrDefault(rs.getString("kd_dokter"),new int[2]);
+                    jumlah=new int[2];
+                    if(jumlahdokter.get(rs.getString("kd_dokter"))!=null){
+                        jumlah=jumlahdokter.get(rs.getString("kd_dokter"));
+                    }
                     total=jumlah[0];
                     batal=jumlah[1];
                     periksa=total-batal;

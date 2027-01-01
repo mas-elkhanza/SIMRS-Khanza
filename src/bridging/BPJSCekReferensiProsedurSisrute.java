@@ -537,7 +537,6 @@ public final class BPJSCekReferensiProsedurSisrute extends javax.swing.JDialog {
 
     public void tampil(String cari) {
         try {
-            //daftar cukup diambil sekali dari server, pencarian berikutnya menyaring daftar yang sudah ada
             if(response==null){
                 headers = new HttpHeaders();
                 headers.setContentType(MediaType.APPLICATION_JSON);

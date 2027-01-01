@@ -63,7 +63,6 @@ public class ApiBPJSSisrute {
         }
     }
 
-    //rujukan FKTP memakai secret key dan cons id PCare
     public ApiBPJSSisrute(String secretkey,String consid){
         Key = secretkey;
         Consid = consid;
@@ -133,7 +132,6 @@ public class ApiBPJSSisrute {
             };
             factory.getHttpClient().getConnectionManager().getSchemeRegistry().register(scheme);
             factory.getHttpClient().getParams().setParameter("http.protocol.cookie-policy","ignoreCookies");
-            //permintaan yang menggantung dihentikan supaya form tidak terus menunggu
             HttpConnectionParams.setConnectionTimeout(factory.getHttpClient().getParams(),30000);
             HttpConnectionParams.setSoTimeout(factory.getHttpClient().getParams(),90000);
             rest=new RestTemplate(factory);
@@ -150,7 +148,6 @@ public class ApiBPJSSisrute {
             try {
                 respon=bacaRespon(getRest().exchange(url,method,permintaan,byte[].class).getBody());
             } catch (HttpClientErrorException | HttpServerErrorException e) {
-                //alasan penolakan ada di isi responnya
                 respon=bacaRespon(e.getResponseBodyAsByteArray());
             }
             isi=new String(respon,"UTF-8");

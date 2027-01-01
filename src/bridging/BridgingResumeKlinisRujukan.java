@@ -87,7 +87,7 @@ public final class BridgingResumeKlinisRujukan extends javax.swing.JDialog {
         setSize(628,674);
 
         tabMode=new DefaultTableModel(null,new Object[]{
-            "No.Rawat","No.RM","Nama Pasien","Jenis","Tanggal","Status","No.Rujukan (SSR)",
+            "No.Rawat","No.RM","Nama Pasien","Jenis","Tgl.Rujukan","Status","No.Rujukan (SSR)",
             "No.SEP","Kode Asal","Kode Tujuan","Faskes Tujuan","Alamat Tujuan","Kode Dokter","Dokter DPJP",
             "Keluhan Utama","Keadaan Umum","Kesadaran","GCS(E,V,M)","TD(mmHg)","Nadi(x/menit)","Suhu(C)",
             "RR(x/menit)","Kelainan","Alergi","Diagnosa","Kriteria Rujukan","Penunjang & Hasil","Terapi Diberikan",
@@ -400,7 +400,7 @@ public final class BridgingResumeKlinisRujukan extends javax.swing.JDialog {
         FormInput.add(Jenis);
         Jenis.setBounds(124, 40, 125, 23);
 
-        jLabel3.setText("Tanggal :");
+        jLabel3.setText("Tgl.Rujukan :");
         jLabel3.setName("jLabel3"); // NOI18N
         FormInput.add(jLabel3);
         jLabel3.setBounds(254, 40, 80, 23);
@@ -844,9 +844,9 @@ public final class BridgingResumeKlinisRujukan extends javax.swing.JDialog {
         panelGlass9.setPreferredSize(new java.awt.Dimension(44, 44));
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
-        jLabel26.setText("Tanggal :");
+        jLabel26.setText("Tgl.Rujukan :");
         jLabel26.setName("jLabel26"); // NOI18N
-        jLabel26.setPreferredSize(new java.awt.Dimension(52, 23));
+        jLabel26.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel26);
 
         DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
@@ -1193,7 +1193,7 @@ public final class BridgingResumeKlinisRujukan extends javax.swing.JDialog {
                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>").
                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis</b></td>").
-                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Rujukan</b></td>").
                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>").
                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rujukan (SSR)</b></td>").
                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.SEP</b></td>").
@@ -1647,7 +1647,6 @@ public final class BridgingResumeKlinisRujukan extends javax.swing.JDialog {
     private widget.Table tbObat;
     // End of variables declaration//GEN-END:variables
 
-    //kode asal dan kode tujuan memakai jenis kode yang sama, kode BPJS untuk rujukan BPJS/PCare dan kode Kemenkes untuk rujukan Satu Sehat
     public void setNoRm(String jenis,String norawat,String status,String norujukan,String nosep,String tanggal,String kodefaskesasal,String kodetujuan,String namatujuan,String alamattujuan,String kodedokter,String diagnosa,String alasan) {
         TabRawat.setSelectedIndex(0);
         kodeasal=kodefaskesasal;
@@ -1691,7 +1690,6 @@ public final class BridgingResumeKlinisRujukan extends javax.swing.JDialog {
         } catch (Exception e) {
             System.out.println("Notifikasi : "+e);
         }
-        //resume yang dibuat sebelum nomor rujukan terbit dilanjutkan memakai nomor yang baru terbit
         if((!norujukan.equals(""))&&(Sequel.cariInteger("select count(rujukan_resume_klinis.no_rawat) from rujukan_resume_klinis where rujukan_resume_klinis.no_rujukan='' and rujukan_resume_klinis.jenis='"+jenis+"' and rujukan_resume_klinis.no_rawat=?",norawat)>0)){
             Sequel.mengedittf("rujukan_resume_klinis","no_rawat=? and jenis=? and no_rujukan=''","no_rujukan=?",3,new String[]{norujukan,norawat,jenis});
         }
@@ -1701,7 +1699,6 @@ public final class BridgingResumeKlinisRujukan extends javax.swing.JDialog {
         }
         TCari.setText(norawat);
         tampil();
-        //resume yang sudah pernah disimpan langsung dibuka di Data Resume Klinis
         for(i=0;i<tbObat.getRowCount();i++){
             if(tbObat.getValueAt(i,3).toString().equals(jenis)&&tbObat.getValueAt(i,6).toString().equals(norujukan)){
                 tbObat.setRowSelectionInterval(i,i);
@@ -1834,7 +1831,6 @@ public final class BridgingResumeKlinisRujukan extends javax.swing.JDialog {
         Kelainan.setText("");
         Alergi.setText("");
         try {
-            //pemeriksaan terakhir, pasien rawat inap yang belum diperiksa di ruangan memakai pemeriksaan rawat jalan/IGD
             sql="";
             for(String tabel:(Status.getText().equals("Ranap")?new String[]{"pemeriksaan_ranap","pemeriksaan_ralan"}:new String[]{"pemeriksaan_ralan"})){
                 if(sql.equals("")){
@@ -1879,7 +1875,6 @@ public final class BridgingResumeKlinisRujukan extends javax.swing.JDialog {
             System.out.println("Notifikasi : "+e);
         }
 
-        //hasil lab digabung per pemeriksaan
         StringBuilder penunjang = new StringBuilder();
         try {
             ps=koneksi.prepareStatement(
@@ -1924,7 +1919,6 @@ public final class BridgingResumeKlinisRujukan extends javax.swing.JDialog {
                 "where detail_pemberian_obat.no_rawat=? group by databarang.nama_brng,databarang.kode_sat order by databarang.nama_brng"));
         sql=getBaris("select concat(prosedur_pasien.kode,' ',icd9.deskripsi_panjang) from prosedur_pasien inner join icd9 on icd9.kode=prosedur_pasien.kode where prosedur_pasien.no_rawat=? order by prosedur_pasien.status,prosedur_pasien.prioritas")+
             getBaris("select distinct paket_operasi.nm_perawatan from operasi inner join paket_operasi on paket_operasi.kode_paket=operasi.kode_paket where operasi.no_rawat=? order by paket_operasi.nm_perawatan");
-        //prosedur ICD-9-CM belum diisi, memakai tindakan yang sudah diinput
         if(sql.equals("")){
             for(String tabel:new String[]{"rawat_jl_dr","rawat_jl_drpr","rawat_jl_pr"}){
                 sql=sql+getBaris("select distinct jns_perawatan.nm_perawatan from "+tabel+" inner join jns_perawatan on jns_perawatan.kd_jenis_prw="+tabel+".kd_jenis_prw where "+tabel+".no_rawat=? order by jns_perawatan.nm_perawatan");
@@ -1936,7 +1930,6 @@ public final class BridgingResumeKlinisRujukan extends javax.swing.JDialog {
         Tindakan.setText(sql);
     }
 
-    //satu data satu baris, baris baru di dalam data dijadikan spasi
     private String getBaris(String query) {
         StringBuilder baris = new StringBuilder();
         try {
@@ -2076,7 +2069,6 @@ public final class BridgingResumeKlinisRujukan extends javax.swing.JDialog {
         return param;
     }
 
-    //kriteria memakai angka 1,2,3 dan lainnya memakai huruf a,b,c sesuai format surat rujukan
     private String getUrutan(String isi,boolean angka) {
         StringBuilder urutan = new StringBuilder();
         int nomor=0;

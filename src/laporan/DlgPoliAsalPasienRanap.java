@@ -758,7 +758,10 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 rs=ps.executeQuery();
                 int jumlahpasien=0,totaljumlahpasien=0;
                 while(rs.next()){
-                    jumlahpasien=jumlahpoli.getOrDefault(rs.getString("kd_poli"),0);
+                    jumlahpasien=0;
+                    if(jumlahpoli.get(rs.getString("kd_poli"))!=null){
+                        jumlahpasien=jumlahpoli.get(rs.getString("kd_poli"));
+                    }
                        
                     totaljumlahpasien=totaljumlahpasien+jumlahpasien;
                     tabMode.addRow(new Object[]{

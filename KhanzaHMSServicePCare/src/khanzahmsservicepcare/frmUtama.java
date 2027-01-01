@@ -458,7 +458,7 @@ public class frmUtama extends javax.swing.JFrame {
                                     headers.add("X-cons-id",considapi);
                                     utc=String.valueOf(api.GetUTCdatetimeAsString());
                                     headers.add("X-timestamp",utc);            
-                                    headers.add("X-signature",api.getHmac());
+                                    headers.add("X-signature",api.getHmac(utc));
                                     headers.add("X-authorization","Basic "+Base64.encodeBase64String(otorisasi.getBytes()));
                                     headers.add("user_key",userkeyapi);
                                     requestJson ="{" +
@@ -566,7 +566,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                         headerscari.add("X-cons-id",considapi);
                                                         utc=String.valueOf(api.GetUTCdatetimeAsString());
                                                         headerscari.add("X-timestamp",utc);
-                                                        headerscari.add("X-signature",api.getHmac());
+                                                        headerscari.add("X-signature",api.getHmac(utc));
                                                         headerscari.add("X-authorization","Basic "+Base64.encodeBase64String(otorisasi.getBytes()));
                                                         headerscari.add("user_key",userkeyapi);
                                                         if(ChkRujukLanjut.isSelected()==false){
@@ -730,7 +730,7 @@ public class frmUtama extends javax.swing.JFrame {
                                     headerscari.add("X-cons-id",considapi);
                                     utc=String.valueOf(api.GetUTCdatetimeAsString());
                                     headerscari.add("X-timestamp",utc);
-                                    headerscari.add("X-signature",api.getHmac());
+                                    headerscari.add("X-signature",api.getHmac(utc));
                                     headerscari.add("X-authorization","Basic "+Base64.encodeBase64String(otorisasi.getBytes()));
                                     headerscari.add("user_key",userkeyapi);
                                     requestJson ="{" +
@@ -858,7 +858,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                 headers.add("X-cons-id",considapi);
                                                 utc=String.valueOf(api.GetUTCdatetimeAsString());
                                                 headers.add("X-timestamp",utc);            
-                                                headers.add("X-signature",api.getHmac());
+                                                headers.add("X-signature",api.getHmac(utc));
                                                 headers.add("X-authorization","Basic "+Base64.encodeBase64String(otorisasi.getBytes()));
                                                 headers.add("user_key",userkeyapi);
                                                 requestJson ="{" +
@@ -945,7 +945,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                 headers.add("X-cons-id",considapi);
                                                 utc=String.valueOf(api.GetUTCdatetimeAsString());
                                                 headers.add("X-timestamp",utc);            
-                                                headers.add("X-signature",api.getHmac());
+                                                headers.add("X-signature",api.getHmac(utc));
                                                 headers.add("X-authorization","Basic "+Base64.encodeBase64String(otorisasi.getBytes()));
                                                 headers.add("user_key",userkeyapi);
                                                 requestJson ="{" +
@@ -1022,7 +1022,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                 headers.add("X-cons-id",considapi);
                                                 utc=String.valueOf(api.GetUTCdatetimeAsString());
                                                 headers.add("X-timestamp",utc);            
-                                                headers.add("X-signature",api.getHmac());
+                                                headers.add("X-signature",api.getHmac(utc));
                                                 headers.add("X-authorization","Basic "+Base64.encodeBase64String(otorisasi.getBytes()));
                                                 headers.add("user_key",userkeyapi);
                                                 requestJson ="{" +
@@ -1099,7 +1099,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                 headers.add("X-cons-id",considapi);
                                                 utc=String.valueOf(api.GetUTCdatetimeAsString());
                                                 headers.add("X-timestamp",utc);            
-                                                headers.add("X-signature",api.getHmac());
+                                                headers.add("X-signature",api.getHmac(utc));
                                                 headers.add("X-authorization","Basic "+Base64.encodeBase64String(otorisasi.getBytes()));
                                                 headers.add("user_key",userkeyapi);
                                                 requestJson ="{" +
@@ -1176,7 +1176,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                 headers.add("X-cons-id",considapi);
                                                 utc=String.valueOf(api.GetUTCdatetimeAsString());
                                                 headers.add("X-timestamp",utc);            
-                                                headers.add("X-signature",api.getHmac());
+                                                headers.add("X-signature",api.getHmac(utc));
                                                 headers.add("X-authorization","Basic "+Base64.encodeBase64String(otorisasi.getBytes()));
                                                 headers.add("user_key",userkeyapi);
                                                 requestJson ="{" +
@@ -1253,7 +1253,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                 headers.add("X-cons-id",considapi);
                                                 utc=String.valueOf(api.GetUTCdatetimeAsString());
                                                 headers.add("X-timestamp",utc);            
-                                                headers.add("X-signature",api.getHmac());
+                                                headers.add("X-signature",api.getHmac(utc));
                                                 headers.add("X-authorization","Basic "+Base64.encodeBase64String(otorisasi.getBytes()));
                                                 headers.add("user_key",userkeyapi);
                                                 requestJson ="{" +
@@ -1330,7 +1330,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                 headers.add("X-cons-id",considapi);
                                                 utc=String.valueOf(api.GetUTCdatetimeAsString());
                                                 headers.add("X-timestamp",utc);            
-                                                headers.add("X-signature",api.getHmac());
+                                                headers.add("X-signature",api.getHmac(utc));
                                                 headers.add("X-authorization","Basic "+Base64.encodeBase64String(otorisasi.getBytes()));
                                                 headers.add("user_key",userkeyapi);
                                                 requestJson ="{" +

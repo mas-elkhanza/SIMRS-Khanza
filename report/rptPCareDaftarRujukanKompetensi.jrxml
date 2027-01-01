@@ -19,11 +19,11 @@
 	<parameter name="tanggal2" class="java.lang.String"/>
 	<parameter name="parameter" class="java.lang.String"/>
 	<queryString>
-		<![CDATA[select pcare_rujuk_subspesialis.noKartu,pcare_rujuk_subspesialis.no_rawat,pcare_rujuk_subspesialis.no_rkm_medis,pcare_rujuk_subspesialis.nm_pasien,pcare_rujuk_subspesialis.tglDaftar,
+		<![CDATA[select pcare_rujuk_subspesialis.noKartu,pcare_rujuk_subspesialis.no_rawat,pcare_rujuk_subspesialis.no_rkm_medis,pcare_rujuk_subspesialis.nm_pasien,pcare_rujuk_subspesialis.tglPulang,
 pcare_rujuk_subspesialis.noKunjungan,pcare_rujuk_subspesialis.nmPPK,pcare_rujuk_subspesialis.nmPoli,pcare_rujuk_subspesialis.tglEstRujuk,pcare_rujuk_kompetensi.no_rujukan_satusehat,
 pcare_rujuk_subspesialis.nmDiag1,pcare_rujuk_subspesialis.nmSubSpesialis
 from pcare_rujuk_kompetensi inner join pcare_rujuk_subspesialis on pcare_rujuk_subspesialis.no_rawat=pcare_rujuk_kompetensi.no_rawat
-where pcare_rujuk_subspesialis.tglDaftar between $P{tanggal1} and $P{tanggal2} and (
+where pcare_rujuk_subspesialis.tglPulang between $P{tanggal1} and $P{tanggal2} and (
 pcare_rujuk_subspesialis.no_rawat like $P{parameter} or
 pcare_rujuk_subspesialis.noKunjungan like $P{parameter} or
 pcare_rujuk_kompetensi.no_rujukan_satusehat like $P{parameter} or
@@ -34,7 +34,7 @@ pcare_rujuk_subspesialis.nmPPK like $P{parameter} or
 pcare_rujuk_subspesialis.kdDiag1 like $P{parameter} or
 pcare_rujuk_subspesialis.nmDiag1 like $P{parameter} or
 pcare_rujuk_subspesialis.nmSubSpesialis like $P{parameter})
-order by pcare_rujuk_subspesialis.tglDaftar,pcare_rujuk_subspesialis.no_rawat]]>
+order by pcare_rujuk_subspesialis.tglPulang,pcare_rujuk_subspesialis.no_rawat]]>
 	</queryString>
 	<field name="noKartu" class="java.lang.String">
 		<fieldDescription><![CDATA[]]></fieldDescription>
@@ -48,7 +48,7 @@ order by pcare_rujuk_subspesialis.tglDaftar,pcare_rujuk_subspesialis.no_rawat]]>
 	<field name="nama_pasien" class="java.lang.String">
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
-	<field name="tglDaftar" class="java.sql.Date">
+	<field name="tglPulang" class="java.sql.Date">
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
 	<field name="noKunjungan" class="java.lang.String">
@@ -148,7 +148,7 @@ order by pcare_rujuk_subspesialis.tglDaftar,pcare_rujuk_subspesialis.no_rawat]]>
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<text><![CDATA[Tgl.Daftar]]></text>
+				<text><![CDATA[Tgl.Rujukan]]></text>
 			</staticText>
 			<staticText>
 				<reportElement stretchType="RelativeToBandHeight" mode="Opaque" x="748" y="0" width="54" height="18" forecolor="#000000" backcolor="#F0F0DC" uuid="9a661b0d-2225-4379-86ee-710f5215c150"/>
@@ -284,7 +284,7 @@ order by pcare_rujuk_subspesialis.tglDaftar,pcare_rujuk_subspesialis.no_rawat]]>
 					<font fontName="Tahoma" size="7"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{tglDaftar}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{tglPulang}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="304" y="0" width="67" height="10" uuid="0e361893-6a82-4561-aa6c-f1e53ddd0153"/>

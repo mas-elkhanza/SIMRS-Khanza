@@ -26,8 +26,8 @@ public class DlgHAIsPerBangsal extends javax.swing.JDialog {
     private final sekuel Sequel=new sekuel();
     private final validasi Valid=new validasi();
     private final Connection koneksi=koneksiDB.condb();
-    private PreparedStatement ps;
-    private ResultSet rs;
+    private PreparedStatement ps,ps2;
+    private ResultSet rs,rs2;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
     private StringBuilder htmlContent;
@@ -482,39 +482,60 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                     if((!rs.getString("nm_bangsal").toLowerCase().contains("apotek"))&&(!rs.getString("nm_bangsal").toLowerCase().contains("gudang"))&&(!rs.getString("nm_bangsal").toLowerCase().contains("depo"))&&(!rs.getString("nm_bangsal").toLowerCase().contains("farmasi"))){
                         pasien=Sequel.cariInteger("select count(DISTINCT data_HAIs.no_rawat) from data_HAIs inner join kamar inner join bangsal on data_HAIs.kd_kamar=kamar.kd_kamar and kamar.kd_bangsal=bangsal.kd_bangsal where data_HAIs.tanggal between ? and ? and kamar.kd_bangsal=?",Valid.SetTgl(Tgl1.getSelectedItem()+""),Valid.SetTgl(Tgl2.getSelectedItem()+""),rs.getString("kd_bangsal"));
                         jmlpasien=jmlpasien+pasien;
-                        ETT=Sequel.cariInteger("select sum(data_HAIs.ETT) from data_HAIs inner join kamar inner join bangsal on data_HAIs.kd_kamar=kamar.kd_kamar and kamar.kd_bangsal=bangsal.kd_bangsal where data_HAIs.tanggal between ? and ? and kamar.kd_bangsal=?",Valid.SetTgl(Tgl1.getSelectedItem()+""),Valid.SetTgl(Tgl2.getSelectedItem()+""),rs.getString("kd_bangsal"));
+                        ps2=koneksi.prepareStatement(
+                                "select sum(data_HAIs.ETT) as ETT,sum(data_HAIs.CVL) as CVL,sum(data_HAIs.IVL) as IVL,sum(data_HAIs.UC) as UC,sum(data_HAIs.VAP) as VAP,sum(data_HAIs.IAD) as IAD,sum(data_HAIs.PLEB) as PLEB,sum(data_HAIs.ISK) as ISK,sum(data_HAIs.ILO) as ILO,"+
+                                "sum(data_HAIs.HAP) as HAP,sum(data_HAIs.Tinea) as Tinea,sum(data_HAIs.Scabies) as Scabies,sum(data_HAIs.DEKU='IYA') as deku,sum(data_HAIs.SPUTUM<>'') as sputum,sum(data_HAIs.DARAH<>'') as darah,sum(data_HAIs.URINE<>'') as urine,sum(data_HAIs.ANTIBIOTIK<>'') as ANTIBIOTIK "+
+                                "from data_HAIs inner join kamar inner join bangsal on data_HAIs.kd_kamar=kamar.kd_kamar and kamar.kd_bangsal=bangsal.kd_bangsal where data_HAIs.tanggal between ? and ? and kamar.kd_bangsal=?");
+                        try {
+                            ps2.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                            ps2.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                            ps2.setString(3,rs.getString("kd_bangsal"));
+                            rs2=ps2.executeQuery();
+                            if(rs2.next()){
+                                ETT=rs2.getInt("ETT");
+                                CVL=rs2.getInt("CVL");
+                                IVL=rs2.getInt("IVL");
+                                UC=rs2.getInt("UC");
+                                VAP=rs2.getInt("VAP");
+                                IAD=rs2.getInt("IAD");
+                                PLEB=rs2.getInt("PLEB");
+                                ISK=rs2.getInt("ISK");
+                                ILO=rs2.getInt("ILO");
+                                HAP=rs2.getInt("HAP");
+                                Tinea=rs2.getInt("Tinea");
+                                Scabies=rs2.getInt("Scabies");
+                                deku=rs2.getInt("deku");
+                                sputum=rs2.getInt("sputum");
+                                darah=rs2.getInt("darah");
+                                urine=rs2.getInt("urine");
+                                ANTIBIOTIK=rs2.getInt("ANTIBIOTIK");
+                            }
+                        } catch (Exception e) {
+                            System.out.println("Notif : "+e);
+                        } finally{
+                            if(rs2!=null){
+                                rs2.close();
+                            }
+                            if(ps2!=null){
+                                ps2.close();
+                            }
+                        }
                         jmlETT=jmlETT+ETT;
-                        CVL=Sequel.cariInteger("select sum(data_HAIs.CVL) from data_HAIs inner join kamar inner join bangsal on data_HAIs.kd_kamar=kamar.kd_kamar and kamar.kd_bangsal=bangsal.kd_bangsal where data_HAIs.tanggal between ? and ? and kamar.kd_bangsal=?",Valid.SetTgl(Tgl1.getSelectedItem()+""),Valid.SetTgl(Tgl2.getSelectedItem()+""),rs.getString("kd_bangsal"));
                         jmlCVL=jmlCVL+CVL;
-                        IVL=Sequel.cariInteger("select sum(data_HAIs.IVL) from data_HAIs inner join kamar inner join bangsal on data_HAIs.kd_kamar=kamar.kd_kamar and kamar.kd_bangsal=bangsal.kd_bangsal where data_HAIs.tanggal between ? and ? and kamar.kd_bangsal=?",Valid.SetTgl(Tgl1.getSelectedItem()+""),Valid.SetTgl(Tgl2.getSelectedItem()+""),rs.getString("kd_bangsal"));
                         jmlIVL=jmlIVL+IVL;
-                        UC=Sequel.cariInteger("select sum(data_HAIs.UC) from data_HAIs inner join kamar inner join bangsal on data_HAIs.kd_kamar=kamar.kd_kamar and kamar.kd_bangsal=bangsal.kd_bangsal where data_HAIs.tanggal between ? and ? and kamar.kd_bangsal=?",Valid.SetTgl(Tgl1.getSelectedItem()+""),Valid.SetTgl(Tgl2.getSelectedItem()+""),rs.getString("kd_bangsal"));
                         jmlUC=jmlUC+UC;
-                        VAP=Sequel.cariInteger("select sum(data_HAIs.VAP) from data_HAIs inner join kamar inner join bangsal on data_HAIs.kd_kamar=kamar.kd_kamar and kamar.kd_bangsal=bangsal.kd_bangsal where data_HAIs.tanggal between ? and ? and kamar.kd_bangsal=?",Valid.SetTgl(Tgl1.getSelectedItem()+""),Valid.SetTgl(Tgl2.getSelectedItem()+""),rs.getString("kd_bangsal"));
                         jmlVAP=jmlVAP+VAP;
-                        IAD=Sequel.cariInteger("select sum(data_HAIs.IAD) from data_HAIs inner join kamar inner join bangsal on data_HAIs.kd_kamar=kamar.kd_kamar and kamar.kd_bangsal=bangsal.kd_bangsal where data_HAIs.tanggal between ? and ? and kamar.kd_bangsal=?",Valid.SetTgl(Tgl1.getSelectedItem()+""),Valid.SetTgl(Tgl2.getSelectedItem()+""),rs.getString("kd_bangsal"));
                         jmlIAD=jmlIAD+IAD;
-                        PLEB=Sequel.cariInteger("select sum(data_HAIs.PLEB) from data_HAIs inner join kamar inner join bangsal on data_HAIs.kd_kamar=kamar.kd_kamar and kamar.kd_bangsal=bangsal.kd_bangsal where data_HAIs.tanggal between ? and ? and kamar.kd_bangsal=?",Valid.SetTgl(Tgl1.getSelectedItem()+""),Valid.SetTgl(Tgl2.getSelectedItem()+""),rs.getString("kd_bangsal"));
                         jmlPLEB=jmlPLEB+PLEB;
-                        ISK=Sequel.cariInteger("select sum(data_HAIs.ISK) from data_HAIs inner join kamar inner join bangsal on data_HAIs.kd_kamar=kamar.kd_kamar and kamar.kd_bangsal=bangsal.kd_bangsal where data_HAIs.tanggal between ? and ? and kamar.kd_bangsal=?",Valid.SetTgl(Tgl1.getSelectedItem()+""),Valid.SetTgl(Tgl2.getSelectedItem()+""),rs.getString("kd_bangsal"));
                         jmlISK=jmlISK+ISK;
-                        ILO=Sequel.cariInteger("select sum(data_HAIs.ILO) from data_HAIs inner join kamar inner join bangsal on data_HAIs.kd_kamar=kamar.kd_kamar and kamar.kd_bangsal=bangsal.kd_bangsal where data_HAIs.tanggal between ? and ? and kamar.kd_bangsal=?",Valid.SetTgl(Tgl1.getSelectedItem()+""),Valid.SetTgl(Tgl2.getSelectedItem()+""),rs.getString("kd_bangsal"));
                         jmlILO=jmlILO+ILO;
-                        HAP=Sequel.cariInteger("select sum(data_HAIs.HAP) from data_HAIs inner join kamar inner join bangsal on data_HAIs.kd_kamar=kamar.kd_kamar and kamar.kd_bangsal=bangsal.kd_bangsal where data_HAIs.tanggal between ? and ? and kamar.kd_bangsal=?",Valid.SetTgl(Tgl1.getSelectedItem()+""),Valid.SetTgl(Tgl2.getSelectedItem()+""),rs.getString("kd_bangsal"));
                         jmlHAP=jmlHAP+HAP;
-                        Tinea=Sequel.cariInteger("select sum(data_HAIs.Tinea) from data_HAIs inner join kamar inner join bangsal on data_HAIs.kd_kamar=kamar.kd_kamar and kamar.kd_bangsal=bangsal.kd_bangsal where data_HAIs.tanggal between ? and ? and kamar.kd_bangsal=?",Valid.SetTgl(Tgl1.getSelectedItem()+""),Valid.SetTgl(Tgl2.getSelectedItem()+""),rs.getString("kd_bangsal"));
                         jmlTinea=jmlTinea+Tinea;
-                        Scabies=Sequel.cariInteger("select sum(data_HAIs.Scabies) from data_HAIs inner join kamar inner join bangsal on data_HAIs.kd_kamar=kamar.kd_kamar and kamar.kd_bangsal=bangsal.kd_bangsal where data_HAIs.tanggal between ? and ? and kamar.kd_bangsal=?",Valid.SetTgl(Tgl1.getSelectedItem()+""),Valid.SetTgl(Tgl2.getSelectedItem()+""),rs.getString("kd_bangsal"));
                         jmlScabies=jmlScabies+Scabies;
-                        deku=Sequel.cariInteger("select count(data_HAIs.no_rawat) from data_HAIs inner join kamar inner join bangsal on data_HAIs.kd_kamar=kamar.kd_kamar and kamar.kd_bangsal=bangsal.kd_bangsal where data_HAIs.DEKU='IYA' and data_HAIs.tanggal between ? and ? and kamar.kd_bangsal=?",Valid.SetTgl(Tgl1.getSelectedItem()+""),Valid.SetTgl(Tgl2.getSelectedItem()+""),rs.getString("kd_bangsal"));
                         jmldeku=jmldeku+deku;
-                        sputum=Sequel.cariInteger("select count(data_HAIs.no_rawat) from data_HAIs inner join kamar inner join bangsal on data_HAIs.kd_kamar=kamar.kd_kamar and kamar.kd_bangsal=bangsal.kd_bangsal where data_HAIs.SPUTUM<>'' and data_HAIs.tanggal between ? and ? and kamar.kd_bangsal=?",Valid.SetTgl(Tgl1.getSelectedItem()+""),Valid.SetTgl(Tgl2.getSelectedItem()+""),rs.getString("kd_bangsal"));
                         jmlsputum=jmlsputum+sputum;
-                        darah=Sequel.cariInteger("select count(data_HAIs.no_rawat) from data_HAIs inner join kamar inner join bangsal on data_HAIs.kd_kamar=kamar.kd_kamar and kamar.kd_bangsal=bangsal.kd_bangsal where data_HAIs.DARAH<>'' and data_HAIs.tanggal between ? and ? and kamar.kd_bangsal=?",Valid.SetTgl(Tgl1.getSelectedItem()+""),Valid.SetTgl(Tgl2.getSelectedItem()+""),rs.getString("kd_bangsal"));
                         jmldarah=jmldarah+darah;
-                        urine=Sequel.cariInteger("select count(data_HAIs.no_rawat) from data_HAIs inner join kamar inner join bangsal on data_HAIs.kd_kamar=kamar.kd_kamar and kamar.kd_bangsal=bangsal.kd_bangsal where data_HAIs.URINE<>'' and data_HAIs.tanggal between ? and ? and kamar.kd_bangsal=?",Valid.SetTgl(Tgl1.getSelectedItem()+""),Valid.SetTgl(Tgl2.getSelectedItem()+""),rs.getString("kd_bangsal"));
                         jmlurine=jmlurine+urine;
-                        ANTIBIOTIK=Sequel.cariInteger("select count(data_HAIs.no_rawat) from data_HAIs inner join kamar inner join bangsal on data_HAIs.kd_kamar=kamar.kd_kamar and kamar.kd_bangsal=bangsal.kd_bangsal where data_HAIs.ANTIBIOTIK<>'' and data_HAIs.tanggal between ? and ? and kamar.kd_bangsal=?",Valid.SetTgl(Tgl1.getSelectedItem()+""),Valid.SetTgl(Tgl2.getSelectedItem()+""),rs.getString("kd_bangsal"));
                         jmlANTIBIOTIK=jmlANTIBIOTIK+ANTIBIOTIK;
                         htmlContent.append("<tr class='isi'>").
                                         append("<td valign='middle' align='center'>").append(i).append("</td>").

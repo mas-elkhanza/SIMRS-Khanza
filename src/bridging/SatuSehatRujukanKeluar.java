@@ -63,8 +63,10 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
     private validasi Valid=new validasi();
     private PreparedStatement ps;
     private ResultSet rs;
-    private int i=0,urutan=0;
+    private int i=0;
+    private SimpleDateFormat formatsatusehat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ssXXX"),formatkhanza = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
     private ApiSatuSehatRujukan api=new ApiSatuSehatRujukan();
+    private SatuSehatCekNIK cekViaSatuSehat=new SatuSehatCekNIK();
     private String json="",idorganisasi="",idtaskkriteria="",idtaskfaskes="",idcareplan="",idcondition="",jsonkriteria="",diagnosakriteria="",pencarianfaskes="",idtasktunggu="",diagnosatunggu="",alarm="";
     private ObjectMapper mapper = new ObjectMapper();
     private JsonNode root;
@@ -105,7 +107,7 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
         setSize(628,674);
 
         tabMode=new DefaultTableModel(null,new Object[]{
-            "No.Rawat","No.RM","Nama Pasien","Jenis","Tanggal","Kode Diagnosa","Nama Diagnosa",
+            "No.Rawat","No.RM","Nama Pasien","Jenis","Tgl.Rujukan","Kode Diagnosa","Nama Diagnosa",
             "Dokter Perujuk","Kelompok Layanan","Faskes Tujuan","No.Rujukan Nasional","ID Service Request","Status",
             "Jawaban","Respon(Menit)"
         }){
@@ -337,11 +339,11 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
         jLabel20 = new widget.Label();
         DTPCari1 = new widget.Tanggal();
         jLabel21 = new widget.Label();
-        CmbStatus = new widget.ComboBox();
-        jLabel25 = new widget.Label();
-        CmbJenis = new widget.ComboBox();
-        jLabel24 = new widget.Label();
         DTPCari2 = new widget.Tanggal();
+        jLabel24 = new widget.Label();
+        CmbJenis = new widget.ComboBox();
+        jLabel25 = new widget.Label();
+        CmbStatus = new widget.ComboBox();
         jLabel22 = new widget.Label();
         TCari = new widget.TextBox();
         BtnCari = new widget.Button();
@@ -350,8 +352,8 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
         panelGlass8 = new widget.panelisi();
         BtnSimpan = new widget.Button();
         BtnBatal = new widget.Button();
-        BtnEdit = new widget.Button();
         BtnHapus = new widget.Button();
+        BtnEdit = new widget.Button();
         BtnPrint = new widget.Button();
         BtnAll = new widget.Button();
         BtnKeluar = new widget.Button();
@@ -432,7 +434,6 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
 
         TabRawat.setBackground(new java.awt.Color(254, 255, 254));
         TabRawat.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
-        TabRawat.setForeground(new java.awt.Color(50, 50, 50));
         TabRawat.setName("TabRawat"); // NOI18N
         TabRawat.setPreferredSize(new java.awt.Dimension(457, 480));
         TabRawat.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -659,6 +660,7 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
             }
         });
         ScrollKriteria.setViewportView(tbKriteria);
+
         FormInput.add(ScrollKriteria);
         ScrollKriteria.setBounds(124, 220, 580, 95);
 
@@ -740,6 +742,7 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
         tbFaskes.setToolTipText("Silahkan centang faskes yang mau dimintai persetujuan");
         tbFaskes.setName("tbFaskes"); // NOI18N
         ScrollFaskes.setViewportView(tbFaskes);
+
         FormInput.add(ScrollFaskes);
         ScrollFaskes.setBounds(124, 350, 580, 170);
 
@@ -891,8 +894,11 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
         jLabelInfo.setName("jLabelInfo"); // NOI18N
         FormInput.add(jLabelInfo);
         jLabelInfo.setBounds(124, 675, 622, 23);
+
         scrollInput.setViewportView(FormInput);
+
         internalFrame2.add(scrollInput, java.awt.BorderLayout.CENTER);
+
         TabRawat.addTab("Input Rujukan", internalFrame2);
 
         internalFrame3.setBorder(null);
@@ -917,22 +923,22 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
             }
         });
         Scroll.setViewportView(tbObat);
+
         internalFrame3.add(Scroll, java.awt.BorderLayout.CENTER);
 
         panelGlass9.setName("panelGlass9"); // NOI18N
         panelGlass9.setPreferredSize(new java.awt.Dimension(44, 44));
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
-        jLabel20.setText("Tanggal :");
+        jLabel20.setText("Tgl.Rujukan :");
         jLabel20.setName("jLabel20"); // NOI18N
-        jLabel20.setPreferredSize(new java.awt.Dimension(52, 23));
+        jLabel20.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel20);
 
         DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
         DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "31-12-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
-        DTPCari1.setOpaque(false);
         DTPCari1.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(DTPCari1);
 
@@ -945,7 +951,6 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
         DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "31-12-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
-        DTPCari2.setOpaque(false);
         DTPCari2.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(DTPCari2);
 
@@ -1010,8 +1015,11 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
         LCount.setName("LCount"); // NOI18N
         LCount.setPreferredSize(new java.awt.Dimension(50, 23));
         panelGlass9.add(LCount);
+
         internalFrame3.add(panelGlass9, java.awt.BorderLayout.PAGE_END);
+
         TabRawat.addTab("Data Rujukan", internalFrame3);
+
         internalFrame1.add(TabRawat, java.awt.BorderLayout.CENTER);
 
         panelGlass8.setName("panelGlass8"); // NOI18N
@@ -1143,6 +1151,7 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
             }
         });
         panelGlass8.add(BtnKeluar);
+
         internalFrame1.add(panelGlass8, java.awt.BorderLayout.PAGE_END);
 
         getContentPane().add(internalFrame1, java.awt.BorderLayout.CENTER);
@@ -1188,7 +1197,6 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
             TabRawat.setSelectedIndex(0);
         }else{
             setNoRm(TNoRw.getText(),Jenis.getText());
-            //kuesioner kriteria tetap ada karena hanya diberikan sekali oleh Satu Sehat, yang dikosongkan isiannya
             for(i=0;i<tbKriteria.getRowCount();i++){
                 tbKriteria.setValueAt(false,i,0);
                 tbKriteria.setValueAt("",i,4);
@@ -1224,7 +1232,6 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
                     if(Sequel.meghapustf("satu_sehat_rujukan_keluar","no_rawat",norawat)==true){
                         tabMode.removeRow(tbObat.getSelectedRow());
                         LCount.setText(""+tabMode.getRowCount());
-                        //isian pasien yang datanya dihapus dikembalikan seperti baru dibuka
                         if(TNoRw.getText().equals(norawat)){
                             setNoRm(norawat,Jenis.getText());
                             TabRawat.setSelectedIndex(1);
@@ -1340,7 +1347,6 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnBatalkanActionPerformed
 
     private void tbKriteriaMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbKriteriaMouseClicked
-        //kuesioner rawat inap hanya boleh satu kriteria, konfirmasi kegawatdaruratan IGD bisa lebih dari satu
         if((tbKriteria.getSelectedRow()!= -1)&&(tbKriteria.getSelectedColumn()==0)&&Jenis.getText().equals("Ranap")){
             for(i=0;i<tbKriteria.getRowCount();i++){
                 if(i!=tbKriteria.getSelectedRow()){
@@ -1405,7 +1411,11 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
                     if(dokter.getTable().getSelectedRow()!= -1){
                         KdDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),0).toString());
                         NmDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),1).toString());
-                        tampilIDDokter();
+                        IDDokter.setText("");
+                        String nikdokter=Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.no_ktp<>'' and pegawai.nik=?",KdDokter.getText());
+                        if(!nikdokter.equals("")){
+                            IDDokter.setText(cekViaSatuSehat.tampilIDParktisi(nikdokter));
+                        }
                     }
                     BtnDokter.requestFocus();
                     dokter=null;
@@ -1568,7 +1578,7 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>").
                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis</b></td>").
-                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Rujukan</b></td>").
                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Diagnosa</b></td>").
                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Diagnosa</b></td>").
                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter Perujuk</b></td>").
@@ -1965,6 +1975,7 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
     private widget.InternalFrame internalFrame1;
     private widget.InternalFrame internalFrame2;
     private widget.InternalFrame internalFrame3;
+    private widget.Label jLabel1;
     private widget.Label jLabel10;
     private widget.Label jLabel11;
     private widget.Label jLabel12;
@@ -1975,14 +1986,13 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
     private widget.Label jLabel17;
     private widget.Label jLabel18;
     private widget.Label jLabel19;
-    private widget.Label jLabel1;
+    private widget.Label jLabel2;
     private widget.Label jLabel20;
     private widget.Label jLabel21;
     private widget.Label jLabel22;
     private widget.Label jLabel23;
     private widget.Label jLabel24;
     private widget.Label jLabel25;
-    private widget.Label jLabel2;
     private widget.Label jLabel3;
     private widget.Label jLabel4;
     private widget.Label jLabel5;
@@ -2066,9 +2076,15 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
         }else if(IDEncounter.getText().equals("")){
             JOptionPane.showMessageDialog(null,"Maaf, Encounter Satu Sehat pasien ini belum terkirim. Silahkan kirim dulu melalui menu Kirim Encounter Satu Sehat...!!!!");
         }
+        String nikpasien=Sequel.cariIsi("select pasien.no_ktp from pasien where pasien.no_ktp<>'' and pasien.no_rkm_medis=?",TNoRM.getText());
+        String nikdokter=Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.no_ktp<>'' and pegawai.nik=?",KdDokter.getText());
         runBackground(() ->{
-            tampilIDPasien();
-            tampilIDDokter();
+            if(!nikpasien.equals("")){
+                IDPasien.setText(cekViaSatuSehat.tampilIDPasien(nikpasien));
+            }
+            if(!nikdokter.equals("")){
+                IDDokter.setText(cekViaSatuSehat.tampilIDParktisi(nikdokter));
+            }
         });
     }
 
@@ -2082,7 +2098,6 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
     }
 
     private void isRawat() {
-        //tujuan rujukan IGD adalah layanan gawat darurat
         if(Jenis.getText().equals("IGD")){
             setPilihan(LayananTujuan,"LY007");
         }
@@ -2159,10 +2174,9 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
             System.out.println("Notifikasi : "+e);
         }
 
-        //proses yang belum selesai dibuka lagi dari database, kuesioner tidak diberikan ulang oleh Satu Sehat untuk kunjungan yang sama
         try {
             ps=koneksi.prepareStatement(
-                    "select satu_sehat_rujukan_keluar.kd_dokter,dokter.nm_dokter,satu_sehat_rujukan_keluar.kd_penyakit,satu_sehat_rujukan_keluar.nm_penyakit,satu_sehat_rujukan_keluar.id_condition,"+
+                    "select satu_sehat_rujukan_keluar.kd_dokter,dokter.nm_dokter,satu_sehat_rujukan_keluar.id_dokter,satu_sehat_rujukan_keluar.id_pasien,satu_sehat_rujukan_keluar.kd_penyakit,satu_sehat_rujukan_keluar.nm_penyakit,satu_sehat_rujukan_keluar.id_condition,"+
                     "satu_sehat_rujukan_keluar.kd_kelompok,satu_sehat_rujukan_keluar.kd_layanan,satu_sehat_rujukan_keluar.kd_prop,satu_sehat_rujukan_keluar.kd_kab,satu_sehat_rujukan_keluar.id_task_kriteria,"+
                     "satu_sehat_rujukan_keluar.json_kriteria,satu_sehat_rujukan_keluar.id_task_faskes,satu_sehat_rujukan_keluar.id_careplan,satu_sehat_rujukan_keluar.kd_transportasi,satu_sehat_rujukan_keluar.no_ambulans,"+
                     "satu_sehat_rujukan_keluar.kd_tenaga_medis,satu_sehat_rujukan_keluar.keterangan,satu_sehat_rujukan_keluar.instruksi_pasien,satu_sehat_rujukan_keluar.no_rujukan_satusehat,satu_sehat_rujukan_keluar.status "+
@@ -2174,13 +2188,14 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
                 if(rs.next()){
                     KdDokter.setText(rs.getString("kd_dokter"));
                     NmDokter.setText(rs.getString("nm_dokter"));
+                    IDDokter.setText(rs.getString("id_dokter"));
+                    IDPasien.setText(rs.getString("id_pasien"));
                     KdPenyakit.setText(rs.getString("kd_penyakit"));
                     NmPenyakit.setText(rs.getString("nm_penyakit"));
                     idcondition=rs.getString("id_condition");
                     idtaskkriteria=rs.getString("id_task_kriteria");
                     jsonkriteria=rs.getString("json_kriteria");
                     diagnosakriteria=rs.getString("kd_penyakit");
-                    //kriteria sudah diminta tetapi kuesionernya belum diterima
                     if(jsonkriteria.equals("")){
                         idtasktunggu=idtaskkriteria;
                         diagnosatunggu=diagnosakriteria;
@@ -2281,7 +2296,6 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
         }
     }
 
-    //kuesioner kriteria dan wilayah ada di dalam contained Task
     private boolean tampilKriteria() {
         boolean ada=false;
         Valid.tabelKosong(tabModeKriteria);
@@ -2361,7 +2375,7 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
                 "\"identifier\": [" +
                     "{" +
                         "\"system\": \"http://sys-ids.kemkes.go.id/task/"+idorganisasi+"\"," +
-                        "\"value\": \""+getNomorUnik()+"\"" +
+                        "\"value\": \""+System.currentTimeMillis()+"\"" +
                     "}" +
                 "]," +
                 "\"status\": \"requested\"," +
@@ -2395,14 +2409,13 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
                     getDiagnosaUtama() +
                 "]" +
              "}";
-        //permintaan yang kuesionernya belum diterima dibaca ulang, bukan dikirim lagi
         if((!idtasktunggu.equals(""))&&diagnosatunggu.equals(diagnosa)){
-            root=api.get("/Task/"+idtasktunggu);
+            root=api.kirim("GET","/Task/"+idtasktunggu,"");
         }else{
-            root=api.post("/Task",json);
+            root=api.kirim("POST","/Task",json);
         }
         if(root==null){
-            JOptionPane.showMessageDialog(null,"Kriteria rujukan gagal diambil. "+api.getPesan()+"..!!");
+            JOptionPane.showMessageDialog(null,"Kriteria rujukan gagal diambil. "+api.pesan+"..!!");
             return;
         }
         String idtask=root.path("id").asText();
@@ -2410,16 +2423,17 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
             idtasktunggu=idtask;
             diagnosatunggu=diagnosa;
             if(Sequel.cariInteger("select count(satu_sehat_rujukan_keluar.no_rawat) from satu_sehat_rujukan_keluar where satu_sehat_rujukan_keluar.no_rawat=?",TNoRw.getText())==0){
-                simpanKriteria(diagnosa,namadiagnosa,idtask,"");
+                Sequel.menyimpantf2("satu_sehat_rujukan_keluar","?,?,now(),?,?,?,?,?,?,'','','','','','','','','',?,?,'','','','','','','','','','','','','','','','Proses'","No.Rawat",10,new String[]{
+                    TNoRw.getText(),Jenis.getText(),KdDokter.getText(),IDDokter.getText(),IDPasien.getText(),IDEncounter.getText(),diagnosa,namadiagnosa,idtask,""
+                });
             }
         }
-        //kuesioner dilampirkan setelah Task selesai diproses Satu Sehat
         for(int ulang=0;(ulang<6)&&(root!=null)&&(!root.toString().contains("\"Questionnaire\""))&&(!root.path("status").asText().equals("completed"));ulang++){
             tunggu(1500);
-            root=api.get("/Task/"+idtask);
+            root=api.kirim("GET","/Task/"+idtask,"");
         }
         if(root==null){
-            JOptionPane.showMessageDialog(null,"Kriteria rujukan gagal diambil. "+api.getPesan()+". Silahkan klik lagi Ambil Kriteria Rujukan..!!");
+            JOptionPane.showMessageDialog(null,"Kriteria rujukan gagal diambil. "+api.pesan+". Silahkan klik lagi Ambil Kriteria Rujukan..!!");
             return;
         }else if(!root.toString().contains("\"Questionnaire\"")){
             if(root.path("status").asText().equals("completed")){
@@ -2431,7 +2445,12 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
             return;
         }
         String lama=jsonkriteria;
-        jsonkriteria=getASCII(root.toString());
+        StringBuilder kriteria = new StringBuilder();
+        for(char huruf:root.toString().toCharArray()){
+            kriteria.append(huruf>126?String.format("\\u%04x",(int)huruf):huruf);
+        }
+        jsonkriteria=kriteria.toString();
+        kriteria=null;
         if(tampilKriteria()==false){
             jsonkriteria=lama;
             JOptionPane.showMessageDialog(null,"Tidak ada kriteria rujukan untuk diagnosa ini..!!");
@@ -2447,17 +2466,13 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
         idcondition="";
         pencarianfaskes="";
         Valid.tabelKosong(tabModeFaskes);
-        if(simpanKriteria(diagnosa,namadiagnosa,idtaskkriteria,jsonkriteria)==true){
+        if(Sequel.menyimpantf2("satu_sehat_rujukan_keluar","?,?,now(),?,?,?,?,?,?,'','','','','','','','','',?,?,'','','','','','','','','','','','','','','','Proses'","No.Rawat",10,new String[]{
+            TNoRw.getText(),Jenis.getText(),KdDokter.getText(),IDDokter.getText(),IDPasien.getText(),IDEncounter.getText(),diagnosa,namadiagnosa,idtaskkriteria,jsonkriteria
+        })==true){
             Status.setText("Proses, silahkan pilih kriteria rujukan");
         }else{
             JOptionPane.showMessageDialog(null,"Maaf, kriteria rujukan gagal disimpan..!!");
         }
-    }
-
-    private boolean simpanKriteria(String diagnosa,String namadiagnosa,String idtask,String kriteria) {
-        return Sequel.menyimpantf2("satu_sehat_rujukan_keluar","?,?,now(),?,?,?,?,?,?,'','','','','','','','','',?,?,'','','','','','','','','','','','','','','','Proses'","No.Rawat",10,new String[]{
-            TNoRw.getText(),Jenis.getText(),KdDokter.getText(),IDDokter.getText(),IDPasien.getText(),IDEncounter.getText(),diagnosa,namadiagnosa,idtask,kriteria
-        });
     }
 
     private void cariFaskes() {
@@ -2467,7 +2482,7 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
                 "\"identifier\": [" +
                     "{" +
                         "\"system\": \"http://sys-ids.kemkes.go.id/task/"+idorganisasi+"\"," +
-                        "\"value\": \""+getNomorUnik()+"\"" +
+                        "\"value\": \""+System.currentTimeMillis()+"\"" +
                     "}" +
                 "]," +
                 "\"status\": \"requested\"," +
@@ -2610,24 +2625,23 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
              "}";
         pencarianfaskes="";
         String pencarian=getPencarian();
-        root=api.post("/Task",json);
+        root=api.kirim("POST","/Task",json);
         if(root==null){
-            JOptionPane.showMessageDialog(null,"Faskes rujukan gagal dicari. "+api.getPesan()+"..!!");
+            JOptionPane.showMessageDialog(null,"Faskes rujukan gagal dicari. "+api.pesan+"..!!");
             return;
         }
         String idtask=root.path("id").asText();
         for(int ulang=0;(ulang<6)&&(root!=null)&&(root.path("output").size()==0)&&(!root.path("status").asText().equals("completed"));ulang++){
             tunggu(1500);
-            root=api.get("/Task/"+idtask);
+            root=api.kirim("GET","/Task/"+idtask,"");
         }
         if(root==null){
-            JOptionPane.showMessageDialog(null,"Faskes rujukan gagal dicari. "+api.getPesan()+"..!!");
+            JOptionPane.showMessageDialog(null,"Faskes rujukan gagal dicari. "+api.pesan+"..!!");
             return;
         }else if((root.path("output").size()==0)&&(!root.path("status").asText().equals("completed"))){
             JOptionPane.showMessageDialog(null,"Faskes rujukan masih dicari oleh Satu Sehat. Silahkan ulangi beberapa saat lagi..!!");
             return;
         }
-        //permintaan lama yang tidak dijawab ditutup supaya tidak diterima belakangan setelah pasien dialihkan
         for(int r=0;r<tbFaskes.getRowCount();r++){
             if(tbFaskes.getValueAt(r,9).toString().equals("Tidak Dijawab")){
                 batalkan(tbFaskes.getValueAt(r,1).toString(),tbFaskes.getValueAt(r,8).toString());
@@ -2722,9 +2736,9 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
                 return;
             }
             if(idcareplan.equals("")){
-                taskfaskes=api.get("/Task/"+idtaskfaskes);
+                taskfaskes=api.kirim("GET","/Task/"+idtaskfaskes,"");
                 if(taskfaskes==null){
-                    JOptionPane.showMessageDialog(null,"Rekomendasi faskes rujukan gagal diambil. "+api.getPesan()+"..!!");
+                    JOptionPane.showMessageDialog(null,"Rekomendasi faskes rujukan gagal diambil. "+api.pesan+"..!!");
                     return;
                 }
             }
@@ -2741,7 +2755,7 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
                             append("\"identifier\": [").
                                 append("{").
                                     append("\"system\": \"http://sys-ids.kemkes.go.id/task/").append(idorganisasi).append("\",").
-                                    append("\"value\": \"").append(getNomorUnik()).append("\"").
+                                    append("\"value\": \"").append(System.currentTimeMillis()).append(r).append("\"").
                                 append("}").
                             append("],").
                             append("\"status\": \"requested\",").
@@ -2903,9 +2917,9 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
                 "]" +
              "}";
         task=null;
-        root=api.post("",json);
+        root=api.kirim("POST","",json);
         if(root==null){
-            JOptionPane.showMessageDialog(null,"Permintaan rujukan gagal dikirim. "+api.getPesan()+(api.isTerputus()==true?". Permintaan mungkin sudah diterima, silahkan cek dulu di Monitoring API sebelum mengirim ulang":"")+"..!!");
+            JOptionPane.showMessageDialog(null,"Permintaan rujukan gagal dikirim. "+api.pesan+(api.terputus==true?". Permintaan mungkin sudah diterima, silahkan cek dulu di Monitoring API sebelum mengirim ulang":"")+"..!!");
             return;
         }
         int terkirim=0;
@@ -2913,7 +2927,6 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
             String idtask=getID(root.path("entry").path(r),"Task");
             if(!idtask.equals("")){
                 terkirim++;
-                //permintaan lama ke faskes yang sama ditutup supaya tidak diterima dua kali
                 if(tbFaskes.getValueAt(baris[r],9).toString().equals("Tidak Dijawab")){
                     batalkan(tbFaskes.getValueAt(baris[r],1).toString(),tbFaskes.getValueAt(baris[r],8).toString());
                 }
@@ -2943,7 +2956,7 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
         int gagal=0,diterima=0,menunggu=0,berubah=0;
         for(int r=0;r<tbFaskes.getRowCount();r++){
             if(tbFaskes.getValueAt(r,9).toString().equals("Menunggu")||tbFaskes.getValueAt(r,9).toString().equals("Diterima")||tbFaskes.getValueAt(r,9).toString().equals("Tidak Dijawab")){
-                root=api.get("/Task/"+tbFaskes.getValueAt(r,8).toString());
+                root=api.kirim("GET","/Task/"+tbFaskes.getValueAt(r,8).toString(),"");
                 if(root==null){
                     gagal++;
                 }else{
@@ -2974,7 +2987,13 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
                     }
                     if(!jawaban.equals(tbFaskes.getValueAt(r,9).toString())){
                         berubah++;
-                        Sequel.mengedittf("satu_sehat_rujukan_keluar_faskes","no_rawat=? and id_faskes=?","jawaban=?,catatan=?,waktu_jawab="+(jawaban.equals("Diterima")||jawaban.equals("Ditolak")?"greatest(waktu_kirim,'"+getTanggal(root.path("meta").path("lastUpdated").asText())+"')":"waktu_jawab"),4,new String[]{
+                        String waktujawab=formatkhanza.format(new Date());
+                        try {
+                            waktujawab=formatkhanza.format(formatsatusehat.parse(root.path("meta").path("lastUpdated").asText().replaceAll("\\.[0-9]+","")));
+                        } catch (Exception e) {
+                            System.out.println("Notif : "+e);
+                        }
+                        Sequel.mengedittf("satu_sehat_rujukan_keluar_faskes","no_rawat=? and id_faskes=?","jawaban=?,catatan=?,waktu_jawab="+(jawaban.equals("Diterima")||jawaban.equals("Ditolak")?"greatest(waktu_kirim,'"+waktujawab+"')":"waktu_jawab"),4,new String[]{
                             jawaban,BridgingLogAPI.teks(catatan,250),TNoRw.getText(),tbFaskes.getValueAt(r,1).toString()
                         });
                         tbFaskes.setValueAt(jawaban,r,9);
@@ -2984,7 +3003,7 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
             }
         }
         if((gagal>0)&&(otomatis==false)){
-            JOptionPane.showMessageDialog(null,"Jawaban dari "+gagal+" faskes gagal diambil. "+api.getPesan()+"..!!");
+            JOptionPane.showMessageDialog(null,"Jawaban dari "+gagal+" faskes gagal diambil. "+api.pesan+"..!!");
         }
         if(Status.getText().startsWith("Terkirim")){
             return false;
@@ -2998,7 +3017,6 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
         return berubah>0;
     }
 
-    //rujukan IGD dan rawat inap harus dijawab dalam 15 menit, jawaban dicek otomatis selama form terbuka
     private void jam() {
         timerJam = new Timer(60000,(ActionEvent e) -> {
             if((ceksukses==false)&&(!Status.getText().startsWith("Terkirim"))&&adaPermintaan("Menunggu")){
@@ -3006,10 +3024,10 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
                 runBackground(() ->{
                     boolean berubah=false;
                     try {
-                        api.setCatat(false);
+                        api.catatlog=false;
                         berubah=cekJawaban();
                     } finally {
-                        api.setCatat(true);
+                        api.catatlog=true;
                         otomatis=false;
                     }
                     if((berubah==true)&&(!alarm.equals("no"))){
@@ -3028,15 +3046,6 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
             }
         }
         return false;
-    }
-
-    //waktu Satu Sehat memakai UTC
-    private String getTanggal(String waktu) {
-        try {
-            return new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ssXXX").parse(waktu.replaceAll("\\.[0-9]+","")));
-        } catch (Exception e) {
-            return Sequel.cariIsi("select now()");
-        }
     }
 
     private void tampilRekap() {
@@ -3108,7 +3117,7 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
         }
         tampilFaskes();
         if(gagal>0){
-            JOptionPane.showMessageDialog(null,"Ada "+gagal+" permintaan yang gagal dibatalkan. "+api.getPesan()+"..!!");
+            JOptionPane.showMessageDialog(null,"Ada "+gagal+" permintaan yang gagal dibatalkan. "+api.pesan+"..!!");
         }
     }
 
@@ -3120,7 +3129,7 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
                     "\"value\": \"cancelled\"" +
                 "}" +
              "]";
-        if(api.patch("/Task/"+idtask,json)==null){
+        if(api.kirim("PATCH","/Task/"+idtask,json)==null){
             return false;
         }
         return Sequel.mengedittf("satu_sehat_rujukan_keluar_faskes","no_rawat=? and id_faskes=?","jawaban='Dibatalkan'",2,new String[]{TNoRw.getText(),idfaskes});
@@ -3137,7 +3146,7 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
                 "\"identifier\": [" +
                     "{" +
                         "\"system\": \"http://sys-ids.kemkes.go.id/servicerequest/"+idorganisasi+"\"," +
-                        "\"value\": \""+getNomorUnik()+"\"" +
+                        "\"value\": \""+System.currentTimeMillis()+"\"" +
                     "}" +
                 "]," +
                 "\"status\": \"active\"," +
@@ -3223,9 +3232,9 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
                 "]," +
                 "\"patientInstruction\": \""+Valid.teksJson(Instruksi.getText())+"\"" +
              "}";
-        root=api.post("/ServiceRequest",json);
+        root=api.kirim("POST","/ServiceRequest",json);
         if(root==null){
-            JOptionPane.showMessageDialog(null,"Rujukan gagal dikirim. "+api.getPesan()+(api.isTerputus()==true?". Rujukan mungkin sudah diterima, silahkan cek dulu di Satu Sehat sebelum mengirim ulang":"")+"..!!");
+            JOptionPane.showMessageDialog(null,"Rujukan gagal dikirim. "+api.pesan+(api.terputus==true?". Rujukan mungkin sudah diterima, silahkan cek dulu di Satu Sehat sebelum mengirim ulang":"")+"..!!");
             return;
         }
         String idrujukan=root.path("id").asText();
@@ -3244,16 +3253,15 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
             JOptionPane.showMessageDialog(null,"Rujukan sudah terkirim ke Satu Sehat dengan ID "+idrujukan+", tetapi gagal tersimpan di SIMRS.\nSilahkan catat ID tersebut dan hubungi administrator, jangan dikirim ulang...!!!!");
             return;
         }
-        //nomor nasional bisa terbit beberapa saat setelah rujukan diterima
         for(int ulang=0;(ulang<5)&&nomor.equals("");ulang++){
             tunggu(2000);
-            root=api.get("/ServiceRequest/"+idrujukan);
+            root=api.kirim("GET","/ServiceRequest/"+idrujukan,"");
             if(root!=null){
                 nomor=getNomorRujukan(root);
             }
         }
         String alamat="";
-        root=api.get("/Organization/"+idfaskes);
+        root=api.kirim("GET","/Organization/"+idfaskes,"");
         if(root!=null){
             for(JsonNode list:root.path("address").path(0).path("line")){
                 alamat=alamat+list.asText()+", ";
@@ -3273,9 +3281,9 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
     }
 
     private void ambilNomor(int baris) {
-        root=api.get("/ServiceRequest/"+tbObat.getValueAt(baris,11).toString());
+        root=api.kirim("GET","/ServiceRequest/"+tbObat.getValueAt(baris,11).toString(),"");
         if(root==null){
-            JOptionPane.showMessageDialog(null,"No.Rujukan Nasional gagal diambil. "+api.getPesan()+"..!!");
+            JOptionPane.showMessageDialog(null,"No.Rujukan Nasional gagal diambil. "+api.pesan+"..!!");
         }else if(getNomorRujukan(root).equals("")){
             JOptionPane.showMessageDialog(null,"No.Rujukan Nasional belum terbit. Silahkan coba beberapa saat lagi..!!");
         }else if(Sequel.mengedittf("satu_sehat_rujukan_keluar","no_rawat=?","no_rujukan_satusehat=?",2,new String[]{getNomorRujukan(root),tbObat.getValueAt(baris,0).toString()})==true){
@@ -3343,7 +3351,6 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
                "}";
     }
 
-    //kuesioner rawat inap langsung berisi item, kuesioner IGD dikelompokkan per grup
     private String getKriteria() {
         StringBuilder kriteria = new StringBuilder();
         String grup="";
@@ -3382,7 +3389,6 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
         return hasil;
     }
 
-    //rekomendasi faskes disalin dari Task pencarian, strata dan tempat tidur yang tidak lengkap ditolak validasi Satu Sehat
     private String getRekomendasi(JsonNode taskfaskes) {
         ObjectNode salinan=(ObjectNode)taskfaskes;
         salinan.remove("id");
@@ -3413,7 +3419,7 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
         salinan.put("status","completed");
         salinan.put("lastModified",getWaktu());
         ArrayNode identifier=salinan.putArray("identifier");
-        identifier.addObject().put("system","http://sys-ids.kemkes.go.id/task/"+idorganisasi).put("value",getNomorUnik());
+        identifier.addObject().put("system","http://sys-ids.kemkes.go.id/task/"+idorganisasi).put("value",System.currentTimeMillis()+"99");
         ArrayNode basedon=salinan.putArray("basedOn");
         basedon.addObject().put("reference","Task/"+idtaskfaskes);
         salinan.putObject("executionPeriod").put("start",getWaktu());
@@ -3427,7 +3433,6 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
                "}";
     }
 
-    //rujukan rawat inap mengacu ke Condition diagnosa, dikirim dulu bila belum ada
     private boolean cekCondition() {
         String status=(Jenis.getText().equals("Ranap")?"Ranap":"Ralan");
         idcondition=Sequel.cariIsi("select satu_sehat_condition.id_condition from satu_sehat_condition where satu_sehat_condition.no_rawat='"+TNoRw.getText()+"' and satu_sehat_condition.status='"+status+"' and satu_sehat_condition.kd_penyakit=?",KdPenyakit.getText());
@@ -3474,9 +3479,9 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
                     "\"display\": \"Diagnosa "+Valid.teksJson(TPasien.getText())+" selama kunjungan/dirawat\"" +
                 "}" +
              "}";
-        root=api.post("/Condition",json);
+        root=api.kirim("POST","/Condition",json);
         if((root==null)||root.path("id").asText().equals("")){
-            JOptionPane.showMessageDialog(null,"Diagnosa rujukan gagal dikirim ke Satu Sehat. "+api.getPesan()+"..!!");
+            JOptionPane.showMessageDialog(null,"Diagnosa rujukan gagal dikirim ke Satu Sehat. "+api.pesan+"..!!");
             return false;
         }
         idcondition=root.path("id").asText();
@@ -3548,12 +3553,6 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
             JOptionPane.showMessageDialog(null,"Maaf, proses ke Satu Sehat masih berjalan. Silahkan tunggu sampai selesai..!!");
             return false;
         }
-        if((!TNoRM.getText().equals(""))&&IDPasien.getText().trim().equals("")){
-            tampilIDPasien();
-        }
-        if((!KdDokter.getText().equals(""))&&IDDokter.getText().trim().equals("")){
-            tampilIDDokter();
-        }
         if(TNoRw.getText().trim().equals("")||TPasien.getText().trim().equals("")){
             Valid.textKosong(TNoRw,"Pasien");
         }else if(Status.getText().startsWith("Terkirim")){
@@ -3608,27 +3607,6 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
         return formatutc.format(new Date())+"+00:00";
     }
 
-    //identifier Task harus unik, Task dengan identifier yang sama tidak diproses Satu Sehat
-    private String getNomorUnik() {
-        urutan++;
-        return System.currentTimeMillis()+""+urutan;
-    }
-
-    //karakter di luar ASCII ditulis dalam bentuk \\uXXXX yang tetap terbaca sebagai JSON
-    private String getASCII(String isi) {
-        StringBuilder teks = new StringBuilder(isi.length());
-        for(char huruf:isi.toCharArray()){
-            if(huruf>126){
-                teks.append(String.format("\\u%04x",(int)huruf));
-            }else{
-                teks.append(huruf);
-            }
-        }
-        String hasil=teks.toString();
-        teks=null;
-        return hasil;
-    }
-
     private void tunggu(long lama) {
         try {
             Thread.sleep(lama);
@@ -3657,14 +3635,6 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
                 pilihan.setSelectedIndex(r);
             }
         }
-    }
-
-    private synchronized void tampilIDDokter() {
-        IDDokter.setText(api.tampilIDPraktisi(Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?",KdDokter.getText())));
-    }
-
-    private synchronized void tampilIDPasien() {
-        IDPasien.setText(api.tampilIDPasien(Sequel.cariIsi("select pasien.no_ktp from pasien where pasien.no_rkm_medis=?",TNoRM.getText())));
     }
 
     private void emptDiagnosa() {
