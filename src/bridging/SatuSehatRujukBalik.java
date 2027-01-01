@@ -599,7 +599,7 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
 
         jLabel15.setText("Key Word :");
         jLabel15.setName("jLabel15"); // NOI18N
-        jLabel15.setPreferredSize(new java.awt.Dimension(59, 23));
+        jLabel15.setPreferredSize(new java.awt.Dimension(62, 23));
         panelGlass9.add(jLabel15);
 
         TCari.setName("TCari"); // NOI18N
@@ -842,7 +842,9 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnFaskesActionPerformed
 
     private void MnResumeKlinisActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnResumeKlinisActionPerformed
-        if(tbObat.getSelectedRow()!= -1){
+        if(ceksukses==true){
+            JOptionPane.showMessageDialog(null,"Maaf, proses ke Satu Sehat masih berjalan. Silahkan tunggu sampai selesai..!!");
+        }else if(tbObat.getSelectedRow()!= -1){
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             tampilResume(tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
             this.setCursor(Cursor.getDefaultCursor());

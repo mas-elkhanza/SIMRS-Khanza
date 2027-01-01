@@ -125,8 +125,16 @@ public final class BridgingMonitoringAPI extends javax.swing.JDialog {
     private void initComponents() {
 
         LoadHTML = new widget.editorpane();
+        WindowDetail = new javax.swing.JDialog();
+        internalFrame3 = new widget.InternalFrame();
+        panelisi1 = new widget.PanelBiasa();
+        ScrollRequest = new widget.ScrollPane();
+        Request = new widget.TextArea();
+        ScrollResponse = new widget.ScrollPane();
+        Response = new widget.TextArea();
+        panelGlass10 = new widget.panelisi();
+        BtnCloseDetail = new widget.Button();
         internalFrame1 = new widget.InternalFrame();
-        TabRawat = new widget.TabPane();
         internalFrame2 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbObat = new widget.Table();
@@ -139,152 +147,28 @@ public final class BridgingMonitoringAPI extends javax.swing.JDialog {
         CmbSistem = new widget.ComboBox();
         jLabel4 = new widget.Label();
         CmbStatus = new widget.ComboBox();
+        jLabel6 = new widget.Label();
+        LCount = new widget.Label();
+        panelGlass8 = new widget.panelisi();
         jLabel5 = new widget.Label();
         TCari = new widget.TextBox();
         BtnCari = new widget.Button();
-        internalFrame3 = new widget.InternalFrame();
-        panelisi1 = new widget.PanelBiasa();
-        ScrollRequest = new widget.ScrollPane();
-        Request = new widget.TextArea();
-        ScrollResponse = new widget.ScrollPane();
-        Response = new widget.TextArea();
-        panelGlass8 = new widget.panelisi();
+        jLabel7 = new widget.Label();
+        BtnDetail = new widget.Button();
         BtnHapus = new widget.Button();
         BtnPrint = new widget.Button();
         BtnAll = new widget.Button();
         BtnKeluar = new widget.Button();
-        jLabel6 = new widget.Label();
-        LCount = new widget.Label();
 
         LoadHTML.setBorder(null);
         LoadHTML.setName("LoadHTML"); // NOI18N
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        setUndecorated(true);
-        setResizable(false);
-        addWindowListener(new java.awt.event.WindowAdapter() {
-            public void windowOpened(java.awt.event.WindowEvent evt) {
-                formWindowOpened(evt);
-            }
-        });
+        WindowDetail.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        WindowDetail.setName("WindowDetail"); // NOI18N
+        WindowDetail.setUndecorated(true);
+        WindowDetail.setResizable(false);
 
-        internalFrame1.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ Monitoring API BPJS & Satu Sehat ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
-        internalFrame1.setName("internalFrame1"); // NOI18N
-        internalFrame1.setLayout(new java.awt.BorderLayout(1, 1));
-
-        TabRawat.setBackground(new java.awt.Color(254, 255, 254));
-        TabRawat.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
-        TabRawat.setForeground(new java.awt.Color(50, 50, 50));
-        TabRawat.setName("TabRawat"); // NOI18N
-        TabRawat.setPreferredSize(new java.awt.Dimension(457, 480));
-
-        internalFrame2.setBorder(null);
-        internalFrame2.setName("internalFrame2"); // NOI18N
-        internalFrame2.setLayout(new java.awt.BorderLayout(1, 1));
-
-        Scroll.setName("Scroll"); // NOI18N
-        Scroll.setOpaque(true);
-        Scroll.setPreferredSize(new java.awt.Dimension(452, 200));
-
-        tbObat.setToolTipText("Silahkan klik untuk melihat request dan response");
-        tbObat.setName("tbObat"); // NOI18N
-        tbObat.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                tbObatMouseClicked(evt);
-            }
-        });
-        tbObat.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyReleased(java.awt.event.KeyEvent evt) {
-                tbObatKeyReleased(evt);
-            }
-        });
-        Scroll.setViewportView(tbObat);
-        internalFrame2.add(Scroll, java.awt.BorderLayout.CENTER);
-
-        panelGlass9.setName("panelGlass9"); // NOI18N
-        panelGlass9.setPreferredSize(new java.awt.Dimension(44, 44));
-        panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
-
-        jLabel1.setText("Tanggal :");
-        jLabel1.setName("jLabel1"); // NOI18N
-        jLabel1.setPreferredSize(new java.awt.Dimension(52, 23));
-        panelGlass9.add(jLabel1);
-
-        DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "31-12-2026" }));
-        DTPCari1.setDisplayFormat("dd-MM-yyyy");
-        DTPCari1.setName("DTPCari1"); // NOI18N
-        DTPCari1.setOpaque(false);
-        DTPCari1.setPreferredSize(new java.awt.Dimension(90, 23));
-        panelGlass9.add(DTPCari1);
-
-        jLabel2.setText("s.d.");
-        jLabel2.setName("jLabel2"); // NOI18N
-        jLabel2.setPreferredSize(new java.awt.Dimension(23, 23));
-        panelGlass9.add(jLabel2);
-
-        DTPCari2.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "31-12-2026" }));
-        DTPCari2.setDisplayFormat("dd-MM-yyyy");
-        DTPCari2.setName("DTPCari2"); // NOI18N
-        DTPCari2.setOpaque(false);
-        DTPCari2.setPreferredSize(new java.awt.Dimension(90, 23));
-        panelGlass9.add(DTPCari2);
-
-        jLabel3.setText("Sistem :");
-        jLabel3.setName("jLabel3"); // NOI18N
-        jLabel3.setPreferredSize(new java.awt.Dimension(46, 23));
-        panelGlass9.add(jLabel3);
-
-        CmbSistem.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Semua", "BPJS", "PCare", "Satu Sehat" }));
-        CmbSistem.setName("CmbSistem"); // NOI18N
-        CmbSistem.setPreferredSize(new java.awt.Dimension(100, 23));
-        panelGlass9.add(CmbSistem);
-
-        jLabel4.setText("Status :");
-        jLabel4.setName("jLabel4"); // NOI18N
-        jLabel4.setPreferredSize(new java.awt.Dimension(44, 23));
-        panelGlass9.add(jLabel4);
-
-        CmbStatus.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Semua", "Berhasil", "Gagal", "Request Berulang" }));
-        CmbStatus.setName("CmbStatus"); // NOI18N
-        CmbStatus.setPreferredSize(new java.awt.Dimension(130, 23));
-        panelGlass9.add(CmbStatus);
-
-        jLabel5.setText("Key Word :");
-        jLabel5.setName("jLabel5"); // NOI18N
-        jLabel5.setPreferredSize(new java.awt.Dimension(59, 23));
-        panelGlass9.add(jLabel5);
-
-        TCari.setName("TCari"); // NOI18N
-        TCari.setPreferredSize(new java.awt.Dimension(180, 23));
-        TCari.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                TCariKeyPressed(evt);
-            }
-        });
-        panelGlass9.add(TCari);
-
-        BtnCari.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
-        BtnCari.setMnemonic('3');
-        BtnCari.setToolTipText("Alt+3");
-        BtnCari.setName("BtnCari"); // NOI18N
-        BtnCari.setPreferredSize(new java.awt.Dimension(28, 23));
-        BtnCari.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                BtnCariActionPerformed(evt);
-            }
-        });
-        BtnCari.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                BtnCariKeyPressed(evt);
-            }
-        });
-        panelGlass9.add(BtnCari);
-        internalFrame2.add(panelGlass9, java.awt.BorderLayout.PAGE_END);
-        TabRawat.addTab("Data Monitoring API", internalFrame2);
-
-        internalFrame3.setBorder(null);
+        internalFrame3.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ Detail Request & Response ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
         internalFrame3.setName("internalFrame3"); // NOI18N
         internalFrame3.setLayout(new java.awt.BorderLayout(1, 1));
 
@@ -302,6 +186,7 @@ public final class BridgingMonitoringAPI extends javax.swing.JDialog {
         Request.setRows(5);
         Request.setName("Request"); // NOI18N
         ScrollRequest.setViewportView(Request);
+
         panelisi1.add(ScrollRequest);
 
         ScrollResponse.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "Response", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
@@ -313,14 +198,193 @@ public final class BridgingMonitoringAPI extends javax.swing.JDialog {
         Response.setRows(5);
         Response.setName("Response"); // NOI18N
         ScrollResponse.setViewportView(Response);
+
         panelisi1.add(ScrollResponse);
+
         internalFrame3.add(panelisi1, java.awt.BorderLayout.CENTER);
-        TabRawat.addTab("Detail Request Dan Response", internalFrame3);
-        internalFrame1.add(TabRawat, java.awt.BorderLayout.CENTER);
+
+        panelGlass10.setName("panelGlass10"); // NOI18N
+        panelGlass10.setPreferredSize(new java.awt.Dimension(44, 50));
+        panelGlass10.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 5, 9));
+
+        BtnCloseDetail.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
+        BtnCloseDetail.setMnemonic('U');
+        BtnCloseDetail.setText("Tutup");
+        BtnCloseDetail.setToolTipText("Alt+U");
+        BtnCloseDetail.setName("BtnCloseDetail"); // NOI18N
+        BtnCloseDetail.setPreferredSize(new java.awt.Dimension(100, 30));
+        BtnCloseDetail.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnCloseDetailActionPerformed(evt);
+            }
+        });
+        BtnCloseDetail.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                BtnCloseDetailKeyPressed(evt);
+            }
+        });
+        panelGlass10.add(BtnCloseDetail);
+
+        internalFrame3.add(panelGlass10, java.awt.BorderLayout.PAGE_END);
+
+        WindowDetail.getContentPane().add(internalFrame3, java.awt.BorderLayout.CENTER);
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setUndecorated(true);
+        setResizable(false);
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            public void windowOpened(java.awt.event.WindowEvent evt) {
+                formWindowOpened(evt);
+            }
+        });
+
+        internalFrame1.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ Monitoring API BPJS & Satu Sehat ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
+        internalFrame1.setName("internalFrame1"); // NOI18N
+        internalFrame1.setLayout(new java.awt.BorderLayout(1, 1));
+
+        internalFrame2.setBorder(null);
+        internalFrame2.setName("internalFrame2"); // NOI18N
+        internalFrame2.setLayout(new java.awt.BorderLayout(1, 1));
+
+        Scroll.setName("Scroll"); // NOI18N
+        Scroll.setOpaque(true);
+        Scroll.setPreferredSize(new java.awt.Dimension(452, 200));
+
+        tbObat.setToolTipText("Silahkan klik 2x untuk melihat request dan response");
+        tbObat.setName("tbObat"); // NOI18N
+        tbObat.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tbObatMouseClicked(evt);
+            }
+        });
+        tbObat.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                tbObatKeyReleased(evt);
+            }
+        });
+        Scroll.setViewportView(tbObat);
+
+        internalFrame2.add(Scroll, java.awt.BorderLayout.CENTER);
+
+        panelGlass9.setName("panelGlass9"); // NOI18N
+        panelGlass9.setPreferredSize(new java.awt.Dimension(44, 44));
+        panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
+
+        jLabel1.setText("Tanggal :");
+        jLabel1.setName("jLabel1"); // NOI18N
+        jLabel1.setPreferredSize(new java.awt.Dimension(52, 23));
+        panelGlass9.add(jLabel1);
+
+        DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "01-01-2027" }));
+        DTPCari1.setDisplayFormat("dd-MM-yyyy");
+        DTPCari1.setName("DTPCari1"); // NOI18N
+        DTPCari1.setPreferredSize(new java.awt.Dimension(90, 23));
+        panelGlass9.add(DTPCari1);
+
+        jLabel2.setText("s.d.");
+        jLabel2.setName("jLabel2"); // NOI18N
+        jLabel2.setPreferredSize(new java.awt.Dimension(23, 23));
+        panelGlass9.add(jLabel2);
+
+        DTPCari2.setForeground(new java.awt.Color(50, 70, 50));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "01-01-2027" }));
+        DTPCari2.setDisplayFormat("dd-MM-yyyy");
+        DTPCari2.setName("DTPCari2"); // NOI18N
+        DTPCari2.setPreferredSize(new java.awt.Dimension(90, 23));
+        panelGlass9.add(DTPCari2);
+
+        jLabel3.setText("Sistem :");
+        jLabel3.setName("jLabel3"); // NOI18N
+        jLabel3.setPreferredSize(new java.awt.Dimension(70, 23));
+        panelGlass9.add(jLabel3);
+
+        CmbSistem.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Semua", "BPJS", "PCare", "Satu Sehat" }));
+        CmbSistem.setName("CmbSistem"); // NOI18N
+        CmbSistem.setPreferredSize(new java.awt.Dimension(100, 23));
+        panelGlass9.add(CmbSistem);
+
+        jLabel4.setText("Status :");
+        jLabel4.setName("jLabel4"); // NOI18N
+        jLabel4.setPreferredSize(new java.awt.Dimension(70, 23));
+        panelGlass9.add(jLabel4);
+
+        CmbStatus.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Semua", "Berhasil", "Gagal", "Request Berulang" }));
+        CmbStatus.setName("CmbStatus"); // NOI18N
+        CmbStatus.setPreferredSize(new java.awt.Dimension(130, 23));
+        panelGlass9.add(CmbStatus);
+
+        jLabel6.setText("Record :");
+        jLabel6.setName("jLabel6"); // NOI18N
+        jLabel6.setPreferredSize(new java.awt.Dimension(75, 23));
+        panelGlass9.add(jLabel6);
+
+        LCount.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        LCount.setText("0");
+        LCount.setName("LCount"); // NOI18N
+        LCount.setPreferredSize(new java.awt.Dimension(70, 23));
+        panelGlass9.add(LCount);
+
+        internalFrame2.add(panelGlass9, java.awt.BorderLayout.PAGE_END);
+
+        internalFrame1.add(internalFrame2, java.awt.BorderLayout.CENTER);
 
         panelGlass8.setName("panelGlass8"); // NOI18N
         panelGlass8.setPreferredSize(new java.awt.Dimension(44, 54));
         panelGlass8.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
+
+        jLabel5.setText("Key Word :");
+        jLabel5.setName("jLabel5"); // NOI18N
+        jLabel5.setPreferredSize(new java.awt.Dimension(62, 23));
+        panelGlass8.add(jLabel5);
+
+        TCari.setName("TCari"); // NOI18N
+        TCari.setPreferredSize(new java.awt.Dimension(150, 23));
+        TCari.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                TCariKeyPressed(evt);
+            }
+        });
+        panelGlass8.add(TCari);
+
+        BtnCari.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
+        BtnCari.setMnemonic('3');
+        BtnCari.setToolTipText("Alt+3");
+        BtnCari.setName("BtnCari"); // NOI18N
+        BtnCari.setPreferredSize(new java.awt.Dimension(28, 23));
+        BtnCari.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnCariActionPerformed(evt);
+            }
+        });
+        BtnCari.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                BtnCariKeyPressed(evt);
+            }
+        });
+        panelGlass8.add(BtnCari);
+
+        jLabel7.setName("jLabel7"); // NOI18N
+        jLabel7.setPreferredSize(new java.awt.Dimension(30, 23));
+        panelGlass8.add(jLabel7);
+
+        BtnDetail.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/preview-16x16.png"))); // NOI18N
+        BtnDetail.setMnemonic('D');
+        BtnDetail.setText("Detail");
+        BtnDetail.setToolTipText("Alt+D");
+        BtnDetail.setName("BtnDetail"); // NOI18N
+        BtnDetail.setPreferredSize(new java.awt.Dimension(100, 30));
+        BtnDetail.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnDetailActionPerformed(evt);
+            }
+        });
+        BtnDetail.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                BtnDetailKeyPressed(evt);
+            }
+        });
+        panelGlass8.add(BtnDetail);
 
         BtnHapus.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/stop_f2.png"))); // NOI18N
         BtnHapus.setMnemonic('H');
@@ -394,22 +458,43 @@ public final class BridgingMonitoringAPI extends javax.swing.JDialog {
         });
         panelGlass8.add(BtnKeluar);
 
-        jLabel6.setText("Record :");
-        jLabel6.setName("jLabel6"); // NOI18N
-        jLabel6.setPreferredSize(new java.awt.Dimension(60, 23));
-        panelGlass8.add(jLabel6);
-
-        LCount.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        LCount.setText("0");
-        LCount.setName("LCount"); // NOI18N
-        LCount.setPreferredSize(new java.awt.Dimension(420, 23));
-        panelGlass8.add(LCount);
         internalFrame1.add(panelGlass8, java.awt.BorderLayout.PAGE_END);
 
         getContentPane().add(internalFrame1, java.awt.BorderLayout.CENTER);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void BtnDetailActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDetailActionPerformed
+        if(ceksukses==true){
+            JOptionPane.showMessageDialog(null,"Maaf, data masih ditampilkan. Silahkan tunggu sampai selesai..!!");
+        }else if(tbObat.getSelectedRow()== -1){
+            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data log API...!!!!");
+        }else{
+            getData();
+            WindowDetail.setSize(internalFrame1.getWidth()-40,internalFrame1.getHeight()-40);
+            WindowDetail.setLocationRelativeTo(internalFrame1);
+            WindowDetail.setVisible(true);
+        }
+    }//GEN-LAST:event_BtnDetailActionPerformed
+
+    private void BtnDetailKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnDetailKeyPressed
+        if(evt.getKeyCode()==KeyEvent.VK_SPACE){
+            BtnDetailActionPerformed(null);
+        }else{
+            Valid.pindah(evt,TCari,BtnHapus);
+        }
+    }//GEN-LAST:event_BtnDetailKeyPressed
+
+    private void BtnCloseDetailActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCloseDetailActionPerformed
+        WindowDetail.dispose();
+    }//GEN-LAST:event_BtnCloseDetailActionPerformed
+
+    private void BtnCloseDetailKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnCloseDetailKeyPressed
+        if(evt.getKeyCode()==KeyEvent.VK_SPACE){
+            WindowDetail.dispose();
+        }
+    }//GEN-LAST:event_BtnCloseDetailKeyPressed
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         if(JOptionPane.showConfirmDialog(rootPane,"Semua log API tanggal "+DTPCari1.getSelectedItem()+" s.d. "+DTPCari2.getSelectedItem()+" akan dihapus dan tidak bisa dikembalikan. Lanjutkan..??","Konfirmasi",JOptionPane.YES_NO_OPTION)==JOptionPane.YES_OPTION){
@@ -560,7 +645,6 @@ public final class BridgingMonitoringAPI extends javax.swing.JDialog {
         TCari.setText("");
         CmbSistem.setSelectedIndex(0);
         CmbStatus.setSelectedIndex(0);
-        TabRawat.setSelectedIndex(0);
         runBackground(() ->tampil());
     }//GEN-LAST:event_BtnAllActionPerformed
 
@@ -572,7 +656,7 @@ public final class BridgingMonitoringAPI extends javax.swing.JDialog {
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
             BtnHapusActionPerformed(null);
         }else{
-            Valid.pindah(evt,TCari,BtnPrint);
+            Valid.pindah(evt,BtnDetail,BtnPrint);
         }
     }//GEN-LAST:event_BtnHapusKeyPressed
 
@@ -596,7 +680,7 @@ public final class BridgingMonitoringAPI extends javax.swing.JDialog {
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
             dispose();
         }else{
-            Valid.pindah(evt,BtnAll,BtnHapus);
+            Valid.pindah(evt,BtnAll,BtnDetail);
         }
     }//GEN-LAST:event_BtnKeluarKeyPressed
 
@@ -623,22 +707,14 @@ public final class BridgingMonitoringAPI extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnCariKeyPressed
 
     private void tbObatMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbObatMouseClicked
-        if(tabMode.getRowCount()!=0){
-            getData();
-            if(evt.getClickCount()==2){
-                TabRawat.setSelectedIndex(1);
-            }
+        if((tabMode.getRowCount()!=0)&&(evt.getClickCount()==2)){
+            BtnDetailActionPerformed(null);
         }
     }//GEN-LAST:event_tbObatMouseClicked
 
     private void tbObatKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tbObatKeyReleased
-        if(tabMode.getRowCount()!=0){
-            if((evt.getKeyCode()==KeyEvent.VK_ENTER)||(evt.getKeyCode()==KeyEvent.VK_UP)||(evt.getKeyCode()==KeyEvent.VK_DOWN)){
-                getData();
-            }else if(evt.getKeyCode()==KeyEvent.VK_SPACE){
-                getData();
-                TabRawat.setSelectedIndex(1);
-            }
+        if((tabMode.getRowCount()!=0)&&(evt.getKeyCode()==KeyEvent.VK_SPACE)){
+            BtnDetailActionPerformed(null);
         }
     }//GEN-LAST:event_tbObatKeyReleased
 
@@ -687,6 +763,8 @@ public final class BridgingMonitoringAPI extends javax.swing.JDialog {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private widget.Button BtnAll;
     private widget.Button BtnCari;
+    private widget.Button BtnCloseDetail;
+    private widget.Button BtnDetail;
     private widget.Button BtnHapus;
     private widget.Button BtnKeluar;
     private widget.Button BtnPrint;
@@ -702,7 +780,7 @@ public final class BridgingMonitoringAPI extends javax.swing.JDialog {
     private widget.ScrollPane ScrollRequest;
     private widget.ScrollPane ScrollResponse;
     private widget.TextBox TCari;
-    private widget.TabPane TabRawat;
+    private javax.swing.JDialog WindowDetail;
     private widget.InternalFrame internalFrame1;
     private widget.InternalFrame internalFrame2;
     private widget.InternalFrame internalFrame3;
@@ -712,6 +790,8 @@ public final class BridgingMonitoringAPI extends javax.swing.JDialog {
     private widget.Label jLabel4;
     private widget.Label jLabel5;
     private widget.Label jLabel6;
+    private widget.Label jLabel7;
+    private widget.panelisi panelGlass10;
     private widget.panelisi panelGlass8;
     private widget.panelisi panelGlass9;
     private widget.PanelBiasa panelisi1;
@@ -720,8 +800,6 @@ public final class BridgingMonitoringAPI extends javax.swing.JDialog {
 
     private void tampil() {
         Valid.tabelKosong(tabMode);
-        Request.setText("");
-        Response.setText("");
         int gagal=0;
         double durasi=0;
         try{
@@ -784,6 +862,8 @@ public final class BridgingMonitoringAPI extends javax.swing.JDialog {
     }
 
     private void getData() {
+        Request.setText("");
+        Response.setText("");
         if(tbObat.getSelectedRow()!= -1){
             try{
                 ps=koneksi.prepareStatement("select bridging_log_api.request,bridging_log_api.response from bridging_log_api where bridging_log_api.id=?");
@@ -845,6 +925,7 @@ public final class BridgingMonitoringAPI extends javax.swing.JDialog {
 
     @Override
     public void dispose() {
+        WindowDetail.dispose();
         executor.shutdownNow();
         super.dispose();
     }

@@ -669,7 +669,7 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                 while(rs2.next()){            
                     ttl=ttl+1;
                     jmltotal=jmltotal+1;
-                    if(kunjungan.getOrDefault(rs2.getString("no_rkm_medis"),0)==1){
+                    if((kunjungan.get(rs2.getString("no_rkm_medis"))!=null)&&(kunjungan.get(rs2.getString("no_rkm_medis"))==1)){
                             switch (rs2.getString("jk")) {
                                 case "L":
                                     laki=laki+1;

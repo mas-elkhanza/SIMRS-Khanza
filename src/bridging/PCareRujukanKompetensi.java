@@ -1506,7 +1506,7 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
 
         jLabel46.setText("Key Word :");
         jLabel46.setName("jLabel46"); // NOI18N
-        jLabel46.setPreferredSize(new java.awt.Dimension(59, 23));
+        jLabel46.setPreferredSize(new java.awt.Dimension(62, 23));
         panelGlass9.add(jLabel46);
 
         TCari.setName("TCari"); // NOI18N
@@ -2261,7 +2261,9 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
     }//GEN-LAST:event_MnSuratRujukanActionPerformed
 
     private void MnResumeKlinisActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnResumeKlinisActionPerformed
-        if(tbObat.getSelectedRow()!= -1){
+        if(ceksukses==true){
+            JOptionPane.showMessageDialog(null,"Maaf, proses ke server PCare masih berjalan. Silahkan tunggu sampai selesai..!!");
+        }else if(tbObat.getSelectedRow()!= -1){
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             tampilResume(tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
             this.setCursor(Cursor.getDefaultCursor());
@@ -3490,10 +3492,11 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
         }
         int pilih=0;
         for(i=0;i<tbKriteria.getRowCount();i++){
-            if(tbKriteria.getValueAt(i,0).toString().equals("true")){
+            String dipilih=tbKriteria.getValueAt(i,0).toString(),pertanyaan=tbKriteria.getValueAt(i,2).toString(),tipe=tbKriteria.getValueAt(i,3).toString(),prosedur=tbKriteria.getValueAt(i,4).toString();
+            if(dipilih.equals("true")){
                 pilih++;
-                if((!tbKriteria.getValueAt(i,3).toString().equals("boolean"))&&tbKriteria.getValueAt(i,4).toString().trim().equals("")){
-                    JOptionPane.showMessageDialog(null,"Silahkan isi dulu kode prosedur pada kriteria "+tbKriteria.getValueAt(i,2).toString()+"..!!");
+                if((!tipe.equals("boolean"))&&prosedur.trim().equals("")){
+                    JOptionPane.showMessageDialog(null,"Silahkan isi dulu kode prosedur pada kriteria "+pertanyaan+"..!!");
                     return false;
                 }
             }
@@ -3508,14 +3511,22 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
     private String getKriteria() {
         StringBuilder kriteria = new StringBuilder();
         for(int r=0;r<tbKriteria.getRowCount();r++){
-            kriteria.append(r==0?"":",").append("{").
-                        append("\"linkId\": \"").append(Valid.teksJson(tbKriteria.getValueAt(r,1).toString())).append("\",").
-                        append("\"text\": \"").append(Valid.teksJson(tbKriteria.getValueAt(r,2).toString())).append("\",").
+            String dipilih=tbKriteria.getValueAt(r,0).toString(),linkid=tbKriteria.getValueAt(r,1).toString(),pertanyaan=tbKriteria.getValueAt(r,2).toString(),tipe=tbKriteria.getValueAt(r,3).toString(),prosedur=tbKriteria.getValueAt(r,4).toString();
+            String jawaban="\"valueString\": \"\"";
+            if(tipe.equals("boolean")){
+                jawaban="\"valueBoolean\": "+dipilih;
+            }else if(dipilih.equals("true")){
+                jawaban="\"valueString\": \""+Valid.teksJson(prosedur.trim())+"\"";
+            }
+            if(r>0){
+                kriteria.append(",");
+            }
+            kriteria.append("{").
+                        append("\"linkId\": \"").append(Valid.teksJson(linkid)).append("\",").
+                        append("\"text\": \"").append(Valid.teksJson(pertanyaan)).append("\",").
                         append("\"answer\": [").
                             append("{").
-                                append(tbKriteria.getValueAt(r,3).toString().equals("boolean")?
-                                    "\"valueBoolean\": "+tbKriteria.getValueAt(r,0).toString():
-                                    "\"valueString\": \""+(tbKriteria.getValueAt(r,0).toString().equals("true")?Valid.teksJson(tbKriteria.getValueAt(r,4).toString().trim()):"")+"\"").
+                                append(jawaban).
                             append("}").
                         append("]").
                     append("}");
@@ -3578,9 +3589,13 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
         }
         if(hasil==true){
             for(i=0;i<tbKriteria.getRowCount();i++){
+                String dipilih=tbKriteria.getValueAt(i,0).toString(),linkid=tbKriteria.getValueAt(i,1).toString(),pertanyaan=tbKriteria.getValueAt(i,2).toString(),tipe=tbKriteria.getValueAt(i,3).toString(),prosedur=tbKriteria.getValueAt(i,4).toString();
+                if(dipilih.equals("false")){
+                    prosedur="";
+                }
                 if(Sequel.menyimpantf2("pcare_rujuk_kompetensi_kriteria","?,?,?,?,?,?","Kriteria Rujukan",6,new String[]{
-                        TNoRw.getText(),tbKriteria.getValueAt(i,1).toString(),BridgingLogAPI.teks(tbKriteria.getValueAt(i,2).toString(),200),tbKriteria.getValueAt(i,3).toString(),
-                        tbKriteria.getValueAt(i,0).toString(),(tbKriteria.getValueAt(i,0).toString().equals("true")?tbKriteria.getValueAt(i,4).toString().trim():"")
+                        TNoRw.getText(),linkid,BridgingLogAPI.teks(pertanyaan,200),tipe,
+                        dipilih,prosedur.trim()
                     })==false){
                     hasil=false;
                 }

@@ -1169,7 +1169,7 @@ public final class SatuSehatRujukanMasuk extends javax.swing.JDialog {
                     "and (rujuk_masuk.no_rujuk='"+servicerequest+"' or rujuk_masuk.no_rujuk='"+task+"' or rujuk_masuk.no_rujuk=?)",nomor);
                 if(!nomorrawat.equals("")){
                     ktp=Sequel.cariIsi("select pasien.no_ktp from reg_periksa inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis where pasien.no_ktp is not null and reg_periksa.no_rawat=?",nomorrawat);
-                    if(ktp.equals("")){
+                    if(ktp.equals("")||pasien.equals("")){
                         nomorrawat="";
                     }else if(!cekViaSatuSehat.tampilIDPasien(ktp).equals(pasien)){
                         nomorrawat="";
@@ -1186,14 +1186,10 @@ public final class SatuSehatRujukanMasuk extends javax.swing.JDialog {
                 tabMode.setValueAt("Sudah Teregistrasi",baris,6);
                 tabMode.setValueAt(nomorrawat,baris,8);
             }
-            if(tbObat.getSelectedRow()== -1){
-                if(taskdipilih.equals("")){
-                    if((!rujukandipilih.equals(""))&&servicerequest.equals(rujukandipilih)){
-                        tbObat.setRowSelectionInterval(baris,baris);
-                    }
-                }else if(task.equals(taskdipilih)){
-                    tbObat.setRowSelectionInterval(baris,baris);
-                }
+            if((!taskdipilih.equals(""))&&task.equals(taskdipilih)){
+                tbObat.setRowSelectionInterval(baris,baris);
+            }else if((!rujukandipilih.equals(""))&&servicerequest.equals(rujukandipilih)){
+                tbObat.setRowSelectionInterval(baris,baris);
             }
         }
         LCount.setText(""+tabMode.getRowCount());
@@ -1219,7 +1215,7 @@ public final class SatuSehatRujukanMasuk extends javax.swing.JDialog {
         } catch (Exception e) {
             System.out.println("Notif : "+e);
         }
-        if((tanggal.compareTo(awal)>=0)&&(tanggal.compareTo(akhir)<=0)){
+        if((!tanggal.equals(""))&&(tanggal.compareTo(awal)>=0)&&(tanggal.compareTo(akhir)<=0)){
             tabMode.addRow(new Object[]{
                 tanggal,getNama(rujukan.path("subject")),getNama(rujukan.path("requester")),jenis,"","","Belum Teregistrasi",getNomorRujukan(rujukan),"",
                 rujukan.path("code").path("text").asText(),rujukan.path("subject").path("reference").asText().replaceAll("Patient/",""),rujukan.path("id").asText(),
@@ -1408,6 +1404,8 @@ public final class SatuSehatRujukanMasuk extends javax.swing.JDialog {
         String ktp=Sequel.cariIsi("select pasien.no_ktp from reg_periksa inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis where pasien.no_ktp is not null and reg_periksa.no_rawat=?",nomorrawat);
         if(ktp.equals("")){
             JOptionPane.showMessageDialog(null,"Maaf, No.Rawat tidak ditemukan atau No.KTP pasien masih kosong..!!");
+        }else if(idpasien.equals("")){
+            JOptionPane.showMessageDialog(null,"Maaf, rujukan ini tidak memiliki ID pasien Satu Sehat..!!");
         }else if(!cekViaSatuSehat.tampilIDPasien(ktp).equals(idpasien)){
             JOptionPane.showMessageDialog(null,"Maaf, pasien dengan No.Rawat tersebut berbeda dengan pasien yang dirujuk..!!");
         }else{

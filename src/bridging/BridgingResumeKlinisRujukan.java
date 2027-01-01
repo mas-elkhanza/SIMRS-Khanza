@@ -872,7 +872,7 @@ public final class BridgingResumeKlinisRujukan extends javax.swing.JDialog {
 
         jLabel28.setText("Key Word :");
         jLabel28.setName("jLabel28"); // NOI18N
-        jLabel28.setPreferredSize(new java.awt.Dimension(59, 23));
+        jLabel28.setPreferredSize(new java.awt.Dimension(62, 23));
         panelGlass9.add(jLabel28);
 
         TCari.setName("TCari"); // NOI18N

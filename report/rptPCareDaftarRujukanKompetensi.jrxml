@@ -45,7 +45,7 @@ order by pcare_rujuk_subspesialis.tglPulang,pcare_rujuk_subspesialis.no_rawat]]>
 	<field name="no_rkm_medis" class="java.lang.String">
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
-	<field name="nama_pasien" class="java.lang.String">
+	<field name="nm_pasien" class="java.lang.String">
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
 	<field name="tglPulang" class="java.sql.Date">
@@ -276,7 +276,7 @@ order by pcare_rujuk_subspesialis.tglPulang,pcare_rujuk_subspesialis.no_rawat]]>
 					<font fontName="Tahoma" size="7"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{nama_pasien}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{nm_pasien}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" pattern="dd/MM/yyyy" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="260" y="0" width="44" height="10" uuid="e91a2092-6a03-4ce5-883a-25fa8df88734"/>
