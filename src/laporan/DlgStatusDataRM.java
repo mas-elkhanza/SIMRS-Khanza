@@ -995,7 +995,15 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR)); 
             Valid.tabelKosong(tabMode);   
             ps=koneksi.prepareStatement(
-                "select reg_periksa.no_rawat,reg_periksa.tgl_registrasi,dokter.nm_dokter,reg_periksa.no_rkm_medis,pasien.nm_pasien,poliklinik.nm_poli,reg_periksa.status_lanjut "+
+                "select reg_periksa.no_rawat,reg_periksa.tgl_registrasi,dokter.nm_dokter,reg_periksa.no_rkm_medis,pasien.nm_pasien,poliklinik.nm_poli,reg_periksa.status_lanjut,"+
+                "if(exists(select pemeriksaan_ralan.no_rawat from pemeriksaan_ralan where pemeriksaan_ralan.no_rawat=reg_periksa.no_rawat),'Ada','Tidak Ada') as soapiralan,"+
+                "if(exists(select pemeriksaan_ranap.no_rawat from pemeriksaan_ranap where pemeriksaan_ranap.no_rawat=reg_periksa.no_rawat),'Ada','Tidak Ada') as soapiranap,"+
+                "if(exists(select resume_pasien.no_rawat from resume_pasien where resume_pasien.no_rawat=reg_periksa.no_rawat),'Ada','Tidak Ada') as resumeralan,"+
+                "if(exists(select resume_pasien_ranap.no_rawat from resume_pasien_ranap where resume_pasien_ranap.no_rawat=reg_periksa.no_rawat),'Ada','Tidak Ada') as resumeranap,"+
+                "if(exists(select data_triase_igd.no_rawat from data_triase_igd where data_triase_igd.no_rawat=reg_periksa.no_rawat),'Ada','Tidak Ada') as triaseigd,"+
+                "if(exists(select penilaian_awal_keperawatan_igd.no_rawat from penilaian_awal_keperawatan_igd where penilaian_awal_keperawatan_igd.no_rawat=reg_periksa.no_rawat),'Ada','Tidak Ada') as askepigd,"+
+                "if(exists(select diagnosa_pasien.no_rawat from diagnosa_pasien where diagnosa_pasien.no_rawat=reg_periksa.no_rawat),'Ada','Tidak Ada') as icd10,"+
+                "if(exists(select prosedur_pasien.no_rawat from prosedur_pasien where prosedur_pasien.no_rawat=reg_periksa.no_rawat),'Ada','Tidak Ada') as icd9 "+
                 "from reg_periksa inner join dokter on reg_periksa.kd_dokter=dokter.kd_dokter inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                 "inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli inner join penjab on reg_periksa.kd_pj=penjab.kd_pj where  "+
                 "concat(reg_periksa.kd_poli,poliklinik.nm_poli) like ? and concat(reg_periksa.kd_pj,penjab.png_jawab) like ? "+
@@ -1021,49 +1029,49 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 adasoapiralan=0;tidakadasoapiralan=0;adasoapiranap=0;tidakadasoapiranap=0;adaresumeralan=0;tidakadaresumeralan=0;adaresumeranap=0;tidakadaresumeranap=0;
                 adatriaseigd=0;tidakadatriaseigd=0;adaaskepigd=0;tidakadaaskepigd=0;adaicd10=0;tidakadaicd10=0;adaicd9=0;tidakadaicd9=0; 
                 while(rs.next()){
-                    soapiralan=Sequel.cariIsi("select if(count(pemeriksaan_ralan.no_rawat)>0,'Ada','Tidak Ada') from pemeriksaan_ralan where pemeriksaan_ralan.no_rawat=?",rs.getString("no_rawat"));
+                    soapiralan=rs.getString("soapiralan");
                     if(soapiralan.equals("Ada")){
                         adasoapiralan++;
                     }else{
                         tidakadasoapiralan++;
                     }
-                    soapiranap=Sequel.cariIsi("select if(count(pemeriksaan_ranap.no_rawat)>0,'Ada','Tidak Ada') from pemeriksaan_ranap where pemeriksaan_ranap.no_rawat=?",rs.getString("no_rawat"));
+                    soapiranap=rs.getString("soapiranap");
                     if(soapiranap.equals("Ada")){
                         adasoapiranap++;
                     }else{
                         tidakadasoapiranap++;
                     }
-                    resumeralan=Sequel.cariIsi("select if(count(resume_pasien.no_rawat)>0,'Ada','Tidak Ada') from resume_pasien where resume_pasien.no_rawat=?",rs.getString("no_rawat"));
+                    resumeralan=rs.getString("resumeralan");
                     if(resumeralan.equals("Ada")){
                         adaresumeralan++;
                     }else{
                         tidakadaresumeralan++;
                     }
-                    resumeranap=Sequel.cariIsi("select if(count(resume_pasien_ranap.no_rawat)>0,'Ada','Tidak Ada') from resume_pasien_ranap where resume_pasien_ranap.no_rawat=?",rs.getString("no_rawat"));
+                    resumeranap=rs.getString("resumeranap");
                     if(resumeranap.equals("Ada")){
                         adaresumeranap++;
                     }else{
                         tidakadaresumeranap++;
                     }
-                    triaseigd=Sequel.cariIsi("select if(count(data_triase_igd.no_rawat)>0,'Ada','Tidak Ada') from data_triase_igd where data_triase_igd.no_rawat=?",rs.getString("no_rawat"));
+                    triaseigd=rs.getString("triaseigd");
                     if(triaseigd.equals("Ada")){
                         adatriaseigd++;
                     }else{
                         tidakadatriaseigd++;
                     }
-                    askepigd=Sequel.cariIsi("select if(count(penilaian_awal_keperawatan_igd.no_rawat)>0,'Ada','Tidak Ada') from penilaian_awal_keperawatan_igd where penilaian_awal_keperawatan_igd.no_rawat=?",rs.getString("no_rawat"));
+                    askepigd=rs.getString("askepigd");
                     if(askepigd.equals("Ada")){
                         adaaskepigd++;
                     }else{
                         tidakadaaskepigd++;
                     }
-                    icd10=Sequel.cariIsi("select if(count(diagnosa_pasien.no_rawat)>0,'Ada','Tidak Ada') from diagnosa_pasien where diagnosa_pasien.no_rawat=?",rs.getString("no_rawat"));
+                    icd10=rs.getString("icd10");
                     if(icd10.equals("Ada")){
                         adaicd10++;
                     }else{
                         tidakadaicd10++;
                     }
-                    icd9=Sequel.cariIsi("select if(count(prosedur_pasien.no_rawat)>0,'Ada','Tidak Ada') from prosedur_pasien where prosedur_pasien.no_rawat=?",rs.getString("no_rawat"));
+                    icd9=rs.getString("icd9");
                     if(icd9.equals("Ada")){
                         adaicd9++;
                     }else{

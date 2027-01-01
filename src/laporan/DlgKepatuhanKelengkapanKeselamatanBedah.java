@@ -936,7 +936,12 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR)); 
             Valid.tabelKosong(tabMode);   
             ps=koneksi.prepareStatement(
-                "select operasi.no_rawat,operasi.tgl_operasi,dokter.nm_dokter,reg_periksa.no_rkm_medis,pasien.nm_pasien,paket_operasi.nm_perawatan,operasi.status "+
+                "select operasi.no_rawat,operasi.tgl_operasi,dokter.nm_dokter,reg_periksa.no_rkm_medis,pasien.nm_pasien,paket_operasi.nm_perawatan,operasi.status,"+
+                "if(exists(select checklist_pre_operasi.no_rawat from checklist_pre_operasi where checklist_pre_operasi.no_rawat=operasi.no_rawat),'Ada','Tidak Ada') as CheckListPreOperasi,"+
+                "if(exists(select signin_sebelum_anestesi.no_rawat from signin_sebelum_anestesi where signin_sebelum_anestesi.no_rawat=operasi.no_rawat),'Ada','Tidak Ada') as SignInSebelumAnestesi,"+
+                "if(exists(select timeout_sebelum_insisi.no_rawat from timeout_sebelum_insisi where timeout_sebelum_insisi.no_rawat=operasi.no_rawat),'Ada','Tidak Ada') as TimeOutSebelumInsisi,"+
+                "if(exists(select signout_sebelum_menutup_luka.no_rawat from signout_sebelum_menutup_luka where signout_sebelum_menutup_luka.no_rawat=operasi.no_rawat),'Ada','Tidak Ada') as SignOutSebelumMenutupLuka,"+
+                "if(exists(select checklist_post_operasi.no_rawat from checklist_post_operasi where checklist_post_operasi.no_rawat=operasi.no_rawat),'Ada','Tidak Ada') as CheckListPostOperasi "+
                 "from operasi inner join reg_periksa on operasi.no_rawat=reg_periksa.no_rawat inner join dokter on operasi.operator1=dokter.kd_dokter "+
                 "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join penjab on reg_periksa.kd_pj=penjab.kd_pj "+
                 "inner join paket_operasi on paket_operasi.kode_paket=operasi.kode_paket where operasi.operator1<>'-' and paket_operasi.kategori='Operasi' and "+
@@ -964,35 +969,35 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 rs=ps.executeQuery();
                 while(rs.next()){
                     jumlahlengkap=0;
-                    CheckListPreOperasi=Sequel.cariIsi("select if(count(checklist_pre_operasi.no_rawat)>0,'Ada','Tidak Ada') from checklist_pre_operasi where checklist_pre_operasi.no_rawat=?",rs.getString("no_rawat"));
+                    CheckListPreOperasi=rs.getString("CheckListPreOperasi");
                     if(CheckListPreOperasi.equals("Ada")){
                         adaCheckListPreOperasi++;
                         jumlahlengkap++;
                     }else{
                         tidakadaCheckListPreOperasi++;
                     }
-                    SignInSebelumAnestesi=Sequel.cariIsi("select if(count(signin_sebelum_anestesi.no_rawat)>0,'Ada','Tidak Ada') from signin_sebelum_anestesi where signin_sebelum_anestesi.no_rawat=?",rs.getString("no_rawat"));
+                    SignInSebelumAnestesi=rs.getString("SignInSebelumAnestesi");
                     if(SignInSebelumAnestesi.equals("Ada")){
                         adaSignInSebelumAnestesi++;
                         jumlahlengkap++;
                     }else{
                         tidakadaSignInSebelumAnestesi++;
                     }
-                    TimeOutSebelumInsisi=Sequel.cariIsi("select if(count(timeout_sebelum_insisi.no_rawat)>0,'Ada','Tidak Ada') from timeout_sebelum_insisi where timeout_sebelum_insisi.no_rawat=?",rs.getString("no_rawat"));
+                    TimeOutSebelumInsisi=rs.getString("TimeOutSebelumInsisi");
                     if(TimeOutSebelumInsisi.equals("Ada")){
                         adaTimeOutSebelumInsisi++;
                         jumlahlengkap++;
                     }else{
                         tidakadaTimeOutSebelumInsisi++;
                     }
-                    SignOutSebelumMenutupLuka=Sequel.cariIsi("select if(count(signout_sebelum_menutup_luka.no_rawat)>0,'Ada','Tidak Ada') from signout_sebelum_menutup_luka where signout_sebelum_menutup_luka.no_rawat=?",rs.getString("no_rawat"));
+                    SignOutSebelumMenutupLuka=rs.getString("SignOutSebelumMenutupLuka");
                     if(SignOutSebelumMenutupLuka.equals("Ada")){
                         adaSignOutSebelumMenutupLuka++;
                         jumlahlengkap++;
                     }else{
                         tidakadaSignOutSebelumMenutupLuka++;
                     }
-                    CheckListPostOperasi=Sequel.cariIsi("select if(count(checklist_post_operasi.no_rawat)>0,'Ada','Tidak Ada') from checklist_post_operasi where checklist_post_operasi.no_rawat=?",rs.getString("no_rawat"));
+                    CheckListPostOperasi=rs.getString("CheckListPostOperasi");
                     if(CheckListPostOperasi.equals("Ada")){
                         adaCheckListPostOperasi++;
                         jumlahlengkap++;

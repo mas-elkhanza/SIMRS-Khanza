@@ -800,8 +800,6 @@ public final class BridgingMonitoringAPI extends javax.swing.JDialog {
 
     private void tampil() {
         Valid.tabelKosong(tabMode);
-        int gagal=0;
-        double durasi=0;
         try{
             ps=koneksi.prepareStatement(
                     "select bridging_log_api.id,bridging_log_api.waktu,bridging_log_api.sistem,bridging_log_api.method,bridging_log_api.url,bridging_log_api.kode,bridging_log_api.status,bridging_log_api.durasi,bridging_log_api.nip from bridging_log_api "+
@@ -840,10 +838,6 @@ public final class BridgingMonitoringAPI extends javax.swing.JDialog {
                     tabMode.addRow(new Object[]{
                         rs.getString("id"),rs.getString("waktu"),rs.getString("sistem"),rs.getString("method"),rs.getString("url"),rs.getString("kode"),rs.getString("status"),rs.getString("durasi"),rs.getString("nip")
                     });
-                    if(rs.getString("status").equals("Gagal")){
-                        gagal++;
-                    }
-                    durasi=durasi+rs.getDouble("durasi");
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
@@ -858,7 +852,7 @@ public final class BridgingMonitoringAPI extends javax.swing.JDialog {
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
-        LCount.setText(tabMode.getRowCount()+", Berhasil : "+(tabMode.getRowCount()-gagal)+", Gagal : "+gagal+", Rata-rata Durasi : "+(tabMode.getRowCount()==0?0:Math.round(durasi/tabMode.getRowCount()))+" ms");
+        LCount.setText(""+tabMode.getRowCount());
     }
 
     private void getData() {
