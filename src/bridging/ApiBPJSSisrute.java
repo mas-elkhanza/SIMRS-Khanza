@@ -31,10 +31,10 @@ import org.apache.http.conn.ssl.SSLSocketFactory;
 import org.apache.http.params.HttpConnectionParams;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpMethod;
-import org.springframework.http.client.ClientHttpResponse;
 import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
 import org.springframework.security.crypto.codec.Base64;
-import org.springframework.web.client.DefaultResponseErrorHandler;
+import org.springframework.web.client.HttpClientErrorException;
+import org.springframework.web.client.HttpServerErrorException;
 import org.springframework.web.client.RestTemplate;
 
 public class ApiBPJSSisrute {
@@ -137,12 +137,6 @@ public class ApiBPJSSisrute {
             HttpConnectionParams.setConnectionTimeout(factory.getHttpClient().getParams(),30000);
             HttpConnectionParams.setSoTimeout(factory.getHttpClient().getParams(),90000);
             rest=new RestTemplate(factory);
-            rest.setErrorHandler(new DefaultResponseErrorHandler(){
-                @Override
-                public boolean hasError(ClientHttpResponse respon) throws IOException {
-                    return false;
-                }
-            });
         }
         return rest;
     }
@@ -152,7 +146,13 @@ public class ApiBPJSSisrute {
         String request=(permintaan.getBody()==null?"":permintaan.getBody().toString()),isi="",kode="0";
         boolean berhasil=false;
         try {
-            byte[] respon=bacaRespon(getRest().exchange(url,method,permintaan,byte[].class).getBody());
+            byte[] respon;
+            try {
+                respon=bacaRespon(getRest().exchange(url,method,permintaan,byte[].class).getBody());
+            } catch (HttpClientErrorException | HttpServerErrorException e) {
+                //alasan penolakan ada di isi responnya
+                respon=bacaRespon(e.getResponseBodyAsByteArray());
+            }
             isi=new String(respon,"UTF-8");
             JsonNode root=mapper.readTree(respon);
             isi=root.toString();

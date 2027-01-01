@@ -8,20 +8,22 @@ package bridging;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import fungsi.koneksiDB;
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
+import java.net.URI;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import org.apache.http.HttpResponse;
-import org.apache.http.client.methods.HttpEntityEnclosingRequestBase;
-import org.apache.http.client.methods.HttpGet;
 import org.apache.http.client.methods.HttpPatch;
-import org.apache.http.client.methods.HttpPost;
-import org.apache.http.client.methods.HttpUriRequest;
 import org.apache.http.entity.StringEntity;
 import org.apache.http.params.HttpConnectionParams;
 import org.apache.http.util.EntityUtils;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
+import org.springframework.web.client.HttpClientErrorException;
+import org.springframework.web.client.HttpServerErrorException;
 
 /**
  *
@@ -50,19 +52,19 @@ public class ApiSatuSehatRujukan {
     }
 
     public JsonNode get(String alamat) {
-        return kirim(new HttpGet(link+alamat),"");
+        return kirim("GET",alamat,"");
     }
 
     public JsonNode post(String alamat,String json) {
-        return kirim(new HttpPost(link+alamat),json);
+        return kirim("POST",alamat,json);
     }
 
     public JsonNode patch(String alamat,String json) {
-        return kirim(new HttpPatch(link+alamat),json);
+        return kirim("PATCH",alamat,json);
     }
 
     //hasil null berarti gagal, alasannya diambil dari getPesan()
-    private JsonNode kirim(HttpUriRequest permintaan,String json) {
+    private JsonNode kirim(String method,String alamat,String json) {
         JsonNode root=null;
         String isi="";
         kode=0;
@@ -76,19 +78,35 @@ public class ApiSatuSehatRujukan {
         }
         mulai=System.currentTimeMillis();
         try {
-            permintaan.setHeader("Authorization","Bearer "+kunci);
-            permintaan.setHeader("Accept","application/json");
-            if(!json.equals("")){
-                permintaan.setHeader("Content-Type",(permintaan.getMethod().equals("PATCH")?"application/json-patch+json":"application/json"));
-                ((HttpEntityEnclosingRequestBase)permintaan).setEntity(new StringEntity(json,StandardCharsets.UTF_8));
-            }
             if(catat==true){
-                System.out.println("URL : "+permintaan.getMethod()+" "+permintaan.getURI());
+                System.out.println("URL : "+method+" "+link+alamat);
                 System.out.println("JSON : "+json);
             }
-            HttpResponse respon=((HttpComponentsClientHttpRequestFactory)api.getRest().getRequestFactory()).getHttpClient().execute(permintaan);
-            kode=respon.getStatusLine().getStatusCode();
-            isi=(respon.getEntity()==null?"":EntityUtils.toString(respon.getEntity(),StandardCharsets.UTF_8));
+            if(method.equals("PATCH")){
+                //RestTemplate di Khanza belum mengenal PATCH, dikirim langsung memakai HttpClient yang sama
+                HttpPatch permintaan=new HttpPatch(link+alamat);
+                permintaan.setHeader("Authorization","Bearer "+kunci);
+                permintaan.setHeader("Accept","application/json");
+                permintaan.setHeader("Content-Type","application/json-patch+json");
+                permintaan.setEntity(new StringEntity(json,"UTF-8"));
+                HttpResponse respon=((HttpComponentsClientHttpRequestFactory)api.getRest().getRequestFactory()).getHttpClient().execute(permintaan);
+                kode=respon.getStatusLine().getStatusCode();
+                isi=(respon.getEntity()==null?"":EntityUtils.toString(respon.getEntity(),"UTF-8"));
+            }else{
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_JSON);
+                headers.add("Accept","application/json");
+                headers.add("Authorization","Bearer "+kunci);
+                HttpEntity requestEntity = (json.equals("")?new HttpEntity(headers):new HttpEntity(json,headers));
+                try {
+                    ResponseEntity<byte[]> respon=api.getRest().exchange(new URI(link+alamat),(method.equals("GET")?HttpMethod.GET:HttpMethod.POST),requestEntity,byte[].class);
+                    kode=respon.getStatusCode().value();
+                    isi=(respon.getBody()==null?"":new String(respon.getBody(),"UTF-8"));
+                } catch (HttpClientErrorException | HttpServerErrorException e) {
+                    kode=e.getStatusCode().value();
+                    isi=new String(e.getResponseBodyAsByteArray(),"UTF-8");
+                }
+            }
             if(catat==true){
                 System.out.println("Kode : "+kode);
                 System.out.println("Respon : "+isi);
@@ -106,15 +124,18 @@ public class ApiSatuSehatRujukan {
             root=null;
             System.out.println("Notifikasi : "+e);
             terputus=(!e.toString().contains("UnknownHostException"))&&(!e.toString().contains("ConnectException"))&&(!e.toString().contains("ConnectTimeout"));
-            pesan=(terputus==false?"Koneksi ke server Satu Sehat terputus":"Respon dari server Satu Sehat tidak bisa dibaca");
+            //kode 429 belum dikenal RestTemplate di Khanza
+            if(e.toString().contains("[429]")){
+                kode=429;
+                terputus=false;
+            }
+            pesan=(kode==429?"Permintaan ke Satu Sehat terlalu sering, silahkan ulangi beberapa saat lagi":terputus==false?"Koneksi ke server Satu Sehat terputus":"Respon dari server Satu Sehat tidak bisa dibaca");
             if(isi.equals("")){
                 isi=e.toString();
             }
-        } finally {
-            permintaan.abort();
         }
         if((catat==true)||(root==null)){
-            BridgingLogAPI.catat("Satu Sehat",permintaan.getMethod(),permintaan.getURI().toString(),String.valueOf(kode),(root!=null),mulai,json,isi);
+            BridgingLogAPI.catat("Satu Sehat",method,link+alamat,String.valueOf(kode),(root!=null),mulai,json,isi);
         }
         return root;
     }
@@ -181,7 +202,7 @@ public class ApiSatuSehatRujukan {
         }
         id="";
         try {
-            JsonNode root=get("/"+resource+"?identifier="+URLEncoder.encode("https://fhir.kemkes.go.id/id/nik|"+nik.trim(),"UTF-8"));
+            JsonNode root=get("/"+resource+"?identifier=https://fhir.kemkes.go.id/id/nik%7C"+nik.trim());
             if(root!=null){
                 for(JsonNode list:root.path("entry")){
                     id=list.path("resource").path("id").asText();

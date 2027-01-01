@@ -24,6 +24,7 @@ import java.io.FileWriter;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.util.HashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
@@ -48,6 +49,8 @@ public final class DlgPendapatanPerCaraBayar extends javax.swing.JDialog {
     private volatile boolean ceksukses = false;
     private double nilairalancash=0,nilaimcucash=0,nilairanapcash=0,nilairalanpenjamin=0,nilaimcupenjamin=0,nilairanappenjamin=0,
                 ttlnilairalancash=0,ttlnilaimcucash=0,ttlnilairanapcash=0,ttlnilairalanpenjamin=0,ttlnilaimcupenjamin=0,ttlnilairanappenjamin=0;
+    private double[] nilai;
+    private String tgl1="",tgl2="";
     private int i,jmlralan=0,jmlmcu=0,jmlranap=0,ttlralan=0,ttlmcu=0,ttlranap=0;
     
     /** Creates new form DlgLhtBiaya
@@ -636,32 +639,205 @@ public final class DlgPendapatanPerCaraBayar extends javax.swing.JDialog {
             ttlralan=0;ttlmcu=0;ttlranap=0;
             ttlnilairalancash=0;ttlnilaimcucash=0;ttlnilairanapcash=0;
             ttlnilairalanpenjamin=0;ttlnilaimcupenjamin=0;ttlnilairanappenjamin=0;
+            tgl1=Valid.SetTgl(Tgl1.getSelectedItem()+"")+" "+CmbJam.getSelectedItem()+":"+CmbMenit.getSelectedItem()+":"+CmbDetik.getSelectedItem();
+            tgl2=Valid.SetTgl(Tgl2.getSelectedItem()+"")+" "+CmbJam2.getSelectedItem()+":"+CmbMenit2.getSelectedItem()+":"+CmbDetik2.getSelectedItem();
+            HashMap<String,double[]> nilaicarabayar=new HashMap<>();
+            ps=koneksi.prepareStatement(
+                "select reg_periksa.kd_pj,sum(poliklinik.nm_poli not like '%mcu%') as ralan,sum(poliklinik.nm_poli like '%mcu%') as mcu from reg_periksa inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli "+
+                "inner join nota_jalan on reg_periksa.no_rawat=nota_jalan.no_rawat where concat(nota_jalan.tanggal,' ',nota_jalan.jam) between ? and ? group by reg_periksa.kd_pj");
+            try {
+                ps.setString(1,tgl1);
+                ps.setString(2,tgl2);
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    nilai=nilaicarabayar.computeIfAbsent(rs.getString("kd_pj"),kode->new double[9]);
+                    nilai[0]=rs.getDouble("ralan");
+                    nilai[1]=rs.getDouble("mcu");
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+            ps=koneksi.prepareStatement(
+                "select reg_periksa.kd_pj,count(reg_periksa.no_rawat) as ranap from reg_periksa inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli "+
+                "inner join nota_inap on reg_periksa.no_rawat=nota_inap.no_rawat where concat(nota_inap.tanggal,' ',nota_inap.jam) between ? and ? group by reg_periksa.kd_pj");
+            try {
+                ps.setString(1,tgl1);
+                ps.setString(2,tgl2);
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    nilai=nilaicarabayar.computeIfAbsent(rs.getString("kd_pj"),kode->new double[9]);
+                    nilai[2]=rs.getDouble("ranap");
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+            ps=koneksi.prepareStatement(
+                "select reg_periksa.kd_pj,sum(if(poliklinik.nm_poli not like '%mcu%',detail_nota_jalan.besar_bayar,0)) as ralan,sum(if(poliklinik.nm_poli like '%mcu%',detail_nota_jalan.besar_bayar,0)) as mcu from reg_periksa inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli "+
+                "inner join nota_jalan on reg_periksa.no_rawat=nota_jalan.no_rawat inner join detail_nota_jalan on detail_nota_jalan.no_rawat=nota_jalan.no_rawat where concat(nota_jalan.tanggal,' ',nota_jalan.jam) between ? and ? group by reg_periksa.kd_pj");
+            try {
+                ps.setString(1,tgl1);
+                ps.setString(2,tgl2);
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    nilai=nilaicarabayar.computeIfAbsent(rs.getString("kd_pj"),kode->new double[9]);
+                    nilai[3]=rs.getDouble("ralan");
+                    nilai[4]=rs.getDouble("mcu");
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+            ps=koneksi.prepareStatement(
+                "select reg_periksa.kd_pj,sum(detail_nota_inap.besar_bayar) as ranap from reg_periksa inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli "+
+                "inner join nota_inap on reg_periksa.no_rawat=nota_inap.no_rawat inner join detail_nota_inap on detail_nota_inap.no_rawat=nota_inap.no_rawat where concat(nota_inap.tanggal,' ',nota_inap.jam) between ? and ? group by reg_periksa.kd_pj");
+            try {
+                ps.setString(1,tgl1);
+                ps.setString(2,tgl2);
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    nilai=nilaicarabayar.computeIfAbsent(rs.getString("kd_pj"),kode->new double[9]);
+                    nilai[5]=nilai[5]+rs.getDouble("ranap");
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+            ps=koneksi.prepareStatement(
+                "select reg_periksa.kd_pj,sum(deposit.besar_deposit) as ranap from reg_periksa inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli "+
+                "inner join nota_inap on reg_periksa.no_rawat=nota_inap.no_rawat inner join deposit on deposit.no_rawat=nota_inap.no_rawat where concat(nota_inap.tanggal,' ',nota_inap.jam) between ? and ? group by reg_periksa.kd_pj");
+            try {
+                ps.setString(1,tgl1);
+                ps.setString(2,tgl2);
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    nilai=nilaicarabayar.computeIfAbsent(rs.getString("kd_pj"),kode->new double[9]);
+                    nilai[5]=nilai[5]+rs.getDouble("ranap");
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+            ps=koneksi.prepareStatement(
+                "select reg_periksa.kd_pj,sum(pengembalian_deposit.besar_pengembalian) as ranap from reg_periksa inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli "+
+                "inner join nota_inap on reg_periksa.no_rawat=nota_inap.no_rawat inner join pengembalian_deposit on pengembalian_deposit.no_rawat=nota_inap.no_rawat where concat(nota_inap.tanggal,' ',nota_inap.jam) between ? and ? group by reg_periksa.kd_pj");
+            try {
+                ps.setString(1,tgl1);
+                ps.setString(2,tgl2);
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    nilai=nilaicarabayar.computeIfAbsent(rs.getString("kd_pj"),kode->new double[9]);
+                    nilai[5]=nilai[5]-rs.getDouble("ranap");
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+            ps=koneksi.prepareStatement(
+                "select reg_periksa.kd_pj,sum(if(poliklinik.nm_poli not like '%mcu%',detail_piutang_pasien.totalpiutang,0)) as ralan,sum(if(poliklinik.nm_poli like '%mcu%',detail_piutang_pasien.totalpiutang,0)) as mcu from reg_periksa inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli "+
+                "inner join nota_jalan on reg_periksa.no_rawat=nota_jalan.no_rawat inner join detail_piutang_pasien on detail_piutang_pasien.no_rawat=nota_jalan.no_rawat where concat(nota_jalan.tanggal,' ',nota_jalan.jam) between ? and ? group by reg_periksa.kd_pj");
+            try {
+                ps.setString(1,tgl1);
+                ps.setString(2,tgl2);
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    nilai=nilaicarabayar.computeIfAbsent(rs.getString("kd_pj"),kode->new double[9]);
+                    nilai[6]=rs.getDouble("ralan");
+                    nilai[7]=rs.getDouble("mcu");
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+            ps=koneksi.prepareStatement(
+                "select reg_periksa.kd_pj,sum(detail_piutang_pasien.totalpiutang) as ranap from reg_periksa inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli "+
+                "inner join nota_inap on reg_periksa.no_rawat=nota_inap.no_rawat inner join detail_piutang_pasien on detail_piutang_pasien.no_rawat=nota_inap.no_rawat where concat(nota_inap.tanggal,' ',nota_inap.jam) between ? and ? group by reg_periksa.kd_pj");
+            try {
+                ps.setString(1,tgl1);
+                ps.setString(2,tgl2);
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    nilai=nilaicarabayar.computeIfAbsent(rs.getString("kd_pj"),kode->new double[9]);
+                    nilai[8]=rs.getDouble("ranap");
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
             ps=koneksi.prepareStatement("select penjab.kd_pj,penjab.png_jawab from penjab order by penjab.png_jawab");
             try {
                 rs=ps.executeQuery();
                 i=1;
                 while(rs.next()){
-                    jmlralan=Sequel.cariInteger("select count(reg_periksa.no_rawat) from reg_periksa inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli inner join nota_jalan on reg_periksa.no_rawat=nota_jalan.no_rawat where poliklinik.nm_poli not like '%mcu%' and reg_periksa.kd_pj='"+rs.getString("kd_pj")+"' and concat(nota_jalan.tanggal,' ',nota_jalan.jam) between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+" "+CmbJam.getSelectedItem()+":"+CmbMenit.getSelectedItem()+":"+CmbDetik.getSelectedItem()+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+" "+CmbJam2.getSelectedItem()+":"+CmbMenit2.getSelectedItem()+":"+CmbDetik2.getSelectedItem()+"'");
-                    jmlmcu=Sequel.cariInteger("select count(reg_periksa.no_rawat) from reg_periksa inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli inner join nota_jalan on reg_periksa.no_rawat=nota_jalan.no_rawat where poliklinik.nm_poli like '%mcu%' and reg_periksa.kd_pj='"+rs.getString("kd_pj")+"' and concat(nota_jalan.tanggal,' ',nota_jalan.jam) between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+" "+CmbJam.getSelectedItem()+":"+CmbMenit.getSelectedItem()+":"+CmbDetik.getSelectedItem()+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+" "+CmbJam2.getSelectedItem()+":"+CmbMenit2.getSelectedItem()+":"+CmbDetik2.getSelectedItem()+"'");jmlranap=0;
-                    jmlranap=Sequel.cariInteger("select count(reg_periksa.no_rawat) from reg_periksa inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli inner join nota_inap on reg_periksa.no_rawat=nota_inap.no_rawat where reg_periksa.kd_pj='"+rs.getString("kd_pj")+"' and concat(nota_inap.tanggal,' ',nota_inap.jam) between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+" "+CmbJam.getSelectedItem()+":"+CmbMenit.getSelectedItem()+":"+CmbDetik.getSelectedItem()+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+" "+CmbJam2.getSelectedItem()+":"+CmbMenit2.getSelectedItem()+":"+CmbDetik2.getSelectedItem()+"'");
+                    nilai=nilaicarabayar.getOrDefault(rs.getString("kd_pj"),new double[9]);
+                    jmlralan=(int)nilai[0];
+                    jmlmcu=(int)nilai[1];
+                    jmlranap=(int)nilai[2];
                     
                     ttlralan=ttlralan+jmlralan;
                     ttlmcu=ttlmcu+jmlmcu;
                     ttlranap=ttlranap+jmlranap;
                     
-                    nilairalancash=Sequel.cariIsiAngka("select sum(detail_nota_jalan.besar_bayar) from reg_periksa inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli inner join nota_jalan on reg_periksa.no_rawat=nota_jalan.no_rawat inner join detail_nota_jalan on detail_nota_jalan.no_rawat=nota_jalan.no_rawat where poliklinik.nm_poli not like '%mcu%' and reg_periksa.kd_pj='"+rs.getString("kd_pj")+"' and concat(nota_jalan.tanggal,' ',nota_jalan.jam) between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+" "+CmbJam.getSelectedItem()+":"+CmbMenit.getSelectedItem()+":"+CmbDetik.getSelectedItem()+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+" "+CmbJam2.getSelectedItem()+":"+CmbMenit2.getSelectedItem()+":"+CmbDetik2.getSelectedItem()+"'");
-                    nilaimcucash=Sequel.cariIsiAngka("select sum(detail_nota_jalan.besar_bayar) from reg_periksa inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli inner join nota_jalan on reg_periksa.no_rawat=nota_jalan.no_rawat inner join detail_nota_jalan on detail_nota_jalan.no_rawat=nota_jalan.no_rawat where poliklinik.nm_poli like '%mcu%' and reg_periksa.kd_pj='"+rs.getString("kd_pj")+"' and concat(nota_jalan.tanggal,' ',nota_jalan.jam) between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+" "+CmbJam.getSelectedItem()+":"+CmbMenit.getSelectedItem()+":"+CmbDetik.getSelectedItem()+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+" "+CmbJam2.getSelectedItem()+":"+CmbMenit2.getSelectedItem()+":"+CmbDetik2.getSelectedItem()+"'");
-                    nilairanapcash=Sequel.cariIsiAngka("select sum(detail_nota_inap.besar_bayar) from reg_periksa inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli inner join nota_inap on reg_periksa.no_rawat=nota_inap.no_rawat inner join detail_nota_inap on detail_nota_inap.no_rawat=nota_inap.no_rawat where reg_periksa.kd_pj='"+rs.getString("kd_pj")+"' and concat(nota_inap.tanggal,' ',nota_inap.jam) between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+" "+CmbJam.getSelectedItem()+":"+CmbMenit.getSelectedItem()+":"+CmbDetik.getSelectedItem()+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+" "+CmbJam2.getSelectedItem()+":"+CmbMenit2.getSelectedItem()+":"+CmbDetik2.getSelectedItem()+"'")+
-                                  Sequel.cariIsiAngka("select sum(deposit.besar_deposit) from reg_periksa inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli inner join nota_inap on reg_periksa.no_rawat=nota_inap.no_rawat inner join deposit on deposit.no_rawat=nota_inap.no_rawat where reg_periksa.kd_pj='"+rs.getString("kd_pj")+"' and concat(nota_inap.tanggal,' ',nota_inap.jam) between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+" "+CmbJam.getSelectedItem()+":"+CmbMenit.getSelectedItem()+":"+CmbDetik.getSelectedItem()+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+" "+CmbJam2.getSelectedItem()+":"+CmbMenit2.getSelectedItem()+":"+CmbDetik2.getSelectedItem()+"'")-
-                                  Sequel.cariIsiAngka("select sum(pengembalian_deposit.besar_pengembalian) from reg_periksa inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli inner join nota_inap on reg_periksa.no_rawat=nota_inap.no_rawat inner join pengembalian_deposit on pengembalian_deposit.no_rawat=nota_inap.no_rawat where reg_periksa.kd_pj='"+rs.getString("kd_pj")+"' and concat(nota_inap.tanggal,' ',nota_inap.jam) between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+" "+CmbJam.getSelectedItem()+":"+CmbMenit.getSelectedItem()+":"+CmbDetik.getSelectedItem()+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+" "+CmbJam2.getSelectedItem()+":"+CmbMenit2.getSelectedItem()+":"+CmbDetik2.getSelectedItem()+"'");
+                    nilairalancash=nilai[3];
+                    nilaimcucash=nilai[4];
+                    nilairanapcash=nilai[5];
                     
                     ttlnilairalancash=ttlnilairalancash+nilairalancash;
                     ttlnilaimcucash=ttlnilaimcucash+nilaimcucash;
                     ttlnilairanapcash=ttlnilairanapcash+nilairanapcash;
                     
-                    nilairalanpenjamin=Sequel.cariIsiAngka("select sum(detail_piutang_pasien.totalpiutang) from reg_periksa inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli inner join nota_jalan on reg_periksa.no_rawat=nota_jalan.no_rawat inner join detail_piutang_pasien on detail_piutang_pasien.no_rawat=nota_jalan.no_rawat where poliklinik.nm_poli not like '%mcu%' and reg_periksa.kd_pj='"+rs.getString("kd_pj")+"' and concat(nota_jalan.tanggal,' ',nota_jalan.jam) between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+" "+CmbJam.getSelectedItem()+":"+CmbMenit.getSelectedItem()+":"+CmbDetik.getSelectedItem()+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+" "+CmbJam2.getSelectedItem()+":"+CmbMenit2.getSelectedItem()+":"+CmbDetik2.getSelectedItem()+"'");
-                    nilaimcupenjamin=Sequel.cariIsiAngka("select sum(detail_piutang_pasien.totalpiutang) from reg_periksa inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli inner join nota_jalan on reg_periksa.no_rawat=nota_jalan.no_rawat inner join detail_piutang_pasien on detail_piutang_pasien.no_rawat=nota_jalan.no_rawat where poliklinik.nm_poli like '%mcu%' and reg_periksa.kd_pj='"+rs.getString("kd_pj")+"' and concat(nota_jalan.tanggal,' ',nota_jalan.jam) between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+" "+CmbJam.getSelectedItem()+":"+CmbMenit.getSelectedItem()+":"+CmbDetik.getSelectedItem()+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+" "+CmbJam2.getSelectedItem()+":"+CmbMenit2.getSelectedItem()+":"+CmbDetik2.getSelectedItem()+"'");
-                    nilairanappenjamin=Sequel.cariIsiAngka("select sum(detail_piutang_pasien.totalpiutang) from reg_periksa inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli inner join nota_inap on reg_periksa.no_rawat=nota_inap.no_rawat inner join detail_piutang_pasien on detail_piutang_pasien.no_rawat=nota_inap.no_rawat where reg_periksa.kd_pj='"+rs.getString("kd_pj")+"' and concat(nota_inap.tanggal,' ',nota_inap.jam) between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+" "+CmbJam.getSelectedItem()+":"+CmbMenit.getSelectedItem()+":"+CmbDetik.getSelectedItem()+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+" "+CmbJam2.getSelectedItem()+":"+CmbMenit2.getSelectedItem()+":"+CmbDetik2.getSelectedItem()+"'");
+                    nilairalanpenjamin=nilai[6];
+                    nilaimcupenjamin=nilai[7];
+                    nilairanappenjamin=nilai[8];
                     
                     ttlnilairalanpenjamin=ttlnilairalanpenjamin+nilairalanpenjamin;
                     ttlnilaimcupenjamin=ttlnilaimcupenjamin+nilaimcupenjamin;
@@ -715,6 +891,7 @@ public final class DlgPendapatanPerCaraBayar extends javax.swing.JDialog {
                       "</table>"+
                     "</html>");
             htmlContent=null;
+            nilaicarabayar=null;
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }

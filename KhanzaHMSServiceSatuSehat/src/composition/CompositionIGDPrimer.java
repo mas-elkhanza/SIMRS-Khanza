@@ -296,7 +296,7 @@ public class CompositionIGDPrimer extends Composition {
                 }
 
                 //Tekanan Darah
-                if(baris[19].toString().equals("")){
+                if(baris[19].toString().equals("")&&SatuSehatNilai.tensi(baris[18].toString())){
                     arrSplit = baris[18].toString().split("/");
                     sistole="0";
                     try {
@@ -408,7 +408,7 @@ public class CompositionIGDPrimer extends Composition {
                 }
 
                 //Nadi
-                if(baris[21].toString().equals("")){
+                if(baris[21].toString().equals("")&&!SatuSehatNilai.angka(baris[20].toString()).equals("")){
                     try{
                         headers = new HttpHeaders();
                         headers.setContentType(MediaType.APPLICATION_JSON);
@@ -473,7 +473,7 @@ public class CompositionIGDPrimer extends Composition {
                 }
 
                 //Respirasi
-                if(baris[23].toString().equals("")){
+                if(baris[23].toString().equals("")&&!SatuSehatNilai.angka(baris[22].toString()).equals("")){
                     try{
                         headers = new HttpHeaders();
                         headers.setContentType(MediaType.APPLICATION_JSON);
@@ -538,7 +538,7 @@ public class CompositionIGDPrimer extends Composition {
                 }
 
                 //Suhu Tubuh
-                if(baris[25].toString().equals("")){
+                if(baris[25].toString().equals("")&&!SatuSehatNilai.angka(baris[24].toString()).equals("")){
                     try{
                         headers = new HttpHeaders();
                         headers.setContentType(MediaType.APPLICATION_JSON);
@@ -603,7 +603,7 @@ public class CompositionIGDPrimer extends Composition {
                 }
 
                 //Saturasi Oksigen
-                if(baris[27].toString().equals("")){
+                if(baris[27].toString().equals("")&&!SatuSehatNilai.angka(baris[26].toString()).equals("")){
                     try{
                         headers = new HttpHeaders();
                         headers.setContentType(MediaType.APPLICATION_JSON);
@@ -1779,7 +1779,7 @@ public class CompositionIGDPrimer extends Composition {
                 }
 
                 //Nadi
-                if(!baris[21].toString().equals("")){
+                if(!baris[21].toString().equals("")&&!SatuSehatNilai.angka(baris[20].toString()).equals("")){
                     try{
                         headers = new HttpHeaders();
                         headers.setContentType(MediaType.APPLICATION_JSON);
@@ -1836,7 +1836,7 @@ public class CompositionIGDPrimer extends Composition {
                 }
 
                 //Respirasi
-                if(!baris[23].toString().equals("")){
+                if(!baris[23].toString().equals("")&&!SatuSehatNilai.angka(baris[22].toString()).equals("")){
                     try{
                         headers = new HttpHeaders();
                         headers.setContentType(MediaType.APPLICATION_JSON);
@@ -1893,7 +1893,7 @@ public class CompositionIGDPrimer extends Composition {
                 }
 
                 //Suhu Tubuh
-                if(!baris[25].toString().equals("")){
+                if(!baris[25].toString().equals("")&&!SatuSehatNilai.angka(baris[24].toString()).equals("")){
                     try{
                         headers = new HttpHeaders();
                         headers.setContentType(MediaType.APPLICATION_JSON);
@@ -1950,7 +1950,7 @@ public class CompositionIGDPrimer extends Composition {
                 }
 
                 //Saturasi Oksigen
-                if(!baris[27].toString().equals("")){
+                if(!baris[27].toString().equals("")&&!SatuSehatNilai.angka(baris[26].toString()).equals("")){
                     try{
                         headers = new HttpHeaders();
                         headers.setContentType(MediaType.APPLICATION_JSON);

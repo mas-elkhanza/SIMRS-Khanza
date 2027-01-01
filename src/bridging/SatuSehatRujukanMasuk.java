@@ -23,23 +23,14 @@ import java.awt.event.WindowEvent;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
-import java.net.URLEncoder;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.OffsetDateTime;
-import java.time.ZoneId;
-import java.time.format.DateTimeFormatter;
-import java.time.temporal.ChronoUnit;
-import java.util.Collections;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Map;
-import java.util.Set;
-import java.util.TreeMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
@@ -943,16 +934,17 @@ public final class SatuSehatRujukanMasuk extends javax.swing.JDialog {
 
     private void tampil() {
         String awal=Valid.SetTgl(DTPCari1.getSelectedItem()+""),akhir=Valid.SetTgl(DTPCari2.getSelectedItem()+""),dipilih="",
-               mulai="/Task?owner="+idorganisasi+"&code=referral-approval-request&_include=Task:based-on&_count=100",tanggalawal=LocalDate.parse(awal).minusDays(1).toString();
+               mulai="/Task?owner="+idorganisasi+"&code=referral-approval-request&_include=Task:based-on&_count=100",tanggalawal=new SimpleDateFormat("yyyy-MM-dd").format(new Date(DTPCari1.getDate().getTime()-86400000));
         Map<String,JsonNode> rencana=new HashMap<>(),tugas=new HashMap<>(),rujukan=new HashMap<>(),rujukanfinal=new HashMap<>();
         Map<String,String> terhubung=new HashMap<>(),terdaftar=new HashMap<>();
-        //diurutkan dari rujukan terbaru
-        Map<String,Object[]> data=new TreeMap<>(Collections.reverseOrder());
-        Set<String> kunjungan=new HashSet<>();
-        int menunggu=0,jumlah=0;
-        //nama yang sebelumnya gagal diambil dicoba sekali lagi
-        namapasien.entrySet().removeIf(isi -> isi.getKey().equals(isi.getValue()));
-        namafaskes.entrySet().removeIf(isi -> isi.getKey().equals(isi.getValue()));
+        ArrayList<Object[]> data=new ArrayList<>();
+        String kunjungan="|";
+        int menunggu=0,jumlah=0,urutan=0;
+        //nama yang gagal diambil dicoba lagi saat petugas mencari
+        if(otomatis==false){
+            namapasien.clear();
+            namafaskes.clear();
+        }
         //permintaan IGD dan rawat inap diambil dari Task, pembaruan otomatis cukup mengambil yang berubah sejak tanggal pencarian
         if((otomatis==true)&&(saringtanggal==true)&&tanggalawal.equals(batas)){
             if(ambilData(mulai+"&_lastUpdated=ge"+tanggalawal,rencana,tugas,rujukan)==false){
@@ -1046,10 +1038,10 @@ public final class SatuSehatRujukanMasuk extends javax.swing.JDialog {
             if(jawaban.equals("Diterima")&&rujukanfinal.containsKey(getID(task.path("encounter")))){
                 nomor=getNomorRujukan(rujukanfinal.get(getID(task.path("encounter"))));
                 idrujukan=rujukanfinal.get(getID(task.path("encounter"))).path("id").asText();
-                kunjungan.add(getID(task.path("encounter")));
+                kunjungan=kunjungan+getID(task.path("encounter"))+"|";
             }
             if(cekSaringan(tanggal,awal,akhir,jenis,jawaban)==true){
-                data.put(tanggal+id,new Object[]{
+                data.add(new Object[]{
                     tanggal,getNamaPasien((careplan==null)||(!task.path("for").path("display").asText().equals(""))?task.path("for"):careplan.path("subject")),getNamaFaskes(task.path("requester")),jenis,jawaban,
                     (jawaban.equals("Menunggu")?String.valueOf(15-getMenit(tanggal,sekarang)):""),"Belum Teregistrasi",nomor,"",keterangan,getID(task.path("for")),idrujukan,id,getID(task.path("basedOn").path(0)),
                     getID(task.path("encounter")),getID(task.path("requester"))
@@ -1059,11 +1051,11 @@ public final class SatuSehatRujukanMasuk extends javax.swing.JDialog {
         for(JsonNode list:rujukan.values()){
             String tanggal=getTanggal(list.path("authoredOn").asText().equals("")?list.path("occurrenceDateTime").asText():list.path("authoredOn").asText());
             //rujukan final IGD dan rawat inap sudah tampil dari permintaannya
-            if((!kunjungan.contains(getID(list.path("encounter"))))&&(cekSaringan(tanggal,awal,akhir,getJenis(list),"")==true)){
-                data.put(tanggal+list.path("id").asText(),getRujukan(list,tanggal));
+            if((!kunjungan.contains("|"+getID(list.path("encounter"))+"|"))&&(cekSaringan(tanggal,awal,akhir,getJenis(list),"")==true)){
+                data.add(getRujukan(list,tanggal));
             }
         }
-        for(Object[] baris:data.values()){
+        for(Object[] baris:data){
             for(int kolom:new int[]{11,12}){
                 if((!baris[kolom].equals(""))&&terhubung.containsKey(baris[kolom].toString())){
                     baris[8]=terhubung.get(baris[kolom].toString());
@@ -1084,16 +1076,23 @@ public final class SatuSehatRujukanMasuk extends javax.swing.JDialog {
         }
         //data yang sedang dipilih petugas tetap terpilih setelah diperbarui
         if(tbObat.getSelectedRow()!= -1){
-            dipilih=tbObat.getValueAt(tbObat.getSelectedRow(),11).toString()+"|"+tbObat.getValueAt(tbObat.getSelectedRow(),12).toString();
+            dipilih=(tbObat.getValueAt(tbObat.getSelectedRow(),12).toString().equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),11).toString():tbObat.getValueAt(tbObat.getSelectedRow(),12).toString());
         }
         hasilnomor=false;
         Valid.tabelKosong(tabMode);
-        for(Object[] baris:data.values()){
+        for(Object[] baris:data){
             if((baris[1]+" "+baris[2]+" "+baris[6]+" "+baris[7]+" "+baris[8]+" "+baris[9]+" "+baris[10]).toLowerCase().contains(TCari.getText().trim().toLowerCase())){
-                tabMode.addRow(baris);
-                if((baris[11]+"|"+baris[12]).equals(dipilih)){
-                    tbObat.setRowSelectionInterval(tabMode.getRowCount()-1,tabMode.getRowCount()-1);
+                //diurutkan dari rujukan terbaru
+                urutan=0;
+                while((urutan<tabMode.getRowCount())&&((tabMode.getValueAt(urutan,0)+"|"+tabMode.getValueAt(urutan,12)+tabMode.getValueAt(urutan,11)).compareTo(baris[0]+"|"+baris[12]+baris[11])>=0)){
+                    urutan++;
                 }
+                tabMode.insertRow(urutan,baris);
+            }
+        }
+        for(int r=0;r<tbObat.getRowCount();r++){
+            if((!dipilih.equals(""))&&(tbObat.getValueAt(r,11).toString().equals(dipilih)||tbObat.getValueAt(r,12).toString().equals(dipilih))){
+                tbObat.setRowSelectionInterval(r,r);
             }
         }
         LCount.setText(""+tabMode.getRowCount());
@@ -1101,8 +1100,10 @@ public final class SatuSehatRujukanMasuk extends javax.swing.JDialog {
 
     private boolean ambilData(String mulai,Map<String,JsonNode> rencana,Map<String,JsonNode> tugas,Map<String,JsonNode> rujukan) {
         String halaman=mulai,jenis=mulai.substring(0,mulai.indexOf("?")+1);
-        Set<String> terbaca=new HashSet<>();
-        while((!halaman.equals(""))&&terbaca.add(halaman)&&(terbaca.size()<=50)){
+        int jumlahhalaman=0;
+        //dibatasi supaya tidak berulang terus bila server memberikan halaman yang sama
+        while((!halaman.equals(""))&&(jumlahhalaman<50)){
+            jumlahhalaman++;
             root=api.get(halaman);
             if(root==null){
                 if(otomatis==false){
@@ -1171,7 +1172,7 @@ public final class SatuSehatRujukanMasuk extends javax.swing.JDialog {
         try {
             for(String sistem:new String[]{"referral-number-satusehat","referral-number-pcare","referral-number"}){
                 if(tabMode.getRowCount()==0){
-                    root=api.get("/ServiceRequest?identifier="+URLEncoder.encode("http://sys-ids.kemkes.go.id/"+sistem+"|"+TCari.getText().trim(),"UTF-8"));
+                    root=api.get("/ServiceRequest?identifier="+"http://sys-ids.kemkes.go.id/"+sistem+"%7C"+TCari.getText().trim().replaceAll("[^A-Za-z0-9/.-]",""));
                     if(root==null){
                         JOptionPane.showMessageDialog(null,"Nomor rujukan gagal dicari. "+api.getPesan()+"..!!");
                         return;
@@ -1588,14 +1589,14 @@ public final class SatuSehatRujukanMasuk extends javax.swing.JDialog {
 
     //alarm berbunyi tiap menit selama masih ada rujukan yang belum dijawab
     private void jam() {
-        hari=LocalDate.now().toString();
+        hari=new SimpleDateFormat("yyyy-MM-dd").format(new Date());
         timerJam = new Timer(60000,(ActionEvent e) -> {
             //form yang dibiarkan terbuka sampai ganti hari ikut menampilkan rujukan hari berikutnya
-            if((!hari.equals(LocalDate.now().toString()))&&(aktif==true)){
+            if((!hari.equals(new SimpleDateFormat("yyyy-MM-dd").format(new Date())))&&(aktif==true)){
                 if(Valid.SetTgl(DTPCari2.getSelectedItem()+"").equals(hari)){
                     DTPCari2.setDate(new Date());
                 }
-                hari=LocalDate.now().toString();
+                hari=new SimpleDateFormat("yyyy-MM-dd").format(new Date());
             }
             if(ceksukses==false){
                 otomatis=true;
@@ -1628,7 +1629,8 @@ public final class SatuSehatRujukanMasuk extends javax.swing.JDialog {
 
     private long getMenit(String tanggal,String sekarang) {
         try {
-            return ChronoUnit.MINUTES.between(LocalDateTime.parse(tanggal.replace(" ","T")),LocalDateTime.parse(sekarang.substring(0,19).replace(" ","T")));
+            SimpleDateFormat formattanggal = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+            return (formattanggal.parse(sekarang).getTime()-formattanggal.parse(tanggal).getTime())/60000;
         } catch (Exception e) {
             return 0;
         }
@@ -1704,7 +1706,7 @@ public final class SatuSehatRujukanMasuk extends javax.swing.JDialog {
     //waktu Satu Sehat memakai UTC
     private String getTanggal(String waktu) {
         try {
-            return OffsetDateTime.parse(waktu).atZoneSameInstant(ZoneId.systemDefault()).format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
+            return new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ssXXX").parse(waktu.replaceAll("\\.[0-9]+","")));
         } catch (Exception e) {
             return "";
         }

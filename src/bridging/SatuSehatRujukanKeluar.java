@@ -30,11 +30,9 @@ import java.io.FileWriter;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.time.OffsetDateTime;
-import java.time.ZoneId;
-import java.time.ZoneOffset;
-import java.time.ZonedDateTime;
-import java.time.format.DateTimeFormatter;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.TimeZone;
 import java.util.UUID;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -2945,7 +2943,7 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
     //waktu Satu Sehat memakai UTC
     private String getTanggal(String waktu) {
         try {
-            return OffsetDateTime.parse(waktu).atZoneSameInstant(ZoneId.systemDefault()).format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
+            return new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ssXXX").parse(waktu.replaceAll("\\.[0-9]+","")));
         } catch (Exception e) {
             return Sequel.cariIsi("select now()");
         }
@@ -3616,7 +3614,9 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
     }
 
     private String getWaktu() {
-        return ZonedDateTime.now(ZoneOffset.UTC).format(DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss"))+"+00:00";
+        SimpleDateFormat formatutc = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss");
+        formatutc.setTimeZone(TimeZone.getTimeZone("UTC"));
+        return formatutc.format(new Date())+"+00:00";
     }
 
     //identifier Task harus unik, Task dengan identifier yang sama tidak diproses Satu Sehat

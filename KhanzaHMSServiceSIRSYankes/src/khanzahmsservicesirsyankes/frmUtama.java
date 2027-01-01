@@ -211,10 +211,10 @@ public class frmUtama extends javax.swing.JFrame {
                                             "<tgl_update>"+dateFormat.format(date)+"</tgl_update>\n"+
                                         "</data>\n"+
                                     "</xml>";              
-                                    TeksArea.append("JSON dikirim : "+requestXML+"\n");
+                                    TeksArea.append("XML dikirim : "+requestXML+"\n");
                                     requestEntity = new HttpEntity(requestXML,headers);
                                     requestXML=api.getRest().exchange(URL+"/ranap", HttpMethod.POST, requestEntity, String.class).getBody();
-                                    TeksArea.append("respon WS BPJS : "+requestXML+"\n");
+                                    TeksArea.append("respon WS SIRS : "+requestXML+"\n");
                                 }catch (Exception ex) {
                                     System.out.println("Notifikasi Bridging : "+ex);
                                 }

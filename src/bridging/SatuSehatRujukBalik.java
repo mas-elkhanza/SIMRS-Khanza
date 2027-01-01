@@ -25,9 +25,9 @@ import java.io.FileWriter;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.time.ZoneOffset;
-import java.time.ZonedDateTime;
-import java.time.format.DateTimeFormatter;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.TimeZone;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
@@ -1784,7 +1784,9 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
     }
 
     private String getWaktu() {
-        return ZonedDateTime.now(ZoneOffset.UTC).format(DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss"))+"+00:00";
+        SimpleDateFormat formatutc = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss");
+        formatutc.setTimeZone(TimeZone.getTimeZone("UTC"));
+        return formatutc.format(new Date())+"+00:00";
     }
 
     private void tunggu(long lama) {
