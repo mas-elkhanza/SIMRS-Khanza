@@ -577,9 +577,9 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                 "dapur_riwayat_barang.jam,dapur_riwayat_barang.petugas,"+
                                 "dapur_riwayat_barang.status from dapur_riwayat_barang "+
                                 "inner join dapurbarang on dapur_riwayat_barang.kode_brng=dapurbarang.kode_brng where "+
-                                "dapur_riwayat_barang.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and dapurbarang.nama_brng like '%"+nmbar.getText()+"%' and "+
-                                "(dapur_riwayat_barang.kode_brng like '%"+TCari.getText().trim()+"%' or dapurbarang.nama_brng like '%"+TCari.getText().trim()+"%' or dapur_riwayat_barang.petugas like '%"+TCari.getText().trim()+"%' or "+
-                                "dapur_riwayat_barang.status like '%"+TCari.getText().trim()+"%') order by dapur_riwayat_barang.tanggal,dapur_riwayat_barang.jam ",param);
+                                "dapur_riwayat_barang.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and dapurbarang.nama_brng like '%"+Valid.SetCari(nmbar.getText())+"%' and "+
+                                "(dapur_riwayat_barang.kode_brng like '%"+Valid.SetCari(TCari.getText().trim())+"%' or dapurbarang.nama_brng like '%"+Valid.SetCari(TCari.getText().trim())+"%' or dapur_riwayat_barang.petugas like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "dapur_riwayat_barang.status like '%"+Valid.SetCari(TCari.getText().trim())+"%') order by dapur_riwayat_barang.tanggal,dapur_riwayat_barang.jam ",param);
                         }
                 
                         this.setCursor(Cursor.getDefaultCursor());

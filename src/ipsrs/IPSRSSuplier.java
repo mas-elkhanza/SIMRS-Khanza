@@ -844,12 +844,12 @@ public class IPSRSSuplier extends javax.swing.JDialog {
                             param.put("logo",cachelogo.getLogo()); 
                         Valid.MyReportqry("rptSuplier.jasper","report","::[ Data Suplier ]::","select ipsrssuplier.kode_suplier, ipsrssuplier.nama_suplier, "+
                                 " ipsrssuplier.alamat,ipsrssuplier.kota, ipsrssuplier.no_telp,ipsrssuplier.nama_bank,ipsrssuplier.rekening from ipsrssuplier "+
-                                " where ipsrssuplier.kode_suplier like '%"+TCari.getText().trim()+"%' or "+
-                                " ipsrssuplier.nama_suplier like '%"+TCari.getText().trim()+"%' or "+
-                                " ipsrssuplier.alamat like '%"+TCari.getText().trim()+"%' or "+
-                                " ipsrssuplier.kota like '%"+TCari.getText().trim()+"%' or "+
-                                " ipsrssuplier.nama_bank like '%"+TCari.getText().trim()+"%' or "+
-                                " ipsrssuplier.no_telp like '%"+TCari.getText().trim()+"%' order by ipsrssuplier.kode_suplier",param);            
+                                " where ipsrssuplier.kode_suplier like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " ipsrssuplier.nama_suplier like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " ipsrssuplier.alamat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " ipsrssuplier.kota like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " ipsrssuplier.nama_bank like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " ipsrssuplier.no_telp like '%"+Valid.SetCari(TCari.getText().trim())+"%' order by ipsrssuplier.kode_suplier",param);            
                         break;
                 }
             }catch(Exception e){

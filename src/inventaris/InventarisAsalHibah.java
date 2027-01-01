@@ -788,11 +788,11 @@ public class InventarisAsalHibah extends javax.swing.JDialog {
                             param.put("logo",cachelogo.getLogo()); 
                         Valid.MyReportqry("rptAsalHibah.jasper","report","::[ Data Pemberi Hibah/Asal Hibah ]::","select pemberihibah.kode_pemberi, pemberihibah.nama_pemberi, "+
                                 " pemberihibah.alamat,pemberihibah.kota, pemberihibah.no_telp from pemberihibah "+
-                                " where pemberihibah.kode_pemberi like '%"+TCari.getText().trim()+"%' or "+
-                                " pemberihibah.nama_pemberi like '%"+TCari.getText().trim()+"%' or "+
-                                " pemberihibah.alamat like '%"+TCari.getText().trim()+"%' or "+
-                                " pemberihibah.kota like '%"+TCari.getText().trim()+"%' or "+
-                                " pemberihibah.no_telp like '%"+TCari.getText().trim()+"%' order by pemberihibah.kode_pemberi",param);            
+                                " where pemberihibah.kode_pemberi like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " pemberihibah.nama_pemberi like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " pemberihibah.alamat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " pemberihibah.kota like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " pemberihibah.no_telp like '%"+Valid.SetCari(TCari.getText().trim())+"%' order by pemberihibah.kode_pemberi",param);            
                         break;
                 }
             }catch(Exception e){

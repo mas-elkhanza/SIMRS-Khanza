@@ -977,8 +977,8 @@ public final class DlgPenanggungJawab extends javax.swing.JDialog {
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());       
                         Valid.MyReportqry("rptPenjab.jasper","report","::[ Data Satuan ]::","select kd_pj, png_jawab, nama_perusahaan, alamat_asuransi, no_telp,attn "+
-                            " from penjab where status='1' and (kd_pj like '%"+TCari.getText().trim()+"%' or "+
-                            " png_jawab like '%"+TCari.getText().trim()+"%') order by kd_pj",param);
+                            " from penjab where status='1' and (kd_pj like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                            " png_jawab like '%"+Valid.SetCari(TCari.getText().trim())+"%') order by kd_pj",param);
                         break;
                 }
             }catch(Exception e){

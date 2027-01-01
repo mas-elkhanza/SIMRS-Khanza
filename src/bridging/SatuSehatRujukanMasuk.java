@@ -1080,7 +1080,7 @@ public final class SatuSehatRujukanMasuk extends javax.swing.JDialog {
                     }
                 }
                 for(JsonNode list:root.path("link")){
-                    if(list.path("relation").asText().equals("next")){
+                    if(list.path("relation").asText().equals("next")&&list.path("url").asText().contains("/Task?")){
                         halaman=list.path("url").asText();
                         halaman=halaman.substring(halaman.indexOf("/Task?"));
                     }
@@ -1115,7 +1115,7 @@ public final class SatuSehatRujukanMasuk extends javax.swing.JDialog {
                     }
                 }
                 for(JsonNode list:root.path("link")){
-                    if(list.path("relation").asText().equals("next")){
+                    if(list.path("relation").asText().equals("next")&&list.path("url").asText().contains("/ServiceRequest?")){
                         halaman=list.path("url").asText();
                         halaman=halaman.substring(halaman.indexOf("/ServiceRequest?"));
                     }

@@ -1402,15 +1402,15 @@ public class DlgPasienMati extends javax.swing.JDialog {
                                 "from pasien_mati inner join pasien on pasien_mati.no_rkm_medis=pasien.no_rkm_medis "+
                                 "inner join dokter on pasien_mati.kd_dokter=dokter.kd_dokter "+
                                 (TCari.getText().trim().equals("")?"":
-                                "where pasien_mati.tanggal like '%"+TCari.getText().trim()+"%' or "+
-                                "pasien_mati.no_rkm_medis like '%"+TCari.getText().trim()+"%' or "+
-                                "pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
-                                "pasien.stts_nikah like '%"+TCari.getText().trim()+"%' or "+
-                                "pasien.agama like '%"+TCari.getText().trim()+"%' or "+
-                                "pasien_mati.kd_dokter like '%"+TCari.getText().trim()+"%' or "+
-                                "dokter.nm_dokter like '%"+TCari.getText().trim()+"%' or "+
-                                "pasien_mati.icd1 like '%"+TCari.getText().trim()+"%' or "+
-                                "pasien_mati.keterangan like '%"+TCari.getText().trim()+"%' ")+
+                                "where pasien_mati.tanggal like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "pasien_mati.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "pasien.stts_nikah like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "pasien.agama like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "pasien_mati.kd_dokter like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "dokter.nm_dokter like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "pasien_mati.icd1 like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "pasien_mati.keterangan like '%"+Valid.SetCari(TCari.getText().trim())+"%' ")+
                                 "order by pasien_mati.tanggal ",param);            
                         break;
                 }
@@ -2302,15 +2302,15 @@ private void MnCetakSuratMatiActionPerformed(java.awt.event.ActionEvent evt) {//
                    "from pasien_mati inner join pasien on pasien_mati.no_rkm_medis=pasien.no_rkm_medis "+
                    "inner join dokter on pasien_mati.kd_dokter=dokter.kd_dokter "+
                    (TCari.getText().trim().equals("")?"":
-                   "where pasien_mati.tanggal like '%"+TCari.getText().trim()+"%' or "+
-                   "pasien_mati.no_rkm_medis like '%"+TCari.getText().trim()+"%' or "+
-                   "pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
-                   "pasien.stts_nikah like '%"+TCari.getText().trim()+"%' or "+
-                   "pasien.agama like '%"+TCari.getText().trim()+"%' or "+
-                   "pasien_mati.kd_dokter like '%"+TCari.getText().trim()+"%' or "+
-                   "dokter.nm_dokter like '%"+TCari.getText().trim()+"%' or "+
-                   "pasien_mati.icd1 like '%"+TCari.getText().trim()+"%' or "+
-                   "pasien_mati.keterangan like '%"+TCari.getText().trim()+"%' ")+
+                   "where pasien_mati.tanggal like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                   "pasien_mati.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                   "pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                   "pasien.stts_nikah like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                   "pasien.agama like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                   "pasien_mati.kd_dokter like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                   "dokter.nm_dokter like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                   "pasien_mati.icd1 like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                   "pasien_mati.keterangan like '%"+Valid.SetCari(TCari.getText().trim())+"%' ")+
                    "order by pasien_mati.tanggal ");
             try {
                 rs=ps.executeQuery();

@@ -1240,19 +1240,19 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
         try{   
             carifaktur="";carisuplier="";caripetugas="";carijenis="";caribarang="";
             if(!NoFaktur.getText().equals("")){
-                carifaktur=" and tokoreturbeli.no_retur_beli like '%"+NoFaktur.getText()+"%' ";
+                carifaktur=" and tokoreturbeli.no_retur_beli like '%"+Valid.SetCari(NoFaktur.getText())+"%' ";
             }
             if(!nmsup.getText().equals("")){
-                carisuplier=" and tokosuplier.nama_suplier like '%"+nmsup.getText()+"%' ";
+                carisuplier=" and tokosuplier.nama_suplier like '%"+Valid.SetCari(nmsup.getText())+"%' ";
             }
             if(!nmptg.getText().equals("")){
-                caripetugas=" and petugas.nama like '%"+nmptg.getText()+"%' ";
+                caripetugas=" and petugas.nama like '%"+Valid.SetCari(nmptg.getText())+"%' ";
             }
             if(!nmjenis.getText().equals("")){
-                carijenis=" and tokojenisbarang.nm_jenis like '%"+nmjenis.getText()+"%' ";
+                carijenis=" and tokojenisbarang.nm_jenis like '%"+Valid.SetCari(nmjenis.getText())+"%' ";
             }
             if(!nmbar.getText().equals("")){
-                caribarang= " and tokobarang.nama_brng like '%"+nmbar.getText()+"%' ";
+                caribarang= " and tokobarang.nama_brng like '%"+Valid.SetCari(nmbar.getText())+"%' ";
             }
             ps=koneksi.prepareStatement(
                     "select tokoreturbeli.no_retur_beli,tokoreturbeli.kode_suplier,tokosuplier.nama_suplier, "+
@@ -1266,9 +1266,9 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                     " and tokoreturbeli.kode_suplier=tokosuplier.kode_suplier "+
                     " and tokoreturbeli.nip=petugas.nip and tokobarang.jenis=tokojenisbarang.kd_jenis"+
                     " where tokoreturbeli.tgl_retur between '"+Valid.SetTgl(TglBeli1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(TglBeli2.getSelectedItem()+"")+"' "+carifaktur+carisuplier+caripetugas+carijenis+caribarang+
-                    (TCari.getText().trim().equals("")?"":" and (tokoreturbeli.no_retur_beli like '%"+TCari.getText()+"%' or tokoreturbeli.kode_suplier like '%"+TCari.getText()+"%' or tokosuplier.nama_suplier like '%"+TCari.getText()+"%' or "+
-                    " tokoreturbeli.nip like '%"+TCari.getText()+"%' or petugas.nama like '%"+TCari.getText()+"%' or toko_detail_returbeli.kode_brng like '%"+TCari.getText()+"%' or "+
-                    " tokobarang.nama_brng like '%"+TCari.getText()+"%' or toko_detail_returbeli.kode_sat like '%"+TCari.getText()+"%' or tokojenisbarang.nm_jenis like '%"+TCari.getText()+"%') ")+
+                    (TCari.getText().trim().equals("")?"":" and (tokoreturbeli.no_retur_beli like '%"+Valid.SetCari(TCari.getText())+"%' or tokoreturbeli.kode_suplier like '%"+Valid.SetCari(TCari.getText())+"%' or tokosuplier.nama_suplier like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    " tokoreturbeli.nip like '%"+Valid.SetCari(TCari.getText())+"%' or petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%' or toko_detail_returbeli.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    " tokobarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or toko_detail_returbeli.kode_sat like '%"+Valid.SetCari(TCari.getText())+"%' or tokojenisbarang.nm_jenis like '%"+Valid.SetCari(TCari.getText())+"%') ")+
                     " group by tokoreturbeli.no_retur_beli order by tokoreturbeli.tgl_retur,tokoreturbeli.no_retur_beli ");
             try {
                 rs=ps.executeQuery();
@@ -1285,9 +1285,9 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                         " on toko_detail_returbeli.kode_brng=tokobarang.kode_brng and tokobarang.jenis=tokojenisbarang.kd_jenis "+
                         " and toko_detail_returbeli.kode_sat=kodesatuan.kode_sat where "+
                         " toko_detail_returbeli.no_retur_beli='"+rs.getString("no_retur_beli")+"'"+carijenis+caribarang+
-                        " and (toko_detail_returbeli.kode_brng like '%"+TCari.getText().trim()+"%' or tokobarang.nama_brng like '%"+TCari.getText().trim()+"%' or "+
-                        " toko_detail_returbeli.kode_sat like '%"+TCari.getText().trim()+"%' or tokojenisbarang.nm_jenis like '%"+TCari.getText().trim()+"%' or "+
-                        " toko_detail_returbeli.no_faktur like '%"+TCari.getText().trim()+"%') "+
+                        " and (toko_detail_returbeli.kode_brng like '%"+Valid.SetCari(TCari.getText().trim())+"%' or tokobarang.nama_brng like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                        " toko_detail_returbeli.kode_sat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or tokojenisbarang.nm_jenis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                        " toko_detail_returbeli.no_faktur like '%"+Valid.SetCari(TCari.getText().trim())+"%') "+
                         "order by toko_detail_returbeli.kode_brng  ");
                     try {
                         rs2=ps2.executeQuery();

@@ -1047,10 +1047,10 @@ public final class DlgJnsPerawatanRadiologi extends javax.swing.JDialog {
                                 "jns_perawatan_radiologi.bhp,jns_perawatan_radiologi.tarif_perujuk,jns_perawatan_radiologi.tarif_tindakan_dokter,jns_perawatan_radiologi.tarif_tindakan_petugas,"+
                                 "jns_perawatan_radiologi.kso,jns_perawatan_radiologi.menejemen,jns_perawatan_radiologi.total_byr,penjab.png_jawab "+
                                 "from jns_perawatan_radiologi inner join penjab on penjab.kd_pj=jns_perawatan_radiologi.kd_pj where "+
-                                " jns_perawatan_radiologi.status='1' and jns_perawatan_radiologi.kd_jenis_prw like '%"+TCari.getText().trim()+"%' or "+
-                                " jns_perawatan_radiologi.status='1' and jns_perawatan_radiologi.nm_perawatan like '%"+TCari.getText().trim()+"%' or "+
-                                " jns_perawatan_radiologi.status='1' and jns_perawatan_radiologi.kelas like '%"+TCari.getText().trim()+"%' or "+
-                                " jns_perawatan_radiologi.status='1' and penjab.png_jawab like '%"+TCari.getText().trim()+"%' "+
+                                " jns_perawatan_radiologi.status='1' and jns_perawatan_radiologi.kd_jenis_prw like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " jns_perawatan_radiologi.status='1' and jns_perawatan_radiologi.nm_perawatan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " jns_perawatan_radiologi.status='1' and jns_perawatan_radiologi.kelas like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " jns_perawatan_radiologi.status='1' and penjab.png_jawab like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
                                 "order by jns_perawatan_radiologi.kd_jenis_prw",param);
                         break;
                 }

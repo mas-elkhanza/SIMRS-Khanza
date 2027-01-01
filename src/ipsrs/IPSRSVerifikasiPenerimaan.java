@@ -782,11 +782,11 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                 caripegawai=" and surat_pemesanan_non_medis.nip='"+kdptg.getText()+"' ";
             }
             if(!TCari.getText().trim().equals("")){
-                carikeyword=" and (surat_pemesanan_non_medis.no_pemesanan like '%"+TCari.getText().trim()+"%' or "+
-                            " surat_pemesanan_non_medis.kode_suplier like '%"+TCari.getText().trim()+"%' or "+
-                            " ipsrssuplier.nama_suplier like '%"+TCari.getText().trim()+"%' or "+
-                            " surat_pemesanan_non_medis.nip like '%"+TCari.getText().trim()+"%' or "+
-                            " pegawai.nama like '%"+TCari.getText().trim()+"%') ";
+                carikeyword=" and (surat_pemesanan_non_medis.no_pemesanan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                            " surat_pemesanan_non_medis.kode_suplier like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                            " ipsrssuplier.nama_suplier like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                            " surat_pemesanan_non_medis.nip like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                            " pegawai.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%') ";
             }
             
             ps=koneksi.prepareStatement("select date_format(surat_pemesanan_non_medis.tanggal,'%d/%m/%Y') as tanggal,surat_pemesanan_non_medis.no_pemesanan, "+

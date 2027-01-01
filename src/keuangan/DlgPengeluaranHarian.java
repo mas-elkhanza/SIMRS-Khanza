@@ -1225,8 +1225,8 @@ public final class DlgPengeluaranHarian extends javax.swing.JDialog {
                             "petugas.nama,pengeluaran_harian.kode_kategori,kategori_pengeluaran_harian.nama_kategori "+
                             "from pengeluaran_harian inner join petugas inner join kategori_pengeluaran_harian on pengeluaran_harian.nip=petugas.nip "+
                             "and pengeluaran_harian.kode_kategori=kategori_pengeluaran_harian.kode_kategori where pengeluaran_harian.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' "+
-                            (TCari.getText().trim().equals("")?"":"and (pengeluaran_harian.keterangan like '%"+TCari.getText().trim()+"%' or pengeluaran_harian.nip like '%"+TCari.getText().trim()+"%' or petugas.nama like '%"+TCari.getText().trim()+"%' or "+
-                            "pengeluaran_harian.kode_kategori like '%"+TCari.getText().trim()+"%' or kategori_pengeluaran_harian.nama_kategori like '%"+TCari.getText().trim()+"%' or pengeluaran_harian.no_keluar like '%"+TCari.getText().trim()+"%') ")+
+                            (TCari.getText().trim().equals("")?"":"and (pengeluaran_harian.keterangan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pengeluaran_harian.nip like '%"+Valid.SetCari(TCari.getText().trim())+"%' or petugas.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                            "pengeluaran_harian.kode_kategori like '%"+Valid.SetCari(TCari.getText().trim())+"%' or kategori_pengeluaran_harian.nama_kategori like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pengeluaran_harian.no_keluar like '%"+Valid.SetCari(TCari.getText().trim())+"%') ")+
                             "order by pengeluaran_harian.tanggal",param);
                         break;
                 }

@@ -1343,10 +1343,10 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
                                 "inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel "+
                                 "inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec "+
                                 "inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab "+
-                                "where "+status+" and booking_registrasi.no_rkm_medis like '%"+TCari.getText().trim()+"%' or "+
-                                status+" and pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
-                                status+" and poliklinik.nm_poli like '%"+TCari.getText().trim()+"%' or "+
-                                status+" and dokter.nm_dokter like '%"+TCari.getText().trim()+"%' order by booking_registrasi.tanggal_booking,dokter.nm_dokter",param);
+                                "where "+status+" and booking_registrasi.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                status+" and pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                status+" and poliklinik.nm_poli like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                status+" and dokter.nm_dokter like '%"+Valid.SetCari(TCari.getText().trim())+"%' order by booking_registrasi.tanggal_booking,dokter.nm_dokter",param);
                         break;
                 }
             }catch(Exception e){

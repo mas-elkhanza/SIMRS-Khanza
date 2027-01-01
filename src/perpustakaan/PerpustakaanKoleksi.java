@@ -1005,15 +1005,15 @@ public final class PerpustakaanKoleksi extends javax.swing.JDialog {
                                "inner join perpustakaan_jenis_buku inner join perpustakaan_kategori inner join perpustakaan_pengarang "+
                                "on perpustakaan_buku.kode_penerbit=perpustakaan_penerbit.kode_penerbit and perpustakaan_buku.kode_pengarang=perpustakaan_pengarang.kode_pengarang "+
                                "and perpustakaan_buku.id_kategori=perpustakaan_kategori.id_kategori and perpustakaan_buku.id_jenis=perpustakaan_jenis_buku.id_jenis "+
-                               "where perpustakaan_buku.kode_buku like '%"+TCari.getText().trim()+"%' "+
-                                "or perpustakaan_buku.judul_buku like '%"+TCari.getText().trim()+"%' "+
-                                "or perpustakaan_buku.jml_halaman like '%"+TCari.getText().trim()+"%' "+
-                                "or perpustakaan_penerbit.nama_penerbit like '%"+TCari.getText().trim()+"%' "+
-                                "or perpustakaan_pengarang.nama_pengarang like '%"+TCari.getText().trim()+"%' "+
-                                "or perpustakaan_buku.thn_terbit like '%"+TCari.getText().trim()+"%' "+
-                                "or perpustakaan_buku.isbn like '%"+TCari.getText().trim()+"%' "+
-                                "or perpustakaan_kategori.nama_kategori like '%"+TCari.getText().trim()+"%' "+
-                                "or perpustakaan_jenis_buku.nama_jenis like '%"+TCari.getText().trim()+"%' order by perpustakaan_buku.kode_buku",param);
+                               "where perpustakaan_buku.kode_buku like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                "or perpustakaan_buku.judul_buku like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                "or perpustakaan_buku.jml_halaman like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                "or perpustakaan_penerbit.nama_penerbit like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                "or perpustakaan_pengarang.nama_pengarang like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                "or perpustakaan_buku.thn_terbit like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                "or perpustakaan_buku.isbn like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                "or perpustakaan_kategori.nama_kategori like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                "or perpustakaan_jenis_buku.nama_jenis like '%"+Valid.SetCari(TCari.getText().trim())+"%' order by perpustakaan_buku.kode_buku",param);
                         break;
                 }
             }catch(Exception e){

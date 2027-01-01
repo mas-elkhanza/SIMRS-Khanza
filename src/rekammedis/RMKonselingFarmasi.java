@@ -1420,9 +1420,9 @@ public final class RMKonselingFarmasi extends javax.swing.JDialog {
                                 "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                                 "inner join petugas on konseling_farmasi.nip=petugas.nip where "+
                                 "konseling_farmasi.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' "+
-                                "and (reg_periksa.no_rawat like '%"+TCari.getText().trim()+"%' or pasien.no_rkm_medis like '%"+TCari.getText().trim()+"%' or "+
-                                "pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or konseling_farmasi.obat_pemakaian like '%"+TCari.getText().trim()+"%' or "+
-                                "konseling_farmasi.nip like '%"+TCari.getText().trim()+"%' or petugas.nama like '%"+TCari.getText().trim()+"%') "+
+                                "and (reg_periksa.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pasien.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or konseling_farmasi.obat_pemakaian like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "konseling_farmasi.nip like '%"+Valid.SetCari(TCari.getText().trim())+"%' or petugas.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%') "+
                                 "order by konseling_farmasi.tanggal ",param);
                         }
                         break;

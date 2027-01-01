@@ -913,9 +913,9 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                 (nmptg.getText().trim().equals("")?"":"and ipsrspembelian.nip='"+kdptg.getText()+"' ")+
                                 (nmjenis.getText().trim().equals("")?"":"and ipsrsbarang.jenis='"+kdjenis.getText()+"' ")+
                                 (nmbar.getText().trim().equals("")?"":"and ipsrsdetailbeli.kode_brng='"+kdbar.getText()+"' ")+
-                                (TCari.getText().trim().equals("")?"":"and (ipsrspembelian.no_faktur like '%"+TCari.getText()+"%' or ipsrspembelian.kode_suplier like '%"+TCari.getText()+"%' or "+
-                                "ipsrssuplier.nama_suplier like '%"+TCari.getText()+"%' or ipsrspembelian.nip like '%"+TCari.getText()+"%' or petugas.nama like '%"+TCari.getText()+"%' or ipsrsdetailbeli.kode_brng like '%"+TCari.getText()+"%' or "+
-                                "ipsrsbarang.nama_brng like '%"+TCari.getText()+"%' or ipsrsdetailbeli.kode_sat like '%"+TCari.getText()+"%') ")+"order by ipsrspembelian.tgl_beli,ipsrspembelian.no_faktur",param);
+                                (TCari.getText().trim().equals("")?"":"and (ipsrspembelian.no_faktur like '%"+Valid.SetCari(TCari.getText())+"%' or ipsrspembelian.kode_suplier like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                "ipsrssuplier.nama_suplier like '%"+Valid.SetCari(TCari.getText())+"%' or ipsrspembelian.nip like '%"+Valid.SetCari(TCari.getText())+"%' or petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%' or ipsrsdetailbeli.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                "ipsrsbarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or ipsrsdetailbeli.kode_sat like '%"+Valid.SetCari(TCari.getText())+"%') ")+"order by ipsrspembelian.tgl_beli,ipsrspembelian.no_faktur",param);
                         }else{
                             JOptionPane.showMessageDialog(null,"Masih proses menampilkan data, harap tunggu terlebih dahulu...!");
                         }

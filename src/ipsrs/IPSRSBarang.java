@@ -907,10 +907,10 @@ public final class IPSRSBarang extends javax.swing.JDialog {
                                 "select ipsrsbarang.kode_brng, ipsrsbarang.nama_brng, kodesatuan.satuan, ipsrsjenisbarang.nm_jenis, "+
                                 "ipsrsbarang.stok,ipsrsbarang.harga from ipsrsbarang inner join kodesatuan inner join ipsrsjenisbarang "+
                                 "on ipsrsbarang.kode_sat=kodesatuan.kode_sat and ipsrsbarang.jenis=ipsrsjenisbarang.kd_jenis "+
-                                "where ipsrsbarang.status='1' and ipsrsbarang.kode_brng like '%"+TCari.getText().trim()+"%' "+
-                                "or ipsrsbarang.status='1' and ipsrsbarang.nama_brng like '%"+TCari.getText().trim()+"%' "+
-                                "or ipsrsbarang.status='1' and kodesatuan.satuan like '%"+TCari.getText().trim()+"%' "+
-                                "or ipsrsbarang.status='1' and ipsrsjenisbarang.nm_jenis like '%"+TCari.getText().trim()+"%' order by ipsrsbarang.kode_brng",param);
+                                "where ipsrsbarang.status='1' and ipsrsbarang.kode_brng like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                "or ipsrsbarang.status='1' and ipsrsbarang.nama_brng like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                "or ipsrsbarang.status='1' and kodesatuan.satuan like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                "or ipsrsbarang.status='1' and ipsrsjenisbarang.nm_jenis like '%"+Valid.SetCari(TCari.getText().trim())+"%' order by ipsrsbarang.kode_brng",param);
                         break;
                 }
             }catch(Exception e){

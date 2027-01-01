@@ -495,8 +495,8 @@ public final class DlgSidikJari extends javax.swing.JDialog {
                             param.put("logo",cachelogo.getLogo()); 
                             Valid.MyReportqry("rptSidikJari.jasper","report","::[ Data Sidik Jari ]::",
                                 "select  pegawai.id,pegawai.nik,pegawai.nama,sidikjari.sidikjari  from pegawai "+
-                                "inner join sidikjari on pegawai.id=sidikjari.id where pegawai.stts_aktif<>'KELUAR' and (pegawai.nik like '%"+TCari.getText().trim()+"%' "+
-                                "or pegawai.nama like '%"+TCari.getText().trim()+"%') order by pegawai.nik",param);
+                                "inner join sidikjari on pegawai.id=sidikjari.id where pegawai.stts_aktif<>'KELUAR' and (pegawai.nik like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                "or pegawai.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%') order by pegawai.nik",param);
                         break;
                 }
             }catch(Exception e){

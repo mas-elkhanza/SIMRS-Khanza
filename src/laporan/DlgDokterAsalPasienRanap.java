@@ -31,6 +31,9 @@ import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowEvent;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.io.FileReader;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -60,6 +63,12 @@ public final class DlgDokterAsalPasienRanap extends javax.swing.JDialog {
     private validasi Valid=new validasi();
     private PreparedStatement ps;
     private ResultSet rs;
+    private File file;
+    private FileWriter fileWriter;
+    private FileReader myObj;
+    private ObjectMapper mapper = new ObjectMapper();
+    private JsonNode root,response;
+    private StringBuilder iyembuilder;
     private int i=0;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
@@ -734,7 +743,10 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
     public void tampil(){        
         Valid.tabelKosong(tabMode);
         try{
-            HashMap<String,Integer> jumlahdokter=new HashMap<>();
+            file=new File("./cache/dokterasalpasienranap.iyem");
+            file.createNewFile();
+            fileWriter = new FileWriter(file);
+            iyembuilder = new StringBuilder();
             ps=koneksi.prepareStatement(
                     "select reg_periksa.kd_dokter,count(reg_periksa.no_rawat) as jumlah from reg_periksa where reg_periksa.status_lanjut='Ranap' and reg_periksa.tgl_registrasi between ? and ? "+
                     (kdpenjab.getText().trim().equals("")?"":"and reg_periksa.kd_pj=? ")+"group by reg_periksa.kd_dokter");
@@ -746,7 +758,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 }
                 rs=ps.executeQuery();
                 while(rs.next()){
-                    jumlahdokter.put(rs.getString("kd_dokter"),rs.getInt("jumlah"));
+                    iyembuilder.append("{\"KodeDokter\":\"").append(rs.getString("kd_dokter")).append("\",\"Jumlah\":\"").append(rs.getString("jumlah")).append("\"},");
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
@@ -758,6 +770,17 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     ps.close();
                 }
             }
+            if (iyembuilder.length() > 0) {
+                iyembuilder.setLength(iyembuilder.length() - 1);
+            }
+            fileWriter.write("{\"dokterasalpasienranap\":["+iyembuilder+"]}");
+            fileWriter.flush();
+            fileWriter.close();
+            iyembuilder=null;
+            myObj = new FileReader("./cache/dokterasalpasienranap.iyem");
+            root = mapper.readTree(myObj);
+            response = root.path("dokterasalpasienranap");
+            myObj.close();
             ps=koneksi.prepareStatement(
                     "select dokter.kd_dokter,dokter.nm_dokter from dokter where dokter.status='1' "+
                     (TCari.getText().trim().equals("")?"":"and (dokter.kd_dokter like ? or dokter.nm_dokter like ?) ")+
@@ -772,8 +795,11 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 double jasadokter;
                 while(rs.next()){
                     jumlahpasien=0;
-                    if(jumlahdokter.get(rs.getString("kd_dokter"))!=null){
-                        jumlahpasien=jumlahdokter.get(rs.getString("kd_dokter"));
+                    for(JsonNode list:response){
+                        if(list.path("KodeDokter").asText().equals(rs.getString("kd_dokter"))){
+                            jumlahpasien=list.path("Jumlah").asInt();
+                            break;
+                        }
                     }
                     totaljumlahpasien=totaljumlahpasien+jumlahpasien;
                     jasadokter=feeperujukranap.getFeePerujukRanap()*jumlahpasien;
@@ -796,6 +822,10 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             }   
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
+        }finally {
+            if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
+            response = null;
+            root = null;
         }
     }
     

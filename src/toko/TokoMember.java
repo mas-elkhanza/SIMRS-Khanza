@@ -881,9 +881,9 @@ public final class TokoMember extends javax.swing.JDialog {
                             param.put("logo",cachelogo.getLogo()); 
                             Valid.MyReportqry("rptMemberToko.jasper","report","::[ Data Member Toko ]::",
                                 "select no_member, nama, jk, tmp_lahir, tgl_lahir, alamat, no_telp, email from tokomember "+
-                                "where no_member like '%"+TCari.getText().trim()+"%' or nama like '%"+TCari.getText().trim()+"%' "+
-                                "or alamat like '%"+TCari.getText().trim()+"%' or email like '%"+TCari.getText().trim()+"%' "+
-                                "or tgl_lahir like '%"+TCari.getText().trim()+"%' order by no_member",param);
+                                "where no_member like '%"+Valid.SetCari(TCari.getText().trim())+"%' or nama like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                "or alamat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or email like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                "or tgl_lahir like '%"+Valid.SetCari(TCari.getText().trim())+"%' order by no_member",param);
                             this.setCursor(Cursor.getDefaultCursor());
                         break;
                 }

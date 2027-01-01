@@ -1638,9 +1638,9 @@ public final class RMSkriningNutrisiDewasa extends javax.swing.JDialog {
                                 "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                                 "inner join petugas on skrining_nutrisi_dewasa.nip=petugas.nip where "+
                                 "skrining_nutrisi_dewasa.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' "+
-                                "and (reg_periksa.no_rawat like '%"+TCari.getText().trim()+"%' or pasien.no_rkm_medis like '%"+TCari.getText().trim()+"%' or "+
-                                "pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or skrining_nutrisi_dewasa.alergi like '%"+TCari.getText().trim()+"%' or "+
-                                "skrining_nutrisi_dewasa.nip like '%"+TCari.getText().trim()+"%' or petugas.nama like '%"+TCari.getText().trim()+"%') "+
+                                "and (reg_periksa.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pasien.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or skrining_nutrisi_dewasa.alergi like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "skrining_nutrisi_dewasa.nip like '%"+Valid.SetCari(TCari.getText().trim())+"%' or petugas.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%') "+
                                 "order by skrining_nutrisi_dewasa.tanggal ",param);
                         }
                         break;

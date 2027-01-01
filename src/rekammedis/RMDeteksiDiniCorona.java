@@ -1799,10 +1799,10 @@ public class RMDeteksiDiniCorona extends javax.swing.JDialog {
                                 "inner join deteksi_dini_corona on deteksi_dini_corona.no_rawat=reg_periksa.no_rawat "+
                                 "inner join petugas on deteksi_dini_corona.nip=petugas.nip "+
                                 "where deteksi_dini_corona.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' "+
-                                (TCari.getText().trim().equals("")?"":"and (deteksi_dini_corona.no_rawat like '%"+TCari.getText().trim()+"%' or "+
-                                "pasien.no_rkm_medis like '%"+TCari.getText().trim()+"%' or pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
-                                "pasien.no_tlp like '%"+TCari.getText().trim()+"%' or deteksi_dini_corona.kesimpulan like '%"+TCari.getText().trim()+"%' or "+
-                                "deteksi_dini_corona.tindak_lanjut like '%"+TCari.getText().trim()+"%')")+" order by deteksi_dini_corona.tanggal",param);
+                                (TCari.getText().trim().equals("")?"":"and (deteksi_dini_corona.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "pasien.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "pasien.no_tlp like '%"+Valid.SetCari(TCari.getText().trim())+"%' or deteksi_dini_corona.kesimpulan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "deteksi_dini_corona.tindak_lanjut like '%"+Valid.SetCari(TCari.getText().trim())+"%')")+" order by deteksi_dini_corona.tanggal",param);
                         break;
                 }
             }catch(Exception e){

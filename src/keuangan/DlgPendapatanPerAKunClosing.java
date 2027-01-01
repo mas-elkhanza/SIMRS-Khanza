@@ -24,6 +24,7 @@ import java.io.FileWriter;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.util.HashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
@@ -42,8 +43,9 @@ public final class DlgPendapatanPerAKunClosing extends javax.swing.JDialog {
     private final Connection koneksi=koneksiDB.condb();
     private final sekuel Sequel=new sekuel();
     private final validasi Valid=new validasi();
-    private PreparedStatement ps,psakunbayar,psakunpiutang;
-    private ResultSet rs,rsakunbayar,rsakunpiutang;
+    private PreparedStatement ps,psakunbayar,psakunpiutang,psbayar;
+    private ResultSet rs,rsakunbayar,rsakunpiutang,rsbayar;
+    private HashMap<String,Double> nilaibayar;
     private double all=0,bayar=0,piutangobat=0;
     private int i,kolom=0,kolom2=0,kolompiutang=0,no=0;
     private String nonota="",norawatjalan="",norawatinap="",notajual="",carabayar="",nodeposit="",notakesling="",
@@ -696,21 +698,43 @@ public final class DlgPendapatanPerAKunClosing extends javax.swing.JDialog {
                                     "<table width='100%' border='0' align='left' cellpadding='3px' cellspacing='0' class='tbl_form'>"
                         );
                         
-                        for(i=0;i<kolom;i++){
-                            bayar=0;
-                            if(!norawatinap.equals("")){
-                                bayar=Sequel.cariIsiAngka("select sum(detail_nota_inap.besar_bayar) from detail_nota_inap where detail_nota_inap.no_rawat='"+norawatinap+"' and detail_nota_inap.nama_bayar='"+namabayar[i]+"'");
-                            }else if(!norawatjalan.equals("")){
-                                bayar=Sequel.cariIsiAngka("select sum(detail_nota_jalan.besar_bayar) from detail_nota_jalan where detail_nota_jalan.no_rawat='"+norawatjalan+"' and detail_nota_jalan.nama_bayar='"+namabayar[i]+"'");
-                            }else if(!notajual.equals("")){
-                                bayar=Sequel.cariIsiAngka("select (sum(detailjual.total)+penjualan.ongkir+penjualan.ppn) from detailjual inner join penjualan on penjualan.nota_jual=detailjual.nota_jual where penjualan.nota_jual='"+notajual+"' and penjualan.nama_bayar='"+namabayar[i]+"'");
-                            }else if(!nodeposit.equals("")){
-                                bayar=Sequel.cariIsiAngka("select sum(deposit.besar_deposit) from deposit where deposit.no_deposit='"+nodeposit+"' and deposit.nama_bayar='"+namabayar[i]+"'");
-                            }else if(!notakesling.equals("")){
-                                bayar=Sequel.cariIsiAngka("select sum(labkesling_detail_pembayaran_pengujian_sampel.besar_bayar) from labkesling_detail_pembayaran_pengujian_sampel where labkesling_detail_pembayaran_pengujian_sampel.no_pembayaran='"+notakesling+"' and labkesling_detail_pembayaran_pengujian_sampel.nama_bayar='"+namabayar[i]+"'");
-                            }else{
-                                bayar=0;
+                        nilaibayar=new HashMap<>();
+                        psbayar=null;
+                        if(!norawatinap.equals("")){
+                            psbayar=koneksi.prepareStatement("select detail_nota_inap.nama_bayar as kunci,sum(detail_nota_inap.besar_bayar) as bayar from detail_nota_inap where detail_nota_inap.no_rawat=? group by detail_nota_inap.nama_bayar");
+                            psbayar.setString(1,norawatinap);
+                        }else if(!norawatjalan.equals("")){
+                            psbayar=koneksi.prepareStatement("select detail_nota_jalan.nama_bayar as kunci,sum(detail_nota_jalan.besar_bayar) as bayar from detail_nota_jalan where detail_nota_jalan.no_rawat=? group by detail_nota_jalan.nama_bayar");
+                            psbayar.setString(1,norawatjalan);
+                        }else if(!notajual.equals("")){
+                            psbayar=koneksi.prepareStatement("select penjualan.nama_bayar as kunci,(sum(detailjual.total)+penjualan.ongkir+penjualan.ppn) as bayar from detailjual inner join penjualan on penjualan.nota_jual=detailjual.nota_jual where penjualan.nota_jual=? group by penjualan.nama_bayar");
+                            psbayar.setString(1,notajual);
+                        }else if(!nodeposit.equals("")){
+                            psbayar=koneksi.prepareStatement("select deposit.nama_bayar as kunci,sum(deposit.besar_deposit) as bayar from deposit where deposit.no_deposit=? group by deposit.nama_bayar");
+                            psbayar.setString(1,nodeposit);
+                        }else if(!notakesling.equals("")){
+                            psbayar=koneksi.prepareStatement("select labkesling_detail_pembayaran_pengujian_sampel.nama_bayar as kunci,sum(labkesling_detail_pembayaran_pengujian_sampel.besar_bayar) as bayar from labkesling_detail_pembayaran_pengujian_sampel where labkesling_detail_pembayaran_pengujian_sampel.no_pembayaran=? group by labkesling_detail_pembayaran_pengujian_sampel.nama_bayar");
+                            psbayar.setString(1,notakesling);
+                        }
+                        if(psbayar!=null){
+                            try {
+                                rsbayar=psbayar.executeQuery();
+                                while(rsbayar.next()){
+                                    nilaibayar.put(rsbayar.getString("kunci"),rsbayar.getDouble("bayar"));
+                                }
+                            } catch (Exception e) {
+                                System.out.println("Notif Bayar : "+e);
+                            } finally{
+                                if(rsbayar!=null){
+                                    rsbayar.close();
+                                }
+                                if(psbayar!=null){
+                                    psbayar.close();
+                                }
                             }
+                        }
+                        for(i=0;i<kolom;i++){
+                            bayar=nilaibayar.getOrDefault(namabayar[i],0.0);
                             if(bayar>0){
                                 htmlContent.append("<tr class='isi'><td valign='middle' width='70%' align='left' border='0'>").append(namabayar[i]).append("</td><td valign='middle' width='30%' align='right' border='0'>").append(Valid.SetAngka(bayar)).append("</td></tr>");
                             }
@@ -718,8 +742,26 @@ public final class DlgPendapatanPerAKunClosing extends javax.swing.JDialog {
                             totalbayar[i]=totalbayar[i]+bayar;
                         }
                         
+                        nilaibayar=new HashMap<>();
+                        psbayar=koneksi.prepareStatement("select detail_piutang_pasien.nama_bayar as kunci,sum(detail_piutang_pasien.totalpiutang) as bayar from detail_piutang_pasien where detail_piutang_pasien.no_rawat=? group by detail_piutang_pasien.nama_bayar");
+                        psbayar.setString(1,rs.getString("no_nota"));
+                        try {
+                            rsbayar=psbayar.executeQuery();
+                            while(rsbayar.next()){
+                                nilaibayar.put(rsbayar.getString("kunci"),rsbayar.getDouble("bayar"));
+                            }
+                        } catch (Exception e) {
+                            System.out.println("Notif Bayar : "+e);
+                        } finally{
+                            if(rsbayar!=null){
+                                rsbayar.close();
+                            }
+                            if(psbayar!=null){
+                                psbayar.close();
+                            }
+                        }
                         for(i=0;i<kolompiutang;i++){
-                            bayar=Sequel.cariIsiAngka("select sum(detail_piutang_pasien.totalpiutang) from detail_piutang_pasien where detail_piutang_pasien.no_rawat='"+rs.getString("no_nota")+"' and detail_piutang_pasien.nama_bayar='"+namapiutang[i]+"'");
+                            bayar=nilaibayar.getOrDefault(namapiutang[i],0.0);
                             if(bayar>0){
                                 htmlContent.append("<tr class='isi'><td valign='middle' width='70%' align='left' border='0'>").append(namapiutang[i]).append("</td><td valign='middle' width='30%' align='right' border='0'>").append(Valid.SetAngka(bayar)).append("</td></tr>");
                             }
@@ -767,8 +809,26 @@ public final class DlgPendapatanPerAKunClosing extends javax.swing.JDialog {
                                 "<td valign='middle' align='center'>Pemasukan Lain-lain</td>").append(
                                 "<td>").append(
                                     "<table width='100%' border='0' align='left' cellpadding='3px' cellspacing='0' class='tbl_form'>");
+                        nilaibayar=new HashMap<>();
+                        psbayar=koneksi.prepareStatement("select kategori_pemasukan_lain.kd_rek2 as kunci,sum(pemasukan_lain.besar) as bayar from pemasukan_lain inner join kategori_pemasukan_lain on kategori_pemasukan_lain.kode_kategori=pemasukan_lain.kode_kategori where pemasukan_lain.no_masuk=? group by kategori_pemasukan_lain.kd_rek2");
+                        psbayar.setString(1,rs.getString("no_nota"));
+                        try {
+                            rsbayar=psbayar.executeQuery();
+                            while(rsbayar.next()){
+                                nilaibayar.put(rsbayar.getString("kunci"),rsbayar.getDouble("bayar"));
+                            }
+                        } catch (Exception e) {
+                            System.out.println("Notif Bayar : "+e);
+                        } finally{
+                            if(rsbayar!=null){
+                                rsbayar.close();
+                            }
+                            if(psbayar!=null){
+                                psbayar.close();
+                            }
+                        }
                         for(i=0;i<kolom2;i++){
-                            bayar=Sequel.cariIsiAngka("select sum(pemasukan_lain.besar) from pemasukan_lain inner join kategori_pemasukan_lain on kategori_pemasukan_lain.kode_kategori=pemasukan_lain.kode_kategori where pemasukan_lain.no_masuk='"+rs.getString("no_nota")+"' and kategori_pemasukan_lain.kd_rek2='"+akunrekening[i]+"'");
+                            bayar=nilaibayar.getOrDefault(akunrekening[i],0.0);
                             if(bayar>0){
                                 htmlContent.append("<tr class='isi'><td valign='middle' width='70%' align='left' border='0'>").append(namarekening[i]).append("</td><td valign='middle' width='30%' align='right' border='0'>").append(Valid.SetAngka(bayar)).append("</td></tr>");
                             }
@@ -818,8 +878,26 @@ public final class DlgPendapatanPerAKunClosing extends javax.swing.JDialog {
                                 "<table width='100%' border='0' align='left' cellpadding='3px' cellspacing='0' class='tbl_form'>"
                     );
 
+                    nilaibayar=new HashMap<>();
+                    psbayar=koneksi.prepareStatement("select detail_piutang_pasien.nama_bayar as kunci,sum(detail_piutang_pasien.totalpiutang) as bayar from detail_piutang_pasien where detail_piutang_pasien.no_rawat=? group by detail_piutang_pasien.nama_bayar");
+                    psbayar.setString(1,rs.getString("no_rawat"));
+                    try {
+                        rsbayar=psbayar.executeQuery();
+                        while(rsbayar.next()){
+                            nilaibayar.put(rsbayar.getString("kunci"),rsbayar.getDouble("bayar"));
+                        }
+                    } catch (Exception e) {
+                        System.out.println("Notif Bayar : "+e);
+                    } finally{
+                        if(rsbayar!=null){
+                            rsbayar.close();
+                        }
+                        if(psbayar!=null){
+                            psbayar.close();
+                        }
+                    }
                     for(i=0;i<kolompiutang;i++){
-                        bayar=Sequel.cariIsiAngka("select sum(detail_piutang_pasien.totalpiutang) from detail_piutang_pasien where detail_piutang_pasien.no_rawat='"+rs.getString("no_rawat")+"' and detail_piutang_pasien.nama_bayar='"+namapiutang[i]+"'");
+                        bayar=nilaibayar.getOrDefault(namapiutang[i],0.0);
                         if(bayar>0){
                             htmlContent.append("<tr class='isi'><td valign='middle' width='70%' align='left' border='0'>").append(namapiutang[i]).append("</td><td valign='middle' width='30%' align='right' border='0'>").append(Valid.SetAngka(bayar)).append("</td></tr>");
                         }
@@ -1109,21 +1187,43 @@ public final class DlgPendapatanPerAKunClosing extends javax.swing.JDialog {
                                     "<table width='100%' border='0' align='left' cellpadding='3px' cellspacing='0' class='tbl_form'>"
                         );
                         
-                        for(i=0;i<kolom;i++){
-                            bayar=0;
-                            if(!norawatinap.equals("")){
-                                bayar=Sequel.cariIsiAngka("select sum(detail_nota_inap.besar_bayar) from detail_nota_inap where detail_nota_inap.no_rawat='"+norawatinap+"' and detail_nota_inap.nama_bayar='"+namabayar[i]+"'");
-                            }else if(!norawatjalan.equals("")){
-                                bayar=Sequel.cariIsiAngka("select sum(detail_nota_jalan.besar_bayar) from detail_nota_jalan where detail_nota_jalan.no_rawat='"+norawatjalan+"' and detail_nota_jalan.nama_bayar='"+namabayar[i]+"'");
-                            }else if(!notajual.equals("")){
-                                bayar=Sequel.cariIsiAngka("select (sum(detailjual.total)+penjualan.ongkir+penjualan.ppn) from detailjual inner join penjualan on penjualan.nota_jual=detailjual.nota_jual where penjualan.nota_jual='"+notajual+"' and penjualan.nama_bayar='"+namabayar[i]+"'");
-                            }else if(!nodeposit.equals("")){
-                                bayar=Sequel.cariIsiAngka("select sum(deposit.besar_deposit) from deposit where deposit.no_deposit='"+nodeposit+"' and deposit.nama_bayar='"+namabayar[i]+"'");
-                            }else if(!notakesling.equals("")){
-                                bayar=Sequel.cariIsiAngka("select sum(labkesling_detail_pembayaran_pengujian_sampel.besar_bayar) from labkesling_detail_pembayaran_pengujian_sampel where labkesling_detail_pembayaran_pengujian_sampel.no_pembayaran='"+notakesling+"' and labkesling_detail_pembayaran_pengujian_sampel.nama_bayar='"+namabayar[i]+"'");
-                            }else{
-                                bayar=0;
+                        nilaibayar=new HashMap<>();
+                        psbayar=null;
+                        if(!norawatinap.equals("")){
+                            psbayar=koneksi.prepareStatement("select detail_nota_inap.nama_bayar as kunci,sum(detail_nota_inap.besar_bayar) as bayar from detail_nota_inap where detail_nota_inap.no_rawat=? group by detail_nota_inap.nama_bayar");
+                            psbayar.setString(1,norawatinap);
+                        }else if(!norawatjalan.equals("")){
+                            psbayar=koneksi.prepareStatement("select detail_nota_jalan.nama_bayar as kunci,sum(detail_nota_jalan.besar_bayar) as bayar from detail_nota_jalan where detail_nota_jalan.no_rawat=? group by detail_nota_jalan.nama_bayar");
+                            psbayar.setString(1,norawatjalan);
+                        }else if(!notajual.equals("")){
+                            psbayar=koneksi.prepareStatement("select penjualan.nama_bayar as kunci,(sum(detailjual.total)+penjualan.ongkir+penjualan.ppn) as bayar from detailjual inner join penjualan on penjualan.nota_jual=detailjual.nota_jual where penjualan.nota_jual=? group by penjualan.nama_bayar");
+                            psbayar.setString(1,notajual);
+                        }else if(!nodeposit.equals("")){
+                            psbayar=koneksi.prepareStatement("select deposit.nama_bayar as kunci,sum(deposit.besar_deposit) as bayar from deposit where deposit.no_deposit=? group by deposit.nama_bayar");
+                            psbayar.setString(1,nodeposit);
+                        }else if(!notakesling.equals("")){
+                            psbayar=koneksi.prepareStatement("select labkesling_detail_pembayaran_pengujian_sampel.nama_bayar as kunci,sum(labkesling_detail_pembayaran_pengujian_sampel.besar_bayar) as bayar from labkesling_detail_pembayaran_pengujian_sampel where labkesling_detail_pembayaran_pengujian_sampel.no_pembayaran=? group by labkesling_detail_pembayaran_pengujian_sampel.nama_bayar");
+                            psbayar.setString(1,notakesling);
+                        }
+                        if(psbayar!=null){
+                            try {
+                                rsbayar=psbayar.executeQuery();
+                                while(rsbayar.next()){
+                                    nilaibayar.put(rsbayar.getString("kunci"),rsbayar.getDouble("bayar"));
+                                }
+                            } catch (Exception e) {
+                                System.out.println("Notif Bayar : "+e);
+                            } finally{
+                                if(rsbayar!=null){
+                                    rsbayar.close();
+                                }
+                                if(psbayar!=null){
+                                    psbayar.close();
+                                }
                             }
+                        }
+                        for(i=0;i<kolom;i++){
+                            bayar=nilaibayar.getOrDefault(namabayar[i],0.0);
                             if(bayar>0){
                                 htmlContent.append("<tr class='isi'><td valign='middle' width='70%' align='left' border='0'>").append(namabayar[i]).append("</td><td valign='middle' width='30%' align='right' border='0'>").append(Math.round(bayar)).append("</td></tr>");
                             }
@@ -1131,8 +1231,26 @@ public final class DlgPendapatanPerAKunClosing extends javax.swing.JDialog {
                             totalbayar[i]=totalbayar[i]+bayar;
                         }
                         
+                        nilaibayar=new HashMap<>();
+                        psbayar=koneksi.prepareStatement("select detail_piutang_pasien.nama_bayar as kunci,sum(detail_piutang_pasien.totalpiutang) as bayar from detail_piutang_pasien where detail_piutang_pasien.no_rawat=? group by detail_piutang_pasien.nama_bayar");
+                        psbayar.setString(1,rs.getString("no_nota"));
+                        try {
+                            rsbayar=psbayar.executeQuery();
+                            while(rsbayar.next()){
+                                nilaibayar.put(rsbayar.getString("kunci"),rsbayar.getDouble("bayar"));
+                            }
+                        } catch (Exception e) {
+                            System.out.println("Notif Bayar : "+e);
+                        } finally{
+                            if(rsbayar!=null){
+                                rsbayar.close();
+                            }
+                            if(psbayar!=null){
+                                psbayar.close();
+                            }
+                        }
                         for(i=0;i<kolompiutang;i++){
-                            bayar=Sequel.cariIsiAngka("select sum(detail_piutang_pasien.totalpiutang) from detail_piutang_pasien where detail_piutang_pasien.no_rawat='"+rs.getString("no_nota")+"' and detail_piutang_pasien.nama_bayar='"+namapiutang[i]+"'");
+                            bayar=nilaibayar.getOrDefault(namapiutang[i],0.0);
                             if(bayar>0){
                                 htmlContent.append("<tr class='isi'><td valign='middle' width='70%' align='left' border='0'>").append(namapiutang[i]).append("</td><td valign='middle' width='30%' align='right' border='0'>").append(Math.round(bayar)).append("</td></tr>");
                             }
@@ -1180,8 +1298,26 @@ public final class DlgPendapatanPerAKunClosing extends javax.swing.JDialog {
                                 "<td valign='middle' align='center'>Pemasukan Lain-lain</td>").append(
                                 "<td>").append(
                                     "<table width='100%' border='0' align='left' cellpadding='3px' cellspacing='0' class='tbl_form'>");
+                        nilaibayar=new HashMap<>();
+                        psbayar=koneksi.prepareStatement("select kategori_pemasukan_lain.kd_rek2 as kunci,sum(pemasukan_lain.besar) as bayar from pemasukan_lain inner join kategori_pemasukan_lain on kategori_pemasukan_lain.kode_kategori=pemasukan_lain.kode_kategori where pemasukan_lain.no_masuk=? group by kategori_pemasukan_lain.kd_rek2");
+                        psbayar.setString(1,rs.getString("no_nota"));
+                        try {
+                            rsbayar=psbayar.executeQuery();
+                            while(rsbayar.next()){
+                                nilaibayar.put(rsbayar.getString("kunci"),rsbayar.getDouble("bayar"));
+                            }
+                        } catch (Exception e) {
+                            System.out.println("Notif Bayar : "+e);
+                        } finally{
+                            if(rsbayar!=null){
+                                rsbayar.close();
+                            }
+                            if(psbayar!=null){
+                                psbayar.close();
+                            }
+                        }
                         for(i=0;i<kolom2;i++){
-                            bayar=Sequel.cariIsiAngka("select sum(pemasukan_lain.besar) from pemasukan_lain inner join kategori_pemasukan_lain on kategori_pemasukan_lain.kode_kategori=pemasukan_lain.kode_kategori where pemasukan_lain.no_masuk='"+rs.getString("no_nota")+"' and kategori_pemasukan_lain.kd_rek2='"+akunrekening[i]+"'");
+                            bayar=nilaibayar.getOrDefault(akunrekening[i],0.0);
                             if(bayar>0){
                                 htmlContent.append("<tr class='isi'><td valign='middle' width='70%' align='left' border='0'>").append(namarekening[i]).append("</td><td valign='middle' width='30%' align='right' border='0'>").append(Math.round(bayar)).append("</td></tr>");
                             }
@@ -1231,8 +1367,26 @@ public final class DlgPendapatanPerAKunClosing extends javax.swing.JDialog {
                                 "<table width='100%' border='0' align='left' cellpadding='3px' cellspacing='0' class='tbl_form'>"
                     );
 
+                    nilaibayar=new HashMap<>();
+                    psbayar=koneksi.prepareStatement("select detail_piutang_pasien.nama_bayar as kunci,sum(detail_piutang_pasien.totalpiutang) as bayar from detail_piutang_pasien where detail_piutang_pasien.no_rawat=? group by detail_piutang_pasien.nama_bayar");
+                    psbayar.setString(1,rs.getString("no_rawat"));
+                    try {
+                        rsbayar=psbayar.executeQuery();
+                        while(rsbayar.next()){
+                            nilaibayar.put(rsbayar.getString("kunci"),rsbayar.getDouble("bayar"));
+                        }
+                    } catch (Exception e) {
+                        System.out.println("Notif Bayar : "+e);
+                    } finally{
+                        if(rsbayar!=null){
+                            rsbayar.close();
+                        }
+                        if(psbayar!=null){
+                            psbayar.close();
+                        }
+                    }
                     for(i=0;i<kolompiutang;i++){
-                        bayar=Sequel.cariIsiAngka("select sum(detail_piutang_pasien.totalpiutang) from detail_piutang_pasien where detail_piutang_pasien.no_rawat='"+rs.getString("no_rawat")+"' and detail_piutang_pasien.nama_bayar='"+namapiutang[i]+"'");
+                        bayar=nilaibayar.getOrDefault(namapiutang[i],0.0);
                         if(bayar>0){
                             htmlContent.append("<tr class='isi'><td valign='middle' width='70%' align='left' border='0'>").append(namapiutang[i]).append("</td><td valign='middle' width='30%' align='right' border='0'>").append(Math.round(bayar)).append("</td></tr>");
                         }

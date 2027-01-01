@@ -1079,9 +1079,9 @@ public final class RMSkriningMPPFormB extends javax.swing.JDialog {
                                  "inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec "+
                                  "inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab "+
                                  "inner join propinsi on pasien.kd_prop=propinsi.kd_prop "+
-                                 "where "+tgl+" and (mpp_evaluasi_catatan.no_rawat like '%"+TCari.getText().trim()+"%' or "+
-                                 "reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or "+
-                                 "pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or  petugas.nama like '%"+TCari.getText().trim()+"%') "+
+                                 "where "+tgl+" and (mpp_evaluasi_catatan.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                 "reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                 "pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or  petugas.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%') "+
                                  "order by mpp_evaluasi_catatan.no_rawat",param);
                         }
 
@@ -1350,8 +1350,8 @@ public final class RMSkriningMPPFormB extends javax.swing.JDialog {
                      "inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec "+
                      "inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab "+
                      "inner join propinsi on pasien.kd_prop=propinsi.kd_prop where "+tgl+
-                     "and (mpp_evaluasi_catatan.no_rawat like '%"+TCari.getText().trim()+"%' or reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or "+
-                     "pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or petugas.nama like '%"+TCari.getText().trim()+"%') "+
+                     "and (mpp_evaluasi_catatan.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                     "pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or petugas.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%') "+
                      "order by mpp_evaluasi_catatan.no_rawat");
             }
                 

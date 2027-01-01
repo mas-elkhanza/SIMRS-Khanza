@@ -1004,10 +1004,10 @@ public final class DlgRekening extends javax.swing.JDialog {
                             iyemcetak=null;
                         }else{
                             Valid.MyReportqry("rptRekening.jasper","report","::[ Data Rekening ]::","select kd_rek, nm_rek, tipe, balance "+
-                                " from rekening where kd_rek like '%"+TCari.getText().trim()+"%' or "+
-                                " nm_rek like '%"+TCari.getText().trim()+"%' or "+
-                                " tipe like '%"+TCari.getText().trim()+"%' or "+
-                                " balance like '%"+TCari.getText().trim()+"%' order by kd_rek",param);
+                                " from rekening where kd_rek like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " nm_rek like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " tipe like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " balance like '%"+Valid.SetCari(TCari.getText().trim())+"%' order by kd_rek",param);
                         }
                         this.setCursor(Cursor.getDefaultCursor());
                         break;

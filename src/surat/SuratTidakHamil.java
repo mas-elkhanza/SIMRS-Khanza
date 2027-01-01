@@ -1111,9 +1111,9 @@ public final class SuratTidakHamil extends javax.swing.JDialog {
                                  "surat_hamil.tanggalperiksa,surat_hamil.hasilperiksa "+                  
                                  "from surat_hamil inner join reg_periksa on surat_hamil.no_rawat=reg_periksa.no_rawat "+
                                  "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                                 "where "+tgl+"and (no_surat like '%"+TCari.getText().trim()+"%' or surat_hamil.no_rawat like '%"+TCari.getText().trim()+"%' or "+
-                                 "reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
-                                 "surat_hamil.tanggalperiksa like '%"+TCari.getText().trim()+"%') "+
+                                 "where "+tgl+"and (no_surat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or surat_hamil.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                 "reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                 "surat_hamil.tanggalperiksa like '%"+Valid.SetCari(TCari.getText().trim())+"%') "+
                                  "order by surat_hamil.no_surat",param);
                         }
             
@@ -1571,9 +1571,9 @@ public final class SuratTidakHamil extends javax.swing.JDialog {
                      "surat_hamil.tanggalperiksa,surat_hamil.hasilperiksa,reg_periksa.kd_dokter,dokter.nm_dokter "+                  
                      "from surat_hamil inner join reg_periksa on surat_hamil.no_rawat=reg_periksa.no_rawat "+
                      "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join dokter on dokter.kd_dokter=reg_periksa.kd_dokter "+
-                     "where "+tgl+"and (no_surat like '%"+TCari.getText().trim()+"%' or surat_hamil.no_rawat like '%"+TCari.getText().trim()+"%' or "+
-                     "reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or  pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
-                     "surat_hamil.tanggalperiksa like '%"+TCari.getText().trim()+"%') "+                    
+                     "where "+tgl+"and (no_surat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or surat_hamil.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                     "reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or  pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                     "surat_hamil.tanggalperiksa like '%"+Valid.SetCari(TCari.getText().trim())+"%') "+                    
                      "order by surat_hamil.no_surat");
             }
                 

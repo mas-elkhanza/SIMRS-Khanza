@@ -21,10 +21,12 @@ import java.awt.event.KeyEvent;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.io.FileReader;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.util.HashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
@@ -45,11 +47,16 @@ public final class DlgPendapatanPerCaraBayar extends javax.swing.JDialog {
     private final validasi Valid=new validasi();
     private PreparedStatement ps;
     private ResultSet rs;
+    private File file;
+    private FileWriter fileWriter;
+    private FileReader myObj;
+    private ObjectMapper mapper = new ObjectMapper();
+    private JsonNode root,response;
+    private StringBuilder iyembuilder;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
     private double nilairalancash=0,nilaimcucash=0,nilairanapcash=0,nilairalanpenjamin=0,nilaimcupenjamin=0,nilairanappenjamin=0,
                 ttlnilairalancash=0,ttlnilaimcucash=0,ttlnilairanapcash=0,ttlnilairalanpenjamin=0,ttlnilaimcupenjamin=0,ttlnilairanappenjamin=0;
-    private double[] nilai;
     private String tgl1="",tgl2="";
     private int i,jmlralan=0,jmlmcu=0,jmlranap=0,ttlralan=0,ttlmcu=0,ttlranap=0;
     
@@ -641,7 +648,10 @@ public final class DlgPendapatanPerCaraBayar extends javax.swing.JDialog {
             ttlnilairalanpenjamin=0;ttlnilaimcupenjamin=0;ttlnilairanappenjamin=0;
             tgl1=Valid.SetTgl(Tgl1.getSelectedItem()+"")+" "+CmbJam.getSelectedItem()+":"+CmbMenit.getSelectedItem()+":"+CmbDetik.getSelectedItem();
             tgl2=Valid.SetTgl(Tgl2.getSelectedItem()+"")+" "+CmbJam2.getSelectedItem()+":"+CmbMenit2.getSelectedItem()+":"+CmbDetik2.getSelectedItem();
-            HashMap<String,double[]> nilaicarabayar=new HashMap<>();
+            file=new File("./cache/pendapatanpercarabayar.iyem");
+            file.createNewFile();
+            fileWriter = new FileWriter(file);
+            iyembuilder = new StringBuilder();
             ps=koneksi.prepareStatement(
                 "select reg_periksa.kd_pj,sum(poliklinik.nm_poli not like '%mcu%') as ralan,sum(poliklinik.nm_poli like '%mcu%') as mcu from reg_periksa inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli "+
                 "inner join nota_jalan on reg_periksa.no_rawat=nota_jalan.no_rawat where concat(nota_jalan.tanggal,' ',nota_jalan.jam) between ? and ? group by reg_periksa.kd_pj");
@@ -650,13 +660,7 @@ public final class DlgPendapatanPerCaraBayar extends javax.swing.JDialog {
                 ps.setString(2,tgl2);
                 rs=ps.executeQuery();
                 while(rs.next()){
-                    nilai=nilaicarabayar.get(rs.getString("kd_pj"));
-                    if(nilai==null){
-                        nilai=new double[9];
-                        nilaicarabayar.put(rs.getString("kd_pj"),nilai);
-                    }
-                    nilai[0]=rs.getDouble("ralan");
-                    nilai[1]=rs.getDouble("mcu");
+                    iyembuilder.append("{\"KodeCaraBayar\":\"").append(rs.getString("kd_pj")).append("\",\"Jenis\":\"").append("JumlahRalan").append("\",\"Nilai1\":\"").append(rs.getString("ralan")).append("\",\"Nilai2\":\"").append(rs.getString("mcu")).append("\"},");
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
@@ -676,12 +680,7 @@ public final class DlgPendapatanPerCaraBayar extends javax.swing.JDialog {
                 ps.setString(2,tgl2);
                 rs=ps.executeQuery();
                 while(rs.next()){
-                    nilai=nilaicarabayar.get(rs.getString("kd_pj"));
-                    if(nilai==null){
-                        nilai=new double[9];
-                        nilaicarabayar.put(rs.getString("kd_pj"),nilai);
-                    }
-                    nilai[2]=rs.getDouble("ranap");
+                    iyembuilder.append("{\"KodeCaraBayar\":\"").append(rs.getString("kd_pj")).append("\",\"Jenis\":\"").append("JumlahRanap").append("\",\"Nilai1\":\"").append(rs.getString("ranap")).append("\"},");
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
@@ -701,13 +700,7 @@ public final class DlgPendapatanPerCaraBayar extends javax.swing.JDialog {
                 ps.setString(2,tgl2);
                 rs=ps.executeQuery();
                 while(rs.next()){
-                    nilai=nilaicarabayar.get(rs.getString("kd_pj"));
-                    if(nilai==null){
-                        nilai=new double[9];
-                        nilaicarabayar.put(rs.getString("kd_pj"),nilai);
-                    }
-                    nilai[3]=rs.getDouble("ralan");
-                    nilai[4]=rs.getDouble("mcu");
+                    iyembuilder.append("{\"KodeCaraBayar\":\"").append(rs.getString("kd_pj")).append("\",\"Jenis\":\"").append("BayarRalan").append("\",\"Nilai1\":\"").append(rs.getString("ralan")).append("\",\"Nilai2\":\"").append(rs.getString("mcu")).append("\"},");
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
@@ -727,12 +720,7 @@ public final class DlgPendapatanPerCaraBayar extends javax.swing.JDialog {
                 ps.setString(2,tgl2);
                 rs=ps.executeQuery();
                 while(rs.next()){
-                    nilai=nilaicarabayar.get(rs.getString("kd_pj"));
-                    if(nilai==null){
-                        nilai=new double[9];
-                        nilaicarabayar.put(rs.getString("kd_pj"),nilai);
-                    }
-                    nilai[5]=nilai[5]+rs.getDouble("ranap");
+                    iyembuilder.append("{\"KodeCaraBayar\":\"").append(rs.getString("kd_pj")).append("\",\"Jenis\":\"").append("BayarRanap").append("\",\"Nilai1\":\"").append(rs.getString("ranap")).append("\"},");
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
@@ -752,12 +740,7 @@ public final class DlgPendapatanPerCaraBayar extends javax.swing.JDialog {
                 ps.setString(2,tgl2);
                 rs=ps.executeQuery();
                 while(rs.next()){
-                    nilai=nilaicarabayar.get(rs.getString("kd_pj"));
-                    if(nilai==null){
-                        nilai=new double[9];
-                        nilaicarabayar.put(rs.getString("kd_pj"),nilai);
-                    }
-                    nilai[5]=nilai[5]+rs.getDouble("ranap");
+                    iyembuilder.append("{\"KodeCaraBayar\":\"").append(rs.getString("kd_pj")).append("\",\"Jenis\":\"").append("Deposit").append("\",\"Nilai1\":\"").append(rs.getString("ranap")).append("\"},");
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
@@ -777,12 +760,7 @@ public final class DlgPendapatanPerCaraBayar extends javax.swing.JDialog {
                 ps.setString(2,tgl2);
                 rs=ps.executeQuery();
                 while(rs.next()){
-                    nilai=nilaicarabayar.get(rs.getString("kd_pj"));
-                    if(nilai==null){
-                        nilai=new double[9];
-                        nilaicarabayar.put(rs.getString("kd_pj"),nilai);
-                    }
-                    nilai[5]=nilai[5]-rs.getDouble("ranap");
+                    iyembuilder.append("{\"KodeCaraBayar\":\"").append(rs.getString("kd_pj")).append("\",\"Jenis\":\"").append("PengembalianDeposit").append("\",\"Nilai1\":\"").append(rs.getString("ranap")).append("\"},");
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
@@ -802,13 +780,7 @@ public final class DlgPendapatanPerCaraBayar extends javax.swing.JDialog {
                 ps.setString(2,tgl2);
                 rs=ps.executeQuery();
                 while(rs.next()){
-                    nilai=nilaicarabayar.get(rs.getString("kd_pj"));
-                    if(nilai==null){
-                        nilai=new double[9];
-                        nilaicarabayar.put(rs.getString("kd_pj"),nilai);
-                    }
-                    nilai[6]=rs.getDouble("ralan");
-                    nilai[7]=rs.getDouble("mcu");
+                    iyembuilder.append("{\"KodeCaraBayar\":\"").append(rs.getString("kd_pj")).append("\",\"Jenis\":\"").append("PiutangRalan").append("\",\"Nilai1\":\"").append(rs.getString("ralan")).append("\",\"Nilai2\":\"").append(rs.getString("mcu")).append("\"},");
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
@@ -828,12 +800,7 @@ public final class DlgPendapatanPerCaraBayar extends javax.swing.JDialog {
                 ps.setString(2,tgl2);
                 rs=ps.executeQuery();
                 while(rs.next()){
-                    nilai=nilaicarabayar.get(rs.getString("kd_pj"));
-                    if(nilai==null){
-                        nilai=new double[9];
-                        nilaicarabayar.put(rs.getString("kd_pj"),nilai);
-                    }
-                    nilai[8]=rs.getDouble("ranap");
+                    iyembuilder.append("{\"KodeCaraBayar\":\"").append(rs.getString("kd_pj")).append("\",\"Jenis\":\"").append("PiutangRanap").append("\",\"Nilai1\":\"").append(rs.getString("ranap")).append("\"},");
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
@@ -845,34 +812,64 @@ public final class DlgPendapatanPerCaraBayar extends javax.swing.JDialog {
                     ps.close();
                 }
             }
+            if (iyembuilder.length() > 0) {
+                iyembuilder.setLength(iyembuilder.length() - 1);
+            }
+            fileWriter.write("{\"pendapatanpercarabayar\":["+iyembuilder+"]}");
+            fileWriter.flush();
+            fileWriter.close();
+            iyembuilder=null;
+            myObj = new FileReader("./cache/pendapatanpercarabayar.iyem");
+            root = mapper.readTree(myObj);
+            response = root.path("pendapatanpercarabayar");
+            myObj.close();
             ps=koneksi.prepareStatement("select penjab.kd_pj,penjab.png_jawab from penjab order by penjab.png_jawab");
             try {
                 rs=ps.executeQuery();
                 i=1;
                 while(rs.next()){
-                    nilai=nilaicarabayar.get(rs.getString("kd_pj"));
-                    if(nilai==null){
-                        nilai=new double[9];
+                    jmlralan=0;jmlmcu=0;jmlranap=0;nilairalancash=0;nilaimcucash=0;nilairanapcash=0;nilairalanpenjamin=0;nilaimcupenjamin=0;nilairanappenjamin=0;
+                    for(JsonNode list:response){
+                        if(list.path("KodeCaraBayar").asText().equals(rs.getString("kd_pj"))){
+                            switch (list.path("Jenis").asText()) {
+                                case "JumlahRalan":
+                                    jmlralan=list.path("Nilai1").asInt();
+                                    jmlmcu=list.path("Nilai2").asInt();
+                                    break;
+                                case "JumlahRanap":
+                                    jmlranap=list.path("Nilai1").asInt();
+                                    break;
+                                case "BayarRalan":
+                                    nilairalancash=list.path("Nilai1").asDouble();
+                                    nilaimcucash=list.path("Nilai2").asDouble();
+                                    break;
+                                case "BayarRanap":
+                                    nilairanapcash=nilairanapcash+list.path("Nilai1").asDouble();
+                                    break;
+                                case "Deposit":
+                                    nilairanapcash=nilairanapcash+list.path("Nilai1").asDouble();
+                                    break;
+                                case "PengembalianDeposit":
+                                    nilairanapcash=nilairanapcash-list.path("Nilai1").asDouble();
+                                    break;
+                                case "PiutangRalan":
+                                    nilairalanpenjamin=list.path("Nilai1").asDouble();
+                                    nilaimcupenjamin=list.path("Nilai2").asDouble();
+                                    break;
+                                case "PiutangRanap":
+                                    nilairanappenjamin=list.path("Nilai1").asDouble();
+                                    break;
+                            }
+                        }
                     }
-                    jmlralan=(int)nilai[0];
-                    jmlmcu=(int)nilai[1];
-                    jmlranap=(int)nilai[2];
                     
                     ttlralan=ttlralan+jmlralan;
                     ttlmcu=ttlmcu+jmlmcu;
                     ttlranap=ttlranap+jmlranap;
                     
-                    nilairalancash=nilai[3];
-                    nilaimcucash=nilai[4];
-                    nilairanapcash=nilai[5];
-                    
                     ttlnilairalancash=ttlnilairalancash+nilairalancash;
                     ttlnilaimcucash=ttlnilaimcucash+nilaimcucash;
                     ttlnilairanapcash=ttlnilairanapcash+nilairanapcash;
-                    
-                    nilairalanpenjamin=nilai[6];
-                    nilaimcupenjamin=nilai[7];
-                    nilairanappenjamin=nilai[8];
                     
                     ttlnilairalanpenjamin=ttlnilairalanpenjamin+nilairalanpenjamin;
                     ttlnilaimcupenjamin=ttlnilaimcupenjamin+nilaimcupenjamin;
@@ -926,9 +923,12 @@ public final class DlgPendapatanPerCaraBayar extends javax.swing.JDialog {
                       "</table>"+
                     "</html>");
             htmlContent=null;
-            nilaicarabayar=null;
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
+        }finally {
+            if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
+            response = null;
+            root = null;
         }
         this.setCursor(Cursor.getDefaultCursor());
     }    

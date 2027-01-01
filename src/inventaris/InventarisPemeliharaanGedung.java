@@ -950,9 +950,9 @@ public final class InventarisPemeliharaanGedung extends javax.swing.JDialog {
                                 "pemeliharaan_gedung.jenis_pemeliharaan,pemeliharaan_gedung.tindak_lanjut "+
                                 "from pemeliharaan_gedung inner join petugas on pemeliharaan_gedung.nip=petugas.nip where "+
                                 "pemeliharaan_gedung.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' "+(TCari.getText().trim().equals("")?"":" and "+
-                                "(pemeliharaan_gedung.no_pemeliharaan like '%"+TCari.getText().trim()+"%' or pemeliharaan_gedung.uraian_kegiatan like '%"+TCari.getText().trim()+"%' "+
-                                "or pemeliharaan_gedung.pelaksana like '%"+TCari.getText().trim()+"%' or pemeliharaan_gedung.jenis_pemeliharaan like '%"+TCari.getText().trim()+"%' "+
-                                "or petugas.nama like '%"+TCari.getText().trim()+"%')")+
+                                "(pemeliharaan_gedung.no_pemeliharaan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pemeliharaan_gedung.uraian_kegiatan like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                "or pemeliharaan_gedung.pelaksana like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pemeliharaan_gedung.jenis_pemeliharaan like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                "or petugas.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%')")+
                                 "order by pemeliharaan_gedung.no_pemeliharaan",param);
                         break;
                 }

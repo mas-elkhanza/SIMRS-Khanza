@@ -29,6 +29,9 @@ import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.WindowEvent;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.io.FileReader;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -55,9 +58,14 @@ public final class DlgPembatalanPeriksaPerDokter extends javax.swing.JDialog {
     private validasi Valid=new validasi();
     private PreparedStatement ps;
     private ResultSet rs;
+    private File file;
+    private FileWriter fileWriter;
+    private FileReader myObj;
+    private ObjectMapper mapper = new ObjectMapper();
+    private JsonNode root,response;
+    private StringBuilder iyembuilder;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
-    private int[] jumlah;
     private int i=0,ttltotal=0,total=0,ttlperiksa=0,periksa=0,ttlbatal=0,batal=0;   
     /** Creates new form DlgLhtBiaya
      * @param parent
@@ -660,7 +668,10 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         try{   
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR)); 
             Valid.tabelKosong(tabMode);   
-            HashMap<String,int[]> jumlahdokter=new HashMap<>();
+            file=new File("./cache/pembatalanperiksaperdokter.iyem");
+            file.createNewFile();
+            fileWriter = new FileWriter(file);
+            iyembuilder = new StringBuilder();
             ps=koneksi.prepareStatement(
                     "select reg_periksa.kd_dokter,count(reg_periksa.kd_dokter) as total,sum(reg_periksa.stts='Batal') as batal from reg_periksa where reg_periksa.tgl_registrasi between ? and ? group by reg_periksa.kd_dokter");
             try {
@@ -668,7 +679,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+""));
                 rs=ps.executeQuery();
                 while(rs.next()){
-                    jumlahdokter.put(rs.getString("kd_dokter"),new int[]{rs.getInt("total"),rs.getInt("batal")});
+                    iyembuilder.append("{\"KodeDokter\":\"").append(rs.getString("kd_dokter")).append("\",\"Total\":\"").append(rs.getString("total")).append("\",\"Batal\":\"").append(rs.getString("batal")).append("\"},");
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
@@ -680,6 +691,17 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     ps.close();
                 }
             }
+            if (iyembuilder.length() > 0) {
+                iyembuilder.setLength(iyembuilder.length() - 1);
+            }
+            fileWriter.write("{\"pembatalanperiksaperdokter\":["+iyembuilder+"]}");
+            fileWriter.flush();
+            fileWriter.close();
+            iyembuilder=null;
+            myObj = new FileReader("./cache/pembatalanperiksaperdokter.iyem");
+            root = mapper.readTree(myObj);
+            response = root.path("pembatalanperiksaperdokter");
+            myObj.close();
             ps=koneksi.prepareStatement(
                     "select kd_dokter,nm_dokter from dokter where status='1' and kd_dokter like ? or status='1' and nm_dokter like ? order by nm_dokter");
             try {
@@ -689,12 +711,15 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 i=1;   
                 ttlbatal=0;ttlperiksa=0;ttltotal=0;
                 while(rs.next()){
-                    jumlah=new int[2];
-                    if(jumlahdokter.get(rs.getString("kd_dokter"))!=null){
-                        jumlah=jumlahdokter.get(rs.getString("kd_dokter"));
+                    total=0;
+                    batal=0;
+                    for(JsonNode list:response){
+                        if(list.path("KodeDokter").asText().equals(rs.getString("kd_dokter"))){
+                            total=list.path("Total").asInt();
+                            batal=list.path("Batal").asInt();
+                            break;
+                        }
                     }
-                    total=jumlah[0];
-                    batal=jumlah[1];
                     periksa=total-batal;
                     ttlbatal=ttlbatal+batal;
                     ttlperiksa=ttlperiksa+periksa;
@@ -723,6 +748,10 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             this.setCursor(Cursor.getDefaultCursor());
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
+        }finally {
+            if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
+            response = null;
+            root = null;
         }
     }
 

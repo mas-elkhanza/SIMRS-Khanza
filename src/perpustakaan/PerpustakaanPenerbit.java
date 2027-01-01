@@ -819,12 +819,12 @@ public final class PerpustakaanPenerbit extends javax.swing.JDialog {
                                 param.put("logo",cachelogo.getLogo()); 
                             Valid.MyReportqry("rptPenerbitPerpustakaan.jasper","report","::[ Data Penerbit Perpustakaan ]::","select perpustakaan_penerbit.kode_penerbit, perpustakaan_penerbit.nama_penerbit, perpustakaan_penerbit.alamat_penerbit, perpustakaan_penerbit.no_telp,"+
                                "perpustakaan_penerbit.email, perpustakaan_penerbit.website_penerbit from perpustakaan_penerbit "+
-                               "where perpustakaan_penerbit.kode_penerbit like '%"+TCari.getText().trim()+"%' "+
-                                "or perpustakaan_penerbit.nama_penerbit like '%"+TCari.getText().trim()+"%' "+
-                                "or perpustakaan_penerbit.alamat_penerbit like '%"+TCari.getText().trim()+"%' "+
-                                "or perpustakaan_penerbit.no_telp like '%"+TCari.getText().trim()+"%' "+
-                                "or perpustakaan_penerbit.email like '%"+TCari.getText().trim()+"%' "+
-                                "or perpustakaan_penerbit.website_penerbit like '%"+TCari.getText().trim()+"%' order by perpustakaan_penerbit.kode_penerbit",param);
+                               "where perpustakaan_penerbit.kode_penerbit like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                "or perpustakaan_penerbit.nama_penerbit like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                "or perpustakaan_penerbit.alamat_penerbit like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                "or perpustakaan_penerbit.no_telp like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                "or perpustakaan_penerbit.email like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                "or perpustakaan_penerbit.website_penerbit like '%"+Valid.SetCari(TCari.getText().trim())+"%' order by perpustakaan_penerbit.kode_penerbit",param);
                         break;
                 }
             }catch(Exception e){

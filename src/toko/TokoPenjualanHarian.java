@@ -543,9 +543,9 @@ public final class TokoPenjualanHarian extends javax.swing.JDialog {
                                 "tokopenjualan.jns_jual,tokopenjualan.ppn,tokopenjualan.nama_bayar "+
                                 "from tokopenjualan inner join petugas on tokopenjualan.nip=petugas.nip "+
                                 "where tokopenjualan.tgl_jual between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                                (TCari.getText().equals("")?"":"and (tokopenjualan.nota_jual like '%"+TCari.getText()+"%' or tokopenjualan.nip like '%"+TCari.getText()+"%' or "+
-                                "petugas.nama like '%"+TCari.getText()+"%' or tokopenjualan.no_member like '%"+TCari.getText()+"%' or tokopenjualan.nm_member like '%"+TCari.getText()+"%' or "+
-                                "tokopenjualan.keterangan like '%"+TCari.getText()+"%' or tokopenjualan.jns_jual like '%"+TCari.getText()+"%' or tokopenjualan.nama_bayar like '%"+TCari.getText()+"%' )")+
+                                (TCari.getText().equals("")?"":"and (tokopenjualan.nota_jual like '%"+Valid.SetCari(TCari.getText())+"%' or tokopenjualan.nip like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                "petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%' or tokopenjualan.no_member like '%"+Valid.SetCari(TCari.getText())+"%' or tokopenjualan.nm_member like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                "tokopenjualan.keterangan like '%"+Valid.SetCari(TCari.getText())+"%' or tokopenjualan.jns_jual like '%"+Valid.SetCari(TCari.getText())+"%' or tokopenjualan.nama_bayar like '%"+Valid.SetCari(TCari.getText())+"%' )")+
                                 "order by tokopenjualan.tgl_jual",param);
                         break;
                 }

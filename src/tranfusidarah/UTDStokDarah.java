@@ -1071,11 +1071,11 @@ public class UTDStokDarah extends javax.swing.JDialog {
                                 "utd_komponen_darah.total,utd_komponen_darah.pembatalan,utd_stok_darah.kode_komponen "+
                                 "from utd_komponen_darah inner join utd_stok_darah "+
                                 "on utd_stok_darah.kode_komponen=utd_komponen_darah.kode "+
-                                "where utd_stok_darah.status='Ada' and utd_stok_darah.no_kantong like '%"+TCari.getText().trim()+"%' or "+
-                                "utd_stok_darah.status='Ada' and utd_komponen_darah.nama like '%"+TCari.getText().trim()+"%' or "+
-                                "utd_stok_darah.status='Ada' and utd_stok_darah.resus like '%"+TCari.getText().trim()+"%' or "+
-                                "utd_stok_darah.status='Ada' and utd_stok_darah.asal_darah like '%"+TCari.getText().trim()+"%' or "+
-                                "utd_stok_darah.status='Ada' and utd_stok_darah.status like '%"+TCari.getText().trim()+"%' "+
+                                "where utd_stok_darah.status='Ada' and utd_stok_darah.no_kantong like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "utd_stok_darah.status='Ada' and utd_komponen_darah.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "utd_stok_darah.status='Ada' and utd_stok_darah.resus like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "utd_stok_darah.status='Ada' and utd_stok_darah.asal_darah like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "utd_stok_darah.status='Ada' and utd_stok_darah.status like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
                                 "order by utd_stok_darah.tanggal_kadaluarsa",param);            
                         }else{
                             Valid.MyReportqry("rptUTDStokDarah.jasper","report","::[ Data Stok Darah ]::",
@@ -1090,10 +1090,10 @@ public class UTDStokDarah extends javax.swing.JDialog {
                                 "on utd_stok_darah.kode_komponen=utd_komponen_darah.kode "+
                                 "where utd_stok_darah.status='"+CmbCrStatus.getSelectedItem().toString()+"' and utd_stok_darah.resus='"+CmbCariResus.getSelectedItem().toString()+"' and "+
                                 "utd_stok_darah.golongan_darah='"+CmbCariGd.getSelectedItem().toString()+"' and utd_stok_darah.asal_darah='"+CmbCariAsal.getSelectedItem().toString()+"' and "+
-                                "utd_stok_darah.no_kantong like '%"+TCari.getText().trim()+"%' or "+
+                                "utd_stok_darah.no_kantong like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
                                 "utd_stok_darah.status='"+CmbCrStatus.getSelectedItem().toString()+"' and utd_stok_darah.resus='"+CmbCariResus.getSelectedItem().toString()+"' and "+
                                 "utd_stok_darah.golongan_darah='"+CmbCariGd.getSelectedItem().toString()+"' and utd_stok_darah.asal_darah='"+CmbCariAsal.getSelectedItem().toString()+"' and "+
-                                "utd_komponen_darah.nama like '%"+TCari.getText().trim()+"%' "+
+                                "utd_komponen_darah.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
                                 " order by utd_stok_darah.tanggal_kadaluarsa",param);            
                         }
                         this.setCursor(Cursor.getDefaultCursor());

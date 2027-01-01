@@ -759,7 +759,7 @@ public class DlgClosingKasir extends javax.swing.JDialog {
                             param.put("emailrs",akses.getemailrs());   
                             param.put("logo",cachelogo.getLogo()); 
                             Valid.MyReportqry("rptJamKasir.jasper","report","::[ Jam Closing Shift ]::",
-                                    "select * from closing_kasir where shift like '%"+TCari.getText().trim()+"%'  order by shift",param);            
+                                    "select * from closing_kasir where shift like '%"+Valid.SetCari(TCari.getText().trim())+"%'  order by shift",param);            
                         break;
                 }
             }catch(Exception e){

@@ -616,10 +616,10 @@ public final class DlgLhtBankMandiri extends javax.swing.JDialog {
                         param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptHtHBankMandiri.jasper","report","::[ Data Pembayaran Bank Mandiri ]::",
                            "select * from tagihan_mandiri where tagihan_mandiri.tgl_closing between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:01' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59' "+
-                           (TCari.getText().equals("")?"":"and (tagihan_mandiri.no_rkm_medis like '%"+TCari.getText().trim()+"%' or tagihan_mandiri.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
-                           "tagihan_mandiri.no_nota like '%"+TCari.getText().trim()+"%' or tagihan_mandiri.referensi like '%"+TCari.getText().trim()+"%' or tagihan_mandiri.no_rawat like '%"+TCari.getText().trim()+"%' or "+
-                           "tagihan_mandiri.status_lanjut like '%"+TCari.getText().trim()+"%' or tagihan_mandiri.status_bayar like '%"+TCari.getText().trim()+"%' or tagihan_mandiri.kasir like '%"+TCari.getText().trim()+"%' or "+
-                           "tagihan_mandiri.referensi like '%"+TCari.getText().trim()+"%' or tagihan_mandiri.no_id like '%"+TCari.getText().trim()+"%') ")+"order by tagihan_mandiri.tgl_closing",param);
+                           (TCari.getText().equals("")?"":"and (tagihan_mandiri.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or tagihan_mandiri.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                           "tagihan_mandiri.no_nota like '%"+Valid.SetCari(TCari.getText().trim())+"%' or tagihan_mandiri.referensi like '%"+Valid.SetCari(TCari.getText().trim())+"%' or tagihan_mandiri.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                           "tagihan_mandiri.status_lanjut like '%"+Valid.SetCari(TCari.getText().trim())+"%' or tagihan_mandiri.status_bayar like '%"+Valid.SetCari(TCari.getText().trim())+"%' or tagihan_mandiri.kasir like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                           "tagihan_mandiri.referensi like '%"+Valid.SetCari(TCari.getText().trim())+"%' or tagihan_mandiri.no_id like '%"+Valid.SetCari(TCari.getText().trim())+"%') ")+"order by tagihan_mandiri.tgl_closing",param);
                         break;
                 }
             }catch(Exception e){

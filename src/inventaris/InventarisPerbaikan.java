@@ -1070,11 +1070,11 @@ public final class InventarisPerbaikan extends javax.swing.JDialog {
                                 "inner join inventaris_ruang on inventaris.id_ruang=inventaris_ruang.id_ruang "+
                                 "inner join petugas on perbaikan_inventaris.nip=petugas.nip where "+
                                 "perbaikan_inventaris.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' "+
-                                (semua?"":"and inventaris_ruang.nama_ruang like '%"+nm_ruangcari.getText().trim()+"%' and "+
-                                "(perbaikan_inventaris.no_permintaan like '%"+TCari.getText().trim()+"%' or permintaan_perbaikan_inventaris.no_inventaris like '%"+TCari.getText().trim()+"%' "+
-                                "or inventaris.kode_barang like '%"+TCari.getText().trim()+"%' or inventaris_barang.nama_barang like '%"+TCari.getText().trim()+"%' "+
-                                "or perbaikan_inventaris.pelaksana like '%"+TCari.getText().trim()+"%' or perbaikan_inventaris.status like '%"+TCari.getText().trim()+"%' "+
-                                "or petugas.nama like '%"+TCari.getText().trim()+"%')")+
+                                (semua?"":"and inventaris_ruang.nama_ruang like '%"+Valid.SetCari(nm_ruangcari.getText().trim())+"%' and "+
+                                "(perbaikan_inventaris.no_permintaan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or permintaan_perbaikan_inventaris.no_inventaris like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                "or inventaris.kode_barang like '%"+Valid.SetCari(TCari.getText().trim())+"%' or inventaris_barang.nama_barang like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                "or perbaikan_inventaris.pelaksana like '%"+Valid.SetCari(TCari.getText().trim())+"%' or perbaikan_inventaris.status like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                "or petugas.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%')")+
                                 "order by perbaikan_inventaris.no_permintaan",param);
                         break;
                 }

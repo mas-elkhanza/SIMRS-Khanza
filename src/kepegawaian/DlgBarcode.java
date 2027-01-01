@@ -719,7 +719,7 @@ public final class DlgBarcode extends javax.swing.JDialog {
                                         "barcode.barcode "+
                                         "from pegawai inner join jnj_jabatan on pegawai.jnj_jabatan=jnj_jabatan.kode "+
                                         "inner join barcode on pegawai.id=barcode.id where pegawai.stts_aktif<>'KELUAR' and "+
-                                        "(pegawai.nik like '%"+TCari.getText().trim()+"%' or pegawai.nama like '%"+TCari.getText().trim()+"%' or barcode.barcode like '%"+TCari.getText().trim()+"%') "+
+                                        "(pegawai.nik like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pegawai.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%' or barcode.barcode like '%"+Valid.SetCari(TCari.getText().trim())+"%') "+
                                         "order by pegawai.nik",param);
                         break;
                 }

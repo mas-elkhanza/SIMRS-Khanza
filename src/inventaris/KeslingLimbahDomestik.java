@@ -874,9 +874,9 @@ public final class KeslingLimbahDomestik extends javax.swing.JDialog {
                                "select kesling_limbah_domestik.nip,petugas.nama,kesling_limbah_domestik.tanggal,"+
                                "kesling_limbah_domestik.jumlahlimbah,kesling_limbah_domestik.tanggalangkut,kesling_limbah_domestik.keterangan "+
                                "from kesling_limbah_domestik inner join petugas on kesling_limbah_domestik.nip=petugas.nip where "+
-                               "kesling_limbah_domestik.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' and kesling_limbah_domestik.nip like '%"+TCari.getText().trim()+"%' or "+
-                               "kesling_limbah_domestik.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' and petugas.nama like '%"+TCari.getText().trim()+"%' or "+
-                               "kesling_limbah_domestik.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' and kesling_limbah_domestik.keterangan like '%"+TCari.getText().trim()+"%' "+
+                               "kesling_limbah_domestik.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' and kesling_limbah_domestik.nip like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                               "kesling_limbah_domestik.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' and petugas.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                               "kesling_limbah_domestik.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' and kesling_limbah_domestik.keterangan like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
                                "order by kesling_limbah_domestik.tanggal",param);
                         break;
                 }

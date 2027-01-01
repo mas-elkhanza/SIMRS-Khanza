@@ -875,7 +875,7 @@ public final class KeuanganPemberiHutangLain extends javax.swing.JDialog {
                         Valid.MyReportqry("rptPemberiHutangLain.jasper","report","::[ Data Pemberi Hutang Lain ]::",
                                 "select pemberi_hutang_lain.kode_pemberi_hutang,pemberi_hutang_lain.nama_pemberi_hutang,pemberi_hutang_lain.alamat,pemberi_hutang_lain.no_telp, "+
                                 "pemberi_hutang_lain.kd_rek,rekening.nm_rek from pemberi_hutang_lain inner join rekening on pemberi_hutang_lain.kd_rek=rekening.kd_rek "+
-                                "where pemberi_hutang_lain.status='1' and (pemberi_hutang_lain.kode_pemberi_hutang like '%"+TCari.getText().trim()+"%' or pemberi_hutang_lain.nama_pemberi_hutang like '%"+TCari.getText().trim()+"%') order by nama_pemberi_hutang ",param);
+                                "where pemberi_hutang_lain.status='1' and (pemberi_hutang_lain.kode_pemberi_hutang like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pemberi_hutang_lain.nama_pemberi_hutang like '%"+Valid.SetCari(TCari.getText().trim())+"%') order by nama_pemberi_hutang ",param);
                         break;
                 }
             }catch(Exception e){

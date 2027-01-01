@@ -627,6 +627,7 @@ import inventory.DlgObatPeresep;
 import inventory.InventoryRingkasanBiayaObatPasienPerTanggal;
 import inventory.InventoryPengajuanBarangMedis;
 import inventory.InventoryRencanaKebutuhanObat;
+import inventory.InventorySuhuPenyimpananObat;
 import inventory.InventoryIndikatorPengelolaanObat;
 import inventory.DlgRekapObatPasien;
 import inventory.DlgRekapObatPoli;
@@ -21202,6 +21203,18 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         this.setCursor(Cursor.getDefaultCursor());
     }
 
+    private void btnSuhuPenyimpananObatActionPerformed(java.awt.event.ActionEvent evt) {
+        isTutup();
+        DlgHome.dispose();
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        InventorySuhuPenyimpananObat form=new InventorySuhuPenyimpananObat(this,false);
+        form.isCek();
+        form.setSize(PanelUtama.getWidth(), PanelUtama.getHeight());
+        form.setLocationRelativeTo(PanelUtama);
+        form.setVisible(true);
+        this.setCursor(Cursor.getDefaultCursor());
+    }
+
     private void btnMonitoringAPIActionPerformed(java.awt.event.ActionEvent evt) {
         isTutup();
         DlgHome.dispose();
@@ -25154,7 +25167,7 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
             btnPCRAICRAJadwalMonitoringKonstruksi,btnPCRAICRAJadwalMonitoringInfeksi,btnPCRAICRAPengingatMonitoringKonstruksi,btnPCRAICRAPengingatMonitoringInfeksi,btnPCRAICRAAnalisisTemuanKonstruksi,
             btnPCRAICRAAnalisisTemuanInfeksi,btnPCRAICRARekapKinerjaKontraktor,btnPCRAICRARekapKepatuhanKonstruksi,btnPCRAICRARekapKepatuhanInfeksi,btnKirimNutritionOrderSatuSehat,
             btnPenilaianAwalKeperawatanInvasifNonBedah,btnKirimObservationRadiologiSatuSehat,btnMappingDietSatuSehat,btnMappingPenjabSatuSehat,btnCoverageSatuSehat,
-            btnPenilaianAwalFungsiKognitifMoCAINA,btnRencanaKebutuhanObat,btnIndikatorPengelolaanObat,btnRujukanKeluarSatuSehat,btnRujukBalikSatuSehat,btnRujukanMasukSatuSehat,btnMonitoringAPI;
+            btnPenilaianAwalFungsiKognitifMoCAINA,btnRencanaKebutuhanObat,btnIndikatorPengelolaanObat,btnRujukanKeluarSatuSehat,btnRujukBalikSatuSehat,btnRujukanMasukSatuSehat,btnMonitoringAPI,btnSuhuPenyimpananObat;
     
     public void isWall(){
         try{            
@@ -25925,6 +25938,11 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
             
             if(akses.getrencana_kebutuhan_obat()==true){
                 Panelmenu.add(btnRencanaKebutuhanObat);
+                jmlmenu++;
+            }
+
+            if(akses.getsuhu_penyimpanan_obat()==true){
+                Panelmenu.add(btnSuhuPenyimpananObat);
                 jmlmenu++;
             }
             
@@ -32297,6 +32315,11 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         
         if(akses.getrencana_kebutuhan_obat()==true){
             Panelmenu.add(btnRencanaKebutuhanObat);
+            jmlmenu++;
+        }
+
+        if(akses.getsuhu_penyimpanan_obat()==true){
+            Panelmenu.add(btnSuhuPenyimpananObat);
             jmlmenu++;
         }
         
@@ -38895,6 +38918,13 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         if(akses.getrencana_kebutuhan_obat()==true){
             if(btnRencanaKebutuhanObat.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
                 Panelmenu.add(btnRencanaKebutuhanObat);
+                jmlmenu++;
+            }                
+        }
+
+        if(akses.getsuhu_penyimpanan_obat()==true){
+            if(btnSuhuPenyimpananObat.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
+                Panelmenu.add(btnSuhuPenyimpananObat);
                 jmlmenu++;
             }                
         }
@@ -53428,5 +53458,13 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         btnMonitoringAPI.setName("btnMonitoringAPI");
         btnMonitoringAPI.setPreferredSize(new java.awt.Dimension(200, 90));
         btnMonitoringAPI.addActionListener(this::btnMonitoringAPIActionPerformed);
+
+        btnSuhuPenyimpananObat = new widget.ButtonBig();
+        btnSuhuPenyimpananObat.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/iconfinder_fever-illness-sick-temperature-thermomete_5994873.png")));
+        btnSuhuPenyimpananObat.setText("Suhu Penyimpanan Obat");
+        btnSuhuPenyimpananObat.setIconTextGap(0);
+        btnSuhuPenyimpananObat.setName("btnSuhuPenyimpananObat");
+        btnSuhuPenyimpananObat.setPreferredSize(new java.awt.Dimension(200, 90));
+        btnSuhuPenyimpananObat.addActionListener(this::btnSuhuPenyimpananObatActionPerformed);
     }
 }

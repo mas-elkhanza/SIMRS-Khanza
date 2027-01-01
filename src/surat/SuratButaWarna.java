@@ -1108,9 +1108,9 @@ public final class SuratButaWarna extends javax.swing.JDialog {
                                  "surat_buta_warna.tanggalperiksa,surat_buta_warna.hasilperiksa "+                  
                                  "from surat_buta_warna inner join reg_periksa on surat_buta_warna.no_rawat=reg_periksa.no_rawat "+
                                  "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                                 "where "+tgl+"and (no_surat like '%"+TCari.getText().trim()+"%' or surat_buta_warna.no_rawat like '%"+TCari.getText().trim()+"%' or "+
-                                 "reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
-                                 "surat_buta_warna.tanggalperiksa like '%"+TCari.getText().trim()+"%') "+
+                                 "where "+tgl+"and (no_surat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or surat_buta_warna.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                 "reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                 "surat_buta_warna.tanggalperiksa like '%"+Valid.SetCari(TCari.getText().trim())+"%') "+
                                  "order by surat_buta_warna.no_surat",param);
                         }
             
@@ -1573,9 +1573,9 @@ public final class SuratButaWarna extends javax.swing.JDialog {
                      "surat_buta_warna.tanggalperiksa,surat_buta_warna.hasilperiksa,reg_periksa.kd_dokter,dokter.nm_dokter "+                  
                      "from surat_buta_warna inner join reg_periksa on surat_buta_warna.no_rawat=reg_periksa.no_rawat "+
                      "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join dokter on dokter.kd_dokter=reg_periksa.kd_dokter "+
-                     "where "+tgl+"and (no_surat like '%"+TCari.getText().trim()+"%' or surat_buta_warna.no_rawat like '%"+TCari.getText().trim()+"%' or "+
-                     "reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or  pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
-                     "surat_buta_warna.tanggalperiksa like '%"+TCari.getText().trim()+"%') "+                    
+                     "where "+tgl+"and (no_surat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or surat_buta_warna.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                     "reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or  pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                     "surat_buta_warna.tanggalperiksa like '%"+Valid.SetCari(TCari.getText().trim())+"%') "+                    
                      "order by surat_buta_warna.no_surat");
             }
                 

@@ -1231,7 +1231,7 @@ public final class DlgBayarPiutang extends javax.swing.JDialog {
                             "bayar_piutang.catatan, bayar_piutang.no_rawat,bayar_piutang.diskon_piutang,bayar_piutang.tidak_terbayar "+
                             "from bayar_piutang inner join pasien on bayar_piutang.no_rkm_medis=pasien.no_rkm_medis where "+
                             "bayar_piutang.tgl_bayar between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and "+
-                            "(bayar_piutang.no_rawat like '%"+TCari.getText()+"%' or bayar_piutang.no_rkm_medis like '%"+TCari.getText()+"%' or pasien.nm_pasien like '%"+TCari.getText()+"%') "+
+                            "(bayar_piutang.no_rawat like '%"+Valid.SetCari(TCari.getText())+"%' or bayar_piutang.no_rkm_medis like '%"+Valid.SetCari(TCari.getText())+"%' or pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText())+"%') "+
                             "order by bayar_piutang.tgl_bayar,bayar_piutang.no_rkm_medis,bayar_piutang.no_rawat ",param);
                         break;
                 }

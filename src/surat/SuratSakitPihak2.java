@@ -1427,10 +1427,10 @@ public final class SuratSakitPihak2 extends javax.swing.JDialog {
                                  "suratsakitpihak2.tanggalawal,suratsakitpihak2.tanggalakhir,suratsakitpihak2.lamasakit,suratsakitpihak2.nama2,suratsakitpihak2.tgl_lahir, "+                  
                                  "suratsakitpihak2.umur,suratsakitpihak2.jk,suratsakitpihak2.alamat,suratsakitpihak2.hubungan,suratsakitpihak2.pekerjaan,suratsakitpihak2.instansi from suratsakitpihak2 inner join reg_periksa on suratsakitpihak2.no_rawat=reg_periksa.no_rawat "+
                                  "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                                 "where "+tgl+" and (no_surat like '%"+TCari.getText().trim()+"%' or suratsakitpihak2.no_rawat like '%"+TCari.getText().trim()+"%' or "+
-                                 "reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
-                                 "suratsakitpihak2.instansi like '%"+TCari.getText().trim()+"%' or suratsakitpihak2.alamat like '%"+TCari.getText().trim()+"%' or "+
-                                 "suratsakitpihak2.nama2 like '%"+TCari.getText().trim()+"%' or suratsakitpihak2.hubungan like '%"+TCari.getText().trim()+"%') "+
+                                 "where "+tgl+" and (no_surat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or suratsakitpihak2.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                 "reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                 "suratsakitpihak2.instansi like '%"+Valid.SetCari(TCari.getText().trim())+"%' or suratsakitpihak2.alamat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                 "suratsakitpihak2.nama2 like '%"+Valid.SetCari(TCari.getText().trim())+"%' or suratsakitpihak2.hubungan like '%"+Valid.SetCari(TCari.getText().trim())+"%') "+
                                  "order by suratsakitpihak2.no_surat",param);
                         }
             
@@ -2005,10 +2005,10 @@ public final class SuratSakitPihak2 extends javax.swing.JDialog {
                      "suratsakitpihak2.tanggalawal,suratsakitpihak2.tanggalakhir,suratsakitpihak2.lamasakit,suratsakitpihak2.nama2,suratsakitpihak2.tgl_lahir, "+                  
                      "suratsakitpihak2.umur,suratsakitpihak2.jk,suratsakitpihak2.alamat,suratsakitpihak2.hubungan,suratsakitpihak2.pekerjaan,suratsakitpihak2.instansi from suratsakitpihak2 inner join reg_periksa on suratsakitpihak2.no_rawat=reg_periksa.no_rawat "+
                      "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                     "where "+tgl+" and (no_surat like '%"+TCari.getText().trim()+"%' or suratsakitpihak2.no_rawat like '%"+TCari.getText().trim()+"%' or "+
-                     "reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
-                     "suratsakitpihak2.instansi like '%"+TCari.getText().trim()+"%' or suratsakitpihak2.alamat like '%"+TCari.getText().trim()+"%' or "+
-                     "suratsakitpihak2.nama2 like '%"+TCari.getText().trim()+"%' or suratsakitpihak2.hubungan like '%"+TCari.getText().trim()+"%') "+
+                     "where "+tgl+" and (no_surat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or suratsakitpihak2.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                     "reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                     "suratsakitpihak2.instansi like '%"+Valid.SetCari(TCari.getText().trim())+"%' or suratsakitpihak2.alamat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                     "suratsakitpihak2.nama2 like '%"+Valid.SetCari(TCari.getText().trim())+"%' or suratsakitpihak2.hubungan like '%"+Valid.SetCari(TCari.getText().trim())+"%') "+
                      "order by suratsakitpihak2.no_surat");
             }
                 

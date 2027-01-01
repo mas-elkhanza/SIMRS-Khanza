@@ -933,8 +933,8 @@ public class frmPengaduan extends javax.swing.JFrame {
                             Valid.MyReportqry("rptPengaduan.jasper","report","::[ Data Pengaduan ]::",
                                     "select pengaduan.id,pengaduan.tanggal as date_time,pasien.nm_pasien as username,pengaduan.pesan as message "+
                                     "from pengaduan inner join pasien on pengaduan.no_rkm_medis=pasien.no_rkm_medis where "+
-                                    "pengaduan.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59' and (pengaduan.id like '%"+TCari.getText().trim()+"%' or "+
-                                    "pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or pengaduan.pesan like '%"+TCari.getText().trim()+"%') order by pengaduan.id ",param);
+                                    "pengaduan.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59' and (pengaduan.id like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                    "pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pengaduan.pesan like '%"+Valid.SetCari(TCari.getText().trim())+"%') order by pengaduan.id ",param);
                         break;
                 }
             }catch(Exception e){

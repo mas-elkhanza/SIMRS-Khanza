@@ -1304,9 +1304,9 @@ public final class DlgJnsPerawatanRalan extends javax.swing.JDialog {
                                "from jns_perawatan inner join kategori_perawatan on jns_perawatan.kd_kategori=kategori_perawatan.kd_kategori "+
                                "inner join penjab on penjab.kd_pj=jns_perawatan.kd_pj "+
                                "inner join poliklinik on poliklinik.kd_poli=jns_perawatan.kd_poli "+
-                               "where jns_perawatan.status='1' "+(TCari.getText().trim().equals("")?"":"and (jns_perawatan.kd_jenis_prw like '%"+TCari.getText().trim()+"%' "+
-                               "or jns_perawatan.nm_perawatan like '%"+TCari.getText().trim()+"%' or kategori_perawatan.nm_kategori like '%"+TCari.getText().trim()+"%' "+
-                               "or penjab.png_jawab like '%"+TCari.getText().trim()+"%' or poliklinik.nm_poli like '%"+TCari.getText().trim()+"%')")+"order by jns_perawatan.kd_jenis_prw",param);
+                               "where jns_perawatan.status='1' "+(TCari.getText().trim().equals("")?"":"and (jns_perawatan.kd_jenis_prw like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                               "or jns_perawatan.nm_perawatan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or kategori_perawatan.nm_kategori like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                               "or penjab.png_jawab like '%"+Valid.SetCari(TCari.getText().trim())+"%' or poliklinik.nm_poli like '%"+Valid.SetCari(TCari.getText().trim())+"%')")+"order by jns_perawatan.kd_jenis_prw",param);
                         break;
                 }
             }catch(Exception e){

@@ -1089,10 +1089,10 @@ public final class KeuanganBayarPiutangPeminjamanUang extends javax.swing.JDialo
                             "select bayar_piutang_lainlain.tgl_bayar, bayar_piutang_lainlain.kode_peminjam,peminjampiutang.nama_peminjam, bayar_piutang_lainlain.besar_cicilan,"+
                             "bayar_piutang_lainlain.keterangan, bayar_piutang_lainlain.nota_piutang,bayar_piutang_lainlain.nama_bayar from bayar_piutang_lainlain "+
                             "inner join peminjampiutang on bayar_piutang_lainlain.kode_peminjam=peminjampiutang.kode_peminjam where "+
-                            "bayar_piutang_lainlain.tgl_bayar between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and bayar_piutang_lainlain.nota_piutang like '%"+TCari.getText()+"%' or "+
-                            "bayar_piutang_lainlain.tgl_bayar between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and bayar_piutang_lainlain.kode_peminjam like '%"+TCari.getText()+"%' or "+
-                            "bayar_piutang_lainlain.tgl_bayar between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and peminjampiutang.nama_peminjam like '%"+TCari.getText()+"%' or "+
-                            "bayar_piutang_lainlain.tgl_bayar between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and bayar_piutang_lainlain.tgl_bayar like '%"+TCari.getText()+"%' "+
+                            "bayar_piutang_lainlain.tgl_bayar between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and bayar_piutang_lainlain.nota_piutang like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                            "bayar_piutang_lainlain.tgl_bayar between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and bayar_piutang_lainlain.kode_peminjam like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                            "bayar_piutang_lainlain.tgl_bayar between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and peminjampiutang.nama_peminjam like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                            "bayar_piutang_lainlain.tgl_bayar between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and bayar_piutang_lainlain.tgl_bayar like '%"+Valid.SetCari(TCari.getText())+"%' "+
                             "order by bayar_piutang_lainlain.tgl_bayar,bayar_piutang_lainlain.kode_peminjam,bayar_piutang_lainlain.nota_piutang ",param);
                         break;
                 }

@@ -1431,9 +1431,9 @@ public class BPJSSPRI extends javax.swing.JDialog {
                                 "bridging_surat_pri_bpjs.kd_poli_bpjs,bridging_surat_pri_bpjs.nm_poli_bpjs from reg_periksa inner join bridging_surat_pri_bpjs "+
                                 "on bridging_surat_pri_bpjs.no_rawat=reg_periksa.no_rawat inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                                 "where bridging_surat_pri_bpjs.tgl_surat between '"+Valid.SetTgl(DTPTanggalSurat1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPTanggalSurat2.getSelectedItem()+"")+"' "+
-                                (TCari.getText().trim().equals("")?"":"and (bridging_surat_pri_bpjs.no_rawat like '%"+TCari.getText().trim()+"%' or "+
-                                "bridging_surat_pri_bpjs.no_kartu like '%"+TCari.getText().trim()+"%' or reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or bridging_surat_pri_bpjs.no_surat like '%"+TCari.getText().trim()+"%' or "+
-                                "bridging_surat_pri_bpjs.nm_poli_bpjs like '%"+TCari.getText().trim()+"%' or bridging_surat_pri_bpjs.nm_dokter_bpjs like '%"+TCari.getText().trim()+"%')")+
+                                (TCari.getText().trim().equals("")?"":"and (bridging_surat_pri_bpjs.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "bridging_surat_pri_bpjs.no_kartu like '%"+Valid.SetCari(TCari.getText().trim())+"%' or reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or bridging_surat_pri_bpjs.no_surat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "bridging_surat_pri_bpjs.nm_poli_bpjs like '%"+Valid.SetCari(TCari.getText().trim())+"%' or bridging_surat_pri_bpjs.nm_dokter_bpjs like '%"+Valid.SetCari(TCari.getText().trim())+"%')")+
                                 "order by bridging_surat_pri_bpjs.tgl_surat",param);
                         }else if(R2.isSelected()==true){
                             Map<String, Object> param = new HashMap<>();
@@ -1451,9 +1451,9 @@ public class BPJSSPRI extends javax.swing.JDialog {
                                 "bridging_surat_pri_bpjs.kd_poli_bpjs,bridging_surat_pri_bpjs.nm_poli_bpjs from reg_periksa inner join bridging_surat_pri_bpjs "+
                                 "on bridging_surat_pri_bpjs.no_rawat=reg_periksa.no_rawat inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                                 "where bridging_surat_pri_bpjs.tgl_rencana between '"+Valid.SetTgl(DTPTanggalKontrol1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPTanggalKontrol2.getSelectedItem()+"")+"' "+
-                                (TCari.getText().trim().equals("")?"":"and (bridging_surat_pri_bpjs.no_rawat like '%"+TCari.getText().trim()+"%' or "+
-                                "bridging_surat_pri_bpjs.no_kartu like '%"+TCari.getText().trim()+"%' or reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or bridging_surat_pri_bpjs.no_surat like '%"+TCari.getText().trim()+"%' or "+
-                                "bridging_surat_pri_bpjs.nm_poli_bpjs like '%"+TCari.getText().trim()+"%' or bridging_surat_pri_bpjs.nm_dokter_bpjs like '%"+TCari.getText().trim()+"%')")+
+                                (TCari.getText().trim().equals("")?"":"and (bridging_surat_pri_bpjs.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "bridging_surat_pri_bpjs.no_kartu like '%"+Valid.SetCari(TCari.getText().trim())+"%' or reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or bridging_surat_pri_bpjs.no_surat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "bridging_surat_pri_bpjs.nm_poli_bpjs like '%"+Valid.SetCari(TCari.getText().trim())+"%' or bridging_surat_pri_bpjs.nm_dokter_bpjs like '%"+Valid.SetCari(TCari.getText().trim())+"%')")+
                                 "order by bridging_surat_pri_bpjs.tgl_rencana",param);
                         }
 

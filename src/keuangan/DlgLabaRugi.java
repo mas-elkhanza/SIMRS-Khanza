@@ -35,7 +35,7 @@ public class DlgLabaRugi extends javax.swing.JDialog {
     private validasi Valid=new validasi();
     private ResultSet rs,rs2,rs3,rs4,rs5,rs6,rs7,rs8,rs9,rs10,rs11,rs12,rs13;
     private DecimalFormat df2 = new DecimalFormat("###,###,###,###,###,###,###");    
-    private double pendapatan=0,biaya=0,modal=0,aktiva=0,pasiva=0,saldoawal,debkret,saldoakhir;
+    private double pendapatan=0,biaya=0,labatahun=0,modal=0,aktiva=0,pasiva=0,saldoawal,debkret,saldoakhir;
     private Connection koneksi=koneksiDB.condb();
     private int no=0;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
@@ -740,10 +740,9 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
     
     private void prosesCari(){
         String[] data = {"","",""};
-        pendapatan=0;biaya=0;modal=0;aktiva=0;pasiva=0;
+        pendapatan=0;biaya=0;labatahun=0;modal=0;aktiva=0;pasiva=0;
         try {
             Valid.tabelKosong(tabMode);
-            String thnAwal  = Valid.SetTgl(Tgl1.getSelectedItem()+"").substring(0,4);
             String thnAkhir = Valid.SetTgl(Tgl2.getSelectedItem()+"").substring(0,4);
             String tglAwal  = Valid.SetTgl(Tgl1.getSelectedItem()+"");
             String tglAkhir = Valid.SetTgl(Tgl2.getSelectedItem()+"");
@@ -754,7 +753,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                 tabMode.addRow(new Object[]{"","Nama Rekening","Saldo Akhir",""});
                 rs=koneksi.prepareStatement(
                     "select rekening.kd_rek, rekening.nm_rek, "+
-                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
+                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
                     "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
                     "from rekening where rekening.level='0' and rekening.tipe='R' and rekening.balance='K' order by rekening.kd_rek").executeQuery();
                 while(rs.next()){
@@ -766,7 +765,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     try {
                         rs2=koneksi.prepareStatement(
                             "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
+                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
                             "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
                             " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                             " where subrekening.kd_rek='"+rs.getString(1)+"' and rekening.level='1' and "+
@@ -780,7 +779,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             try {
                                 rs3=koneksi.prepareStatement(
                                     "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
+                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
                                     "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
                                     " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                     " where subrekening.kd_rek='"+rs2.getString(1)+"' and rekening.level='1' and "+
@@ -794,7 +793,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                     try {
                                         rs4=koneksi.prepareStatement(
                                             "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
+                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
                                             "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
                                             " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                             " where subrekening.kd_rek='"+rs3.getString(1)+"' and rekening.level='1' and "+
@@ -808,7 +807,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                             try {
                                                 rs5=koneksi.prepareStatement(
                                                     "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
+                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
                                                     "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
                                                     " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                                     " where subrekening.kd_rek='"+rs4.getString(1)+"' and rekening.level='1' and "+
@@ -822,7 +821,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                     try {
                                                         rs6=koneksi.prepareStatement(
                                                             "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
+                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
                                                             "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
                                                             " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                                             " where subrekening.kd_rek='"+rs5.getString(1)+"' and rekening.level='1' and "+
@@ -836,7 +835,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                             try {
                                                                 rs7=koneksi.prepareStatement(
                                                                     "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
+                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
                                                                     "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
                                                                     " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                                                     " where subrekening.kd_rek='"+rs6.getString(1)+"' and rekening.level='1' and "+
@@ -850,7 +849,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                                     try {
                                                                         rs8=koneksi.prepareStatement(
                                                                             "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
+                                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
                                                                             "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
                                                                             " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                                                             " where subrekening.kd_rek='"+rs7.getString(1)+"' and rekening.level='1' and "+
@@ -864,7 +863,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                                             try {
                                                                                 rs9=koneksi.prepareStatement(
                                                                                     "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
+                                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
                                                                                     "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
                                                                                     " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                                                                     " where subrekening.kd_rek='"+rs8.getString(1)+"' and rekening.level='1' and "+
@@ -878,7 +877,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                                                     try {
                                                                                         rs10=koneksi.prepareStatement(
                                                                                             "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
+                                                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
                                                                                             "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
                                                                                             " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                                                                             " where subrekening.kd_rek='"+rs9.getString(1)+"' and rekening.level='1' and "+
@@ -892,7 +891,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                                                             try {
                                                                                                 rs11=koneksi.prepareStatement(
                                                                                                     "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
+                                                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
                                                                                                     "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
                                                                                                     " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                                                                                     " where subrekening.kd_rek='"+rs10.getString(1)+"' and rekening.level='1' and "+
@@ -906,7 +905,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                                                                     try {
                                                                                                         rs12=koneksi.prepareStatement(
                                                                                                             "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
+                                                                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
                                                                                                             "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
                                                                                                             " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                                                                                             " where subrekening.kd_rek='"+rs11.getString(1)+"' and rekening.level='1' and "+
@@ -920,7 +919,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                                                                             try {
                                                                                                                 rs13=koneksi.prepareStatement(
                                                                                                                     "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
+                                                                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
                                                                                                                     "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
                                                                                                                     " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                                                                                                     " where subrekening.kd_rek='"+rs12.getString(1)+"' and rekening.level='1' and "+
@@ -1044,7 +1043,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                 tabMode.addRow(new Object[]{"","Nama Rekening","Saldo Akhir",""});
                 rs=koneksi.prepareStatement(
                     "select rekening.kd_rek, rekening.nm_rek, "+
-                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
+                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
                     "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
                     "from rekening where rekening.level='0' and rekening.tipe='R' and rekening.balance='D' order by rekening.kd_rek").executeQuery();
                 while(rs.next()){
@@ -1056,7 +1055,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     try {
                         rs2=koneksi.prepareStatement(
                             "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
+                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
                             "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
                             " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                             " where subrekening.kd_rek='"+rs.getString(1)+"' and rekening.level='1' and "+
@@ -1070,7 +1069,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             try {
                                 rs3=koneksi.prepareStatement(
                                     "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
+                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
                                     "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
                                     " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                     " where subrekening.kd_rek='"+rs2.getString(1)+"' and rekening.level='1' and "+
@@ -1084,7 +1083,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                     try {
                                         rs4=koneksi.prepareStatement(
                                             "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
+                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
                                             "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
                                             " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                             " where subrekening.kd_rek='"+rs3.getString(1)+"' and rekening.level='1' and "+
@@ -1098,7 +1097,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                             try {
                                                 rs5=koneksi.prepareStatement(
                                                     "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
+                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
                                                     "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
                                                     " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                                     " where subrekening.kd_rek='"+rs4.getString(1)+"' and rekening.level='1' and "+
@@ -1112,7 +1111,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                     try {
                                                         rs6=koneksi.prepareStatement(
                                                             "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
+                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
                                                             "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
                                                             " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                                             " where subrekening.kd_rek='"+rs5.getString(1)+"' and rekening.level='1' and "+
@@ -1126,7 +1125,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                             try {
                                                                 rs7=koneksi.prepareStatement(
                                                                     "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
+                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
                                                                     "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
                                                                     " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                                                     " where subrekening.kd_rek='"+rs6.getString(1)+"' and rekening.level='1' and "+
@@ -1140,7 +1139,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                                     try {
                                                                         rs8=koneksi.prepareStatement(
                                                                             "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
+                                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
                                                                             "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
                                                                             " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                                                             " where subrekening.kd_rek='"+rs7.getString(1)+"' and rekening.level='1' and "+
@@ -1154,7 +1153,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                                             try {
                                                                                 rs9=koneksi.prepareStatement(
                                                                                     "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
+                                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
                                                                                     "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
                                                                                     " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                                                                     " where subrekening.kd_rek='"+rs8.getString(1)+"' and rekening.level='1' and "+
@@ -1168,7 +1167,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                                                     try {
                                                                                         rs10=koneksi.prepareStatement(
                                                                                             "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
+                                                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
                                                                                             "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
                                                                                             " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                                                                             " where subrekening.kd_rek='"+rs9.getString(1)+"' and rekening.level='1' and "+
@@ -1182,7 +1181,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                                                             try {
                                                                                                 rs11=koneksi.prepareStatement(
                                                                                                     "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
+                                                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
                                                                                                     "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
                                                                                                     " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                                                                                     " where subrekening.kd_rek='"+rs10.getString(1)+"' and rekening.level='1' and "+
@@ -1196,7 +1195,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                                                                     try {
                                                                                                         rs12=koneksi.prepareStatement(
                                                                                                             "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
+                                                                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
                                                                                                             "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
                                                                                                             " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                                                                                             " where subrekening.kd_rek='"+rs11.getString(1)+"' and rekening.level='1' and "+
@@ -1210,7 +1209,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                                                                             try {
                                                                                                                 rs13=koneksi.prepareStatement(
                                                                                                                     "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
+                                                                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
                                                                                                                     "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
                                                                                                                     " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                                                                                                     " where subrekening.kd_rek='"+rs12.getString(1)+"' and rekening.level='1' and "+
@@ -1331,6 +1330,26 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
             tabMode.addRow(new Object[]{"","Laba Bersih : Total Pendapatan - Total Biaya-Biaya",df2.format(pendapatan-biaya),""});
             tabMode.addRow(data);
 
+            if(tglAwal.equals(thnAkhir+"-01-01")){
+                labatahun=pendapatan-biaya;
+            }else{
+                try {
+                    rs=koneksi.prepareStatement(
+                        "select IFNULL((select sum(if(rekening.balance='K',rekeningtahun.saldo_awal,-rekeningtahun.saldo_awal)) from rekeningtahun inner join rekening on rekening.kd_rek=rekeningtahun.kd_rek where rekening.tipe='R' and rekeningtahun.thn='"+thnAkhir+"'),0)+"+
+                        "IFNULL((select sum(mutasi.jumlah) from (select detailjurnal.kd_rek,sum(detailjurnal.kredit-detailjurnal.debet) as jumlah from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal "+
+                        "where jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"' group by detailjurnal.kd_rek) as mutasi inner join rekening on rekening.kd_rek=mutasi.kd_rek where rekening.tipe='R'),0)").executeQuery();
+                    if(rs.next()){
+                        labatahun=rs.getDouble(1);
+                    }
+                } catch (Exception e) {
+                    System.out.println("Notif Laba Tahun Berjalan : "+e);
+                } finally{
+                    if(rs!=null){
+                        rs.close();
+                    }
+                }
+            }
+
             Valid.tabelKosong(tabMode2);
             try {
                 saldoawal=0;debkret=0;saldoakhir=0;
@@ -1338,8 +1357,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                 tabMode2.addRow(new Object[]{"","Nama Rekening","Saldo Akhir",""});
                 rs=koneksi.prepareStatement(
                     "select rekening.kd_rek, rekening.nm_rek, "+
-                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
-                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
+                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
+                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
                     "from rekening where rekening.level='0' and rekening.tipe='M' order by rekening.kd_rek").executeQuery();
                 while(rs.next()){
                     saldoawal=rs.getDouble("saldo_awal");
@@ -1350,8 +1369,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     try {
                         rs2=koneksi.prepareStatement(
                             "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
-                            "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
+                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
+                            "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
                             " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                             " where subrekening.kd_rek='"+rs.getString(1)+"' and rekening.level='1' and "+
                             "rekening.tipe='M' order by rekening.kd_rek").executeQuery();
@@ -1364,8 +1383,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             try {
                                 rs3=koneksi.prepareStatement(
                                     "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
-                                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
+                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
+                                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
                                     " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                     " where subrekening.kd_rek='"+rs2.getString(1)+"' and rekening.level='1' and "+
                                     "rekening.tipe='M' order by rekening.kd_rek").executeQuery();
@@ -1378,8 +1397,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                     try {
                                         rs4=koneksi.prepareStatement(
                                             "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
-                                            "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
+                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
+                                            "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
                                             " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                             " where subrekening.kd_rek='"+rs3.getString(1)+"' and rekening.level='1' and "+
                                             "rekening.tipe='M' order by rekening.kd_rek").executeQuery();
@@ -1392,8 +1411,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                             try {
                                                 rs5=koneksi.prepareStatement(
                                                     "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
-                                                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
+                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
+                                                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
                                                     " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                                     " where subrekening.kd_rek='"+rs4.getString(1)+"' and rekening.level='1' and "+
                                                     "rekening.tipe='M' order by rekening.kd_rek").executeQuery();
@@ -1406,8 +1425,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                     try {
                                                         rs6=koneksi.prepareStatement(
                                                             "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
-                                                            "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
+                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
+                                                            "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
                                                             " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                                             " where subrekening.kd_rek='"+rs5.getString(1)+"' and rekening.level='1' and "+
                                                             "rekening.tipe='M' order by rekening.kd_rek").executeQuery();
@@ -1420,8 +1439,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                             try {
                                                                 rs7=koneksi.prepareStatement(
                                                                     "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
-                                                                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
+                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
+                                                                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
                                                                     " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                                                     " where subrekening.kd_rek='"+rs6.getString(1)+"' and rekening.level='1' and "+
                                                                     "rekening.tipe='M' order by rekening.kd_rek").executeQuery();
@@ -1434,8 +1453,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                                     try {
                                                                         rs8=koneksi.prepareStatement(
                                                                             "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
-                                                                            "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
+                                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
+                                                                            "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
                                                                             " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                                                             " where subrekening.kd_rek='"+rs7.getString(1)+"' and rekening.level='1' and "+
                                                                             "rekening.tipe='M' order by rekening.kd_rek").executeQuery();
@@ -1448,8 +1467,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                                             try {
                                                                                 rs9=koneksi.prepareStatement(
                                                                                     "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
-                                                                                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
+                                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
+                                                                                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
                                                                                     " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                                                                     " where subrekening.kd_rek='"+rs8.getString(1)+"' and rekening.level='1' and "+
                                                                                     "rekening.tipe='M' order by rekening.kd_rek").executeQuery();
@@ -1462,8 +1481,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                                                     try {
                                                                                         rs10=koneksi.prepareStatement(
                                                                                             "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
-                                                                                            "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
+                                                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
+                                                                                            "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
                                                                                             " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                                                                             " where subrekening.kd_rek='"+rs9.getString(1)+"' and rekening.level='1' and "+
                                                                                             "rekening.tipe='M' order by rekening.kd_rek").executeQuery();
@@ -1476,8 +1495,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                                                             try {
                                                                                                 rs11=koneksi.prepareStatement(
                                                                                                     "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
-                                                                                                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
+                                                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
+                                                                                                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
                                                                                                     " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                                                                                     " where subrekening.kd_rek='"+rs10.getString(1)+"' and rekening.level='1' and "+
                                                                                                     "rekening.tipe='M' order by rekening.kd_rek").executeQuery();
@@ -1490,8 +1509,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                                                                     try {
                                                                                                         rs12=koneksi.prepareStatement(
                                                                                                             "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
-                                                                                                            "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
+                                                                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
+                                                                                                            "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
                                                                                                             " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                                                                                             " where subrekening.kd_rek='"+rs11.getString(1)+"' and rekening.level='1' and "+
                                                                                                             "rekening.tipe='M' order by rekening.kd_rek").executeQuery();
@@ -1504,8 +1523,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                                                                             try {
                                                                                                                 rs13=koneksi.prepareStatement(
                                                                                                                     "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
-                                                                                                                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
+                                                                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
+                                                                                                                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
                                                                                                                     " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                                                                                                     " where subrekening.kd_rek='"+rs12.getString(1)+"' and rekening.level='1' and "+
                                                                                                                     "rekening.tipe='M' order by rekening.kd_rek").executeQuery();
@@ -1622,7 +1641,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                 }
             }
 
-            tabMode2.addRow(new Object[]{"","Modal Akhir : Laba Bersih + Total Modal",df2.format(modal+(pendapatan-biaya)),""});
+            tabMode2.addRow(new Object[]{"","Modal Akhir : Laba Bersih Sejak 1 Januari + Total Modal",df2.format(modal+labatahun),""});
             tabMode2.addRow(data);
 
             Valid.tabelKosong(tabMode3);
@@ -1632,8 +1651,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                 tabMode3.addRow(new Object[]{"","Nama Rekening","Saldo Akhir",""});
                 rs=koneksi.prepareStatement(
                     "select rekening.kd_rek, rekening.nm_rek, "+
-                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
-                    "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
+                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
+                    "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
                     "from rekening where rekening.level='0' and rekening.tipe='N' and rekening.balance='D' order by rekening.kd_rek").executeQuery();
                 while(rs.next()){
                     saldoawal=rs.getDouble("saldo_awal");
@@ -1644,8 +1663,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     try {
                         rs2=koneksi.prepareStatement(
                             "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
-                            "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
+                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
+                            "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
                             " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                             " where subrekening.kd_rek='"+rs.getString(1)+"' and rekening.level='1' and "+
                             "rekening.tipe='N' and rekening.balance='D' order by rekening.kd_rek").executeQuery();
@@ -1658,8 +1677,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             try {
                                 rs3=koneksi.prepareStatement(
                                     "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
-                                    "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
+                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
+                                    "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
                                     " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                     " where subrekening.kd_rek='"+rs2.getString(1)+"' and rekening.level='1' and "+
                                     "rekening.tipe='N' and rekening.balance='D' order by rekening.kd_rek").executeQuery();
@@ -1672,8 +1691,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                     try {
                                         rs4=koneksi.prepareStatement(
                                             "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
-                                            "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
+                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
+                                            "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
                                             " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                             " where subrekening.kd_rek='"+rs3.getString(1)+"' and rekening.level='1' and "+
                                             "rekening.tipe='N' and rekening.balance='D' order by rekening.kd_rek").executeQuery();
@@ -1686,8 +1705,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                             try {
                                                 rs5=koneksi.prepareStatement(
                                                     "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
-                                                    "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
+                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
+                                                    "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
                                                     " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                                     " where subrekening.kd_rek='"+rs4.getString(1)+"' and rekening.level='1' and "+
                                                     "rekening.tipe='N' and rekening.balance='D' order by rekening.kd_rek").executeQuery();
@@ -1700,8 +1719,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                     try {
                                                         rs6=koneksi.prepareStatement(
                                                             "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
-                                                            "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
+                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
+                                                            "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
                                                             " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                                             " where subrekening.kd_rek='"+rs5.getString(1)+"' and rekening.level='1' and "+
                                                             "rekening.tipe='N' and rekening.balance='D' order by rekening.kd_rek").executeQuery();
@@ -1714,8 +1733,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                             try {
                                                                 rs7=koneksi.prepareStatement(
                                                                     "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
-                                                                    "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
+                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
+                                                                    "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
                                                                     " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                                                     " where subrekening.kd_rek='"+rs6.getString(1)+"' and rekening.level='1' and "+
                                                                     "rekening.tipe='N' and rekening.balance='D' order by rekening.kd_rek").executeQuery();
@@ -1728,8 +1747,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                                     try {
                                                                         rs8=koneksi.prepareStatement(
                                                                             "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
-                                                                            "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
+                                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
+                                                                            "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
                                                                             " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                                                             " where subrekening.kd_rek='"+rs7.getString(1)+"' and rekening.level='1' and "+
                                                                             "rekening.tipe='N' and rekening.balance='D' order by rekening.kd_rek").executeQuery();
@@ -1742,8 +1761,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                                             try {
                                                                                 rs9=koneksi.prepareStatement(
                                                                                     "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
-                                                                                    "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
+                                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
+                                                                                    "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
                                                                                     " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                                                                     " where subrekening.kd_rek='"+rs8.getString(1)+"' and rekening.level='1' and "+
                                                                                     "rekening.tipe='N' and rekening.balance='D' order by rekening.kd_rek").executeQuery();
@@ -1756,8 +1775,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                                                     try {
                                                                                         rs10=koneksi.prepareStatement(
                                                                                             "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
-                                                                                            "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
+                                                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
+                                                                                            "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
                                                                                             " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                                                                             " where subrekening.kd_rek='"+rs9.getString(1)+"' and rekening.level='1' and "+
                                                                                             "rekening.tipe='N' and rekening.balance='D' order by rekening.kd_rek").executeQuery();
@@ -1770,8 +1789,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                                                             try {
                                                                                                 rs11=koneksi.prepareStatement(
                                                                                                     "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
-                                                                                                    "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
+                                                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
+                                                                                                    "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
                                                                                                     " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                                                                                     " where subrekening.kd_rek='"+rs10.getString(1)+"' and rekening.level='1' and "+
                                                                                                     "rekening.tipe='N' and rekening.balance='D' order by rekening.kd_rek").executeQuery();
@@ -1784,8 +1803,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                                                                     try {
                                                                                                         rs12=koneksi.prepareStatement(
                                                                                                             "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
-                                                                                                            "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
+                                                                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
+                                                                                                            "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
                                                                                                             " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                                                                                             " where subrekening.kd_rek='"+rs11.getString(1)+"' and rekening.level='1' and "+
                                                                                                             "rekening.tipe='N' and rekening.balance='D' order by rekening.kd_rek").executeQuery();
@@ -1798,8 +1817,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                                                                             try {
                                                                                                                 rs13=koneksi.prepareStatement(
                                                                                                                     "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
-                                                                                                                    "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
+                                                                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
+                                                                                                                    "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
                                                                                                                     " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                                                                                                     " where subrekening.kd_rek='"+rs12.getString(1)+"' and rekening.level='1' and "+
                                                                                                                     "rekening.tipe='N' and rekening.balance='D' order by rekening.kd_rek").executeQuery();
@@ -1922,8 +1941,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                 tabMode3.addRow(new Object[]{"","Nama Rekening","Saldo Akhir",""});
                 rs=koneksi.prepareStatement(
                     "select rekening.kd_rek, rekening.nm_rek, "+
-                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
-                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
+                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
+                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
                     "from rekening where rekening.level='0' and rekening.tipe='N' and rekening.balance='K' order by rekening.kd_rek").executeQuery();
                 while(rs.next()){
                     saldoawal=rs.getDouble("saldo_awal");
@@ -1934,8 +1953,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     try {
                         rs2=koneksi.prepareStatement(
                             "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
-                            "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
+                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
+                            "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
                             " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                             " where subrekening.kd_rek='"+rs.getString(1)+"' and rekening.level='1' and "+
                             "rekening.tipe='N' and rekening.balance='K' order by rekening.kd_rek").executeQuery();
@@ -1948,8 +1967,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             try {
                                 rs3=koneksi.prepareStatement(
                                     "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
-                                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
+                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
+                                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
                                     " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                     " where subrekening.kd_rek='"+rs2.getString(1)+"' and rekening.level='1' and "+
                                     "rekening.tipe='N' and rekening.balance='K' order by rekening.kd_rek").executeQuery();
@@ -1962,8 +1981,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                     try {
                                         rs4=koneksi.prepareStatement(
                                             "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
-                                            "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
+                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
+                                            "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
                                             " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                             " where subrekening.kd_rek='"+rs3.getString(1)+"' and rekening.level='1' and "+
                                             "rekening.tipe='N' and rekening.balance='K' order by rekening.kd_rek").executeQuery();
@@ -1976,8 +1995,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                             try {
                                                 rs5=koneksi.prepareStatement(
                                                     "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
-                                                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
+                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
+                                                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
                                                     " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                                     " where subrekening.kd_rek='"+rs4.getString(1)+"' and rekening.level='1' and "+
                                                     "rekening.tipe='N' and rekening.balance='K' order by rekening.kd_rek").executeQuery();
@@ -1990,8 +2009,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                     try {
                                                         rs6=koneksi.prepareStatement(
                                                             "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
-                                                            "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
+                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
+                                                            "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
                                                             " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                                             " where subrekening.kd_rek='"+rs5.getString(1)+"' and rekening.level='1' and "+
                                                             "rekening.tipe='N' and rekening.balance='K' order by rekening.kd_rek").executeQuery();
@@ -2004,8 +2023,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                             try {
                                                                 rs7=koneksi.prepareStatement(
                                                                     "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
-                                                                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
+                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
+                                                                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
                                                                     " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                                                     " where subrekening.kd_rek='"+rs6.getString(1)+"' and rekening.level='1' and "+
                                                                     "rekening.tipe='N' and rekening.balance='K' order by rekening.kd_rek").executeQuery();
@@ -2018,8 +2037,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                                     try {
                                                                         rs8=koneksi.prepareStatement(
                                                                             "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
-                                                                            "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
+                                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
+                                                                            "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
                                                                             " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                                                             " where subrekening.kd_rek='"+rs7.getString(1)+"' and rekening.level='1' and "+
                                                                             "rekening.tipe='N' and rekening.balance='K' order by rekening.kd_rek").executeQuery();
@@ -2032,8 +2051,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                                             try {
                                                                                 rs9=koneksi.prepareStatement(
                                                                                     "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
-                                                                                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
+                                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
+                                                                                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
                                                                                     " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                                                                     " where subrekening.kd_rek='"+rs8.getString(1)+"' and rekening.level='1' and "+
                                                                                     "rekening.tipe='N' and rekening.balance='K' order by rekening.kd_rek").executeQuery();
@@ -2046,8 +2065,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                                                     try {
                                                                                         rs10=koneksi.prepareStatement(
                                                                                             "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
-                                                                                            "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
+                                                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
+                                                                                            "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
                                                                                             " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                                                                             " where subrekening.kd_rek='"+rs9.getString(1)+"' and rekening.level='1' and "+
                                                                                             "rekening.tipe='N' and rekening.balance='K' order by rekening.kd_rek").executeQuery();
@@ -2060,8 +2079,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                                                             try {
                                                                                                 rs11=koneksi.prepareStatement(
                                                                                                     "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
-                                                                                                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
+                                                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
+                                                                                                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
                                                                                                     " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                                                                                     " where subrekening.kd_rek='"+rs10.getString(1)+"' and rekening.level='1' and "+
                                                                                                     "rekening.tipe='N' and rekening.balance='K' order by rekening.kd_rek").executeQuery();
@@ -2074,8 +2093,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                                                                     try {
                                                                                                         rs12=koneksi.prepareStatement(
                                                                                                             "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
-                                                                                                            "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
+                                                                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
+                                                                                                            "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
                                                                                                             " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                                                                                             " where subrekening.kd_rek='"+rs11.getString(1)+"' and rekening.level='1' and "+
                                                                                                             "rekening.tipe='N' and rekening.balance='K' order by rekening.kd_rek").executeQuery();
@@ -2088,8 +2107,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                                                                             try {
                                                                                                                 rs13=koneksi.prepareStatement(
                                                                                                                     "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn between '"+thnAwal+"' and '"+thnAkhir+"'),0) as saldo_awal, "+
-                                                                                                                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
+                                                                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
+                                                                                                                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
                                                                                                                     " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
                                                                                                                     " where subrekening.kd_rek='"+rs12.getString(1)+"' and rekening.level='1' and "+
                                                                                                                     "rekening.tipe='N' and rekening.balance='K' order by rekening.kd_rek").executeQuery();
@@ -2196,7 +2215,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         }
                     }
                 }
-                tabMode3.addRow(new Object[]{"","Total Pasiva : Pasiva + Modal Akhir",df2.format(pasiva+modal+(pendapatan-biaya)),""});
+                tabMode3.addRow(new Object[]{"","Total Pasiva : Pasiva + Modal Akhir",df2.format(pasiva+modal+labatahun),""});
                 tabMode3.addRow(data);
             } catch (Exception e) {
                 System.out.println("Notif Pasiva 1 : "+e);

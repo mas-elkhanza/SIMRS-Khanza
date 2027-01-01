@@ -1556,10 +1556,10 @@ public final class SuratPermohonanPrivasi extends javax.swing.JDialog {
                                 "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                                 "inner join petugas on surat_permohonan_privasi.nip=petugas.nip "+
                                 "where surat_permohonan_privasi.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' and "+
-                                "(reg_periksa.no_rawat like '%"+TCari.getText()+"%' or pasien.no_rkm_medis like '%"+TCari.getText()+"%' or pasien.nm_pasien like '%"+TCari.getText()+"%' or "+
-                                "surat_permohonan_privasi.no_telp like '%"+TCari.getText()+"%' or surat_permohonan_privasi.nama_pj like '%"+TCari.getText()+"%' or "+
-                                "surat_permohonan_privasi.alamatpj like '%"+TCari.getText()+"%' or surat_permohonan_privasi.kategori_privasi like '%"+TCari.getText()+"%' or "+
-                                "surat_permohonan_privasi.alasan like '%"+TCari.getText()+"%' or surat_permohonan_privasi.nip like '%"+TCari.getText()+"%' or petugas.nama like '%"+TCari.getText()+"%') "+
+                                "(reg_periksa.no_rawat like '%"+Valid.SetCari(TCari.getText())+"%' or pasien.no_rkm_medis like '%"+Valid.SetCari(TCari.getText())+"%' or pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                "surat_permohonan_privasi.no_telp like '%"+Valid.SetCari(TCari.getText())+"%' or surat_permohonan_privasi.nama_pj like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                "surat_permohonan_privasi.alamatpj like '%"+Valid.SetCari(TCari.getText())+"%' or surat_permohonan_privasi.kategori_privasi like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                "surat_permohonan_privasi.alasan like '%"+Valid.SetCari(TCari.getText())+"%' or surat_permohonan_privasi.nip like '%"+Valid.SetCari(TCari.getText())+"%' or petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%') "+
                                 "order by surat_permohonan_privasi.tanggal",param);
                         }  
                         break;

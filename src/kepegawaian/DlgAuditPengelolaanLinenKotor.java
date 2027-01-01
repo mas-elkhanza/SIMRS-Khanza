@@ -1076,7 +1076,7 @@ public final class DlgAuditPengelolaanLinenKotor extends javax.swing.JDialog {
                                 "audit_pengelolaan_linen_kotor.audit8 from audit_pengelolaan_linen_kotor "+
                                 "inner join ruang_audit_kepatuhan on audit_pengelolaan_linen_kotor.id_ruang=ruang_audit_kepatuhan.id_ruang where audit_pengelolaan_linen_kotor.tanggal between "+
                                 "'"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' "+
-                                "and (audit_pengelolaan_linen_kotor.id_ruang like '%"+TCari.getText().trim()+"%' or ruang_audit_kepatuhan.nama_ruang like '%"+TCari.getText().trim()+"%') order by audit_pengelolaan_linen_kotor.tanggal",param);
+                                "and (audit_pengelolaan_linen_kotor.id_ruang like '%"+Valid.SetCari(TCari.getText().trim())+"%' or ruang_audit_kepatuhan.nama_ruang like '%"+Valid.SetCari(TCari.getText().trim())+"%') order by audit_pengelolaan_linen_kotor.tanggal",param);
                         }  
                         break;
                 }

@@ -846,8 +846,8 @@ public final class KeslingPestControl extends javax.swing.JDialog {
                                "select kesling_pest_control.nip,petugas.nama,kesling_pest_control.tanggal,"+
                                "kesling_pest_control.rincian_kegiatan,kesling_pest_control.rekomendasi "+
                                "from kesling_pest_control inner join petugas on kesling_pest_control.nip=petugas.nip where "+
-                               "kesling_pest_control.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' and kesling_pest_control.nip like '%"+TCari.getText().trim()+"%' or "+
-                               "kesling_pest_control.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' and petugas.nama like '%"+TCari.getText().trim()+"%'  "+
+                               "kesling_pest_control.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' and kesling_pest_control.nip like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                               "kesling_pest_control.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' and petugas.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%'  "+
                                "order by kesling_pest_control.tanggal",param);
                         break;
                 }

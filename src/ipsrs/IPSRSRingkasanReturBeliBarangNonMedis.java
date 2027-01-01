@@ -1221,19 +1221,19 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         param.put("logo",cachelogo.getLogo()); 
                         carifaktur="";carisuplier="";caripetugas="";carijenis="";caribarang="";
                         if(!NoFaktur.getText().equals("")){
-                            carifaktur=" and ipsrsreturbeli.no_retur_beli like '%"+NoFaktur.getText()+"%' ";
+                            carifaktur=" and ipsrsreturbeli.no_retur_beli like '%"+Valid.SetCari(NoFaktur.getText())+"%' ";
                         }
                         if(!nmsup.getText().equals("")){
-                            carisuplier=" and ipsrssuplier.nama_suplier like '%"+nmsup.getText()+"%' ";
+                            carisuplier=" and ipsrssuplier.nama_suplier like '%"+Valid.SetCari(nmsup.getText())+"%' ";
                         }
                         if(!nmptg.getText().equals("")){
-                            caripetugas=" and petugas.nama like '%"+nmptg.getText()+"%' ";
+                            caripetugas=" and petugas.nama like '%"+Valid.SetCari(nmptg.getText())+"%' ";
                         }
                         if(!nmjenis.getText().equals("")){
-                            carijenis=" and ipsrsjenisbarang.nm_jenis like '%"+nmjenis.getText()+"%' ";
+                            carijenis=" and ipsrsjenisbarang.nm_jenis like '%"+Valid.SetCari(nmjenis.getText())+"%' ";
                         }
                         if(!nmbar.getText().equals("")){
-                            caribarang= " and ipsrsbarang.nama_brng like '%"+nmbar.getText()+"%' ";
+                            caribarang= " and ipsrsbarang.nama_brng like '%"+Valid.SetCari(nmbar.getText())+"%' ";
                         }
                         Valid.MyReportqry("rptRingkasanReturSuplierNonMedis.jasper","report","::[ Laporan Ringkasan Retur Ke Suplier Barang Non Medis ]::",
                                 "select ipsrs_detail_returbeli.kode_brng,ipsrsbarang.nama_brng,ipsrsjenisbarang.nm_jenis as namajenis, "+
@@ -1248,9 +1248,9 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                 " and ipsrsreturbeli.kode_suplier=ipsrssuplier.kode_suplier "+
                                 " and ipsrsreturbeli.nip=petugas.nip and ipsrsbarang.jenis=ipsrsjenisbarang.kd_jenis"+
                                 " where ipsrsreturbeli.tgl_retur between '"+Valid.SetTgl(TglBeli1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(TglBeli2.getSelectedItem()+"")+"' "+carifaktur+carisuplier+caripetugas+carijenis+caribarang+
-                                (TCari.getText().trim().equals("")?"":" and (ipsrsreturbeli.no_retur_beli like '%"+TCari.getText()+"%' or ipsrsreturbeli.kode_suplier like '%"+TCari.getText()+"%' or ipsrssuplier.nama_suplier like '%"+TCari.getText()+"%' or "+
-                                " ipsrsreturbeli.nip like '%"+TCari.getText()+"%' or petugas.nama like '%"+TCari.getText()+"%' or ipsrs_detail_returbeli.kode_brng like '%"+TCari.getText()+"%' or "+
-                                " ipsrsbarang.nama_brng like '%"+TCari.getText()+"%' or ipsrs_detail_returbeli.kode_sat like '%"+TCari.getText()+"%' or ipsrsjenisbarang.nm_jenis like '%"+TCari.getText()+"%') ")+
+                                (TCari.getText().trim().equals("")?"":" and (ipsrsreturbeli.no_retur_beli like '%"+Valid.SetCari(TCari.getText())+"%' or ipsrsreturbeli.kode_suplier like '%"+Valid.SetCari(TCari.getText())+"%' or ipsrssuplier.nama_suplier like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                " ipsrsreturbeli.nip like '%"+Valid.SetCari(TCari.getText())+"%' or petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%' or ipsrs_detail_returbeli.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                " ipsrsbarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or ipsrs_detail_returbeli.kode_sat like '%"+Valid.SetCari(TCari.getText())+"%' or ipsrsjenisbarang.nm_jenis like '%"+Valid.SetCari(TCari.getText())+"%') ")+
                                 " group by ipsrs_detail_returbeli.kode_brng "+order,param); 
             
                         this.setCursor(Cursor.getDefaultCursor());
@@ -1435,19 +1435,19 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
             tagihan=0;
             carifaktur="";carisuplier="";caripetugas="";carijenis="";caribarang="";
             if(!NoFaktur.getText().equals("")){
-                carifaktur=" and ipsrsreturbeli.no_retur_beli like '%"+NoFaktur.getText()+"%' ";
+                carifaktur=" and ipsrsreturbeli.no_retur_beli like '%"+Valid.SetCari(NoFaktur.getText())+"%' ";
             }
             if(!nmsup.getText().equals("")){
-                carisuplier=" and ipsrssuplier.nama_suplier like '%"+nmsup.getText()+"%' ";
+                carisuplier=" and ipsrssuplier.nama_suplier like '%"+Valid.SetCari(nmsup.getText())+"%' ";
             }
             if(!nmptg.getText().equals("")){
-                caripetugas=" and petugas.nama like '%"+nmptg.getText()+"%' ";
+                caripetugas=" and petugas.nama like '%"+Valid.SetCari(nmptg.getText())+"%' ";
             }
             if(!nmjenis.getText().equals("")){
-                carijenis=" and ipsrsjenisbarang.nm_jenis like '%"+nmjenis.getText()+"%' ";
+                carijenis=" and ipsrsjenisbarang.nm_jenis like '%"+Valid.SetCari(nmjenis.getText())+"%' ";
             }
             if(!nmbar.getText().equals("")){
-                caribarang= " and ipsrsbarang.nama_brng like '%"+nmbar.getText()+"%' ";
+                caribarang= " and ipsrsbarang.nama_brng like '%"+Valid.SetCari(nmbar.getText())+"%' ";
             }
             ps=koneksi.prepareStatement(
                     "select ipsrs_detail_returbeli.kode_brng,ipsrsbarang.nama_brng,ipsrsjenisbarang.nm_jenis as namajenis, "+
@@ -1462,9 +1462,9 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     " and ipsrsreturbeli.kode_suplier=ipsrssuplier.kode_suplier "+
                     " and ipsrsreturbeli.nip=petugas.nip and ipsrsbarang.jenis=ipsrsjenisbarang.kd_jenis"+
                     " where ipsrsreturbeli.tgl_retur between '"+Valid.SetTgl(TglBeli1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(TglBeli2.getSelectedItem()+"")+"' "+carifaktur+carisuplier+caripetugas+carijenis+caribarang+
-                    (TCari.getText().trim().equals("")?"":" and (ipsrsreturbeli.no_retur_beli like '%"+TCari.getText()+"%' or ipsrsreturbeli.kode_suplier like '%"+TCari.getText()+"%' or ipsrssuplier.nama_suplier like '%"+TCari.getText()+"%' or "+
-                    " ipsrsreturbeli.nip like '%"+TCari.getText()+"%' or petugas.nama like '%"+TCari.getText()+"%' or ipsrs_detail_returbeli.kode_brng like '%"+TCari.getText()+"%' or "+
-                    " ipsrsbarang.nama_brng like '%"+TCari.getText()+"%' or ipsrs_detail_returbeli.kode_sat like '%"+TCari.getText()+"%' or ipsrsjenisbarang.nm_jenis like '%"+TCari.getText()+"%') ")+
+                    (TCari.getText().trim().equals("")?"":" and (ipsrsreturbeli.no_retur_beli like '%"+Valid.SetCari(TCari.getText())+"%' or ipsrsreturbeli.kode_suplier like '%"+Valid.SetCari(TCari.getText())+"%' or ipsrssuplier.nama_suplier like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    " ipsrsreturbeli.nip like '%"+Valid.SetCari(TCari.getText())+"%' or petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%' or ipsrs_detail_returbeli.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    " ipsrsbarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or ipsrs_detail_returbeli.kode_sat like '%"+Valid.SetCari(TCari.getText())+"%' or ipsrsjenisbarang.nm_jenis like '%"+Valid.SetCari(TCari.getText())+"%') ")+
                     " group by ipsrs_detail_returbeli.kode_brng "+order);
             try {
                 rs=ps.executeQuery();

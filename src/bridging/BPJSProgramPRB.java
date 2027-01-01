@@ -1356,10 +1356,10 @@ public final class BPJSProgramPRB extends javax.swing.JDialog {
                                 "bridging_srb_bpjs.kodedpjp,bridging_srb_bpjs.nmdpjp,bridging_srb_bpjs.kodeprogram,bridging_srb_bpjs.namaprogram,"+
                                 "bridging_srb_bpjs.keterangan,bridging_srb_bpjs.saran from bridging_sep inner join bridging_srb_bpjs "+
                                 "on bridging_srb_bpjs.no_sep=bridging_sep.no_sep where bridging_srb_bpjs.tgl_srb between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' "+
-                                (TCari.getText().trim().equals("")?"":" and (bridging_sep.no_rawat like '%"+TCari.getText().trim()+"%' or bridging_sep.nomr like '%"+TCari.getText().trim()+"%' or "+
-                                "bridging_sep.nama_pasien like '%"+TCari.getText().trim()+"%' or bridging_sep.no_kartu like '%"+TCari.getText().trim()+"%' or bridging_sep.no_sep like '%"+TCari.getText().trim()+"%' or "+
-                                "bridging_srb_bpjs.no_srb like '%"+TCari.getText().trim()+"%' or bridging_srb_bpjs.kodedpjp like '%"+TCari.getText().trim()+"%' or bridging_srb_bpjs.nmdpjp like '%"+TCari.getText().trim()+"%' or "+
-                                "bridging_srb_bpjs.kodeprogram like '%"+TCari.getText().trim()+"%' or bridging_srb_bpjs.namaprogram like '%"+TCari.getText().trim()+"%')")+"order by bridging_srb_bpjs.tgl_srb",param);
+                                (TCari.getText().trim().equals("")?"":" and (bridging_sep.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or bridging_sep.nomr like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "bridging_sep.nama_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or bridging_sep.no_kartu like '%"+Valid.SetCari(TCari.getText().trim())+"%' or bridging_sep.no_sep like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "bridging_srb_bpjs.no_srb like '%"+Valid.SetCari(TCari.getText().trim())+"%' or bridging_srb_bpjs.kodedpjp like '%"+Valid.SetCari(TCari.getText().trim())+"%' or bridging_srb_bpjs.nmdpjp like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "bridging_srb_bpjs.kodeprogram like '%"+Valid.SetCari(TCari.getText().trim())+"%' or bridging_srb_bpjs.namaprogram like '%"+Valid.SetCari(TCari.getText().trim())+"%')")+"order by bridging_srb_bpjs.tgl_srb",param);
                         break;
                 }
             }catch(Exception e){

@@ -28,6 +28,9 @@ import javax.swing.text.html.StyleSheet;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.io.FileReader;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -54,7 +57,12 @@ public final class DlgRl32 extends javax.swing.JDialog {
     private validasi Valid=new validasi();
     private PreparedStatement ps,ps2;
     private ResultSet rs,rs2;
-    private int[] jumlah;
+    private File file;
+    private FileWriter fileWriter;
+    private FileReader myObj;
+    private ObjectMapper mapper = new ObjectMapper();
+    private JsonNode root,response;
+    private StringBuilder iyembuilder;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
     private int i=0,rujukan=0,nonrujukan=0,dirawat=0,dirujuk=0,meninggal=0,pulang=0,
@@ -658,7 +666,10 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         try{   
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR)); 
             Valid.tabelKosong(tabMode);   
-            HashMap<String,int[]> jumlahpoli=new HashMap<>();
+            file=new File("./cache/rl32.iyem");
+            file.createNewFile();
+            fileWriter = new FileWriter(file);
+            iyembuilder = new StringBuilder();
             ps2=koneksi.prepareStatement(
                     "select reg_periksa.kd_poli,count(rujuk_masuk.no_rawat) as jumlah from reg_periksa inner join rujuk_masuk on rujuk_masuk.no_rawat=reg_periksa.no_rawat "+
                     "where reg_periksa.tgl_registrasi between ? and ? group by reg_periksa.kd_poli");
@@ -667,10 +678,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 ps2.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+""));
                 rs2=ps2.executeQuery();
                 while(rs2.next()){
-                    if(jumlahpoli.get(rs2.getString("kd_poli"))==null){
-                        jumlahpoli.put(rs2.getString("kd_poli"),new int[3]);
-                    }
-                    jumlahpoli.get(rs2.getString("kd_poli"))[0]=rs2.getInt("jumlah");
+                    iyembuilder.append("{\"KodePoli\":\"").append(rs2.getString("kd_poli")).append("\",\"Jenis\":\"").append("Rujukan").append("\",\"Jumlah\":\"").append(rs2.getString("jumlah")).append("\"},");
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
@@ -690,10 +698,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 ps2.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+""));
                 rs2=ps2.executeQuery();
                 while(rs2.next()){
-                    if(jumlahpoli.get(rs2.getString("kd_poli"))==null){
-                        jumlahpoli.put(rs2.getString("kd_poli"),new int[3]);
-                    }
-                    jumlahpoli.get(rs2.getString("kd_poli"))[1]=rs2.getInt("jumlah");
+                    iyembuilder.append("{\"KodePoli\":\"").append(rs2.getString("kd_poli")).append("\",\"Jenis\":\"").append("NonRujukan").append("\",\"Jumlah\":\"").append(rs2.getString("jumlah")).append("\"},");
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
@@ -713,10 +718,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 ps2.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+""));
                 rs2=ps2.executeQuery();
                 while(rs2.next()){
-                    if(jumlahpoli.get(rs2.getString("kd_poli"))==null){
-                        jumlahpoli.put(rs2.getString("kd_poli"),new int[3]);
-                    }
-                    jumlahpoli.get(rs2.getString("kd_poli"))[2]=rs2.getInt("jumlah");
+                    iyembuilder.append("{\"KodePoli\":\"").append(rs2.getString("kd_poli")).append("\",\"Jenis\":\"").append("Meninggal").append("\",\"Jumlah\":\"").append(rs2.getString("jumlah")).append("\"},");
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
@@ -728,6 +730,17 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     ps2.close();
                 }
             }
+            if (iyembuilder.length() > 0) {
+                iyembuilder.setLength(iyembuilder.length() - 1);
+            }
+            fileWriter.write("{\"rl32\":["+iyembuilder+"]}");
+            fileWriter.flush();
+            fileWriter.close();
+            iyembuilder=null;
+            myObj = new FileReader("./cache/rl32.iyem");
+            root = mapper.readTree(myObj);
+            response = root.path("rl32");
+            myObj.close();
             ps.setString(1,"%"+TCari.getText().trim()+"%");
             rs=ps.executeQuery();
             i=1;
@@ -744,14 +757,26 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             ttlmeninggal=0;
             ttlpulang=0;
             while(rs.next()){
-                jumlah=new int[3];
-                if(jumlahpoli.get(rs.getString("kd_poli"))!=null){
-                    jumlah=jumlahpoli.get(rs.getString("kd_poli"));
+                rujukan=0;
+                nonrujukan=0;
+                meninggal=0;
+                for(JsonNode list:response){
+                    if(list.path("KodePoli").asText().equals(rs.getString("kd_poli"))){
+                        switch (list.path("Jenis").asText()) {
+                            case "Rujukan":
+                                rujukan=list.path("Jumlah").asInt();
+                                break;
+                            case "NonRujukan":
+                                nonrujukan=list.path("Jumlah").asInt();
+                                break;
+                            case "Meninggal":
+                                meninggal=list.path("Jumlah").asInt();
+                                break;
+                        }
+                    }
                 }
-                rujukan=jumlah[0];
                 ttlrujukan=ttlrujukan+rujukan;
                 
-                nonrujukan=jumlah[1];
                 ttlnonrujukan=ttlnonrujukan+nonrujukan;
                 
                 dirawat=Sequel.cariInteger("select count(distinct reg_periksa.no_rawat) from reg_periksa inner join kamar_inap "+
@@ -763,7 +788,6 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         "where reg_periksa.kd_poli='"+rs.getString("kd_poli")+"' and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"'");
                 ttldirujuk=ttldirujuk+dirujuk;
                 
-                meninggal=jumlah[2];
                 ttlmeninggal=ttlmeninggal+meninggal;
                 
                 pulang=(rujukan+nonrujukan)-(dirawat+dirujuk+meninggal);
@@ -781,6 +805,10 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             this.setCursor(Cursor.getDefaultCursor());
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
+        }finally {
+            if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
+            response = null;
+            root = null;
         }
     }
 

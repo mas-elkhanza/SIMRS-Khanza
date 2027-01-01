@@ -1333,9 +1333,9 @@ public final class SuratKeteranganCovid extends javax.swing.JDialog {
                             "inner join dokter on surat_keterangan_covid.kd_dokter=dokter.kd_dokter "+
                             "inner join petugas on surat_keterangan_covid.nip=petugas.nip "+
                             "where surat_keterangan_covid.berlakumulai between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' "+
-                            (TCari.getText().trim().equals("")?"":"and (surat_keterangan_covid.no_surat like '%"+TCari.getText().trim()+"%' or dokter.nm_dokter like '%"+TCari.getText().trim()+"%' "+
-                            "or pasien.no_rkm_medis like '%"+TCari.getText().trim()+"%' or pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or petugas.nama like '%"+TCari.getText().trim()+"%' "+
-                            "or surat_keterangan_covid.no_rawat like '%"+TCari.getText().trim()+"%')")+" order by surat_keterangan_covid.no_surat",param);
+                            (TCari.getText().trim().equals("")?"":"and (surat_keterangan_covid.no_surat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or dokter.nm_dokter like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                            "or pasien.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or petugas.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                            "or surat_keterangan_covid.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%')")+" order by surat_keterangan_covid.no_surat",param);
                         break;
                 }
             }catch(Exception e){

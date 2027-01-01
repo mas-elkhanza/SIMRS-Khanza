@@ -577,9 +577,9 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                 "ipsrs_riwayat_barang.jam,ipsrs_riwayat_barang.petugas,"+
                                 "ipsrs_riwayat_barang.status from ipsrs_riwayat_barang "+
                                 "inner join ipsrsbarang on ipsrs_riwayat_barang.kode_brng=ipsrsbarang.kode_brng where "+
-                                "ipsrs_riwayat_barang.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and ipsrsbarang.nama_brng like '%"+nmbar.getText()+"%' and "+
-                                "(ipsrs_riwayat_barang.kode_brng like '%"+TCari.getText().trim()+"%' or ipsrsbarang.nama_brng like '%"+TCari.getText().trim()+"%' or ipsrs_riwayat_barang.petugas like '%"+TCari.getText().trim()+"%' or "+
-                                "ipsrs_riwayat_barang.status like '%"+TCari.getText().trim()+"%') order by ipsrs_riwayat_barang.tanggal,ipsrs_riwayat_barang.jam ",param);
+                                "ipsrs_riwayat_barang.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and ipsrsbarang.nama_brng like '%"+Valid.SetCari(nmbar.getText())+"%' and "+
+                                "(ipsrs_riwayat_barang.kode_brng like '%"+Valid.SetCari(TCari.getText().trim())+"%' or ipsrsbarang.nama_brng like '%"+Valid.SetCari(TCari.getText().trim())+"%' or ipsrs_riwayat_barang.petugas like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "ipsrs_riwayat_barang.status like '%"+Valid.SetCari(TCari.getText().trim())+"%') order by ipsrs_riwayat_barang.tanggal,ipsrs_riwayat_barang.jam ",param);
                         }
                 
                         this.setCursor(Cursor.getDefaultCursor());

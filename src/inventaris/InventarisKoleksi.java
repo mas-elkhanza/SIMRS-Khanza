@@ -1746,14 +1746,14 @@ private void ppBarcodeBtnPrintActionPerformed(java.awt.event.ActionEvent evt) {/
                         "inner join inventaris_jenis on inventaris_barang.id_jenis=inventaris_jenis.id_jenis "+
                         "inner join inventaris_kategori on inventaris_barang.id_kategori=inventaris_kategori.id_kategori "+
                         "inner join inventaris_merk on inventaris_barang.id_merk=inventaris_merk.id_merk "+
-                        "where inventaris_ruang.nama_ruang like '%"+nm_ruangcari.getText().trim()+"%' and "+
-                        "(inventaris_barang.kode_barang like '%"+TCari.getText().trim()+"%' or inventaris_barang.nama_barang like '%"+TCari.getText().trim()+"%' "+
-                        "or inventaris.no_inventaris like '%"+TCari.getText().trim()+"%' or inventaris.asal_barang like '%"+TCari.getText().trim()+"%' "+
-                        "or inventaris.tgl_pengadaan like '%"+TCari.getText().trim()+"%' or inventaris.status_barang like '%"+TCari.getText().trim()+"%' "+
-                        "or inventaris_ruang.nama_ruang like '%"+TCari.getText().trim()+"%' or inventaris_barang.jml_barang like '%"+TCari.getText().trim()+"%' "+
-                        "or inventaris_barang.nama_barang like '%"+TCari.getText().trim()+"%' or inventaris_merk.nama_merk like '%"+TCari.getText().trim()+"%' "+
-                        "or inventaris_barang.thn_produksi like '%"+TCari.getText().trim()+"%' or inventaris_barang.isbn like '%"+TCari.getText().trim()+"%' "+
-                        "or inventaris_kategori.nama_kategori like '%"+TCari.getText().trim()+"%' or inventaris_jenis.nama_jenis like '%"+TCari.getText().trim()+"%') "+
+                        "where inventaris_ruang.nama_ruang like '%"+Valid.SetCari(nm_ruangcari.getText().trim())+"%' and "+
+                        "(inventaris_barang.kode_barang like '%"+Valid.SetCari(TCari.getText().trim())+"%' or inventaris_barang.nama_barang like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                        "or inventaris.no_inventaris like '%"+Valid.SetCari(TCari.getText().trim())+"%' or inventaris.asal_barang like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                        "or inventaris.tgl_pengadaan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or inventaris.status_barang like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                        "or inventaris_ruang.nama_ruang like '%"+Valid.SetCari(TCari.getText().trim())+"%' or inventaris_barang.jml_barang like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                        "or inventaris_barang.nama_barang like '%"+Valid.SetCari(TCari.getText().trim())+"%' or inventaris_merk.nama_merk like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                        "or inventaris_barang.thn_produksi like '%"+Valid.SetCari(TCari.getText().trim())+"%' or inventaris_barang.isbn like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                        "or inventaris_kategori.nama_kategori like '%"+Valid.SetCari(TCari.getText().trim())+"%' or inventaris_jenis.nama_jenis like '%"+Valid.SetCari(TCari.getText().trim())+"%') "+
                         "order by inventaris_barang.kode_barang,inventaris.no_inventaris");
              Valid.tabelKosong(tabMode);
              try{            

@@ -834,11 +834,11 @@ public class DlgPerusahaan extends javax.swing.JDialog {
                         }else if(!TCari.getText().equals("")){
                             sql="select perusahaan_pasien.kode_perusahaan, perusahaan_pasien.nama_perusahaan, "+
                                 " perusahaan_pasien.alamat,perusahaan_pasien.kota, perusahaan_pasien.no_telp from perusahaan_pasien "+
-                                " where perusahaan_pasien.kode_perusahaan like '%"+TCari.getText().trim()+"%' or "+
-                                " perusahaan_pasien.nama_perusahaan like '%"+TCari.getText().trim()+"%' or "+
-                                " perusahaan_pasien.alamat like '%"+TCari.getText().trim()+"%' or "+
-                                " perusahaan_pasien.kota like '%"+TCari.getText().trim()+"%' or "+
-                                " perusahaan_pasien.no_telp like '%"+TCari.getText().trim()+"%' order by perusahaan_pasien.kode_perusahaan";
+                                " where perusahaan_pasien.kode_perusahaan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " perusahaan_pasien.nama_perusahaan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " perusahaan_pasien.alamat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " perusahaan_pasien.kota like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " perusahaan_pasien.no_telp like '%"+Valid.SetCari(TCari.getText().trim())+"%' order by perusahaan_pasien.kode_perusahaan";
                         } 
                         Map<String, Object> param = new HashMap<>(); 
                             param.put("namars",akses.getnamars());

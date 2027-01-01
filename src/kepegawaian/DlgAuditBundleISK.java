@@ -1054,7 +1054,7 @@ public final class DlgAuditBundleISK extends javax.swing.JDialog {
                                 "audit_bundle_isk.pengisian_balon_sesuai_petunjuk,audit_bundle_isk.fiksasi_kateter_dengan_plester,audit_bundle_isk.urinebag_menggantung_tidak_menyentuh_lantai from audit_bundle_isk "+
                                 "inner join ruang_audit_kepatuhan on audit_bundle_isk.id_ruang=ruang_audit_kepatuhan.id_ruang where audit_bundle_isk.tanggal between "+
                                 "'"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' "+
-                                "and (audit_bundle_isk.id_ruang like '%"+TCari.getText().trim()+"%' or ruang_audit_kepatuhan.nama_ruang like '%"+TCari.getText().trim()+"%') order by audit_bundle_isk.tanggal",param);
+                                "and (audit_bundle_isk.id_ruang like '%"+Valid.SetCari(TCari.getText().trim())+"%' or ruang_audit_kepatuhan.nama_ruang like '%"+Valid.SetCari(TCari.getText().trim())+"%') order by audit_bundle_isk.tanggal",param);
                         }  
                         break;
                 }

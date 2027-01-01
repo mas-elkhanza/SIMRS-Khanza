@@ -845,12 +845,12 @@ public class TokoSuplier extends javax.swing.JDialog {
                             param.put("logo",cachelogo.getLogo()); 
                         Valid.MyReportqry("rptSuplier.jasper","report","::[ Data Suplier ]::","select tokosuplier.kode_suplier, tokosuplier.nama_suplier, "+
                                 " tokosuplier.alamat,tokosuplier.kota, tokosuplier.no_telp,tokosuplier.nama_bank,tokosuplier.rekening from tokosuplier "+
-                                " where tokosuplier.kode_suplier like '%"+TCari.getText().trim()+"%' or "+
-                                " tokosuplier.nama_suplier like '%"+TCari.getText().trim()+"%' or "+
-                                " tokosuplier.alamat like '%"+TCari.getText().trim()+"%' or "+
-                                " tokosuplier.kota like '%"+TCari.getText().trim()+"%' or "+
-                                " tokosuplier.nama_bank like '%"+TCari.getText().trim()+"%' or "+
-                                " tokosuplier.no_telp like '%"+TCari.getText().trim()+"%' order by tokosuplier.kode_suplier",param);            
+                                " where tokosuplier.kode_suplier like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " tokosuplier.nama_suplier like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " tokosuplier.alamat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " tokosuplier.kota like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " tokosuplier.nama_bank like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " tokosuplier.no_telp like '%"+Valid.SetCari(TCari.getText().trim())+"%' order by tokosuplier.kode_suplier",param);            
                         break;
                 }
             }catch(Exception e){

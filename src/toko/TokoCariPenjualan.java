@@ -1471,12 +1471,12 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                 "inner join tokojenisbarang on tokobarang.jenis=tokojenisbarang.kd_jenis "+
                 "inner join kodesatuan on toko_detail_jual.kode_sat=kodesatuan.kode_sat "+
                 "where "+tanggal+nofak+mem+ptg+sat+bar+" and "+
-                "(tokopenjualan.nota_jual like '%"+TCari.getText()+"%' or tokopenjualan.no_member like '%"+TCari.getText()+"%' or "+
-                "tokopenjualan.nm_member like '%"+TCari.getText()+"%' or tokopenjualan.nip like '%"+TCari.getText()+"%' or "+
-                "petugas.nama like '%"+TCari.getText()+"%' or tokopenjualan.keterangan like '%"+TCari.getText()+"%' or "+
-                "tokopenjualan.jns_jual like '%"+TCari.getText()+"%' or toko_detail_jual.kode_brng like '%"+TCari.getText()+"%' or "+
-                "tokobarang.nama_brng like '%"+TCari.getText()+"%' or toko_detail_jual.kode_sat like '%"+TCari.getText()+"%' or "+
-                "tokojenisbarang.nm_jenis like '%"+TCari.getText()+"%') "+
+                "(tokopenjualan.nota_jual like '%"+Valid.SetCari(TCari.getText())+"%' or tokopenjualan.no_member like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                "tokopenjualan.nm_member like '%"+Valid.SetCari(TCari.getText())+"%' or tokopenjualan.nip like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                "petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%' or tokopenjualan.keterangan like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                "tokopenjualan.jns_jual like '%"+Valid.SetCari(TCari.getText())+"%' or toko_detail_jual.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                "tokobarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or toko_detail_jual.kode_sat like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                "tokojenisbarang.nm_jenis like '%"+Valid.SetCari(TCari.getText())+"%') "+
                 "group by tokopenjualan.nota_jual order by tokopenjualan.tgl_jual,tokopenjualan.nota_jual ");
             try {
                 rs=ps.executeQuery();
@@ -1505,8 +1505,8 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                         " inner join kodesatuan on toko_detail_jual.kode_sat=kodesatuan.kode_sat "+
                         " inner join tokojenisbarang on tokobarang.jenis=tokojenisbarang.kd_jenis "+
                         " where toko_detail_jual.nota_jual='"+rs.getString(1)+"' "+sat+bar+" and "+
-                        " (toko_detail_jual.kode_brng like '%"+TCari.getText()+"%' or tokobarang.nama_brng like '%"+TCari.getText()+"%' or "+
-                        " toko_detail_jual.kode_sat like '%"+TCari.getText()+"%' or tokojenisbarang.nm_jenis like '%"+TCari.getText()+"%')"+
+                        " (toko_detail_jual.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or tokobarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                        " toko_detail_jual.kode_sat like '%"+Valid.SetCari(TCari.getText())+"%' or tokojenisbarang.nm_jenis like '%"+Valid.SetCari(TCari.getText())+"%')"+
                         " order by toko_detail_jual.kode_brng");
                     try {
                         rs2=ps2.executeQuery();
@@ -1616,12 +1616,12 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                     "inner join tokojenisbarang on tokobarang.jenis=tokojenisbarang.kd_jenis "+
                     "inner join kodesatuan on toko_detail_jual.kode_sat=kodesatuan.kode_sat "+
                     "where "+tanggal+nofak+mem+ptg+sat+bar+" and "+
-                    "(tokopenjualan.nota_jual like '%"+TCari.getText()+"%' or tokopenjualan.no_member like '%"+TCari.getText()+"%' or "+
-                    "tokopenjualan.nm_member like '%"+TCari.getText()+"%' or tokopenjualan.nip like '%"+TCari.getText()+"%' or "+
-                    "petugas.nama like '%"+TCari.getText()+"%' or tokopenjualan.keterangan like '%"+TCari.getText()+"%' or "+
-                    "tokopenjualan.jns_jual like '%"+TCari.getText()+"%' or toko_detail_jual.kode_brng like '%"+TCari.getText()+"%' or "+
-                    "tokobarang.nama_brng like '%"+TCari.getText()+"%' or toko_detail_jual.kode_sat like '%"+TCari.getText()+"%' or "+
-                    "tokojenisbarang.nm_jenis like '%"+TCari.getText()+"%') "+
+                    "(tokopenjualan.nota_jual like '%"+Valid.SetCari(TCari.getText())+"%' or tokopenjualan.no_member like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    "tokopenjualan.nm_member like '%"+Valid.SetCari(TCari.getText())+"%' or tokopenjualan.nip like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    "petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%' or tokopenjualan.keterangan like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    "tokopenjualan.jns_jual like '%"+Valid.SetCari(TCari.getText())+"%' or toko_detail_jual.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    "tokobarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or toko_detail_jual.kode_sat like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    "tokojenisbarang.nm_jenis like '%"+Valid.SetCari(TCari.getText())+"%') "+
                     "group by tokopenjualan.nota_jual order by tokopenjualan.tgl_jual,tokopenjualan.nota_jual ");
             try {
                 rs=ps.executeQuery();
@@ -1669,8 +1669,8 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                         " inner join kodesatuan on toko_detail_jual.kode_sat=kodesatuan.kode_sat "+
                         " inner join tokojenisbarang on tokobarang.jenis=tokojenisbarang.kd_jenis "+
                         " where toko_detail_jual.nota_jual='"+rs.getString(1)+"' "+sat+bar+" and "+
-                        " (toko_detail_jual.kode_brng like '%"+TCari.getText()+"%' or tokobarang.nama_brng like '%"+TCari.getText()+"%' or "+
-                        " toko_detail_jual.kode_sat like '%"+TCari.getText()+"%' or tokojenisbarang.nm_jenis like '%"+TCari.getText()+"%')"+
+                        " (toko_detail_jual.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or tokobarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                        " toko_detail_jual.kode_sat like '%"+Valid.SetCari(TCari.getText())+"%' or tokojenisbarang.nm_jenis like '%"+Valid.SetCari(TCari.getText())+"%')"+
                         " order by toko_detail_jual.kode_brng");
                     try {
                         rs2=ps2.executeQuery();

@@ -1233,9 +1233,9 @@ public class UTDPendonor extends javax.swing.JDialog {
                                     "from utd_pendonor inner join kelurahan on utd_pendonor.kd_kel=kelurahan.kd_kel inner join kecamatan on utd_pendonor.kd_kec=kecamatan.kd_kec "+
                                     "inner join kabupaten on utd_pendonor.kd_kab=kabupaten.kd_kab inner join propinsi on utd_pendonor.kd_prop=propinsi.kd_prop "+
                                     "where utd_pendonor.golongan_darah like '%"+GDCari.getSelectedItem().toString().replaceAll("Semua","")+"%' and utd_pendonor.resus like '%"+ResusCari.getSelectedItem().toString().replaceAll("Semua","")+"%' and "+
-                                    "(utd_pendonor.no_pendonor like '%"+TCari.getText()+"%' or utd_pendonor.nama like '%"+TCari.getText()+"%' or utd_pendonor.no_ktp like '%"+TCari.getText()+"%' or "+
-                                    "utd_pendonor.alamat like '%"+TCari.getText()+"%' or utd_pendonor.no_telp like '%"+TCari.getText()+"%' or kelurahan.nm_kel like '%"+TCari.getText()+"%' or "+
-                                    "kecamatan.nm_kec like '%"+TCari.getText()+"%' or kabupaten.nm_kab like '%"+TCari.getText()+"%' or propinsi.nm_prop like '%"+TCari.getText()+"%') "+
+                                    "(utd_pendonor.no_pendonor like '%"+Valid.SetCari(TCari.getText())+"%' or utd_pendonor.nama like '%"+Valid.SetCari(TCari.getText())+"%' or utd_pendonor.no_ktp like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                    "utd_pendonor.alamat like '%"+Valid.SetCari(TCari.getText())+"%' or utd_pendonor.no_telp like '%"+Valid.SetCari(TCari.getText())+"%' or kelurahan.nm_kel like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                    "kecamatan.nm_kec like '%"+Valid.SetCari(TCari.getText())+"%' or kabupaten.nm_kab like '%"+Valid.SetCari(TCari.getText())+"%' or propinsi.nm_prop like '%"+Valid.SetCari(TCari.getText())+"%') "+
                                     "order by utd_pendonor.no_pendonor desc";
                             }   
                         }else{
@@ -1253,9 +1253,9 @@ public class UTDPendonor extends javax.swing.JDialog {
                                     "from utd_pendonor inner join kelurahan on utd_pendonor.kd_kel=kelurahan.kd_kel inner join kecamatan on utd_pendonor.kd_kec=kecamatan.kd_kec "+
                                     "inner join kabupaten on utd_pendonor.kd_kab=kabupaten.kd_kab inner join propinsi on utd_pendonor.kd_prop=propinsi.kd_prop "+
                                     "where utd_pendonor.golongan_darah like '%"+GDCari.getSelectedItem().toString().replaceAll("Semua","")+"%' and utd_pendonor.resus like '%"+ResusCari.getSelectedItem().toString().replaceAll("Semua","")+"%' and "+
-                                    "(utd_pendonor.no_pendonor like '%"+TCari.getText()+"%' or utd_pendonor.nama like '%"+TCari.getText()+"%' or utd_pendonor.no_ktp like '%"+TCari.getText()+"%' or "+
-                                    "utd_pendonor.alamat like '%"+TCari.getText()+"%' or utd_pendonor.no_telp like '%"+TCari.getText()+"%' or kelurahan.nm_kel like '%"+TCari.getText()+"%' or "+
-                                    "kecamatan.nm_kec like '%"+TCari.getText()+"%' or kabupaten.nm_kab like '%"+TCari.getText()+"%' or propinsi.nm_prop like '%"+TCari.getText()+"%') "+
+                                    "(utd_pendonor.no_pendonor like '%"+Valid.SetCari(TCari.getText())+"%' or utd_pendonor.nama like '%"+Valid.SetCari(TCari.getText())+"%' or utd_pendonor.no_ktp like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                    "utd_pendonor.alamat like '%"+Valid.SetCari(TCari.getText())+"%' or utd_pendonor.no_telp like '%"+Valid.SetCari(TCari.getText())+"%' or kelurahan.nm_kel like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                    "kecamatan.nm_kec like '%"+Valid.SetCari(TCari.getText())+"%' or kabupaten.nm_kab like '%"+Valid.SetCari(TCari.getText())+"%' or propinsi.nm_prop like '%"+Valid.SetCari(TCari.getText())+"%') "+
                                     "order by utd_pendonor.no_pendonor desc limit "+cmbHlm.getSelectedItem().toString();
                             }
                         }
@@ -1830,9 +1830,9 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                         "from utd_pendonor inner join kelurahan on utd_pendonor.kd_kel=kelurahan.kd_kel inner join kecamatan on utd_pendonor.kd_kec=kecamatan.kd_kec "+
                         "inner join kabupaten on utd_pendonor.kd_kab=kabupaten.kd_kab inner join propinsi on utd_pendonor.kd_prop=propinsi.kd_prop "+
                         "where utd_pendonor.golongan_darah like '%"+GDCari.getSelectedItem().toString().replaceAll("Semua","")+"%' and utd_pendonor.resus like '%"+ResusCari.getSelectedItem().toString().replaceAll("Semua","")+"%' and "+
-                        "(utd_pendonor.no_pendonor like '%"+TCari.getText()+"%' or utd_pendonor.nama like '%"+TCari.getText()+"%' or utd_pendonor.no_ktp like '%"+TCari.getText()+"%' or "+
-                        "utd_pendonor.alamat like '%"+TCari.getText()+"%' or utd_pendonor.no_telp like '%"+TCari.getText()+"%' or kelurahan.nm_kel like '%"+TCari.getText()+"%' or "+
-                        "kecamatan.nm_kec like '%"+TCari.getText()+"%' or kabupaten.nm_kab like '%"+TCari.getText()+"%' or propinsi.nm_prop like '%"+TCari.getText()+"%') "+
+                        "(utd_pendonor.no_pendonor like '%"+Valid.SetCari(TCari.getText())+"%' or utd_pendonor.nama like '%"+Valid.SetCari(TCari.getText())+"%' or utd_pendonor.no_ktp like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                        "utd_pendonor.alamat like '%"+Valid.SetCari(TCari.getText())+"%' or utd_pendonor.no_telp like '%"+Valid.SetCari(TCari.getText())+"%' or kelurahan.nm_kel like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                        "kecamatan.nm_kec like '%"+Valid.SetCari(TCari.getText())+"%' or kabupaten.nm_kab like '%"+Valid.SetCari(TCari.getText())+"%' or propinsi.nm_prop like '%"+Valid.SetCari(TCari.getText())+"%') "+
                         "order by utd_pendonor.no_pendonor desc";
                 }   
             }else{
@@ -1850,9 +1850,9 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                         "from utd_pendonor inner join kelurahan on utd_pendonor.kd_kel=kelurahan.kd_kel inner join kecamatan on utd_pendonor.kd_kec=kecamatan.kd_kec "+
                         "inner join kabupaten on utd_pendonor.kd_kab=kabupaten.kd_kab inner join propinsi on utd_pendonor.kd_prop=propinsi.kd_prop "+
                         "where utd_pendonor.golongan_darah like '%"+GDCari.getSelectedItem().toString().replaceAll("Semua","")+"%' and utd_pendonor.resus like '%"+ResusCari.getSelectedItem().toString().replaceAll("Semua","")+"%' and "+
-                        "(utd_pendonor.no_pendonor like '%"+TCari.getText()+"%' or utd_pendonor.nama like '%"+TCari.getText()+"%' or utd_pendonor.no_ktp like '%"+TCari.getText()+"%' or "+
-                        "utd_pendonor.alamat like '%"+TCari.getText()+"%' or utd_pendonor.no_telp like '%"+TCari.getText()+"%' or kelurahan.nm_kel like '%"+TCari.getText()+"%' or "+
-                        "kecamatan.nm_kec like '%"+TCari.getText()+"%' or kabupaten.nm_kab like '%"+TCari.getText()+"%' or propinsi.nm_prop like '%"+TCari.getText()+"%') "+
+                        "(utd_pendonor.no_pendonor like '%"+Valid.SetCari(TCari.getText())+"%' or utd_pendonor.nama like '%"+Valid.SetCari(TCari.getText())+"%' or utd_pendonor.no_ktp like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                        "utd_pendonor.alamat like '%"+Valid.SetCari(TCari.getText())+"%' or utd_pendonor.no_telp like '%"+Valid.SetCari(TCari.getText())+"%' or kelurahan.nm_kel like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                        "kecamatan.nm_kec like '%"+Valid.SetCari(TCari.getText())+"%' or kabupaten.nm_kab like '%"+Valid.SetCari(TCari.getText())+"%' or propinsi.nm_prop like '%"+Valid.SetCari(TCari.getText())+"%') "+
                         "order by utd_pendonor.no_pendonor desc limit "+cmbHlm.getSelectedItem().toString();
                 }
             }

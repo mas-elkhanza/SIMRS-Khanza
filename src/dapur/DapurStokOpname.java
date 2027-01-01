@@ -856,8 +856,8 @@ public final class DapurStokOpname extends javax.swing.JDialog {
                               "dapuropname.real, dapuropname.selisih,dapuropname.lebih, (dapuropname.real*dapuropname.h_beli) as totalreal,dapuropname.nomihilang,dapuropname.nomilebih,dapuropname.keterangan "+
                               "from dapuropname inner join dapurbarang on dapuropname.kode_brng=dapurbarang.kode_brng "+
                               "where dapurbarang.jenis like '%"+Jenis.getSelectedItem().toString().replaceAll("Semua","")+"%' and dapuropname.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and "+
-                              "(dapuropname.kode_brng like '%"+TCari.getText().trim()+"%' or dapurbarang.nama_brng like '%"+TCari.getText().trim()+"%' or dapuropname.kode_brng like '%"+TCari.getText().trim()+"%' or dapurbarang.kode_sat like '%"+TCari.getText().trim()+"%' or "+ 
-                              "dapuropname.keterangan like '%"+TCari.getText().trim()+"%') order by dapuropname.tanggal",param);
+                              "(dapuropname.kode_brng like '%"+Valid.SetCari(TCari.getText().trim())+"%' or dapurbarang.nama_brng like '%"+Valid.SetCari(TCari.getText().trim())+"%' or dapuropname.kode_brng like '%"+Valid.SetCari(TCari.getText().trim())+"%' or dapurbarang.kode_sat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+ 
+                              "dapuropname.keterangan like '%"+Valid.SetCari(TCari.getText().trim())+"%') order by dapuropname.tanggal",param);
                         break;
                 }
             }catch(Exception e){

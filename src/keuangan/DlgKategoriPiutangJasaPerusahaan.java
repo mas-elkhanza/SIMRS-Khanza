@@ -667,8 +667,8 @@ public final class DlgKategoriPiutangJasaPerusahaan extends javax.swing.JDialog 
                         param.put("emailrs",akses.getemailrs());
                         param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptKategoriPiutangJasaPerusahaan.jasper","report","::[ Kategori Piutang Jasa Perusahaan ]::",
-                                "select * from kategori_piutang_jasa_perusahaan "+(TCari.getText().trim().equals("")?"":"where kategori_piutang_jasa_perusahaan.kode_kategori like '%"+TCari.getText().trim()+"%' or "+
-                                "kategori_piutang_jasa_perusahaan.nama_kategori like '%"+TCari.getText().trim()+"%'")+" order by kategori_piutang_jasa_perusahaan.kode_kategori",param);
+                                "select * from kategori_piutang_jasa_perusahaan "+(TCari.getText().trim().equals("")?"":"where kategori_piutang_jasa_perusahaan.kode_kategori like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "kategori_piutang_jasa_perusahaan.nama_kategori like '%"+Valid.SetCari(TCari.getText().trim())+"%'")+" order by kategori_piutang_jasa_perusahaan.kode_kategori",param);
                         break;
                 }
             }catch(Exception e){

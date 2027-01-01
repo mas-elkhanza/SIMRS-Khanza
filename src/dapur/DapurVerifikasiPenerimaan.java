@@ -781,11 +781,11 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                 caripegawai=" and surat_pemesanan_dapur.nip='"+kdptg.getText()+"' ";
             }
             if(!TCari.getText().trim().equals("")){
-                carikeyword=" and (surat_pemesanan_dapur.no_pemesanan like '%"+TCari.getText().trim()+"%' or "+
-                            " surat_pemesanan_dapur.kode_suplier like '%"+TCari.getText().trim()+"%' or "+
-                            " dapursuplier.nama_suplier like '%"+TCari.getText().trim()+"%' or "+
-                            " surat_pemesanan_dapur.nip like '%"+TCari.getText().trim()+"%' or "+
-                            " pegawai.nama like '%"+TCari.getText().trim()+"%') ";
+                carikeyword=" and (surat_pemesanan_dapur.no_pemesanan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                            " surat_pemesanan_dapur.kode_suplier like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                            " dapursuplier.nama_suplier like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                            " surat_pemesanan_dapur.nip like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                            " pegawai.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%') ";
             }
             
             ps=koneksi.prepareStatement("select date_format(surat_pemesanan_dapur.tanggal,'%d/%m/%Y') as tanggal,surat_pemesanan_dapur.no_pemesanan, "+

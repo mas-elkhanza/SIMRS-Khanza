@@ -811,12 +811,12 @@ public final class KeuanganPersetujuanPengajuanBiaya extends javax.swing.JDialog
                                "pengajuan_biaya.target_sasaran,pengajuan_biaya.lokasi_kegiatan,pengajuan_biaya.jumlah,pengajuan_biaya.harga,"+
                                "pengajuan_biaya.total,pengajuan_biaya.keterangan from pengajuan_biaya inner join pegawai on pengajuan_biaya.nik=pegawai.nik "+
                                "where pengajuan_biaya.status='Proses Pengajuan' and pengajuan_biaya.nik_pj='"+kdpegawai.getText()+"' "+
-                               (TCari.getText().trim().equals("")?"":"and (pengajuan_biaya.no_pengajuan like '%"+TCari.getText().trim()+"%' or "+
-                               "pengajuan_biaya.nik like '%"+TCari.getText().trim()+"%' or pegawai.nama like '%"+TCari.getText().trim()+"%' or "+
-                               "pegawai.bidang like '%"+TCari.getText().trim()+"%' or pegawai.departemen like '%"+TCari.getText().trim()+"%' or "+
-                               "pengajuan_biaya.urgensi like '%"+TCari.getText().trim()+"%' or pengajuan_biaya.uraian_latar_belakang like '%"+TCari.getText().trim()+"%' or "+
-                               "pengajuan_biaya.tujuan_pengajuan like '%"+TCari.getText().trim()+"%' or pengajuan_biaya.lokasi_kegiatan like '%"+TCari.getText().trim()+"%' or "+
-                               "pengajuan_biaya.keterangan like '%"+TCari.getText().trim()+"%')")+" order by pengajuan_biaya.tanggal",param);
+                               (TCari.getText().trim().equals("")?"":"and (pengajuan_biaya.no_pengajuan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                               "pengajuan_biaya.nik like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pegawai.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                               "pegawai.bidang like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pegawai.departemen like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                               "pengajuan_biaya.urgensi like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pengajuan_biaya.uraian_latar_belakang like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                               "pengajuan_biaya.tujuan_pengajuan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pengajuan_biaya.lokasi_kegiatan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                               "pengajuan_biaya.keterangan like '%"+Valid.SetCari(TCari.getText().trim())+"%')")+" order by pengajuan_biaya.tanggal",param);
                         break;
                 }
             }catch(Exception e){

@@ -1290,12 +1290,12 @@ private void kdptgKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_kdp
                                     "inner join inventaris_merk on inventaris_barang.id_merk=inventaris_merk.id_merk "+
                                     "inner join akun_aset_inventaris on akun_aset_inventaris.id_jenis=inventaris_jenis.id_jenis "+
                                     "where akun_aset_inventaris.kd_rek='"+list.path("KodeRek").asText()+"' "+
-                                    (TCari.getText().trim().equals("")?"":" and (inventaris_barang.kode_barang like '%"+TCari.getText().trim()+"%' "+
-                                    "or inventaris_barang.nama_barang like '%"+TCari.getText().trim()+"%' "+
-                                    "or inventaris_produsen.nama_produsen like '%"+TCari.getText().trim()+"%' "+
-                                    "or inventaris_merk.nama_merk like '%"+TCari.getText().trim()+"%' "+
-                                    "or inventaris_kategori.nama_kategori like '%"+TCari.getText().trim()+"%' "+
-                                    "or inventaris_jenis.nama_jenis like '%"+TCari.getText().trim()+"%') ")+
+                                    (TCari.getText().trim().equals("")?"":" and (inventaris_barang.kode_barang like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                    "or inventaris_barang.nama_barang like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                    "or inventaris_produsen.nama_produsen like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                    "or inventaris_merk.nama_merk like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                    "or inventaris_kategori.nama_kategori like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                    "or inventaris_jenis.nama_jenis like '%"+Valid.SetCari(TCari.getText().trim())+"%') ")+
                                     "order by inventaris_barang.kode_barang");
                             try{   
                                 rs=ps.executeQuery();

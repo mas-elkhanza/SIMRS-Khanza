@@ -730,8 +730,8 @@ public class DlgAkunBayarHutang extends javax.swing.JDialog {
                             param.put("logo",cachelogo.getLogo());
                             Valid.MyReportqry("rptAkunBayarHutang.jasper","report","::[ Akun Bayar ]::","select akun_bayar_hutang.nama_bayar,akun_bayar_hutang.kd_rek,rekening.nm_rek  "+
                                 "from akun_bayar_hutang inner join rekening on akun_bayar_hutang.kd_rek=rekening.kd_rek "+
-                                "where akun_bayar_hutang.nama_bayar like '%"+TCari.getText().trim()+"%' or "+
-                                "rekening.nm_rek like '%"+TCari.getText().trim()+"%' order by akun_bayar_hutang.nama_bayar",param);
+                                "where akun_bayar_hutang.nama_bayar like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "rekening.nm_rek like '%"+Valid.SetCari(TCari.getText().trim())+"%' order by akun_bayar_hutang.nama_bayar",param);
                         break;
                 }
             }catch(Exception e){

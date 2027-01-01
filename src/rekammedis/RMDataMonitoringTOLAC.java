@@ -1288,9 +1288,9 @@ public final class RMDataMonitoringTOLAC extends javax.swing.JDialog {
                                 "monitoring_tolac.nip,pegawai.nama from monitoring_tolac inner join reg_periksa on monitoring_tolac.no_rawat=reg_periksa.no_rawat "+
                                 "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join pegawai on monitoring_tolac.nip=pegawai.nik where "+
                                 "monitoring_tolac.tgl_perawatan between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' and "+
-                                "(reg_periksa.no_rawat like '%"+TCari.getText().trim()+"%' or pasien.no_rkm_medis like '%"+TCari.getText().trim()+"%' or "+
-                                "pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or monitoring_tolac.nip like '%"+TCari.getText().trim()+"%' or pegawai.nama like '%"+TCari.getText().trim()+"%' or "+
-                                "monitoring_tolac.tanda_bahaya like '%"+TCari.getText().trim()+"%' or monitoring_tolac.keterangan like '%"+TCari.getText().trim()+"%') "+
+                                "(reg_periksa.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pasien.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or monitoring_tolac.nip like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pegawai.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "monitoring_tolac.tanda_bahaya like '%"+Valid.SetCari(TCari.getText().trim())+"%' or monitoring_tolac.keterangan like '%"+Valid.SetCari(TCari.getText().trim())+"%') "+
                                 "order by monitoring_tolac.tgl_perawatan,monitoring_tolac.jam_rawat",param);
                         }
                         break;

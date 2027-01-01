@@ -975,9 +975,9 @@ public final class DlgKamar extends javax.swing.JDialog {
                                 "select kamar.kd_kamar,kamar.kd_bangsal,bangsal.nm_bangsal,kamar.kelas,kamar.trf_kamar,kamar.status from bangsal inner join kamar on kamar.kd_bangsal=bangsal.kd_bangsal "+
                                 "where kamar.statusdata='1' "+(BangsalCari.getText().trim().equals("")?"":"and kamar.kd_bangsal='"+kdbangsalcari.getText().trim()+"' ")+
                                 (CmbCrIsi.getSelectedIndex()>0?"and kamar.status='"+CmbCrIsi.getSelectedItem().toString().trim()+"' ":"")+
-                                (TCari.getText().trim().equals("")?"":"and (kamar.kd_kamar like '%"+TCari.getText().trim()+"%' or kamar.kd_bangsal like '%"+TCari.getText().trim()+"%' or "+
-                                "bangsal.nm_bangsal like '%"+TCari.getText().trim()+"%' or kamar.kelas like '%"+TCari.getText().trim()+"%' or kamar.trf_kamar like '%"+TCari.getText().trim()+"%' or "+
-                                "kamar.status like '%"+TCari.getText().trim()+"%') ")+"order by bangsal.nm_bangsal",param);
+                                (TCari.getText().trim().equals("")?"":"and (kamar.kd_kamar like '%"+Valid.SetCari(TCari.getText().trim())+"%' or kamar.kd_bangsal like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "bangsal.nm_bangsal like '%"+Valid.SetCari(TCari.getText().trim())+"%' or kamar.kelas like '%"+Valid.SetCari(TCari.getText().trim())+"%' or kamar.trf_kamar like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "kamar.status like '%"+Valid.SetCari(TCari.getText().trim())+"%') ")+"order by bangsal.nm_bangsal",param);
                         break;
                 }
             }catch(Exception e){

@@ -561,10 +561,10 @@ public final class DlgLhtBankJateng extends javax.swing.JDialog {
                         param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptHtHBankJateng.jasper","report","::[ Data Pembayaran Bank Jateng ]::",
                            "select * from tagihan_bpd_jateng where tagihan_bpd_jateng.tgl_closing between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                           (TCari.getText().equals("")?"":"and (tagihan_bpd_jateng.no_rkm_medis like '%"+TCari.getText().trim()+"%' or tagihan_bpd_jateng.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
-                           "tagihan_bpd_jateng.no_nota like '%"+TCari.getText().trim()+"%' or tagihan_bpd_jateng.referensi like '%"+TCari.getText().trim()+"%' or tagihan_bpd_jateng.no_rawat like '%"+TCari.getText().trim()+"%' or "+
-                           "tagihan_bpd_jateng.status_lanjut like '%"+TCari.getText().trim()+"%' or tagihan_bpd_jateng.status_bayar like '%"+TCari.getText().trim()+"%' or tagihan_bpd_jateng.kasir like '%"+TCari.getText().trim()+"%' or "+
-                           "tagihan_bpd_jateng.keterangan like '%"+TCari.getText().trim()+"%') ")+"order by tagihan_bpd_jateng.tgl_closing",param);
+                           (TCari.getText().equals("")?"":"and (tagihan_bpd_jateng.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or tagihan_bpd_jateng.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                           "tagihan_bpd_jateng.no_nota like '%"+Valid.SetCari(TCari.getText().trim())+"%' or tagihan_bpd_jateng.referensi like '%"+Valid.SetCari(TCari.getText().trim())+"%' or tagihan_bpd_jateng.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                           "tagihan_bpd_jateng.status_lanjut like '%"+Valid.SetCari(TCari.getText().trim())+"%' or tagihan_bpd_jateng.status_bayar like '%"+Valid.SetCari(TCari.getText().trim())+"%' or tagihan_bpd_jateng.kasir like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                           "tagihan_bpd_jateng.keterangan like '%"+Valid.SetCari(TCari.getText().trim())+"%') ")+"order by tagihan_bpd_jateng.tgl_closing",param);
                         break;
                 }
             }catch(Exception e){

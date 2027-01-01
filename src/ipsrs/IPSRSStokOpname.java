@@ -872,8 +872,8 @@ public final class IPSRSStokOpname extends javax.swing.JDialog {
                               "ipsrsopname.real, ipsrsopname.selisih,ipsrsopname.lebih, (ipsrsopname.real*ipsrsopname.h_beli) as totalreal,ipsrsopname.nomihilang,ipsrsopname.nomilebih,ipsrsopname.keterangan "+
                               "from ipsrsopname inner join ipsrsbarang inner join ipsrsjenisbarang on ipsrsopname.kode_brng=ipsrsbarang.kode_brng and ipsrsjenisbarang.kd_jenis=ipsrsbarang.jenis "+
                               "where concat(ipsrsbarang.jenis,ipsrsjenisbarang.nm_jenis) like '%"+kdjenis.getText()+nmjns.getText().trim()+"%' and ipsrsopname.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and "+
-                              "(ipsrsopname.kode_brng like '%"+TCari.getText().trim()+"%' or ipsrsbarang.nama_brng like '%"+TCari.getText().trim()+"%' or ipsrsopname.kode_brng like '%"+TCari.getText().trim()+"%' or ipsrsbarang.kode_sat like '%"+TCari.getText().trim()+"%' or "+
-                              "ipsrsopname.keterangan like '%"+TCari.getText().trim()+"%') order by ipsrsopname.tanggal",param);
+                              "(ipsrsopname.kode_brng like '%"+Valid.SetCari(TCari.getText().trim())+"%' or ipsrsbarang.nama_brng like '%"+Valid.SetCari(TCari.getText().trim())+"%' or ipsrsopname.kode_brng like '%"+Valid.SetCari(TCari.getText().trim())+"%' or ipsrsbarang.kode_sat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                              "ipsrsopname.keterangan like '%"+Valid.SetCari(TCari.getText().trim())+"%') order by ipsrsopname.tanggal",param);
                         break;
                 }
             }catch(Exception e){

@@ -1473,6 +1473,11 @@ public final class validasi {
         return s;
     }
     
+    //kata kunci pencarian untuk like '%...%', backslash dan tanda petik di-escape supaya query tidak error dan tidak bisa disusupi
+    public String SetCari(String original){
+        return original.replace("\\","\\\\\\\\").replace("'","''");
+    }
+    
     public void SetTgl(JDateTimePicker dtp,String tgl){            
         try {
            Date dtpa = new SimpleDateFormat("yyyy-MM-dd").parse(tgl.replaceAll("'",""));

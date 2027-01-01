@@ -1302,11 +1302,11 @@ public final class PengajuanInventaris extends javax.swing.JDialog {
                                "from pengajuan_inventaris inner join pegawai as peg1 inner join pegawai as peg2 on pengajuan_inventaris.nik=peg1.nik "+
                                "and pengajuan_inventaris.nik_pj=peg2.nik where "+
                                "pengajuan_inventaris.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' "+
-                               (TCari.getText().trim().equals("")?"":"and (pengajuan_inventaris.no_pengajuan like '%"+TCari.getText().trim()+"%' or pengajuan_inventaris.nik like '%"+TCari.getText().trim()+"%' or peg1.nama like '%"+TCari.getText().trim()+"%' or "+
-                               "peg1.bidang like '%"+TCari.getText().trim()+"%' or peg1.departemen like '%"+TCari.getText().trim()+"%' or pengajuan_inventaris.urgensi like '%"+TCari.getText().trim()+"%' or "+
-                               "pengajuan_inventaris.latar_belakang like '%"+TCari.getText().trim()+"%' or pengajuan_inventaris.nama_barang like '%"+TCari.getText().trim()+"%' or "+
-                               "pengajuan_inventaris.spesifikasi like '%"+TCari.getText().trim()+"%' or pengajuan_inventaris.keterangan like '%"+TCari.getText().trim()+"%' or pengajuan_inventaris.nik_pj like '%"+TCari.getText().trim()+"%' or "+
-                               "peg2.nama like '%"+TCari.getText().trim()+"%' or pengajuan_inventaris.status like '%"+TCari.getText().trim()+"%')")+" order by pengajuan_inventaris.tanggal",param);
+                               (TCari.getText().trim().equals("")?"":"and (pengajuan_inventaris.no_pengajuan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pengajuan_inventaris.nik like '%"+Valid.SetCari(TCari.getText().trim())+"%' or peg1.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                               "peg1.bidang like '%"+Valid.SetCari(TCari.getText().trim())+"%' or peg1.departemen like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pengajuan_inventaris.urgensi like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                               "pengajuan_inventaris.latar_belakang like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pengajuan_inventaris.nama_barang like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                               "pengajuan_inventaris.spesifikasi like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pengajuan_inventaris.keterangan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pengajuan_inventaris.nik_pj like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                               "peg2.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pengajuan_inventaris.status like '%"+Valid.SetCari(TCari.getText().trim())+"%')")+" order by pengajuan_inventaris.tanggal",param);
                         break;
                 }
             }catch(Exception e){

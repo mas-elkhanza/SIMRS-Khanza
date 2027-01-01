@@ -543,9 +543,9 @@ public final class TokoPiutangHarian extends javax.swing.JDialog {
                                 "tokopiutang.jns_jual,tokopiutang.uangmuka,tokopiutang.sisapiutang "+
                                 "from tokopiutang inner join petugas on tokopiutang.nip=petugas.nip "+
                                 "where tokopiutang.tgl_piutang between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                                (TCari.getText().equals("")?"":"and (tokopiutang.nota_piutang like '%"+TCari.getText()+"%' or tokopiutang.nip like '%"+TCari.getText()+"%' or "+
-                                "petugas.nama like '%"+TCari.getText()+"%' or tokopiutang.no_member like '%"+TCari.getText()+"%' or tokopiutang.nm_member like '%"+TCari.getText()+"%' or "+
-                                "tokopiutang.catatan like '%"+TCari.getText()+"%' or tokopiutang.jns_jual like '%"+TCari.getText()+"%')")+
+                                (TCari.getText().equals("")?"":"and (tokopiutang.nota_piutang like '%"+Valid.SetCari(TCari.getText())+"%' or tokopiutang.nip like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                "petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%' or tokopiutang.no_member like '%"+Valid.SetCari(TCari.getText())+"%' or tokopiutang.nm_member like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                "tokopiutang.catatan like '%"+Valid.SetCari(TCari.getText())+"%' or tokopiutang.jns_jual like '%"+Valid.SetCari(TCari.getText())+"%')")+
                                 "order by tokopiutang.tgl_piutang",param);
                         break;
                 }

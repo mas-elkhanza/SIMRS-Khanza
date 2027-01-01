@@ -474,9 +474,9 @@ public final class DlgPesanMasuk extends javax.swing.JDialog {
                         param.put("emailrs",akses.getemailrs());   
                         param.put("logo",cachelogo.getLogo());  
                         Valid.MyReportqry("rptSms.jasper","report","::[ Data SMS Masuk ]::",
-                            "select * from sms where tgl_sms between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59' and sms_masuk like '%"+TCari.getText().trim()+"%' or "+
-                                        "tgl_sms between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59' and no_hp like '%"+TCari.getText().trim()+"%' or "+
-                                        "tgl_sms between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59' and pdu_pesan like '%"+TCari.getText().trim()+"%' order by id_pesan desc",param);
+                            "select * from sms where tgl_sms between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59' and sms_masuk like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                        "tgl_sms between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59' and no_hp like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                        "tgl_sms between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59' and pdu_pesan like '%"+Valid.SetCari(TCari.getText().trim())+"%' order by id_pesan desc",param);
                         break;
                 }
             }catch(Exception e){

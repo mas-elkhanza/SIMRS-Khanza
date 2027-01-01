@@ -879,9 +879,9 @@ public final class KeslingPemakaiaanAirPDAM extends javax.swing.JDialog {
                                "select kesling_pemakaian_air_pdam.nip,petugas.nama,kesling_pemakaian_air_pdam.tanggal,"+
                                "kesling_pemakaian_air_pdam.meteran,kesling_pemakaian_air_pdam.jumlahharian,kesling_pemakaian_air_pdam.keterangan "+
                                "from kesling_pemakaian_air_pdam inner join petugas on kesling_pemakaian_air_pdam.nip=petugas.nip where "+
-                               "kesling_pemakaian_air_pdam.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' and kesling_pemakaian_air_pdam.nip like '%"+TCari.getText().trim()+"%' or "+
-                               "kesling_pemakaian_air_pdam.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' and petugas.nama like '%"+TCari.getText().trim()+"%' or "+
-                               "kesling_pemakaian_air_pdam.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' and kesling_pemakaian_air_pdam.keterangan like '%"+TCari.getText().trim()+"%' "+
+                               "kesling_pemakaian_air_pdam.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' and kesling_pemakaian_air_pdam.nip like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                               "kesling_pemakaian_air_pdam.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' and petugas.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                               "kesling_pemakaian_air_pdam.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' and kesling_pemakaian_air_pdam.keterangan like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
                                "order by kesling_pemakaian_air_pdam.tanggal",param);
                         break;
                 }

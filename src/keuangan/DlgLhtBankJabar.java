@@ -580,10 +580,10 @@ public final class DlgLhtBankJabar extends javax.swing.JDialog {
                         param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptHtHBankJabar.jasper","report","::[ Data Pembayaran Bank Jabar ]::",
                            "select * from tagihan_bpd_jabar where tagihan_bpd_jabar.tgl_closing between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                           (TCari.getText().equals("")?"":"and (tagihan_bpd_jabar.no_rkm_medis like '%"+TCari.getText().trim()+"%' or tagihan_bpd_jabar.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
-                           "tagihan_bpd_jabar.no_nota like '%"+TCari.getText().trim()+"%' or tagihan_bpd_jabar.referensi like '%"+TCari.getText().trim()+"%' or tagihan_bpd_jabar.no_rawat like '%"+TCari.getText().trim()+"%' or "+
-                           "tagihan_bpd_jabar.status_lanjut like '%"+TCari.getText().trim()+"%' or tagihan_bpd_jabar.status_bayar like '%"+TCari.getText().trim()+"%' or tagihan_bpd_jabar.kasir like '%"+TCari.getText().trim()+"%' or "+
-                           "tagihan_bpd_jabar.keterangan like '%"+TCari.getText().trim()+"%') ")+"order by tagihan_bpd_jabar.tgl_closing",param);
+                           (TCari.getText().equals("")?"":"and (tagihan_bpd_jabar.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or tagihan_bpd_jabar.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                           "tagihan_bpd_jabar.no_nota like '%"+Valid.SetCari(TCari.getText().trim())+"%' or tagihan_bpd_jabar.referensi like '%"+Valid.SetCari(TCari.getText().trim())+"%' or tagihan_bpd_jabar.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                           "tagihan_bpd_jabar.status_lanjut like '%"+Valid.SetCari(TCari.getText().trim())+"%' or tagihan_bpd_jabar.status_bayar like '%"+Valid.SetCari(TCari.getText().trim())+"%' or tagihan_bpd_jabar.kasir like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                           "tagihan_bpd_jabar.keterangan like '%"+Valid.SetCari(TCari.getText().trim())+"%') ")+"order by tagihan_bpd_jabar.tgl_closing",param);
                         break;
                 }
             }catch(Exception e){

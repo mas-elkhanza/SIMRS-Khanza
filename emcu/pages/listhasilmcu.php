@@ -79,7 +79,7 @@
                 "where penilaian_mcu.no_rawat='".$rsquerynorawat["no_rawat"]."'"
             );
             if($rsquerydatamcu = mysqli_fetch_array($querydatamcu)){
-		$kesimpulan_list          = array_values(array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', $rsquerydatamcu["kesimpulan"])), function($v){ return $v !== ""; }));
+                $kesimpulan_list          = array_values(array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', $rsquerydatamcu["kesimpulan"])), function($v){ return $v !== ""; }));
                 $anjuran_list             = array_values(array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', $rsquerydatamcu["anjuran"])), function($v){ return $v !== ""; }));
                 $anjuran_terpakai         = array();
                 $master_anjuran_cache     = array();

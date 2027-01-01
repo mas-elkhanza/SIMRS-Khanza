@@ -1995,11 +1995,11 @@ public final class RMDataResumePasien extends javax.swing.JDialog {
                                     "resume_pasien.obat_pulang from resume_pasien inner join reg_periksa on resume_pasien.no_rawat=reg_periksa.no_rawat  "+
                                     "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join dokter on resume_pasien.kd_dokter=dokter.kd_dokter "+
                                     "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' and "+
-                                    "(reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
-                                    "resume_pasien.kd_dokter like '%"+TCari.getText().trim()+"%' or dokter.nm_dokter like '%"+TCari.getText().trim()+"%' or "+
-                                    "resume_pasien.kondisi_pulang like '%"+TCari.getText().trim()+"%' or resume_pasien.kd_diagnosa_utama like '%"+TCari.getText().trim()+"%' or "+
-                                    "resume_pasien.diagnosa_utama like '%"+TCari.getText().trim()+"%' or resume_pasien.prosedur_utama like '%"+TCari.getText().trim()+"%' or "+
-                                    "reg_periksa.no_rawat like '%"+TCari.getText().trim()+"%' or resume_pasien.kd_prosedur_utama like '%"+TCari.getText().trim()+"%') "+
+                                    "(reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                    "resume_pasien.kd_dokter like '%"+Valid.SetCari(TCari.getText().trim())+"%' or dokter.nm_dokter like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                    "resume_pasien.kondisi_pulang like '%"+Valid.SetCari(TCari.getText().trim())+"%' or resume_pasien.kd_diagnosa_utama like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                    "resume_pasien.diagnosa_utama like '%"+Valid.SetCari(TCari.getText().trim())+"%' or resume_pasien.prosedur_utama like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                    "reg_periksa.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or resume_pasien.kd_prosedur_utama like '%"+Valid.SetCari(TCari.getText().trim())+"%') "+
                                     "order by reg_periksa.tgl_registrasi",param);
                             }
 

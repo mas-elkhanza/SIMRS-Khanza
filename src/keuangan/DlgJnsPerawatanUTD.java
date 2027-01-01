@@ -1069,9 +1069,9 @@ public final class DlgJnsPerawatanUTD extends javax.swing.JDialog {
                                 "jns_perawatan_utd.bhp,jns_perawatan_utd.tarif_perujuk,jns_perawatan_utd.tarif_tindakan_dokter,jns_perawatan_utd.tarif_tindakan_petugas,jns_perawatan_utd.kso,"+
                                 "jns_perawatan_utd.manajemen,jns_perawatan_utd.total_byr,penjab.png_jawab "+
                                 "from jns_perawatan_utd inner join penjab on penjab.kd_pj=jns_perawatan_utd.kd_pj where "+
-                                " jns_perawatan_utd.status='1' and jns_perawatan_utd.kd_jenis_prw like '%"+TCari.getText().trim()+"%' or "+
-                                " jns_perawatan_utd.status='1' and jns_perawatan_utd.nm_perawatan like '%"+TCari.getText().trim()+"%' or "+
-                                " jns_perawatan_utd.status='1' and penjab.png_jawab like '%"+TCari.getText().trim()+"%' "+
+                                " jns_perawatan_utd.status='1' and jns_perawatan_utd.kd_jenis_prw like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " jns_perawatan_utd.status='1' and jns_perawatan_utd.nm_perawatan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " jns_perawatan_utd.status='1' and penjab.png_jawab like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
                                 "order by jns_perawatan_utd.kd_jenis_prw",param);
                         break;
                 }

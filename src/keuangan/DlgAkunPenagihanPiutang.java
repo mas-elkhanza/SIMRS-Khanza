@@ -829,7 +829,7 @@ public class DlgAkunPenagihanPiutang extends javax.swing.JDialog {
                                 "select akun_penagihan_piutang.kd_rek,rekening.nm_rek,akun_penagihan_piutang.nama_bank, "+
                                 "akun_penagihan_piutang.atas_nama,akun_penagihan_piutang.no_rek from akun_penagihan_piutang inner join rekening "+
                                 "on akun_penagihan_piutang.kd_rek=rekening.kd_rek "+
-                                "where akun_penagihan_piutang.nama_bank like '%"+TCari.getText().trim()+"%' or rekening.nm_rek like '%"+TCari.getText().trim()+"%' order by akun_penagihan_piutang.atas_nama",param);
+                                "where akun_penagihan_piutang.nama_bank like '%"+Valid.SetCari(TCari.getText().trim())+"%' or rekening.nm_rek like '%"+Valid.SetCari(TCari.getText().trim())+"%' order by akun_penagihan_piutang.atas_nama",param);
                         break;
                 }
             }catch(Exception e){

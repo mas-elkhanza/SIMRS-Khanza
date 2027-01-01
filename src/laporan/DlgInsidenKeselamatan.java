@@ -771,10 +771,10 @@ public final class DlgInsidenKeselamatan extends javax.swing.JDialog {
                             param.put("emailrs",akses.getemailrs());
                             param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptInsidenKeselamatan.jasper","report","::[ Master Insiden Kecelakaan ]::",
-                            "select * from insiden_keselamatan where kode_insiden like '%"+TCari.getText().trim()+"%' or "+
-                            "nama_insiden like '%"+TCari.getText().trim()+"%' or "+
-                            "jenis_insiden like '%"+TCari.getText().trim()+"%' or "+
-                            "dampak like '%"+TCari.getText().trim()+"%' "+
+                            "select * from insiden_keselamatan where kode_insiden like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                            "nama_insiden like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                            "jenis_insiden like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                            "dampak like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
                             "order by kode_insiden",param);
                         break;
                 }

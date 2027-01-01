@@ -1020,7 +1020,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
          try{
              notagihan="";status="";petugas="";cari="";
              if(!NoTagihan.getText().trim().equals("")){
-                 notagihan=" and titip_faktur.no_tagihan like '%"+NoTagihan.getText()+"%' ";
+                 notagihan=" and titip_faktur.no_tagihan like '%"+Valid.SetCari(NoTagihan.getText())+"%' ";
              }
              
              tanggal=" titip_faktur.tanggal between '"+Valid.SetTgl(Tanggal1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tanggal2.getSelectedItem()+"")+"' ";
@@ -1034,7 +1034,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
              }
              
              if(!TCari.getText().trim().equals("")){
-                 cari=" and (titip_faktur.no_tagihan like '%"+TCari.getText()+"%' or petugas.nama like '%"+TCari.getText()+"%' or titip_faktur.keterangan like '%"+TCari.getText()+"%' or detail_titip_faktur.no_faktur like '%"+TCari.getText()+"%' or datasuplier.nama_suplier like '%"+TCari.getText()+"%' ) ";
+                 cari=" and (titip_faktur.no_tagihan like '%"+Valid.SetCari(TCari.getText())+"%' or petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%' or titip_faktur.keterangan like '%"+Valid.SetCari(TCari.getText())+"%' or detail_titip_faktur.no_faktur like '%"+Valid.SetCari(TCari.getText())+"%' or datasuplier.nama_suplier like '%"+Valid.SetCari(TCari.getText())+"%' ) ";
              }
              
              ps=koneksi.prepareStatement(

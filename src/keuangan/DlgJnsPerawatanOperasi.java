@@ -1765,10 +1765,10 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
                                    "paket_operasi.omloop+paket_operasi.omloop2+paket_operasi.omloop3+paket_operasi.omloop4+paket_operasi.omloop5+"+
                                    "paket_operasi.sarpras+paket_operasi.dokter_pjanak+paket_operasi.dokter_umum) as jumlah "+
                                "from paket_operasi inner join penjab on penjab.kd_pj=paket_operasi.kd_pj "+
-                               "where paket_operasi.status='1' and paket_operasi.kode_paket like '%"+TCari.getText()+"%' or "+
-                               "paket_operasi.status='1' and paket_operasi.nm_perawatan like '%"+TCari.getText()+"%' or "+
-                               "paket_operasi.status='1' and paket_operasi.kelas like '%"+TCari.getText()+"%' or "+
-                               "paket_operasi.status='1' and penjab.png_jawab like '%"+TCari.getText()+"%' order by paket_operasi.kode_paket ",param);
+                               "where paket_operasi.status='1' and paket_operasi.kode_paket like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                               "paket_operasi.status='1' and paket_operasi.nm_perawatan like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                               "paket_operasi.status='1' and paket_operasi.kelas like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                               "paket_operasi.status='1' and penjab.png_jawab like '%"+Valid.SetCari(TCari.getText())+"%' order by paket_operasi.kode_paket ",param);
                         break;
                 }
             }catch(Exception e){

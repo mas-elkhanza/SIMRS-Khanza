@@ -910,7 +910,7 @@ public class UTDKomponenDarah extends javax.swing.JDialog {
                             param.put("emailrs",akses.getemailrs());   
                             param.put("logo",cachelogo.getLogo()); 
                         Valid.MyReportqry("rptKomponenDarah.jasper","report","::[ Data Komponen Darah ]::",
-                                "select * from utd_komponen_darah where kode like '%"+TCari.getText().trim()+"%' or nama like '%"+TCari.getText().trim()+"%' order by nama",param);
+                                "select * from utd_komponen_darah where kode like '%"+Valid.SetCari(TCari.getText().trim())+"%' or nama like '%"+Valid.SetCari(TCari.getText().trim())+"%' order by nama",param);
                         break;
                 }
             }catch(Exception e){

@@ -1007,7 +1007,7 @@ public final class DlgAuditPenangananDarah extends javax.swing.JDialog {
                                 "audit_penanganan_darah.melakukan_kebersihan_tangan_setelah_prosedur from audit_penanganan_darah "+
                                 "inner join ruang_audit_kepatuhan on audit_penanganan_darah.id_ruang=ruang_audit_kepatuhan.id_ruang where audit_penanganan_darah.tanggal between "+
                                 "'"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' "+
-                                "and (audit_penanganan_darah.id_ruang like '%"+TCari.getText().trim()+"%' or ruang_audit_kepatuhan.nama_ruang like '%"+TCari.getText().trim()+"%') order by audit_penanganan_darah.tanggal",param);
+                                "and (audit_penanganan_darah.id_ruang like '%"+Valid.SetCari(TCari.getText().trim())+"%' or ruang_audit_kepatuhan.nama_ruang like '%"+Valid.SetCari(TCari.getText().trim())+"%') order by audit_penanganan_darah.tanggal",param);
                         }  
                         break;
                 }

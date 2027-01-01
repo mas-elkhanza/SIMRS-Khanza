@@ -1219,10 +1219,10 @@ public final class RMCatatanADIMEGizi extends javax.swing.JDialog {
                                 "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                                 "inner join petugas on catatan_adime_gizi.nip=petugas.nip where "+
                                 "catatan_adime_gizi.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' and "+
-                                "(reg_periksa.no_rawat like '%"+TCari.getText().trim()+"%' or pasien.no_rkm_medis like '%"+TCari.getText().trim()+"%' or pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
-                                "catatan_adime_gizi.asesmen like '%"+TCari.getText().trim()+"%' or catatan_adime_gizi.diagnosis like '%"+TCari.getText().trim()+"%' or catatan_adime_gizi.intervensi like '%"+TCari.getText().trim()+"%' or "+
-                                "catatan_adime_gizi.monitoring like '%"+TCari.getText().trim()+"%' or catatan_adime_gizi.evaluasi like '%"+TCari.getText().trim()+"%' or catatan_adime_gizi.instruksi like '%"+TCari.getText().trim()+"%' or "+
-                                "catatan_adime_gizi.nip like '%"+TCari.getText().trim()+"%' or petugas.nama like '%"+TCari.getText().trim()+"%') order by catatan_adime_gizi.tanggal ",param);
+                                "(reg_periksa.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pasien.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "catatan_adime_gizi.asesmen like '%"+Valid.SetCari(TCari.getText().trim())+"%' or catatan_adime_gizi.diagnosis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or catatan_adime_gizi.intervensi like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "catatan_adime_gizi.monitoring like '%"+Valid.SetCari(TCari.getText().trim())+"%' or catatan_adime_gizi.evaluasi like '%"+Valid.SetCari(TCari.getText().trim())+"%' or catatan_adime_gizi.instruksi like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "catatan_adime_gizi.nip like '%"+Valid.SetCari(TCari.getText().trim())+"%' or petugas.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%') order by catatan_adime_gizi.tanggal ",param);
                         }
                         break;
                 }

@@ -805,7 +805,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             }
             
             if(!TCari.getText().trim().equals("")){
-                cari=" and (dapur_titip_faktur.no_tagihan like '%"+TCari.getText()+"%' or petugas.nama like '%"+TCari.getText()+"%' or dapur_titip_faktur.keterangan like '%"+TCari.getText()+"%' or dapur_detail_titip_faktur.no_faktur like '%"+TCari.getText()+"%' or dapursuplier.nama_suplier like '%"+TCari.getText()+"%' ) ";
+                cari=" and (dapur_titip_faktur.no_tagihan like '%"+Valid.SetCari(TCari.getText())+"%' or petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%' or dapur_titip_faktur.keterangan like '%"+Valid.SetCari(TCari.getText())+"%' or dapur_detail_titip_faktur.no_faktur like '%"+Valid.SetCari(TCari.getText())+"%' or dapursuplier.nama_suplier like '%"+Valid.SetCari(TCari.getText())+"%' ) ";
             }
             
             ps=koneksi.prepareStatement(

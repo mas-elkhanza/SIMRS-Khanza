@@ -1158,7 +1158,7 @@ public final class DlgAuditSterilisasiAlat extends javax.swing.JDialog {
                                 "audit_sterilisasi_alat.audit10,audit_sterilisasi_alat.audit11 from audit_sterilisasi_alat "+
                                 "inner join ruang_audit_kepatuhan on audit_sterilisasi_alat.id_ruang=ruang_audit_kepatuhan.id_ruang where audit_sterilisasi_alat.tanggal between "+
                                 "'"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' "+
-                                "and (audit_sterilisasi_alat.id_ruang like '%"+TCari.getText().trim()+"%' or ruang_audit_kepatuhan.nama_ruang like '%"+TCari.getText().trim()+"%') order by audit_sterilisasi_alat.tanggal",param);
+                                "and (audit_sterilisasi_alat.id_ruang like '%"+Valid.SetCari(TCari.getText().trim())+"%' or ruang_audit_kepatuhan.nama_ruang like '%"+Valid.SetCari(TCari.getText().trim())+"%') order by audit_sterilisasi_alat.tanggal",param);
                         }  
                         break;
                 }

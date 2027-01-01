@@ -1147,9 +1147,9 @@ public final class SuratKewaspadaanKesehatan extends javax.swing.JDialog {
                                  "surat_kewaspadaan_kesehatan.tanggalperiksa,surat_kewaspadaan_kesehatan.keluhan_saat_ini,reg_periksa.kd_dokter,dokter.nm_dokter,surat_kewaspadaan_kesehatan.keperluan "+                  
                                  "from surat_kewaspadaan_kesehatan inner join reg_periksa on surat_kewaspadaan_kesehatan.no_rawat=reg_periksa.no_rawat "+
                                  "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join dokter on dokter.kd_dokter=reg_periksa.kd_dokter "+
-                                 "where "+tgl+"and (no_surat like '%"+TCari.getText().trim()+"%' or surat_kewaspadaan_kesehatan.no_rawat like '%"+TCari.getText().trim()+"%' or "+
-                                 "reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or  pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
-                                 "surat_kewaspadaan_kesehatan.tanggalperiksa like '%"+TCari.getText().trim()+"%' or surat_kewaspadaan_kesehatan.keperluan like '%"+TCari.getText().trim()+"%') "+                    
+                                 "where "+tgl+"and (no_surat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or surat_kewaspadaan_kesehatan.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                 "reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or  pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                 "surat_kewaspadaan_kesehatan.tanggalperiksa like '%"+Valid.SetCari(TCari.getText().trim())+"%' or surat_kewaspadaan_kesehatan.keperluan like '%"+Valid.SetCari(TCari.getText().trim())+"%') "+                    
                                  "order by surat_kewaspadaan_kesehatan.no_surat",param);
                         }
             
@@ -1622,9 +1622,9 @@ public final class SuratKewaspadaanKesehatan extends javax.swing.JDialog {
                      "surat_kewaspadaan_kesehatan.tanggalperiksa,surat_kewaspadaan_kesehatan.keluhan_saat_ini,reg_periksa.kd_dokter,dokter.nm_dokter,surat_kewaspadaan_kesehatan.keperluan "+                  
                      "from surat_kewaspadaan_kesehatan inner join reg_periksa on surat_kewaspadaan_kesehatan.no_rawat=reg_periksa.no_rawat "+
                      "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join dokter on dokter.kd_dokter=reg_periksa.kd_dokter "+
-                     "where "+tgl+"and (no_surat like '%"+TCari.getText().trim()+"%' or surat_kewaspadaan_kesehatan.no_rawat like '%"+TCari.getText().trim()+"%' or "+
-                     "reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or  pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
-                     "surat_kewaspadaan_kesehatan.tanggalperiksa like '%"+TCari.getText().trim()+"%' or surat_kewaspadaan_kesehatan.keperluan like '%"+TCari.getText().trim()+"%') "+                    
+                     "where "+tgl+"and (no_surat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or surat_kewaspadaan_kesehatan.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                     "reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or  pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                     "surat_kewaspadaan_kesehatan.tanggalperiksa like '%"+Valid.SetCari(TCari.getText().trim())+"%' or surat_kewaspadaan_kesehatan.keperluan like '%"+Valid.SetCari(TCari.getText().trim())+"%') "+                    
                      "order by surat_kewaspadaan_kesehatan.no_surat");
             }
                 

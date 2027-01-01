@@ -1074,9 +1074,9 @@ public final class RMDataMonitoringAsuhanGizi extends javax.swing.JDialog {
                                 "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                                 "inner join petugas on monitoring_asuhan_gizi.nip=petugas.nip where "+
                                 "monitoring_asuhan_gizi.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' and "+
-                                "(reg_periksa.no_rawat like '%"+TCari.getText().trim()+"%' or pasien.no_rkm_medis like '%"+TCari.getText().trim()+"%' or pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
-                                "monitoring_asuhan_gizi.monitoring like '%"+TCari.getText().trim()+"%' or monitoring_asuhan_gizi.evaluasi like '%"+TCari.getText().trim()+"%' or monitoring_asuhan_gizi.nip like '%"+TCari.getText().trim()+"%' or "+
-                                "petugas.nama like '%"+TCari.getText().trim()+"%') order by monitoring_asuhan_gizi.tanggal ",param);
+                                "(reg_periksa.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pasien.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "monitoring_asuhan_gizi.monitoring like '%"+Valid.SetCari(TCari.getText().trim())+"%' or monitoring_asuhan_gizi.evaluasi like '%"+Valid.SetCari(TCari.getText().trim())+"%' or monitoring_asuhan_gizi.nip like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "petugas.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%') order by monitoring_asuhan_gizi.tanggal ",param);
                         }
                         break;
                 }

@@ -1179,9 +1179,9 @@ public class INACBGPerawatanCorona extends javax.swing.JDialog {
                                 "perawatan_corona.episodes6,perawatan_corona.covid19_cc_ind from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                                 "inner join perawatan_corona on perawatan_corona.no_rawat=reg_periksa.no_rawat where "+
                                 "reg_periksa.tgl_registrasi between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' "+
-                                (TCari.getText().trim().equals("")?"":"and (reg_periksa.no_rawat like '%"+TCari.getText().trim()+"%' or reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' "+
-                                "or pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or perawatan_corona.covid19_status_cd like '%"+TCari.getText().trim()+"%' or "+
-                                "perawatan_corona.nomor_kartu_t like '%"+TCari.getText().trim()+"%') ")+"order by reg_periksa.tgl_registrasi",param);
+                                (TCari.getText().trim().equals("")?"":"and (reg_periksa.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                "or pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or perawatan_corona.covid19_status_cd like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "perawatan_corona.nomor_kartu_t like '%"+Valid.SetCari(TCari.getText().trim())+"%') ")+"order by reg_periksa.tgl_registrasi",param);
                         break;
                 }
             }catch(Exception e){

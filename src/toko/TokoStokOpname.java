@@ -803,11 +803,11 @@ public final class TokoStokOpname extends javax.swing.JDialog {
                         Valid.MyReportqry("rptOpnameToko.jasper","report","::[ Stok Opname Toko ]::","select tokoopname.kode_brng, tokobarang.nama_brng,tokoopname.dasar, tokobarang.kode_sat, tokoopname.tanggal, tokoopname.stok, "+
                               "tokoopname.real, tokoopname.selisih, tokoopname.nomihilang, tokoopname.keterangan, (tokoopname.real*tokoopname.dasar) as totalreal "+
                               "from tokoopname inner join tokobarang on tokoopname.kode_brng=tokobarang.kode_brng "+
-                              "where tokoopname.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and tokoopname.kode_brng like '%"+TCari.getText().trim()+"%' or "+
-                              "tokoopname.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and tokobarang.nama_brng like '%"+TCari.getText().trim()+"%' or "+
-                              "tokoopname.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and tokoopname.kode_brng like '%"+TCari.getText().trim()+"%' or "+
-                              "tokoopname.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and tokobarang.kode_sat like '%"+TCari.getText().trim()+"%' or "+ 
-                              "tokoopname.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and tokoopname.keterangan like '%"+TCari.getText().trim()+"%' order by tokoopname.tanggal",param);
+                              "where tokoopname.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and tokoopname.kode_brng like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                              "tokoopname.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and tokobarang.nama_brng like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                              "tokoopname.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and tokoopname.kode_brng like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                              "tokoopname.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and tokobarang.kode_sat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+ 
+                              "tokoopname.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and tokoopname.keterangan like '%"+Valid.SetCari(TCari.getText().trim())+"%' order by tokoopname.tanggal",param);
                         break;
                 }
             }catch(Exception e){

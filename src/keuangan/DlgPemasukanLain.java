@@ -1045,9 +1045,9 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
                             "from pemasukan_lain inner join petugas inner join kategori_pemasukan_lain on pemasukan_lain.nip=petugas.nip "+
                             "and pemasukan_lain.kode_kategori=kategori_pemasukan_lain.kode_kategori where "+
                             "pemasukan_lain.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' "+
-                            (TCari.getText().trim().equals("")?"":" and (pemasukan_lain.keperluan like '%"+TCari.getText().trim()+"%' or pemasukan_lain.keterangan like '%"+TCari.getText().trim()+"%' or "+
-                            "pemasukan_lain.nip like '%"+TCari.getText().trim()+"%' or petugas.nama like '%"+TCari.getText().trim()+"%' or pemasukan_lain.kode_kategori like '%"+TCari.getText().trim()+"%' or "+
-                            "kategori_pemasukan_lain.nama_kategori like '%"+TCari.getText().trim()+"%' or pemasukan_lain.no_masuk like '%"+TCari.getText().trim()+"%') ")+
+                            (TCari.getText().trim().equals("")?"":" and (pemasukan_lain.keperluan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pemasukan_lain.keterangan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                            "pemasukan_lain.nip like '%"+Valid.SetCari(TCari.getText().trim())+"%' or petugas.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pemasukan_lain.kode_kategori like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                            "kategori_pemasukan_lain.nama_kategori like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pemasukan_lain.no_masuk like '%"+Valid.SetCari(TCari.getText().trim())+"%') ")+
                             "order by pemasukan_lain.tanggal ",param);
                         break;
                 }

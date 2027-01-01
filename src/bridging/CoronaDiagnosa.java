@@ -1097,9 +1097,9 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                                 "pasien_corona.tgl_masuk,diagnosa_corona.kode_icd,diagnosa_corona.nama_penyakit,diagnosa_corona.status "+
                                 "from pasien_corona inner join diagnosa_corona on pasien_corona.no_rkm_medis=diagnosa_corona.no_rkm_medis "+
                                 "where pasien_corona.tgl_masuk between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' "+
-                                (TCari2.getText().trim().equals("")?"":"and (pasien_corona.no_pengenal like '%"+TCari2.getText().trim()+"%' or pasien_corona.no_rkm_medis like '%"+TCari2.getText().trim()+"%' or "+
-                                "pasien_corona.nama_lengkap like '%"+TCari2.getText().trim()+"%' or diagnosa_corona.kode_icd like '%"+TCari2.getText().trim()+"%' or diagnosa_corona.nama_penyakit like '%"+TCari2.getText().trim()+"%' or "+
-                                "diagnosa_corona.status like '%"+TCari2.getText().trim()+"%') ")+
+                                (TCari2.getText().trim().equals("")?"":"and (pasien_corona.no_pengenal like '%"+Valid.SetCari(TCari2.getText().trim())+"%' or pasien_corona.no_rkm_medis like '%"+Valid.SetCari(TCari2.getText().trim())+"%' or "+
+                                "pasien_corona.nama_lengkap like '%"+Valid.SetCari(TCari2.getText().trim())+"%' or diagnosa_corona.kode_icd like '%"+Valid.SetCari(TCari2.getText().trim())+"%' or diagnosa_corona.nama_penyakit like '%"+Valid.SetCari(TCari2.getText().trim())+"%' or "+
+                                "diagnosa_corona.status like '%"+Valid.SetCari(TCari2.getText().trim())+"%') ")+
                                 "order by tgl_masuk",param);
                         break;
                 }

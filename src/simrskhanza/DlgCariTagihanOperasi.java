@@ -4805,11 +4805,11 @@ private void MnHapusObatOperasiActionPerformed(java.awt.event.ActionEvent evt) {
             sql="select operasi.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,operasi.jenis_anasthesi,"+
                 "operasi.tgl_operasi from operasi inner join reg_periksa on operasi.no_rawat=reg_periksa.no_rawat "+
                 "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                " where "+tanggal+mem+norawat+" and operasi.no_rawat like '%"+TCari.getText()+"%' or "+
-                tanggal+mem+norawat+" and reg_periksa.no_rkm_medis like '%"+TCari.getText()+"%' or "+
-                tanggal+mem+norawat+" and pasien.nm_pasien like '%"+TCari.getText()+"%' or "+
-                tanggal+mem+norawat+" and operasi.tgl_operasi like '%"+TCari.getText()+"%' or "+
-                tanggal+mem+norawat+" and operasi.jenis_anasthesi like '%"+TCari.getText()+"%'  "+                   
+                " where "+tanggal+mem+norawat+" and operasi.no_rawat like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                tanggal+mem+norawat+" and reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                tanggal+mem+norawat+" and pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                tanggal+mem+norawat+" and operasi.tgl_operasi like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                tanggal+mem+norawat+" and operasi.jenis_anasthesi like '%"+Valid.SetCari(TCari.getText())+"%'  "+                   
                 " group by operasi.no_rawat,operasi.tgl_operasi order by operasi.tgl_operasi,operasi.no_rawat ";
         }
             

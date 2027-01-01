@@ -1376,15 +1376,15 @@ public final class DlgRujuk extends javax.swing.JDialog {
                             "on rujuk.no_rawat=reg_periksa.no_rawat "+
                             "and reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                             "and rujuk.kd_dokter=dokter.kd_dokter "+
-                            "where "+tgl+"and no_rujuk like '%"+TCari.getText().trim()+"%' or "+
-                            tgl+"and rujuk.no_rawat like '%"+TCari.getText().trim()+"%' or "+
-                            tgl+"and reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or "+
-                            tgl+"and pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
-                            tgl+"and rujuk.rujuk_ke like '%"+TCari.getText().trim()+"%' or "+
-                            tgl+"and rujuk.tgl_rujuk like '%"+TCari.getText().trim()+"%' or "+
-                            tgl+"and rujuk.keterangan_diagnosa like '%"+TCari.getText().trim()+"%' or "+
-                            tgl+"and rujuk.kd_dokter like '%"+TCari.getText().trim()+"%' or "+
-                            tgl+"and dokter.nm_dokter like '%"+TCari.getText().trim()+"%' "+
+                            "where "+tgl+"and no_rujuk like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                            tgl+"and rujuk.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                            tgl+"and reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                            tgl+"and pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                            tgl+"and rujuk.rujuk_ke like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                            tgl+"and rujuk.tgl_rujuk like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                            tgl+"and rujuk.keterangan_diagnosa like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                            tgl+"and rujuk.kd_dokter like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                            tgl+"and dokter.nm_dokter like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
                             " order by rujuk.no_rujuk",param);
                         break;
                 }
@@ -2156,10 +2156,10 @@ private void NmDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                 "on rujuk.no_rawat=reg_periksa.no_rawat "+
                 "and reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                 "and rujuk.kd_dokter=dokter.kd_dokter "+
-                "where "+tgl+" and (no_rujuk like '%"+TCari.getText().trim()+"%' or rujuk.no_rawat like '%"+TCari.getText().trim()+"%' or "+
-                "reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
-                "rujuk.rujuk_ke like '%"+TCari.getText().trim()+"%' or rujuk.keterangan_diagnosa like '%"+TCari.getText().trim()+"%' or "+
-                "rujuk.kd_dokter like '%"+TCari.getText().trim()+"%' or dokter.nm_dokter like '%"+TCari.getText().trim()+"%') "+
+                "where "+tgl+" and (no_rujuk like '%"+Valid.SetCari(TCari.getText().trim())+"%' or rujuk.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                "reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                "rujuk.rujuk_ke like '%"+Valid.SetCari(TCari.getText().trim())+"%' or rujuk.keterangan_diagnosa like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                "rujuk.kd_dokter like '%"+Valid.SetCari(TCari.getText().trim())+"%' or dokter.nm_dokter like '%"+Valid.SetCari(TCari.getText().trim())+"%') "+
                 " order by rujuk.no_rujuk";
             ps=koneksi.prepareStatement(sql);
             try {

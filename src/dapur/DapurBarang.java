@@ -872,9 +872,9 @@ public final class DapurBarang extends javax.swing.JDialog {
                             Valid.MyReportqry("rptBarangDapur.jasper","report","::[ Data Barang Dapur Kering & Basah ]::",
                                 "select dapurbarang.kode_brng, dapurbarang.nama_brng, kodesatuan.satuan, dapurbarang.jenis,dapurbarang.stok,"+
                                 "dapurbarang.harga from dapurbarang inner join kodesatuan on dapurbarang.kode_sat=kodesatuan.kode_sat "+
-                                "where dapurbarang.status='1' and (dapurbarang.kode_brng like '%"+TCari.getText().trim()+"%' "+
-                                "or dapurbarang.nama_brng like '%"+TCari.getText().trim()+"%' or kodesatuan.satuan like '%"+TCari.getText().trim()+"%' "+
-                                "or dapurbarang.jenis like '%"+TCari.getText().trim()+"%') order by dapurbarang.kode_brng",param);
+                                "where dapurbarang.status='1' and (dapurbarang.kode_brng like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                "or dapurbarang.nama_brng like '%"+Valid.SetCari(TCari.getText().trim())+"%' or kodesatuan.satuan like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                "or dapurbarang.jenis like '%"+Valid.SetCari(TCari.getText().trim())+"%') order by dapurbarang.kode_brng",param);
                         break;
                 }
             }catch(Exception e){

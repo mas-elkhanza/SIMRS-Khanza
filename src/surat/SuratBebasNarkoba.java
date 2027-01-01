@@ -1520,12 +1520,12 @@ public final class SuratBebasNarkoba extends javax.swing.JDialog {
                                  "from surat_skbn inner join reg_periksa on surat_skbn.no_rawat=reg_periksa.no_rawat "+
                                  "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                                  "inner join dokter on surat_skbn.kd_dokter=dokter.kd_dokter "+
-                                 "where "+tgl+"and no_surat like '%"+TCari.getText().trim()+"%' or "+
-                                 tgl+"and surat_skbn.no_rawat like '%"+TCari.getText().trim()+"%' or "+
-                                 tgl+"and reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or "+
-                                 tgl+"and pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
-                                 tgl+"and surat_skbn.tanggalsurat like '%"+TCari.getText().trim()+"%' or "+
-                                 tgl+"and surat_skbn.kategori like '%"+TCari.getText().trim()+"%' "+
+                                 "where "+tgl+"and no_surat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                 tgl+"and surat_skbn.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                 tgl+"and reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                 tgl+"and pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                 tgl+"and surat_skbn.tanggalsurat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                 tgl+"and surat_skbn.kategori like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
                                  "order by surat_skbn.no_surat",param);
                         }
             
@@ -2757,12 +2757,12 @@ public final class SuratBebasNarkoba extends javax.swing.JDialog {
                      "from surat_skbn inner join reg_periksa on surat_skbn.no_rawat=reg_periksa.no_rawat "+
                      "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                      "inner join dokter on surat_skbn.kd_dokter=dokter.kd_dokter "+
-                     "where "+tgl+"and no_surat like '%"+TCari.getText().trim()+"%' or "+
-                     tgl+"and surat_skbn.no_rawat like '%"+TCari.getText().trim()+"%' or "+
-                     tgl+"and reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or "+
-                     tgl+"and pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
-                     tgl+"and surat_skbn.tanggalsurat like '%"+TCari.getText().trim()+"%' or "+
-                     tgl+"and surat_skbn.kategori like '%"+TCari.getText().trim()+"%' "+
+                     "where "+tgl+"and no_surat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                     tgl+"and surat_skbn.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                     tgl+"and reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                     tgl+"and pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                     tgl+"and surat_skbn.tanggalsurat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                     tgl+"and surat_skbn.kategori like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
                      "order by surat_skbn.no_surat");
             }
                 

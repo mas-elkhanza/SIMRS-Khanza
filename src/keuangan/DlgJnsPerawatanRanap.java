@@ -1316,12 +1316,12 @@ public final class DlgJnsPerawatanRanap extends javax.swing.JDialog {
                                "on jns_perawatan_inap.kd_kategori=kategori_perawatan.kd_kategori "+
                                "and bangsal.kd_bangsal=jns_perawatan_inap.kd_bangsal "+
                                "and penjab.kd_pj=jns_perawatan_inap.kd_pj where "+
-                                "jns_perawatan_inap.status='1' and jns_perawatan_inap.kd_jenis_prw like '%"+TCari.getText().trim()+"%' or "+
-                                " jns_perawatan_inap.status='1' and jns_perawatan_inap.nm_perawatan like '%"+TCari.getText().trim()+"%' or "+
-                                " jns_perawatan_inap.status='1' and kategori_perawatan.nm_kategori like '%"+TCari.getText().trim()+"%' or "+
-                                " jns_perawatan_inap.status='1' and penjab.png_jawab like '%"+TCari.getText().trim()+"%' or "+
-                                " jns_perawatan_inap.status='1' and jns_perawatan_inap.kelas like '%"+TCari.getText().trim()+"%' or "+
-                                " jns_perawatan_inap.status='1' and bangsal.nm_bangsal like '%"+TCari.getText().trim()+"%'  "+
+                                "jns_perawatan_inap.status='1' and jns_perawatan_inap.kd_jenis_prw like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " jns_perawatan_inap.status='1' and jns_perawatan_inap.nm_perawatan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " jns_perawatan_inap.status='1' and kategori_perawatan.nm_kategori like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " jns_perawatan_inap.status='1' and penjab.png_jawab like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " jns_perawatan_inap.status='1' and jns_perawatan_inap.kelas like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " jns_perawatan_inap.status='1' and bangsal.nm_bangsal like '%"+Valid.SetCari(TCari.getText().trim())+"%'  "+
                                 "order by jns_perawatan_inap.kd_jenis_prw ",param);
                         break;
                 }

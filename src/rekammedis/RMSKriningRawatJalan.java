@@ -1519,12 +1519,12 @@ public class RMSKriningRawatJalan extends javax.swing.JDialog {
                                 "skrining_rawat_jalan.keputusan,skrining_rawat_jalan.nip,petugas.nama from skrining_rawat_jalan inner join pasien "+
                                 "on skrining_rawat_jalan.no_rkm_medis=pasien.no_rkm_medis inner join petugas on skrining_rawat_jalan.nip=petugas.nip "+
                                 "where skrining_rawat_jalan.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' "+
-                                (TCari.getText().trim().equals("")?"":" and (skrining_rawat_jalan.no_rkm_medis like '%"+TCari.getText().trim()+"%' or "+
-                                "pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or pasien.nm_ibu like '%"+TCari.getText().trim()+"%' or "+
-                                "skrining_rawat_jalan.kesadaran like '%"+TCari.getText().trim()+"%' or skrining_rawat_jalan.pernapasan like '%"+TCari.getText().trim()+"%' or "+
-                                "skrining_rawat_jalan.nyeri_dada like '%"+TCari.getText().trim()+"%' or skrining_rawat_jalan.keputusan like '%"+TCari.getText().trim()+"%' or "+
-                                "skrining_rawat_jalan.nip like '%"+TCari.getText().trim()+"%' or skrining_rawat_jalan.batuk like '%"+TCari.getText().trim()+"%' or "+
-                                "petugas.nama like '%"+TCari.getText().trim()+"%')")+" order by skrining_rawat_jalan.tanggal desc",param);
+                                (TCari.getText().trim().equals("")?"":" and (skrining_rawat_jalan.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pasien.nm_ibu like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "skrining_rawat_jalan.kesadaran like '%"+Valid.SetCari(TCari.getText().trim())+"%' or skrining_rawat_jalan.pernapasan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "skrining_rawat_jalan.nyeri_dada like '%"+Valid.SetCari(TCari.getText().trim())+"%' or skrining_rawat_jalan.keputusan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "skrining_rawat_jalan.nip like '%"+Valid.SetCari(TCari.getText().trim())+"%' or skrining_rawat_jalan.batuk like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "petugas.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%')")+" order by skrining_rawat_jalan.tanggal desc",param);
                         break;
                 }
             }catch(Exception e){

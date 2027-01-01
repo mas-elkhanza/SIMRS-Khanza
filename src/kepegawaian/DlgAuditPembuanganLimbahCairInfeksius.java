@@ -1019,7 +1019,7 @@ public final class DlgAuditPembuanganLimbahCairInfeksius extends javax.swing.JDi
                                 "audit_pembuangan_limbah_cair_infeksius.audit6 from audit_pembuangan_limbah_cair_infeksius "+
                                 "inner join ruang_audit_kepatuhan on audit_pembuangan_limbah_cair_infeksius.id_ruang=ruang_audit_kepatuhan.id_ruang where audit_pembuangan_limbah_cair_infeksius.tanggal between "+
                                 "'"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' "+
-                                "and (audit_pembuangan_limbah_cair_infeksius.id_ruang like '%"+TCari.getText().trim()+"%' or ruang_audit_kepatuhan.nama_ruang like '%"+TCari.getText().trim()+"%') order by audit_pembuangan_limbah_cair_infeksius.tanggal",param);
+                                "and (audit_pembuangan_limbah_cair_infeksius.id_ruang like '%"+Valid.SetCari(TCari.getText().trim())+"%' or ruang_audit_kepatuhan.nama_ruang like '%"+Valid.SetCari(TCari.getText().trim())+"%') order by audit_pembuangan_limbah_cair_infeksius.tanggal",param);
                         }  
                         break;
                 }

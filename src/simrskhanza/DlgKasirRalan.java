@@ -11805,13 +11805,13 @@ private void MnDataPemberianObatActionPerformed(java.awt.event.ActionEvent evt) 
                                 "from reg_periksa inner join dokter on reg_periksa.kd_dokter=dokter.kd_dokter inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                                 "inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli inner join penjab on reg_periksa.kd_pj=penjab.kd_pj where  "+
                                 "reg_periksa.status_lanjut='Ralan' and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' "+tampildiagnosa+
-                                (semua?"":"and reg_periksa.kd_pj like '%"+caripenjab+"%' and poliklinik.nm_poli like '%"+CrPoli.getText()+"%' and dokter.nm_dokter like '%"+CrPtg.getText()+"%' and "+
+                                (semua?"":"and reg_periksa.kd_pj like '%"+caripenjab+"%' and poliklinik.nm_poli like '%"+Valid.SetCari(CrPoli.getText())+"%' and dokter.nm_dokter like '%"+Valid.SetCari(CrPtg.getText())+"%' and "+
                                 "reg_periksa.stts like '%"+cmbStatus.getSelectedItem().toString().replaceAll("Semua","")+"%' and reg_periksa.status_bayar like '%"+cmbStatusBayar.getSelectedItem().toString().replaceAll("Semua","")+"%' and "+
-                                "(reg_periksa.no_reg like '%"+TCari.getText().trim()+"%' or reg_periksa.no_rawat like '%"+TCari.getText().trim()+"%' or reg_periksa.tgl_registrasi like '%"+TCari.getText().trim()+"%' or "+
-                                "reg_periksa.kd_dokter like '%"+TCari.getText().trim()+"%' or dokter.nm_dokter like '%"+TCari.getText().trim()+"%' or reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or "+
-                                "pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or poliklinik.nm_poli like '%"+TCari.getText().trim()+"%' or reg_periksa.p_jawab like '%"+TCari.getText().trim()+"%' or "+
-                                "penjab.png_jawab like '%"+TCari.getText().trim()+"%' or reg_periksa.almt_pj like '%"+TCari.getText().trim()+"%' or reg_periksa.status_bayar like '%"+TCari.getText().trim()+"%' or "+
-                                "reg_periksa.hubunganpj like '%"+TCari.getText().trim()+"%' ) ")+terbitsep+
+                                "(reg_periksa.no_reg like '%"+Valid.SetCari(TCari.getText().trim())+"%' or reg_periksa.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or reg_periksa.tgl_registrasi like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "reg_periksa.kd_dokter like '%"+Valid.SetCari(TCari.getText().trim())+"%' or dokter.nm_dokter like '%"+Valid.SetCari(TCari.getText().trim())+"%' or reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or poliklinik.nm_poli like '%"+Valid.SetCari(TCari.getText().trim())+"%' or reg_periksa.p_jawab like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "penjab.png_jawab like '%"+Valid.SetCari(TCari.getText().trim())+"%' or reg_periksa.almt_pj like '%"+Valid.SetCari(TCari.getText().trim())+"%' or reg_periksa.status_bayar like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "reg_periksa.hubunganpj like '%"+Valid.SetCari(TCari.getText().trim())+"%' ) ")+terbitsep+
                                 "order by "+order,param);
                         break;
                 }

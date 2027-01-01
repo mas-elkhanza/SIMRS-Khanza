@@ -1360,9 +1360,9 @@ public final class KeuanganBayarPemesananDapur extends javax.swing.JDialog {
                                 "bayar_pemesanan_dapur.nip,petugas.nama from bayar_pemesanan_dapur inner join petugas on bayar_pemesanan_dapur.nip=petugas.nip "+
                                 "inner join dapurpemesanan on bayar_pemesanan_dapur.no_faktur=dapurpemesanan.no_faktur "+
                                 "inner join dapursuplier on dapurpemesanan.kode_suplier=dapursuplier.kode_suplier where "+
-                                "bayar_pemesanan_dapur.tgl_bayar between '"+Valid.SetTgl(TglCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(TglCari2.getSelectedItem()+"")+"' and dapursuplier.nama_suplier like '%"+nmsup.getText().trim()+"%' "+
-                                (TCari.getText().trim().equals("")?"":"and (bayar_pemesanan_dapur.no_faktur like '%"+TCari.getText().trim()+"%' or dapursuplier.nama_suplier like '%"+TCari.getText().trim()+"%' or bayar_pemesanan_dapur.nama_bayar like '%"+TCari.getText().trim()+"%' or "+
-                                "bayar_pemesanan_dapur.no_bukti like '%"+TCari.getText().trim()+"%' or bayar_pemesanan_dapur.keterangan like '%"+TCari.getText().trim()+"%' or petugas.nama like '%"+TCari.getText().trim()+"%') ")+"order by bayar_pemesanan_dapur.tgl_bayar",param);
+                                "bayar_pemesanan_dapur.tgl_bayar between '"+Valid.SetTgl(TglCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(TglCari2.getSelectedItem()+"")+"' and dapursuplier.nama_suplier like '%"+Valid.SetCari(nmsup.getText().trim())+"%' "+
+                                (TCari.getText().trim().equals("")?"":"and (bayar_pemesanan_dapur.no_faktur like '%"+Valid.SetCari(TCari.getText().trim())+"%' or dapursuplier.nama_suplier like '%"+Valid.SetCari(TCari.getText().trim())+"%' or bayar_pemesanan_dapur.nama_bayar like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "bayar_pemesanan_dapur.no_bukti like '%"+Valid.SetCari(TCari.getText().trim())+"%' or bayar_pemesanan_dapur.keterangan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or petugas.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%') ")+"order by bayar_pemesanan_dapur.tgl_bayar",param);
                         break;
                 }
             }catch(Exception e){

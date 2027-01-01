@@ -1055,10 +1055,10 @@ public final class TokoBarang extends javax.swing.JDialog {
                                     "tokobarang.stok,tokobarang.dasar,tokobarang.h_beli,tokobarang.distributor,tokobarang.grosir,tokobarang.retail "+
                                     "from tokobarang inner join kodesatuan on tokobarang.kode_sat=kodesatuan.kode_sat "+
                                     "inner join tokojenisbarang on tokobarang.jenis=tokojenisbarang.kd_jenis "+
-                                    "where tokobarang.status='1' and tokobarang.kode_brng like '%"+TCari.getText().trim()+"%' "+
-                                    "or tokobarang.status='1' and tokobarang.nama_brng like '%"+TCari.getText().trim()+"%' "+
-                                    "or tokobarang.status='1' and kodesatuan.satuan like '%"+TCari.getText().trim()+"%' "+
-                                    "or tokobarang.status='1' and tokojenisbarang.nm_jenis like '%"+TCari.getText().trim()+"%' order by tokobarang.kode_brng",param);
+                                    "where tokobarang.status='1' and tokobarang.kode_brng like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                    "or tokobarang.status='1' and tokobarang.nama_brng like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                    "or tokobarang.status='1' and kodesatuan.satuan like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                    "or tokobarang.status='1' and tokojenisbarang.nm_jenis like '%"+Valid.SetCari(TCari.getText().trim())+"%' order by tokobarang.kode_brng",param);
                             }
                     
                         break;

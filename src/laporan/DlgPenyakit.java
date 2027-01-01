@@ -1022,13 +1022,13 @@ public final class DlgPenyakit extends javax.swing.JDialog {
                             "kategori_penyakit.nm_kategori,kategori_penyakit.ciri_umum "+
                             "from kategori_penyakit inner join penyakit "+
                             "on penyakit.kd_ktg=kategori_penyakit.kd_ktg where  "+
-                            " penyakit.kd_penyakit like '%"+TCari.getText().trim()+"%' or "+
-                            " penyakit.nm_penyakit like '%"+TCari.getText().trim()+"%' or "+
-                            " penyakit.ciri_ciri like '%"+TCari.getText().trim()+"%' or "+
-                            " penyakit.keterangan like '%"+TCari.getText().trim()+"%' or "+
-                            " kategori_penyakit.nm_kategori like '%"+TCari.getText().trim()+"%' or "+
-                            " penyakit.status like '%"+TCari.getText().trim()+"%' or "+
-                            " kategori_penyakit.ciri_umum like '%"+TCari.getText().trim()+"%' "+
+                            " penyakit.kd_penyakit like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                            " penyakit.nm_penyakit like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                            " penyakit.ciri_ciri like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                            " penyakit.keterangan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                            " kategori_penyakit.nm_kategori like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                            " penyakit.status like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                            " kategori_penyakit.ciri_umum like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
                             "order by penyakit.kd_penyakit LIMIT "+awal+",500",param);
                         break;
                 }

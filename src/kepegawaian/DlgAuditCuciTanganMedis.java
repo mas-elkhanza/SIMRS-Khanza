@@ -982,7 +982,7 @@ public final class DlgAuditCuciTanganMedis extends javax.swing.JDialog {
                                 "audit_cuci_tangan_medis.setelah_kontak_dengan_pasien,audit_cuci_tangan_medis.setelah_kontak_dengan_lingkungan_pasien "+
                                 "from audit_cuci_tangan_medis inner join pegawai on audit_cuci_tangan_medis.nik=pegawai.nik where audit_cuci_tangan_medis.tanggal between "+
                                 "'"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' "+
-                                "and (audit_cuci_tangan_medis.nik like '%"+TCari.getText().trim()+"%' or pegawai.nama like '%"+TCari.getText().trim()+"%') order by audit_cuci_tangan_medis.tanggal",param);
+                                "and (audit_cuci_tangan_medis.nik like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pegawai.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%') order by audit_cuci_tangan_medis.tanggal",param);
                         }  
                         break;
                 }

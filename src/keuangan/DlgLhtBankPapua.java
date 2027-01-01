@@ -561,10 +561,10 @@ public final class DlgLhtBankPapua extends javax.swing.JDialog {
                         param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptHtHBankPapua.jasper","report","::[ Data Pembayaran Bank Papua ]::",
                            "select * from tagihan_bpd_papua where tagihan_bpd_papua.tgl_closing between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                           (TCari.getText().equals("")?"":"and (tagihan_bpd_papua.no_rkm_medis like '%"+TCari.getText().trim()+"%' or tagihan_bpd_papua.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
-                           "tagihan_bpd_papua.no_nota like '%"+TCari.getText().trim()+"%' or tagihan_bpd_papua.referensi like '%"+TCari.getText().trim()+"%' or tagihan_bpd_papua.no_rawat like '%"+TCari.getText().trim()+"%' or "+
-                           "tagihan_bpd_papua.status_lanjut like '%"+TCari.getText().trim()+"%' or tagihan_bpd_papua.status_bayar like '%"+TCari.getText().trim()+"%' or tagihan_bpd_papua.kasir like '%"+TCari.getText().trim()+"%' or "+
-                           "tagihan_bpd_papua.keterangan like '%"+TCari.getText().trim()+"%') ")+"order by tagihan_bpd_papua.tgl_closing",param);
+                           (TCari.getText().equals("")?"":"and (tagihan_bpd_papua.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or tagihan_bpd_papua.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                           "tagihan_bpd_papua.no_nota like '%"+Valid.SetCari(TCari.getText().trim())+"%' or tagihan_bpd_papua.referensi like '%"+Valid.SetCari(TCari.getText().trim())+"%' or tagihan_bpd_papua.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                           "tagihan_bpd_papua.status_lanjut like '%"+Valid.SetCari(TCari.getText().trim())+"%' or tagihan_bpd_papua.status_bayar like '%"+Valid.SetCari(TCari.getText().trim())+"%' or tagihan_bpd_papua.kasir like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                           "tagihan_bpd_papua.keterangan like '%"+Valid.SetCari(TCari.getText().trim())+"%') ")+"order by tagihan_bpd_papua.tgl_closing",param);
                         break;
                 }
             }catch(Exception e){

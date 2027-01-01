@@ -755,8 +755,8 @@ public final class IPSRSJenis extends javax.swing.JDialog {
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());   
                         Valid.MyReportqry("rptIpsrsJenis.jasper","report","::[ Data Jenis Barang ]::","select kd_jenis, nm_jenis "+
-                            " from ipsrsjenisbarang where  kd_jenis like '%"+TCari.getText().trim()+"%' or "+
-                            " nm_jenis like '%"+TCari.getText().trim()+"%' order by kd_jenis",param);
+                            " from ipsrsjenisbarang where  kd_jenis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                            " nm_jenis like '%"+Valid.SetCari(TCari.getText().trim())+"%' order by kd_jenis",param);
                         break;
                 }
             }catch(Exception e){

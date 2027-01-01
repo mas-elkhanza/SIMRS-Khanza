@@ -3254,17 +3254,17 @@ public class DlgIKBBayi extends javax.swing.JDialog {
                                "inner join kelurahan inner join kecamatan inner join kabupaten "+
                                "on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai.nik "+
                                "and pasien.kd_kel=kelurahan.kd_kel and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab "+
-                               "where "+jkelcari+tglcari+" pasien.no_rkm_medis like '%"+TCari.getText().trim()+"%' "+
-                               "or "+jkelcari+tglcari+" pasien.nm_pasien like '%"+TCari.getText().trim()+"%' "+
-                               "or "+jkelcari+tglcari+" pasien.tgl_lahir like '%"+TCari.getText().trim()+"%' "+
-                               "or "+jkelcari+tglcari+" pasien.namakeluarga like '%"+TCari.getText().trim()+"%' "+
-                               "or "+jkelcari+tglcari+" pasien.alamat like '%"+TCari.getText().trim()+"%' "+
-                               "or "+jkelcari+tglcari+" pegawai.nama like '%"+TCari.getText().trim()+"%' "+
-                               "or "+jkelcari+tglcari+" pasien_bayi.diagnosa like '%"+TCari.getText().trim()+"%' "+
-                               "or "+jkelcari+tglcari+" pasien.nm_ibu like '%"+TCari.getText().trim()+"%' "+
-                               "or "+jkelcari+tglcari+" pasien_bayi.proses_lahir like '%"+TCari.getText().trim()+"%' "+
-                               "or "+jkelcari+tglcari+" pasien_bayi.penyulit_kehamilan like '%"+TCari.getText().trim()+"%' "+
-                               "or "+jkelcari+tglcari+" pasien_bayi.ketuban like '%"+TCari.getText().trim()+"%'  order by pasien.no_rkm_medis desc";               
+                               "where "+jkelcari+tglcari+" pasien.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                               "or "+jkelcari+tglcari+" pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                               "or "+jkelcari+tglcari+" pasien.tgl_lahir like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                               "or "+jkelcari+tglcari+" pasien.namakeluarga like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                               "or "+jkelcari+tglcari+" pasien.alamat like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                               "or "+jkelcari+tglcari+" pegawai.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                               "or "+jkelcari+tglcari+" pasien_bayi.diagnosa like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                               "or "+jkelcari+tglcari+" pasien.nm_ibu like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                               "or "+jkelcari+tglcari+" pasien_bayi.proses_lahir like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                               "or "+jkelcari+tglcari+" pasien_bayi.penyulit_kehamilan like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                               "or "+jkelcari+tglcari+" pasien_bayi.ketuban like '%"+Valid.SetCari(TCari.getText().trim())+"%'  order by pasien.no_rkm_medis desc";               
                             Valid.MyReportqry("rptPasienbayi.jasper","report","::[ Data Bayi ]::",sql,param);            
                         break;
                 }
@@ -5518,12 +5518,12 @@ private void MnKartuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                    "inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel "+
                    "inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec "+
                    "inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab "+
-                   "where "+jkelcari+tglcari+" (pasien.no_rkm_medis like '%"+TCari.getText().trim()+"%' "+
-                   "or pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or pasien.tgl_lahir like '%"+TCari.getText().trim()+"%' "+
-                   "or pasien.namakeluarga like '%"+TCari.getText().trim()+"%' or pasien.alamat like '%"+TCari.getText().trim()+"%' "+
-                   "or pegawai.nama like '%"+TCari.getText().trim()+"%' or pasien_bayi.diagnosa like '%"+TCari.getText().trim()+"%' "+
-                   "or pasien.nm_ibu like '%"+TCari.getText().trim()+"%' or pasien_bayi.proses_lahir like '%"+TCari.getText().trim()+"%' "+
-                   "or pasien_bayi.penyulit_kehamilan like '%"+TCari.getText().trim()+"%' or pasien_bayi.ketuban like '%"+TCari.getText().trim()+"%') "+
+                   "where "+jkelcari+tglcari+" (pasien.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                   "or pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pasien.tgl_lahir like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                   "or pasien.namakeluarga like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pasien.alamat like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                   "or pegawai.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pasien_bayi.diagnosa like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                   "or pasien.nm_ibu like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pasien_bayi.proses_lahir like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                   "or pasien_bayi.penyulit_kehamilan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pasien_bayi.ketuban like '%"+Valid.SetCari(TCari.getText().trim())+"%') "+
                    "order by pasien.no_rkm_medis desc");
             try {
                 rs=ps.executeQuery();

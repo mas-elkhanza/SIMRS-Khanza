@@ -821,7 +821,7 @@ public final class PengumumanEPasien extends javax.swing.JDialog {
                                "select pengumuman_epasien.nik,pegawai.nama,pengumuman_epasien.tanggal,pengumuman_epasien.pengumuman "+
                                "from pengumuman_epasien inner join pegawai on pengumuman_epasien.nik=pegawai.nik where "+
                                "pengumuman_epasien.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' "+
-                               "and (pengumuman_epasien.nik like '%"+TCari.getText().trim()+"%' or pegawai.nama like '%"+TCari.getText().trim()+"%' or pengumuman_epasien.pengumuman like '%"+TCari.getText().trim()+"%') "+
+                               "and (pengumuman_epasien.nik like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pegawai.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pengumuman_epasien.pengumuman like '%"+Valid.SetCari(TCari.getText().trim())+"%') "+
                                "order by pengumuman_epasien.tanggal desc",param);
                         break;
                 }

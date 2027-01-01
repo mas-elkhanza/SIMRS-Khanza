@@ -574,11 +574,11 @@ public final class DlgLhtPembayaranPihakKe3BankMandiri extends javax.swing.JDial
                            "from pembayaran_pihak_ke3_bankmandiri inner join metode_pembayaran_bankmandiri on metode_pembayaran_bankmandiri.kode_metode=pembayaran_pihak_ke3_bankmandiri.kode_metode "+
                            "inner join bank_tujuan_transfer_bankmandiri on bank_tujuan_transfer_bankmandiri.kode_bank=pembayaran_pihak_ke3_bankmandiri.kode_bank where "+
                            "pembayaran_pihak_ke3_bankmandiri.tgl_pembayaran between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:01' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59' "+
-                           (TCari.getText().equals("")?"":"and (pembayaran_pihak_ke3_bankmandiri.nomor_pembayaran like '%"+TCari.getText().trim()+"%' or pembayaran_pihak_ke3_bankmandiri.no_rekening_tujuan like '%"+TCari.getText().trim()+"%' "+
-                           "or pembayaran_pihak_ke3_bankmandiri.atas_nama_rekening_tujuan like '%"+TCari.getText().trim()+"%' or pembayaran_pihak_ke3_bankmandiri.status_transaksi like '%"+TCari.getText().trim()+"%' "+
-                           "or pembayaran_pihak_ke3_bankmandiri.nomor_tagihan like '%"+TCari.getText().trim()+"%' "+
-                           "or metode_pembayaran_bankmandiri.nama_metode like '%"+TCari.getText().trim()+"%' or pembayaran_pihak_ke3_bankmandiri.kode_transaksi like '%"+TCari.getText().trim()+"%' or "+
-                           "bank_tujuan_transfer_bankmandiri.nama_bank like '%"+TCari.getText().trim()+"%' or pembayaran_pihak_ke3_bankmandiri.asal_transaksi like '%"+TCari.getText().trim()+"%') ")+
+                           (TCari.getText().equals("")?"":"and (pembayaran_pihak_ke3_bankmandiri.nomor_pembayaran like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pembayaran_pihak_ke3_bankmandiri.no_rekening_tujuan like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                           "or pembayaran_pihak_ke3_bankmandiri.atas_nama_rekening_tujuan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pembayaran_pihak_ke3_bankmandiri.status_transaksi like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                           "or pembayaran_pihak_ke3_bankmandiri.nomor_tagihan like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                           "or metode_pembayaran_bankmandiri.nama_metode like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pembayaran_pihak_ke3_bankmandiri.kode_transaksi like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                           "bank_tujuan_transfer_bankmandiri.nama_bank like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pembayaran_pihak_ke3_bankmandiri.asal_transaksi like '%"+Valid.SetCari(TCari.getText().trim())+"%') ")+
                            "order by pembayaran_pihak_ke3_bankmandiri.tgl_pembayaran",param);
                         break;
                 }

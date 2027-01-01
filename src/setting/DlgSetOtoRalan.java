@@ -1207,12 +1207,12 @@ public final class DlgSetOtoRalan extends javax.swing.JDialog {
                                 "inner join dokter on set_otomatis_tindakan_ralan.kd_dokter=dokter.kd_dokter "+
                                 "inner join jns_perawatan on set_otomatis_tindakan_ralan.kd_jenis_prw=jns_perawatan.kd_jenis_prw "+
                                 "inner join penjab on set_otomatis_tindakan_ralan.kd_pj=penjab.kd_pj "+
-                                "where set_otomatis_tindakan_ralan.kd_dokter like '%"+TCari.getText().trim()+"%' or "+
-                                "dokter.nm_dokter like '%"+TCari.getText().trim()+"%' or "+
-                                "set_otomatis_tindakan_ralan.kd_jenis_prw like '%"+TCari.getText().trim()+"%' or "+
-                                "jns_perawatan.nm_perawatan like '%"+TCari.getText().trim()+"%' or "+
-                                "set_otomatis_tindakan_ralan.kd_pj like '%"+TCari.getText().trim()+"%' or "+
-                                "penjab.png_jawab like '%"+TCari.getText().trim()+"%' "+
+                                "where set_otomatis_tindakan_ralan.kd_dokter like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "dokter.nm_dokter like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "set_otomatis_tindakan_ralan.kd_jenis_prw like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "jns_perawatan.nm_perawatan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "set_otomatis_tindakan_ralan.kd_pj like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "penjab.png_jawab like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
                                 "order by dokter.nm_dokter",param);
                         }else if(TabRawat.getSelectedIndex()==1){
                             Valid.MyReportqry("rptOtoRalanPetugas.jasper","report","::[ Data Tindakan Otomatis Petugas Ralan ]::",
@@ -1220,10 +1220,10 @@ public final class DlgSetOtoRalan extends javax.swing.JDialog {
                                 "from set_otomatis_tindakan_ralan_petugas "+
                                 "inner join jns_perawatan on set_otomatis_tindakan_ralan_petugas.kd_jenis_prw=jns_perawatan.kd_jenis_prw "+
                                 "inner join penjab on set_otomatis_tindakan_ralan_petugas.kd_pj=penjab.kd_pj "+
-                                "where set_otomatis_tindakan_ralan_petugas.kd_jenis_prw like '%"+TCari.getText().trim()+"%' or "+
-                                "jns_perawatan.nm_perawatan like '%"+TCari.getText().trim()+"%' or "+
-                                "set_otomatis_tindakan_ralan_petugas.kd_pj like '%"+TCari.getText().trim()+"%' or "+
-                                "penjab.png_jawab like '%"+TCari.getText().trim()+"%' "+
+                                "where set_otomatis_tindakan_ralan_petugas.kd_jenis_prw like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "jns_perawatan.nm_perawatan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "set_otomatis_tindakan_ralan_petugas.kd_pj like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "penjab.png_jawab like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
                                 "order by set_otomatis_tindakan_ralan_petugas.kd_jenis_prw",param);
                         }else if(TabRawat.getSelectedIndex()==2){
                             Valid.MyReportqry("rptOtoRalanDokterPetugas.jasper","report","::[ Data Tindakan Otomatis Dokter & Petugas Ralan ]::",
@@ -1232,12 +1232,12 @@ public final class DlgSetOtoRalan extends javax.swing.JDialog {
                                 "inner join dokter on set_otomatis_tindakan_ralan_dokterpetugas.kd_dokter=dokter.kd_dokter "+
                                 "inner join jns_perawatan on set_otomatis_tindakan_ralan_dokterpetugas.kd_jenis_prw=jns_perawatan.kd_jenis_prw "+
                                 "inner join penjab on set_otomatis_tindakan_ralan_dokterpetugas.kd_pj=penjab.kd_pj "+
-                                "where set_otomatis_tindakan_ralan_dokterpetugas.kd_dokter like '%"+TCari.getText().trim()+"%' or "+
-                                "dokter.nm_dokter like '%"+TCari.getText().trim()+"%' or "+
-                                "set_otomatis_tindakan_ralan_dokterpetugas.kd_jenis_prw like '%"+TCari.getText().trim()+"%' or "+
-                                "jns_perawatan.nm_perawatan like '%"+TCari.getText().trim()+"%' or "+
-                                "set_otomatis_tindakan_ralan_dokterpetugas.kd_pj like '%"+TCari.getText().trim()+"%' or "+
-                                "penjab.png_jawab like '%"+TCari.getText().trim()+"%' "+
+                                "where set_otomatis_tindakan_ralan_dokterpetugas.kd_dokter like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "dokter.nm_dokter like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "set_otomatis_tindakan_ralan_dokterpetugas.kd_jenis_prw like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "jns_perawatan.nm_perawatan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "set_otomatis_tindakan_ralan_dokterpetugas.kd_pj like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "penjab.png_jawab like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
                                 "order by dokter.nm_dokter",param);
                         }
                         break;

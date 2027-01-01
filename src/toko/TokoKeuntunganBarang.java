@@ -661,7 +661,7 @@ public final class TokoKeuntunganBarang extends javax.swing.JDialog {
                                 "inner join tokobarang on toko_detail_jual.kode_brng=tokobarang.kode_brng "+
                                 "inner join kodesatuan on toko_detail_jual.kode_sat=kodesatuan.kode_sat "+
                                 "where tokopenjualan.tgl_jual between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                                (TCari.getText().trim().equals("")?"":" and (tokobarang.nama_brng like '%"+TCari.getText()+"%' or tokopenjualan.nota_jual like '%"+TCari.getText()+"%' or toko_detail_jual.kode_brng like '%"+TCari.getText()+"%' )")+
+                                (TCari.getText().trim().equals("")?"":" and (tokobarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or tokopenjualan.nota_jual like '%"+Valid.SetCari(TCari.getText())+"%' or toko_detail_jual.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' )")+
                                 "order by tokopenjualan.tgl_jual,tokopenjualan.nota_jual",param);
                             break;
                     }
@@ -902,7 +902,7 @@ public final class TokoKeuntunganBarang extends javax.swing.JDialog {
                                 "inner join tokobarang on toko_detail_piutang.kode_brng=tokobarang.kode_brng "+
                                 "inner join kodesatuan on toko_detail_piutang.kode_sat=kodesatuan.kode_sat "+
                                 "where tokopiutang.tgl_piutang between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                                (TCari.getText().trim().equals("")?"":" and (tokobarang.nama_brng like '%"+TCari.getText()+"%' or tokopiutang.nota_piutang like '%"+TCari.getText()+"%' or toko_detail_piutang.kode_brng like '%"+TCari.getText()+"%' )")+
+                                (TCari.getText().trim().equals("")?"":" and (tokobarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or tokopiutang.nota_piutang like '%"+Valid.SetCari(TCari.getText())+"%' or toko_detail_piutang.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' )")+
                                 "order by tokopiutang.tgl_piutang,tokopiutang.nota_piutang",param);
                             break;
                     }

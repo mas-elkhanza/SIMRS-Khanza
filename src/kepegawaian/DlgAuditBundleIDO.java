@@ -947,7 +947,7 @@ public final class DlgAuditBundleIDO extends javax.swing.JDialog {
                                 "audit_bundle_ido.sugar from audit_bundle_ido "+
                                 "inner join ruang_audit_kepatuhan on audit_bundle_ido.id_ruang=ruang_audit_kepatuhan.id_ruang where audit_bundle_ido.tanggal between "+
                                 "'"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' "+
-                                "and (audit_bundle_ido.id_ruang like '%"+TCari.getText().trim()+"%' or ruang_audit_kepatuhan.nama_ruang like '%"+TCari.getText().trim()+"%') order by audit_bundle_ido.tanggal",param);
+                                "and (audit_bundle_ido.id_ruang like '%"+Valid.SetCari(TCari.getText().trim())+"%' or ruang_audit_kepatuhan.nama_ruang like '%"+Valid.SetCari(TCari.getText().trim())+"%') order by audit_bundle_ido.tanggal",param);
                         }  
                         break;
                 }

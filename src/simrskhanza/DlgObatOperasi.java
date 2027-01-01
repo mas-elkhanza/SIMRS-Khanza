@@ -562,9 +562,9 @@ public final class DlgObatOperasi extends javax.swing.JDialog {
             if(TCari.getText().trim().equals("")){
                 Valid.MyReport("rptBangsal.jasper","report","::[ Data Kamar ]::","select * from order by kd_bangsal",param);
             }else if(! TCari.getText().trim().equals("")){
-                Valid.MyReport("rptBangsal.jasper","report","::[ Data Kamar ]::","select * from where kd_bangsal like '%"+TCari.getText().trim()+"%' "+
-                               "or nm_bangsal like '%"+TCari.getText().trim()+"%' "+
-                               "or kelas like '%"+TCari.getText().trim()+"%' order by kd_bangsal",param);
+                Valid.MyReport("rptBangsal.jasper","report","::[ Data Kamar ]::","select * from where kd_bangsal like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                               "or nm_bangsal like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                               "or kelas like '%"+Valid.SetCari(TCari.getText().trim())+"%' order by kd_bangsal",param);
             }
         }
         this.setCursor(Cursor.getDefaultCursor());*/

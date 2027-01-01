@@ -1023,10 +1023,10 @@ public final class InventarisPemeliharaan extends javax.swing.JDialog {
                                 "inner join inventaris_ruang on inventaris.id_ruang=inventaris_ruang.id_ruang "+
                                 "inner join petugas on pemeliharaan_inventaris.nip=petugas.nip where "+
                                 "pemeliharaan_inventaris.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' "+
-                                (semua?"":"and inventaris_ruang.nama_ruang like '%"+nm_ruangcari.getText().trim()+"%' and (pemeliharaan_inventaris.no_inventaris like '%"+TCari.getText().trim()+"%' "+
-                                "or inventaris.kode_barang like '%"+TCari.getText().trim()+"%' or inventaris_barang.nama_barang like '%"+TCari.getText().trim()+"%' "+
-                                "or pemeliharaan_inventaris.pelaksana like '%"+TCari.getText().trim()+"%' or pemeliharaan_inventaris.jenis_pemeliharaan like '%"+TCari.getText().trim()+"%' "+
-                                "or petugas.nama like '%"+TCari.getText().trim()+"%')")+"order by pemeliharaan_inventaris.no_inventaris",param);
+                                (semua?"":"and inventaris_ruang.nama_ruang like '%"+Valid.SetCari(nm_ruangcari.getText().trim())+"%' and (pemeliharaan_inventaris.no_inventaris like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                "or inventaris.kode_barang like '%"+Valid.SetCari(TCari.getText().trim())+"%' or inventaris_barang.nama_barang like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                "or pemeliharaan_inventaris.pelaksana like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pemeliharaan_inventaris.jenis_pemeliharaan like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                "or petugas.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%')")+"order by pemeliharaan_inventaris.no_inventaris",param);
                         break;
                 }
             }catch(Exception e){

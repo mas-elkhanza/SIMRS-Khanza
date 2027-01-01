@@ -533,8 +533,8 @@ public final class MobileJKNPembatalanPendaftaran extends javax.swing.JDialog {
                                "referensi_mobilejkn_bpjs_batal.nomorreferensi,referensi_mobilejkn_bpjs_batal.tanggalbatal,referensi_mobilejkn_bpjs_batal.keterangan "+
                                "FROM referensi_mobilejkn_bpjs_batal INNER JOIN pasien ON referensi_mobilejkn_bpjs_batal.no_rkm_medis=pasien.no_rkm_medis "+
                                "WHERE referensi_mobilejkn_bpjs_batal.tanggalbatal BETWEEN '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' AND '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' "+(TCari.getText().equals("")?"":
-                               "AND (referensi_mobilejkn_bpjs_batal.no_rkm_medis LIKE '%"+TCari.getText()+"%' OR pasien.nm_pasien LIKE '%"+TCari.getText()+"%' OR referensi_mobilejkn_bpjs_batal.no_rawat_batal LIKE '%"+TCari.getText()+"%' OR "+
-                               "referensi_mobilejkn_bpjs_batal.nomorreferensi LIKE '%"+TCari.getText()+"%' OR referensi_mobilejkn_bpjs_batal.keterangan LIKE '%"+TCari.getText()+"%') ")+
+                               "AND (referensi_mobilejkn_bpjs_batal.no_rkm_medis LIKE '%"+Valid.SetCari(TCari.getText())+"%' OR pasien.nm_pasien LIKE '%"+Valid.SetCari(TCari.getText())+"%' OR referensi_mobilejkn_bpjs_batal.no_rawat_batal LIKE '%"+Valid.SetCari(TCari.getText())+"%' OR "+
+                               "referensi_mobilejkn_bpjs_batal.nomorreferensi LIKE '%"+Valid.SetCari(TCari.getText())+"%' OR referensi_mobilejkn_bpjs_batal.keterangan LIKE '%"+Valid.SetCari(TCari.getText())+"%') ")+
                                "ORDER BY referensi_mobilejkn_bpjs_batal.tanggalbatal",param);
                         break;
                 }

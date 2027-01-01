@@ -732,9 +732,9 @@ public final class DlgKtgPenyakit extends javax.swing.JDialog {
                         if(TCari.getText().trim().equals("")){
                             Valid.MyReport("rptKtgPenyakit.jasper","report","::[ Data Kategori Penyakit ]::",param);
                         }else if(! TCari.getText().trim().equals("")){
-                            Valid.MyReportqry("rptKtgPenyakit.jasper","report","::[ Data Kategori Penyakit ]::","select * from kategori_penyakit where kd_ktg like '%"+TCari.getText().trim()+"%' "+
-                                           "or nm_kategori like '%"+TCari.getText().trim()+"%' "+
-                                           "or ciri_umum like '%"+TCari.getText().trim()+"%' order by kd_ktg",param);
+                            Valid.MyReportqry("rptKtgPenyakit.jasper","report","::[ Data Kategori Penyakit ]::","select * from kategori_penyakit where kd_ktg like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                           "or nm_kategori like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                           "or ciri_umum like '%"+Valid.SetCari(TCari.getText().trim())+"%' order by kd_ktg",param);
                         }
 
                         break;

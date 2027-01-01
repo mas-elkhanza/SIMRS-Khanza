@@ -1365,7 +1365,7 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
          try{
              nopenagihan="";status="";penjamin="";bagianpenagihan="";transfer="";
              if(!NoPenagihan.getText().trim().equals("")){
-                 nopenagihan=" and penagihan_piutang.no_tagihan like '%"+NoPenagihan.getText()+"%' ";
+                 nopenagihan=" and penagihan_piutang.no_tagihan like '%"+Valid.SetCari(NoPenagihan.getText())+"%' ";
              }
              
              tanggal=" penagihan_piutang.tanggal between '"+Valid.SetTgl(Tanggal1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tanggal2.getSelectedItem()+"")+"' ";

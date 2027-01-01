@@ -1133,20 +1133,20 @@ public final class PerpustakaanInventaris extends javax.swing.JDialog {
                                    "on perpustakaan_buku.kode_buku=perpustakaan_buku.kode_buku and perpustakaan_buku.kode_pengarang=perpustakaan_pengarang.kode_pengarang "+
                                    "and perpustakaan_buku.id_kategori=perpustakaan_kategori.id_kategori and perpustakaan_buku.id_jenis=perpustakaan_jenis_buku.id_jenis "+
                                    "and perpustakaan_buku.kode_buku=perpustakaan_inventaris.kode_buku and perpustakaan_inventaris.kd_ruang=perpustakaan_ruang.kd_ruang "+
-                                   "where perpustakaan_ruang.nm_ruang like '%"+nm_ruangcari.getText().trim()+"%' and perpustakaan_buku.kode_buku like '%"+TCari.getText().trim()+"%' "+
-                                    "or perpustakaan_ruang.nm_ruang like '%"+nm_ruangcari.getText().trim()+"%' and perpustakaan_buku.judul_buku like '%"+TCari.getText().trim()+"%' "+
-                                    "or perpustakaan_ruang.nm_ruang like '%"+nm_ruangcari.getText().trim()+"%' and perpustakaan_inventaris.no_inventaris like '%"+TCari.getText().trim()+"%' "+
-                                    "or perpustakaan_ruang.nm_ruang like '%"+nm_ruangcari.getText().trim()+"%' and perpustakaan_inventaris.asal_buku like '%"+TCari.getText().trim()+"%' "+
-                                    "or perpustakaan_ruang.nm_ruang like '%"+nm_ruangcari.getText().trim()+"%' and perpustakaan_inventaris.tgl_pengadaan like '%"+TCari.getText().trim()+"%' "+
-                                    "or perpustakaan_ruang.nm_ruang like '%"+nm_ruangcari.getText().trim()+"%' and perpustakaan_inventaris.status_buku like '%"+TCari.getText().trim()+"%' "+
-                                    "or perpustakaan_ruang.nm_ruang like '%"+nm_ruangcari.getText().trim()+"%' and perpustakaan_ruang.nm_ruang like '%"+TCari.getText().trim()+"%' "+
-                                    "or perpustakaan_ruang.nm_ruang like '%"+nm_ruangcari.getText().trim()+"%' and perpustakaan_buku.jml_halaman like '%"+TCari.getText().trim()+"%' "+
-                                    "or perpustakaan_ruang.nm_ruang like '%"+nm_ruangcari.getText().trim()+"%' and perpustakaan_buku.judul_buku like '%"+TCari.getText().trim()+"%' "+
-                                    "or perpustakaan_ruang.nm_ruang like '%"+nm_ruangcari.getText().trim()+"%' and perpustakaan_pengarang.nama_pengarang like '%"+TCari.getText().trim()+"%' "+
-                                    "or perpustakaan_ruang.nm_ruang like '%"+nm_ruangcari.getText().trim()+"%' and perpustakaan_buku.thn_terbit like '%"+TCari.getText().trim()+"%' "+
-                                    "or perpustakaan_ruang.nm_ruang like '%"+nm_ruangcari.getText().trim()+"%' and perpustakaan_buku.isbn like '%"+TCari.getText().trim()+"%' "+
-                                    "or perpustakaan_ruang.nm_ruang like '%"+nm_ruangcari.getText().trim()+"%' and perpustakaan_kategori.nama_kategori like '%"+TCari.getText().trim()+"%' "+
-                                    "or perpustakaan_ruang.nm_ruang like '%"+nm_ruangcari.getText().trim()+"%' and perpustakaan_jenis_buku.nama_jenis like '%"+TCari.getText().trim()+"%' order by perpustakaan_buku.kode_buku,perpustakaan_inventaris.no_inventaris",param);
+                                   "where perpustakaan_ruang.nm_ruang like '%"+Valid.SetCari(nm_ruangcari.getText().trim())+"%' and perpustakaan_buku.kode_buku like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                    "or perpustakaan_ruang.nm_ruang like '%"+Valid.SetCari(nm_ruangcari.getText().trim())+"%' and perpustakaan_buku.judul_buku like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                    "or perpustakaan_ruang.nm_ruang like '%"+Valid.SetCari(nm_ruangcari.getText().trim())+"%' and perpustakaan_inventaris.no_inventaris like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                    "or perpustakaan_ruang.nm_ruang like '%"+Valid.SetCari(nm_ruangcari.getText().trim())+"%' and perpustakaan_inventaris.asal_buku like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                    "or perpustakaan_ruang.nm_ruang like '%"+Valid.SetCari(nm_ruangcari.getText().trim())+"%' and perpustakaan_inventaris.tgl_pengadaan like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                    "or perpustakaan_ruang.nm_ruang like '%"+Valid.SetCari(nm_ruangcari.getText().trim())+"%' and perpustakaan_inventaris.status_buku like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                    "or perpustakaan_ruang.nm_ruang like '%"+Valid.SetCari(nm_ruangcari.getText().trim())+"%' and perpustakaan_ruang.nm_ruang like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                    "or perpustakaan_ruang.nm_ruang like '%"+Valid.SetCari(nm_ruangcari.getText().trim())+"%' and perpustakaan_buku.jml_halaman like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                    "or perpustakaan_ruang.nm_ruang like '%"+Valid.SetCari(nm_ruangcari.getText().trim())+"%' and perpustakaan_buku.judul_buku like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                    "or perpustakaan_ruang.nm_ruang like '%"+Valid.SetCari(nm_ruangcari.getText().trim())+"%' and perpustakaan_pengarang.nama_pengarang like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                    "or perpustakaan_ruang.nm_ruang like '%"+Valid.SetCari(nm_ruangcari.getText().trim())+"%' and perpustakaan_buku.thn_terbit like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                    "or perpustakaan_ruang.nm_ruang like '%"+Valid.SetCari(nm_ruangcari.getText().trim())+"%' and perpustakaan_buku.isbn like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                    "or perpustakaan_ruang.nm_ruang like '%"+Valid.SetCari(nm_ruangcari.getText().trim())+"%' and perpustakaan_kategori.nama_kategori like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                    "or perpustakaan_ruang.nm_ruang like '%"+Valid.SetCari(nm_ruangcari.getText().trim())+"%' and perpustakaan_jenis_buku.nama_jenis like '%"+Valid.SetCari(TCari.getText().trim())+"%' order by perpustakaan_buku.kode_buku,perpustakaan_inventaris.no_inventaris",param);
                             }
                     
                         break;
@@ -1405,20 +1405,20 @@ private void ppBarcodeBtnPrintActionPerformed(java.awt.event.ActionEvent evt) {/
                        "on perpustakaan_buku.kode_buku=perpustakaan_buku.kode_buku and perpustakaan_buku.kode_pengarang=perpustakaan_pengarang.kode_pengarang "+
                        "and perpustakaan_buku.id_kategori=perpustakaan_kategori.id_kategori and perpustakaan_buku.id_jenis=perpustakaan_jenis_buku.id_jenis "+
                        "and perpustakaan_buku.kode_buku=perpustakaan_inventaris.kode_buku and perpustakaan_inventaris.kd_ruang=perpustakaan_ruang.kd_ruang "+
-                       "where perpustakaan_buku.kode_buku like '%"+TCari.getText().trim()+"%' "+
-                        "or perpustakaan_buku.judul_buku like '%"+TCari.getText().trim()+"%' "+
-                        "or perpustakaan_inventaris.no_inventaris like '%"+TCari.getText().trim()+"%' "+
-                        "or perpustakaan_inventaris.asal_buku like '%"+TCari.getText().trim()+"%' "+
-                        "or perpustakaan_inventaris.tgl_pengadaan like '%"+TCari.getText().trim()+"%' "+
-                        "or perpustakaan_inventaris.status_buku like '%"+TCari.getText().trim()+"%' "+
-                        "or perpustakaan_ruang.nm_ruang like '%"+TCari.getText().trim()+"%' "+
-                        "or perpustakaan_buku.jml_halaman like '%"+TCari.getText().trim()+"%' "+
-                        "or perpustakaan_buku.judul_buku like '%"+TCari.getText().trim()+"%' "+
-                        "or perpustakaan_pengarang.nama_pengarang like '%"+TCari.getText().trim()+"%' "+
-                        "or perpustakaan_buku.thn_terbit like '%"+TCari.getText().trim()+"%' "+
-                        "or perpustakaan_buku.isbn like '%"+TCari.getText().trim()+"%' "+
-                        "or perpustakaan_kategori.nama_kategori like '%"+TCari.getText().trim()+"%' "+
-                        "or perpustakaan_jenis_buku.nama_jenis like '%"+TCari.getText().trim()+"%' order by perpustakaan_buku.kode_buku,perpustakaan_inventaris.no_inventaris",param);           
+                       "where perpustakaan_buku.kode_buku like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                        "or perpustakaan_buku.judul_buku like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                        "or perpustakaan_inventaris.no_inventaris like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                        "or perpustakaan_inventaris.asal_buku like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                        "or perpustakaan_inventaris.tgl_pengadaan like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                        "or perpustakaan_inventaris.status_buku like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                        "or perpustakaan_ruang.nm_ruang like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                        "or perpustakaan_buku.jml_halaman like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                        "or perpustakaan_buku.judul_buku like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                        "or perpustakaan_pengarang.nama_pengarang like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                        "or perpustakaan_buku.thn_terbit like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                        "or perpustakaan_buku.isbn like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                        "or perpustakaan_kategori.nama_kategori like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                        "or perpustakaan_jenis_buku.nama_jenis like '%"+Valid.SetCari(TCari.getText().trim())+"%' order by perpustakaan_buku.kode_buku,perpustakaan_inventaris.no_inventaris",param);           
             }    
         }
         this.setCursor(Cursor.getDefaultCursor());

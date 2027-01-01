@@ -687,7 +687,7 @@ public class DlgJamDietPasien extends javax.swing.JDialog {
                             param.put("emailrs",akses.getemailrs());   
                             param.put("logo",cachelogo.getLogo()); 
                             Valid.MyReportqry("rptJamDietPasien.jasper","report","::[ Jam Diet Pasien ]::",
-                                    "select * from jam_diet_pasien where waktu like '%"+TCari.getText().trim()+"%' order by waktu",param);            
+                                    "select * from jam_diet_pasien where waktu like '%"+Valid.SetCari(TCari.getText().trim())+"%' order by waktu",param);            
                         break;
                 }
             }catch(Exception e){

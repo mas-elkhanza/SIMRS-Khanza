@@ -1045,10 +1045,10 @@ public final class KeuanganBayarPiutangJasaPerusahaan extends javax.swing.JDialo
                             "select bayar_piutang_jasa_perusahaan.tgl_bayar, bayar_piutang_jasa_perusahaan.kode_perusahaan,perusahaan_pasien.nama_perusahaan, bayar_piutang_jasa_perusahaan.besar_cicilan,"+
                             "bayar_piutang_jasa_perusahaan.keterangan, bayar_piutang_jasa_perusahaan.no_piutang,bayar_piutang_jasa_perusahaan.nama_bayar from bayar_piutang_jasa_perusahaan "+
                             "inner join perusahaan_pasien on bayar_piutang_jasa_perusahaan.kode_perusahaan=perusahaan_pasien.kode_perusahaan where "+
-                            "bayar_piutang_jasa_perusahaan.tgl_bayar between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and bayar_piutang_jasa_perusahaan.no_piutang like '%"+TCari.getText()+"%' or "+
-                            "bayar_piutang_jasa_perusahaan.tgl_bayar between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and bayar_piutang_jasa_perusahaan.kode_perusahaan like '%"+TCari.getText()+"%' or "+
-                            "bayar_piutang_jasa_perusahaan.tgl_bayar between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and perusahaan_pasien.nama_perusahaan like '%"+TCari.getText()+"%' or "+
-                            "bayar_piutang_jasa_perusahaan.tgl_bayar between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and bayar_piutang_jasa_perusahaan.tgl_bayar like '%"+TCari.getText()+"%' "+
+                            "bayar_piutang_jasa_perusahaan.tgl_bayar between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and bayar_piutang_jasa_perusahaan.no_piutang like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                            "bayar_piutang_jasa_perusahaan.tgl_bayar between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and bayar_piutang_jasa_perusahaan.kode_perusahaan like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                            "bayar_piutang_jasa_perusahaan.tgl_bayar between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and perusahaan_pasien.nama_perusahaan like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                            "bayar_piutang_jasa_perusahaan.tgl_bayar between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and bayar_piutang_jasa_perusahaan.tgl_bayar like '%"+Valid.SetCari(TCari.getText())+"%' "+
                             "order by bayar_piutang_jasa_perusahaan.tgl_bayar,bayar_piutang_jasa_perusahaan.kode_perusahaan,bayar_piutang_jasa_perusahaan.no_piutang ",param);
                         break;
                 }

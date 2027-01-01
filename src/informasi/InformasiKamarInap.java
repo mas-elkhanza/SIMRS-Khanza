@@ -765,20 +765,20 @@ private void R3ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event
         
         key=kmr+" ";
         if(!TCari.getText().equals("")){
-            key= kmr+"and kamar_inap.no_rawat like '%"+TCari.getText().trim()+"%' or "+
-                   kmr+"and reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or "+
-                   kmr+"and pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
-                   kmr+"and concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab) like '%"+TCari.getText().trim()+"%' or "+
-                   kmr+"and kamar_inap.kd_kamar like '%"+TCari.getText().trim()+"%' or "+
-                   kmr+"and bangsal.nm_bangsal like '%"+TCari.getText().trim()+"%' or "+
-                   kmr+"and kamar_inap.diagnosa_awal like '%"+TCari.getText().trim()+"%' or "+
-                   kmr+"and kamar_inap.diagnosa_akhir like '%"+TCari.getText().trim()+"%' or "+
-                   kmr+"and kamar.trf_kamar like '%"+TCari.getText().trim()+"%' or "+
-                   kmr+"and kamar_inap.tgl_masuk like '%"+TCari.getText().trim()+"%' or "+
-                   kmr+"and dokter.nm_dokter like '%"+TCari.getText().trim()+"%' or "+
-                   kmr+"and kamar_inap.stts_pulang like '%"+TCari.getText().trim()+"%' or "+
-                   kmr+"and kamar_inap.tgl_keluar like '%"+TCari.getText().trim()+"%' or "+
-                   kmr+"and kamar_inap.ttl_biaya like '%"+TCari.getText().trim()+"%' ";
+            key= kmr+"and kamar_inap.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                   kmr+"and reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                   kmr+"and pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                   kmr+"and concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab) like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                   kmr+"and kamar_inap.kd_kamar like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                   kmr+"and bangsal.nm_bangsal like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                   kmr+"and kamar_inap.diagnosa_awal like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                   kmr+"and kamar_inap.diagnosa_akhir like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                   kmr+"and kamar.trf_kamar like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                   kmr+"and kamar_inap.tgl_masuk like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                   kmr+"and dokter.nm_dokter like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                   kmr+"and kamar_inap.stts_pulang like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                   kmr+"and kamar_inap.tgl_keluar like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                   kmr+"and kamar_inap.ttl_biaya like '%"+Valid.SetCari(TCari.getText().trim())+"%' ";
         }
         
         Valid.tabelKosong(tabMode);
