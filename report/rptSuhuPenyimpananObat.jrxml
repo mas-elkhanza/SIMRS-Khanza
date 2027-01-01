@@ -10,19 +10,11 @@
 	<parameter name="kontakrs" class="java.lang.String"/>
 	<parameter name="emailrs" class="java.lang.String"/>
 	<parameter name="logo" class="java.io.InputStream"/>
-	<queryString>
-		<![CDATA[select suhu_penyimpanan_obat.kd_bangsal,bangsal.nm_bangsal,suhu_penyimpanan_obat.tanggal,suhu_penyimpanan_obat.tempat,suhu_penyimpanan_obat.suhu,
-suhu_penyimpanan_obat.kelembapan,suhu_penyimpanan_obat.nip,petugas.nama,suhu_penyimpanan_obat.keterangan
-from suhu_penyimpanan_obat inner join bangsal on suhu_penyimpanan_obat.kd_bangsal=bangsal.kd_bangsal
-inner join petugas on suhu_penyimpanan_obat.nip=petugas.nip]]>
-	</queryString>
-	<field name="kd_bangsal" class="java.lang.String"/>
 	<field name="nm_bangsal" class="java.lang.String"/>
-	<field name="tanggal" class="java.sql.Timestamp"/>
+	<field name="tanggal" class="java.lang.String"/>
 	<field name="tempat" class="java.lang.String"/>
 	<field name="suhu" class="java.lang.String"/>
 	<field name="kelembapan" class="java.lang.String"/>
-	<field name="nip" class="java.lang.String"/>
 	<field name="nama" class="java.lang.String"/>
 	<field name="keterangan" class="java.lang.String"/>
 	<variable name="no" class="java.lang.Integer" calculation="Count">
@@ -91,12 +83,12 @@ inner join petugas on suhu_penyimpanan_obat.nip=petugas.nip]]>
 				<text><![CDATA[No.]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Opaque" x="25" y="0" width="85" height="16" forecolor="#000000" backcolor="#F0F0DC"/>
+				<reportElement mode="Opaque" x="25" y="0" width="92" height="16" forecolor="#000000" backcolor="#F0F0DC"/>
 				<textElement verticalAlignment="Middle"><font fontName="Tahoma" size="8"/></textElement>
 				<text><![CDATA[Tanggal]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Opaque" x="110" y="0" width="85" height="16" forecolor="#000000" backcolor="#F0F0DC"/>
+				<reportElement mode="Opaque" x="117" y="0" width="78" height="16" forecolor="#000000" backcolor="#F0F0DC"/>
 				<textElement verticalAlignment="Middle"><font fontName="Tahoma" size="8"/></textElement>
 				<text><![CDATA[Depo]]></text>
 			</staticText>
@@ -136,13 +128,13 @@ inner join petugas on suhu_penyimpanan_obat.nip=petugas.nip]]>
 				<textElement><font fontName="Tahoma" size="8"/></textElement>
 				<textFieldExpression class="java.lang.Integer"><![CDATA[$V{no}]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true" isBlankWhenNull="true" pattern="dd/MM/yyyy HH:mm:ss">
-				<reportElement x="25" y="0" width="85" height="10"/>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="25" y="0" width="92" height="10"/>
 				<textElement><font fontName="Tahoma" size="8"/></textElement>
-				<textFieldExpression class="java.util.Date"><![CDATA[$F{tanggal}]]></textFieldExpression>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{tanggal}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement x="110" y="0" width="85" height="10"/>
+				<reportElement x="117" y="0" width="78" height="10"/>
 				<textElement><font fontName="Tahoma" size="8"/></textElement>
 				<textFieldExpression class="java.lang.String"><![CDATA[$F{nm_bangsal}]]></textFieldExpression>
 			</textField>

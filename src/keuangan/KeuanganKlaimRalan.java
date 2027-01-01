@@ -716,10 +716,10 @@ public final class KeuanganKlaimRalan extends javax.swing.JDialog {
                             "inner join jns_perawatan on rawat_jl_dr.kd_jenis_prw=jns_perawatan.kd_jenis_prw "+
                             "inner join perusahaan_pasien on perusahaan_pasien.kode_perusahaan=pasien.perusahaan_pasien "+
                             "where reg_periksa.status_lanjut='Ralan' and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                            "and concat(reg_periksa.kd_pj,penjab.png_jawab) like '%"+KdCaraBayar.getText()+NmCaraBayar.getText()+"%' "+
-                            "and concat(reg_periksa.kd_poli,poliklinik.nm_poli) like '%"+KdPoli.getText()+NmPoli.getText()+"%' "+
-                            "and concat(reg_periksa.kd_dokter,dokter.nm_dokter) like '%"+KdDokter.getText()+NmDokter.getText()+"%' "+
-                            "and concat(perusahaan_pasien.kode_perusahaan,perusahaan_pasien.nama_perusahaan) like '%"+KdPerusahaan.getText()+NmPerusahaan.getText()+"%' "+
+                            "and concat(reg_periksa.kd_pj,penjab.png_jawab) like '%"+Valid.SetCari(KdCaraBayar.getText()+NmCaraBayar.getText())+"%' "+
+                            "and concat(reg_periksa.kd_poli,poliklinik.nm_poli) like '%"+Valid.SetCari(KdPoli.getText()+NmPoli.getText())+"%' "+
+                            "and concat(reg_periksa.kd_dokter,dokter.nm_dokter) like '%"+Valid.SetCari(KdDokter.getText()+NmDokter.getText())+"%' "+
+                            "and concat(perusahaan_pasien.kode_perusahaan,perusahaan_pasien.nama_perusahaan) like '%"+Valid.SetCari(KdPerusahaan.getText()+NmPerusahaan.getText())+"%' "+
                             "group by reg_periksa.no_rawat order by reg_periksa.tgl_registrasi,rawat_jl_dr.tgl_perawatan,rawat_jl_dr.jam_rawat",param);
                         this.setCursor(Cursor.getDefaultCursor());
                         break;
@@ -737,10 +737,10 @@ public final class KeuanganKlaimRalan extends javax.swing.JDialog {
                             "inner join jns_perawatan on rawat_jl_dr.kd_jenis_prw=jns_perawatan.kd_jenis_prw "+
                             "inner join perusahaan_pasien on perusahaan_pasien.kode_perusahaan=pasien.perusahaan_pasien "+
                             "where reg_periksa.status_lanjut='Ralan' and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                            "and concat(reg_periksa.kd_pj,penjab.png_jawab) like '%"+KdCaraBayar.getText()+NmCaraBayar.getText()+"%' "+
-                            "and concat(reg_periksa.kd_poli,poliklinik.nm_poli) like '%"+KdPoli.getText()+NmPoli.getText()+"%' "+
-                            "and concat(reg_periksa.kd_dokter,dokter.nm_dokter) like '%"+KdDokter.getText()+NmDokter.getText()+"%' "+
-                            "and concat(perusahaan_pasien.kode_perusahaan,perusahaan_pasien.nama_perusahaan) like '%"+KdPerusahaan.getText()+NmPerusahaan.getText()+"%' "+
+                            "and concat(reg_periksa.kd_pj,penjab.png_jawab) like '%"+Valid.SetCari(KdCaraBayar.getText()+NmCaraBayar.getText())+"%' "+
+                            "and concat(reg_periksa.kd_poli,poliklinik.nm_poli) like '%"+Valid.SetCari(KdPoli.getText()+NmPoli.getText())+"%' "+
+                            "and concat(reg_periksa.kd_dokter,dokter.nm_dokter) like '%"+Valid.SetCari(KdDokter.getText()+NmDokter.getText())+"%' "+
+                            "and concat(perusahaan_pasien.kode_perusahaan,perusahaan_pasien.nama_perusahaan) like '%"+Valid.SetCari(KdPerusahaan.getText()+NmPerusahaan.getText())+"%' "+
                             "group by reg_periksa.no_rawat order by reg_periksa.tgl_registrasi,rawat_jl_dr.tgl_perawatan,rawat_jl_dr.jam_rawat",param);
                         this.setCursor(Cursor.getDefaultCursor());
                         break;

@@ -1698,7 +1698,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                  notagihan=" and bayar_jm_dokter.no_bayar='"+NoBayar.getText()+"' ";
              }
              if(!NmDokter.getText().trim().equals("")){
-                 petugas=" and concat(bayar_jm_dokter.kd_dokter,dokter.nm_dokter) like '%"+KdDokter.getText()+NmDokter.getText()+"%' ";
+                 petugas=" and concat(bayar_jm_dokter.kd_dokter,dokter.nm_dokter) like '%"+Valid.SetCari(KdDokter.getText()+NmDokter.getText())+"%' ";
              }
              
              ps=koneksi.prepareStatement(

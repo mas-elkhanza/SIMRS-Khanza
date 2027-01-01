@@ -44242,8 +44242,8 @@ CREATE TABLE `suhu_penyimpanan_obat` (
   `kd_bangsal` char(5) NOT NULL,
   `tempat` varchar(40) NOT NULL,
   `suhu` varchar(5) NOT NULL,
-  `kelembapan` varchar(5) DEFAULT NULL,
-  `keterangan` varchar(70) DEFAULT NULL,
+  `kelembapan` varchar(5) NOT NULL,
+  `keterangan` varchar(70) NOT NULL,
   `nip` varchar(20) NOT NULL,
   PRIMARY KEY (`tanggal`,`kd_bangsal`,`tempat`),
   KEY `suhu_penyimpanan_obat_ibfk_1` (`kd_bangsal`),
@@ -52311,4 +52311,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2027-01-02  5:42:48
+-- Dump completed on 2027-01-02  5:57:08

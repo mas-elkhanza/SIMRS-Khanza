@@ -53460,7 +53460,7 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         btnMonitoringAPI.addActionListener(this::btnMonitoringAPIActionPerformed);
 
         btnSuhuPenyimpananObat = new widget.ButtonBig();
-        btnSuhuPenyimpananObat.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/iconfinder_fever-illness-sick-temperature-thermomete_5994873.png")));
+        btnSuhuPenyimpananObat.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/suhu_penyimpanan_obat.png")));
         btnSuhuPenyimpananObat.setText("Suhu Penyimpanan Obat");
         btnSuhuPenyimpananObat.setIconTextGap(0);
         btnSuhuPenyimpananObat.setName("btnSuhuPenyimpananObat");

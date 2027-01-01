@@ -1030,7 +1030,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
              }
              
              if(!NmPeg.getText().trim().equals("")){
-                 petugas=" and concat(inventaris_titip_faktur.nip,petugas.nama) like '%"+KdPeg.getText()+NmPeg.getText()+"%' ";
+                 petugas=" and concat(inventaris_titip_faktur.nip,petugas.nama) like '%"+Valid.SetCari(KdPeg.getText()+NmPeg.getText())+"%' ";
              }
              
              if(!TCari.getText().trim().equals("")){

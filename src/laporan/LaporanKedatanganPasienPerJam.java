@@ -2044,8 +2044,8 @@ public class LaporanKedatanganPasienPerJam extends javax.swing.JDialog {
         return Sequel.cariInteger(
                 "select count(*) from reg_periksa inner join dokter on reg_periksa.kd_dokter=dokter.kd_dokter inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli "+
                 "inner join penjab on reg_periksa.kd_pj=penjab.kd_pj where reg_periksa.tgl_registrasi='"+ThnCari.getSelectedItem()+"-"+BlnCari.getSelectedItem()+"-"+tanggal+"' and reg_periksa.jam_reg between '"+jam1+"' and '"+jam2+"' "+
-                "and concat(reg_periksa.kd_poli,poliklinik.nm_poli) like '%"+KdPoli.getText()+NmPoli.getText()+"%' and concat(reg_periksa.kd_dokter,dokter.nm_dokter) like '%"+KdDokter.getText()+NmDokter.getText()+"%' "+
-                "and concat(reg_periksa.kd_pj,penjab.png_jawab) like '%"+KdCaraBayar.getText()+NmCaraBayar.getText()+"%' and reg_periksa.stts_daftar like '%"+cmbStatus.getSelectedItem().toString().replaceAll("Semua","")+"%'");
+                "and concat(reg_periksa.kd_poli,poliklinik.nm_poli) like '%"+Valid.SetCari(KdPoli.getText()+NmPoli.getText())+"%' and concat(reg_periksa.kd_dokter,dokter.nm_dokter) like '%"+Valid.SetCari(KdDokter.getText()+NmDokter.getText())+"%' "+
+                "and concat(reg_periksa.kd_pj,penjab.png_jawab) like '%"+Valid.SetCari(KdCaraBayar.getText()+NmCaraBayar.getText())+"%' and reg_periksa.stts_daftar like '%"+cmbStatus.getSelectedItem().toString().replaceAll("Semua","")+"%'");
     }
     
     private void isForm(){

@@ -639,7 +639,7 @@ public class DlgUser extends javax.swing.JDialog {
                 java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, 
                 java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, 
                 java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class
-              };
+             };
              @Override
              public Class getColumnClass(int columnIndex) {
                 return types [columnIndex];
@@ -1947,7 +1947,7 @@ public class DlgUser extends javax.swing.JDialog {
                 case 1277 -> column.setPreferredWidth(148);
                 case 1278 -> column.setPreferredWidth(157);
                 case 1279 -> column.setPreferredWidth(185);
-                case 1280 -> column.setPreferredWidth(140);
+                case 1280 -> column.setPreferredWidth(144);
                 default -> column.setPreferredWidth(133);
             }
         }
