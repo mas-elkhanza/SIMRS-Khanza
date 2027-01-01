@@ -2317,7 +2317,7 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                     "piutang.nip,petugas.nama, "+
                     "piutang.no_rkm_medis,piutang.nm_pasien, "+
                     "piutang.catatan,piutang.jns_jual,piutang.ppn,piutang.ongkir,"+
-                    "piutang.uangmuka,piutang.sisapiutang,piutang.tgltempo,bangsal.nm_bangsal  "+
+                    "piutang.uangmuka,piutang.sisapiutang,piutang.tgltempo,bangsal.nm_bangsal,TO_DAYS(piutang.tgltempo)-TO_DAYS(current_date()) as telat  "+
                     "from piutang inner join petugas on piutang.nip=petugas.nip "+
                     "inner join bangsal on piutang.kd_bangsal=bangsal.kd_bangsal "+
                     "inner join detailpiutang on piutang.nota_piutang=detailpiutang.nota_piutang "+
@@ -2389,7 +2389,7 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                     if(sisapiutang<=1){
                         status="Lunas";
                     }else{
-                        telat=Sequel.cariIsiAngka("select TO_DAYS('"+rs.getString(13)+"')-TO_DAYS(current_date()) as day");                                                
+                        telat=rs.getDouble("telat");                                                
                         status="Belum Lunas"+(telat<0?", Telat Bayar":"");
                     }
                     tabMode.addRow(new Object[]{"","Total",":","","",""," ",df2.format(subttlall),"",df2.format(subttldisc),df2.format(subttljual)});    

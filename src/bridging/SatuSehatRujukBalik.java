@@ -1416,6 +1416,7 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
                     KdPenyakit.setText(rs.getString("kd_penyakit"));
                     NmPenyakit.setText(rs.getString("nm_penyakit"));
                     IDFaskes.setText(rs.getString("id_faskes_tujuan"));
+                    idfaskes=IDFaskes.getText();
                     NmFaskes.setText(rs.getString("nm_faskes_tujuan"));
                     AlamatFaskes.setText(rs.getString("alamat_tujuan"));
                     Kriteria.setText(rs.getString("kriteria"));
@@ -1651,6 +1652,7 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
                 BridgingLogAPI.teks(AlamatFaskes.getText(),250),NoKartu.getText(),BridgingLogAPI.teks(Kriteria.getText(),2000),BridgingLogAPI.teks(Instruksi.getText(),500),getKode(TenagaMedis),getNama(TenagaMedis),idrujukan,nomor
             })==false){
             JOptionPane.showMessageDialog(null,"Rujuk balik sudah terkirim ke Satu Sehat dengan ID "+idrujukan+", tetapi gagal tersimpan di SIMRS.\nSilahkan catat ID tersebut dan hubungi administrator, jangan dikirim ulang...!!!!");
+            idfaskes="";
             return;
         }
         //nomor rujuk balik bisa terbit beberapa saat setelah diterima Satu Sehat

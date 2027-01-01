@@ -18774,6 +18774,7 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
         AsalRujukan.setText("");   
         NoKa.setText("");        
         alamatperujuk="";
+        norujukmasuk="";
         isNumber();       
         TNoRM.requestFocus();
         kdpnj.setText("");

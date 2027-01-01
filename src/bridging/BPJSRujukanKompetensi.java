@@ -2515,6 +2515,7 @@ public final class BPJSRujukanKompetensi extends javax.swing.JDialog {
                         emptTeks();
                     }else{
                         JOptionPane.showMessageDialog(null,"Rujukan sudah terkirim ke BPJS dengan No.Rujukan "+norujukan+", tetapi gagal tersimpan di SIMRS.\nSilahkan catat No.Rujukan tersebut dan hubungi administrator, jangan dikirim ulang...!!!!");
+                        emptFaskes();
                     }
                 }else if(ganti()==true){
                     JOptionPane.showMessageDialog(null,"Rujukan "+norujukanlama+" berhasil diganti.\nSilahkan cetak ulang surat rujukannya, sesuaikan juga isi resume klinisnya bila diagnosa atau kriteria berubah..!!");

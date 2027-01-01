@@ -14196,6 +14196,7 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
         Kd2.setText("");
         AsalRujukan.setText("");        
         alamatperujuk="";
+        norujukmasuk="";
         TNoRM.setText("");
         TPasien.setText("");
         TPngJwb.setText("");

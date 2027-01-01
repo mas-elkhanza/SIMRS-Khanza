@@ -67,7 +67,7 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
     private ResultSet rs;
     private int i=0,urutan=0;
     private ApiSatuSehatRujukan api=new ApiSatuSehatRujukan();
-    private String json="",idorganisasi="",idtaskkriteria="",idtaskfaskes="",idcareplan="",idcondition="",jsonkriteria="",diagnosakriteria="",pencarianfaskes="",idtasktunggu="",diagnosatunggu="";
+    private String json="",idorganisasi="",idtaskkriteria="",idtaskfaskes="",idcareplan="",idcondition="",jsonkriteria="",diagnosakriteria="",pencarianfaskes="",idtasktunggu="",diagnosatunggu="",alarm="";
     private ObjectMapper mapper = new ObjectMapper();
     private JsonNode root;
     private JsonNode kuesioner;
@@ -250,6 +250,10 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
 
         try {
             idorganisasi=koneksiDB.IDSATUSEHAT();
+            alarm=koneksiDB.ALARMRSISRUTE();
+            if(alarm==null){
+                alarm="yes";
+            }
         } catch (Exception e) {
             System.out.println("E : "+e);
         }
@@ -1266,7 +1270,7 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
             Valid.textKosong(Propinsi,"Provinsi Tujuan");
         }else if(getKode(Kabupaten).equals("")){
             Valid.textKosong(Kabupaten,"Kabupaten/Kota Tujuan");
-        }else if(adaPermintaan()==true){
+        }else if(adaPermintaan("Menunggu")||adaPermintaan("Diterima")){
             JOptionPane.showMessageDialog(null,"Maaf, masih ada permintaan rujukan yang berjalan. Silahkan batalkan dulu sebelum mencari faskes lain..!!");
         }else{
             runBackground(() ->cariFaskes());
@@ -1306,7 +1310,7 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
 
     private void BtnJawabanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnJawabanActionPerformed
         if(cekData()==true){
-            if(idtaskfaskes.equals("")||(adaPermintaan()==false)&&(adaTidakDijawab()==false)){
+            if((adaPermintaan("Menunggu")==false)&&(adaPermintaan("Diterima")==false)&&(adaPermintaan("Tidak Dijawab")==false)){
                 JOptionPane.showMessageDialog(null,"Belum ada permintaan rujukan yang terkirim..!!");
             }else{
                 runBackground(() ->cekJawaban());
@@ -2821,6 +2825,10 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
             String idtask=getID(root.path("entry").path(r),"Task");
             if(!idtask.equals("")){
                 terkirim++;
+                //permintaan lama ke faskes yang sama ditutup supaya tidak diterima dua kali
+                if(tbFaskes.getValueAt(baris[r],9).toString().equals("Tidak Dijawab")){
+                    batalkan(tbFaskes.getValueAt(baris[r],1).toString(),tbFaskes.getValueAt(baris[r],8).toString());
+                }
                 Sequel.mengedittf("satu_sehat_rujukan_keluar_faskes","no_rawat=? and id_faskes=?","id_task=?,jawaban='Menunggu',waktu_kirim=now(),waktu_jawab=null,catatan=''",3,new String[]{
                     idtask,TNoRw.getText(),tbFaskes.getValueAt(baris[r],1).toString()
                 });
@@ -2878,7 +2886,7 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
                     }
                     if(!jawaban.equals(tbFaskes.getValueAt(r,9).toString())){
                         berubah++;
-                        Sequel.mengedittf("satu_sehat_rujukan_keluar_faskes","no_rawat=? and id_faskes=?","jawaban=?,catatan=?,waktu_jawab="+(jawaban.equals("Diterima")||jawaban.equals("Ditolak")?"greatest(waktu_kirim,'"+getTanggal(root.path("meta").path("lastUpdated").asText())+"')":"null"),4,new String[]{
+                        Sequel.mengedittf("satu_sehat_rujukan_keluar_faskes","no_rawat=? and id_faskes=?","jawaban=?,catatan=?,waktu_jawab="+(jawaban.equals("Diterima")||jawaban.equals("Ditolak")?"greatest(waktu_kirim,'"+getTanggal(root.path("meta").path("lastUpdated").asText())+"')":"waktu_jawab"),4,new String[]{
                             jawaban,BridgingLogAPI.teks(catatan,250),TNoRw.getText(),tbFaskes.getValueAt(r,1).toString()
                         });
                         tbFaskes.setValueAt(jawaban,r,9);
@@ -2890,7 +2898,9 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
         if((gagal>0)&&(otomatis==false)){
             JOptionPane.showMessageDialog(null,"Jawaban dari "+gagal+" faskes gagal diambil. "+api.getPesan()+"..!!");
         }
-        if(diterima>0){
+        if(Status.getText().startsWith("Terkirim")){
+            return false;
+        }else if(diterima>0){
             Status.setText("Proses, "+diterima+" faskes menerima. Silahkan centang satu faskes lalu klik Simpan");
         }else if((menunggu>0)||(gagal>0)){
             Status.setText("Proses, menunggu jawaban faskes tujuan");
@@ -2903,16 +2913,18 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
     //rujukan IGD dan rawat inap harus dijawab dalam 15 menit, jawaban dicek otomatis selama form terbuka
     private void jam() {
         timerJam = new Timer(60000,(ActionEvent e) -> {
-            if(isShowing()&&(ceksukses==false)&&adaMenunggu()){
+            if((ceksukses==false)&&(!Status.getText().startsWith("Terkirim"))&&adaPermintaan("Menunggu")){
                 otomatis=true;
                 runBackground(() ->{
-                    boolean alarm=false;
+                    boolean berubah=false;
                     try {
-                        alarm=cekJawaban();
+                        api.setCatat(false);
+                        berubah=cekJawaban();
                     } finally {
+                        api.setCatat(true);
                         otomatis=false;
                     }
-                    if(alarm==true){
+                    if((berubah==true)&&(!alarm.equals("no"))){
                         new BackgroundMusic("./suara/alarm.mp3").start();
                     }
                 });
@@ -2921,18 +2933,9 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
         timerJam.start();
     }
 
-    private boolean adaTidakDijawab() {
+    private boolean adaPermintaan(String jawaban) {
         for(int r=0;r<tbFaskes.getRowCount();r++){
-            if(tbFaskes.getValueAt(r,9).toString().equals("Tidak Dijawab")){
-                return true;
-            }
-        }
-        return false;
-    }
-
-    private boolean adaMenunggu() {
-        for(int r=0;r<tbFaskes.getRowCount();r++){
-            if(tbFaskes.getValueAt(r,9).toString().equals("Menunggu")){
+            if(tbFaskes.getValueAt(r,9).toString().equals(jawaban)){
                 return true;
             }
         }
@@ -3148,11 +3151,11 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
             KdDokter.getText(),IDDokter.getText(),getKode(LayananTujuan),getNama(LayananTujuan),getKode(Transportasi),getNama(Transportasi),BridgingLogAPI.teks(NoAmbulans.getText(),20),getKode(TenagaMedis),getNama(TenagaMedis),
             BridgingLogAPI.teks(Keterangan.getText(),500),BridgingLogAPI.teks(Instruksi.getText(),500),idfaskes,kodefaskes,namafaskes,idrujukan,nomor,TNoRw.getText()
         });
+        Status.setText("Terkirim");
         if(simpan==false){
             JOptionPane.showMessageDialog(null,"Rujukan sudah terkirim ke Satu Sehat dengan ID "+idrujukan+", tetapi gagal tersimpan di SIMRS.\nSilahkan catat ID tersebut dan hubungi administrator, jangan dikirim ulang...!!!!");
             return;
         }
-        Status.setText("Terkirim");
         //nomor nasional bisa terbit beberapa saat setelah rujukan diterima
         for(int ulang=0;(ulang<5)&&nomor.equals("");ulang++){
             tunggu(2000);
@@ -3593,15 +3596,6 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
             return false;
         }
         return true;
-    }
-
-    private boolean adaPermintaan() {
-        for(i=0;i<tbFaskes.getRowCount();i++){
-            if(tbFaskes.getValueAt(i,9).toString().equals("Menunggu")||tbFaskes.getValueAt(i,9).toString().equals("Diterima")){
-                return true;
-            }
-        }
-        return false;
     }
 
     private int getPilihan() {

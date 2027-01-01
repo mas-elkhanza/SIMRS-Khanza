@@ -32,7 +32,7 @@ public class InformasiAnalisaKamin extends javax.swing.JDialog {
     private ResultSet rs,rs2;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
-    private int i=0;
+    private int i=0,baris=0;
     private DlgCariBangsal bangsal;
 
     /** Creates new form DlgProgramStudi
@@ -383,7 +383,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 tabMode.addRow(new Object[]{"","",""});
                 while(rs.next()){               
                    tabMode.addRow(new Object[]{i+". Kamar : "+rs.getString("nm_bangsal"),"",""});
-                   tabMode.addRow(new Object[]{"","Isi : "+Sequel.cariInteger("select count(kamar.kd_bangsal) from kamar where kamar.statusdata='1' and kamar.kd_bangsal=? and kamar.status='ISI' ",rs.getString("kd_bangsal"))});
+                   baris=tabMode.getRowCount();
+                   tabMode.addRow(new Object[]{"",""});
 
                    ps2=koneksi.prepareStatement("select kamar.kd_kamar,kamar.trf_kamar,kamar.kelas from kamar where kamar.statusdata='1' and kamar.kd_bangsal=? and kamar.status='ISI'");
                    try {
@@ -403,7 +404,9 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                        }
                    }
                    
-                   tabMode.addRow(new Object[]{"","Kosong : "+Sequel.cariInteger("select count(kamar.kd_bangsal) from kamar where kamar.statusdata='1' and kamar.kd_bangsal=? and kamar.status='KOSONG' ",rs.getString("kd_bangsal")),""});
+                   tabMode.setValueAt("Isi : "+(tabMode.getRowCount()-baris-1),baris,1);
+                   baris=tabMode.getRowCount();
+                   tabMode.addRow(new Object[]{"","",""});
 
                    ps3=koneksi.prepareStatement("select kamar.kd_kamar,kamar.trf_kamar from kamar where kamar.statusdata='1' and kamar.kd_bangsal=? and kamar.status='KOSONG'");
                    try {
@@ -422,7 +425,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                            ps3.close();
                        }
                    }
-                                         
+                   tabMode.setValueAt("Kosong : "+(tabMode.getRowCount()-baris-1),baris,1);
                    i++;
                 }    
             } catch (Exception e) {

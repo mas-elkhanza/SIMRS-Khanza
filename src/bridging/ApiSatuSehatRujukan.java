@@ -36,6 +36,7 @@ public class ApiSatuSehatRujukan {
     private String link="",pesan="";
     private int kode=0;
     private boolean terputus=false;
+    private volatile boolean catat=true;
 
     public ApiSatuSehatRujukan(){
         try {
@@ -81,13 +82,17 @@ public class ApiSatuSehatRujukan {
                 permintaan.setHeader("Content-Type",(permintaan.getMethod().equals("PATCH")?"application/json-patch+json":"application/json"));
                 ((HttpEntityEnclosingRequestBase)permintaan).setEntity(new StringEntity(json,StandardCharsets.UTF_8));
             }
-            System.out.println("URL : "+permintaan.getMethod()+" "+permintaan.getURI());
-            System.out.println("JSON : "+json);
+            if(catat==true){
+                System.out.println("URL : "+permintaan.getMethod()+" "+permintaan.getURI());
+                System.out.println("JSON : "+json);
+            }
             HttpResponse respon=((HttpComponentsClientHttpRequestFactory)api.getRest().getRequestFactory()).getHttpClient().execute(permintaan);
             kode=respon.getStatusLine().getStatusCode();
             isi=(respon.getEntity()==null?"":EntityUtils.toString(respon.getEntity(),StandardCharsets.UTF_8));
-            System.out.println("Kode : "+kode);
-            System.out.println("Respon : "+isi);
+            if(catat==true){
+                System.out.println("Kode : "+kode);
+                System.out.println("Respon : "+isi);
+            }
             root=(isi.trim().equals("")?mapper.createObjectNode():mapper.readTree(isi));
             //penolakan bisa datang dengan kode 200/201 tetapi isinya OperationOutcome
             if((kode<200)||(kode>299)||(!getPenolakan(root).equals(""))){
@@ -108,7 +113,9 @@ public class ApiSatuSehatRujukan {
         } finally {
             permintaan.abort();
         }
-        BridgingLogAPI.catat("Satu Sehat",permintaan.getMethod(),permintaan.getURI().toString(),String.valueOf(kode),(root!=null),mulai,json,isi);
+        if((catat==true)||(root==null)){
+            BridgingLogAPI.catat("Satu Sehat",permintaan.getMethod(),permintaan.getURI().toString(),String.valueOf(kode),(root!=null),mulai,json,isi);
+        }
         return root;
     }
 
@@ -140,6 +147,11 @@ public class ApiSatuSehatRujukan {
             }
             return token;
         }
+    }
+
+    //pembaruan otomatis tiap menit tidak dicatat supaya log API tidak penuh, yang gagal tetap dicatat
+    public void setCatat(boolean catat) {
+        this.catat=catat;
     }
 
     public String getPesan() {

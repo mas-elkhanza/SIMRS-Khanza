@@ -1787,6 +1787,7 @@ public final class PCareRujukanKompetensi extends javax.swing.JDialog {
                             emptTeks();
                         }else{
                             JOptionPane.showMessageDialog(null,"Rujukan sudah terkirim ke PCare dengan No.Kunjungan "+nokunjungan+", tetapi gagal tersimpan di SIMRS.\nSilahkan catat No.Kunjungan tersebut dan hubungi administrator, jangan dikirim ulang...!!!!");
+                            emptFaskes();
                         }
                     }else{
                         JOptionPane.showMessageDialog(null,nameNode.path("message").asText());

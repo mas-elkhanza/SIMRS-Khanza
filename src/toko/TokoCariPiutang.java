@@ -1499,7 +1499,7 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
             ps=koneksi.prepareStatement("select tokopiutang.nota_piutang, tokopiutang.tgl_piutang, "+
                 "tokopiutang.nip,petugas.nama,tokopiutang.ongkir,tokopiutang.sisapiutang, "+
                 "tokopiutang.no_member,tokopiutang.nm_member,tokopiutang.catatan, "+
-                "tokopiutang.jns_jual, tokopiutang.uangmuka,tokopiutang.tgltempo "+
+                "tokopiutang.jns_jual, tokopiutang.uangmuka,tokopiutang.tgltempo,TO_DAYS(tokopiutang.tgltempo)-TO_DAYS(current_date()) as telat "+
                 "from tokopiutang inner join petugas on tokopiutang.nip=petugas.nip "+
                 "inner join toko_detail_piutang on tokopiutang.nota_piutang=toko_detail_piutang.nota_piutang "+
                 "inner join tokobarang on toko_detail_piutang.kode_brng=tokobarang.kode_brng "+
@@ -1592,7 +1592,7 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                     if(sisapiutang<=1){
                         status="Lunas";
                     }else{
-                        telat=Sequel.cariIsiAngka("select TO_DAYS('"+rs.getString("tgltempo")+"')-TO_DAYS(current_date()) as day");                                                
+                        telat=rs.getDouble("telat");                                                
                         status="Belum Lunas"+(telat<0?", Telat Bayar":"");
                     }
                     tabMode.addRow(new Object[]{"","Status",": "+status,"","","Cicilan :",df2.format(cicilan)}); 
@@ -1651,7 +1651,7 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                     "select tokopiutang.nota_piutang, tokopiutang.tgl_piutang, "+
                     "tokopiutang.nip,petugas.nama,tokopiutang.ongkir,tokopiutang.sisapiutang, "+
                     "tokopiutang.no_member,tokopiutang.nm_member,tokopiutang.catatan, "+
-                    "tokopiutang.jns_jual, tokopiutang.uangmuka,tokopiutang.tgltempo "+
+                    "tokopiutang.jns_jual, tokopiutang.uangmuka,tokopiutang.tgltempo,TO_DAYS(tokopiutang.tgltempo)-TO_DAYS(current_date()) as telat "+
                     "from tokopiutang inner join petugas on tokopiutang.nip=petugas.nip "+
                     "inner join toko_detail_piutang on tokopiutang.nota_piutang=toko_detail_piutang.nota_piutang "+
                     "inner join tokobarang on toko_detail_piutang.kode_brng=tokobarang.kode_brng "+
@@ -1757,7 +1757,7 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                     if(sisapiutang<=1){
                         status="Lunas";
                     }else{
-                        telat=Sequel.cariIsiAngka("select TO_DAYS('"+rs.getString("tgltempo")+"')-TO_DAYS(current_date()) as day");                                                
+                        telat=rs.getDouble("telat");                                                
                         status="Belum Lunas"+(telat<0?", Telat Bayar":"");
                     }
                     htmlContent.append("<tr class='isi'>").
