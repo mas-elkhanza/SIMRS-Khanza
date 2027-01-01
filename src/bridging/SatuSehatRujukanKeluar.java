@@ -1151,10 +1151,16 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
-        int pilih=getPilihan();
+        int baris= -1,jumlah=0;
+        for(i=0;i<tbFaskes.getRowCount();i++){
+            if(tbFaskes.getValueAt(i,0).toString().equals("true")){
+                baris=i;
+                jumlah++;
+            }
+        }
         if(cekData()==false){
             return;
-        }else if(pilih== -1){
+        }else if((jumlah!=1)||(!tbFaskes.getValueAt(baris,9).toString().equals("Diterima"))){
             JOptionPane.showMessageDialog(null,"Silahkan centang satu saja faskes yang jawabannya Diterima..!!");
             tbFaskes.requestFocus();
         }else if(idcareplan.equals("")){
@@ -1166,6 +1172,7 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
         }else if(Instruksi.getText().trim().equals("")){
             Valid.textKosong(Instruksi,"Instruksi Pasien");
         }else{
+            int pilih=baris;
             int reply = JOptionPane.showConfirmDialog(rootPane,"Rujukan akan dikirim ke "+tbFaskes.getValueAt(pilih,4).toString()+". Data yang mau dikirim sudah benar..??","Konfirmasi",JOptionPane.YES_NO_OPTION);
             if (reply == JOptionPane.YES_OPTION) {
                 runBackground(() ->kirimRujukan(pilih));
@@ -2049,7 +2056,10 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
 
     public void setNoRm(String norawat,String jenis) {
         TabRawat.setSelectedIndex(0);
-        isRawat(norawat,jenis);
+        emptTeks();
+        TNoRw.setText(norawat);
+        Jenis.setText(jenis);
+        isRawat();
         TCari.setText(norawat);
         if(TPasien.getText().equals("")){
             JOptionPane.showMessageDialog(null,"Maaf, data registrasi pasien tidak ditemukan..!!");
@@ -2064,16 +2074,16 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
 
     private void getData() {
         if((tbObat.getSelectedRow()!= -1)&&(ceksukses==false)){
-            isRawat(tbObat.getValueAt(tbObat.getSelectedRow(),0).toString(),tbObat.getValueAt(tbObat.getSelectedRow(),3).toString());
+            emptTeks();
+            TNoRw.setText(tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
+            Jenis.setText(tbObat.getValueAt(tbObat.getSelectedRow(),3).toString());
+            isRawat();
         }
     }
 
-    private void isRawat(String norawat,String jenis) {
-        emptTeks();
-        Jenis.setText(jenis);
-        TNoRw.setText(norawat);
+    private void isRawat() {
         //tujuan rujukan IGD adalah layanan gawat darurat
-        if(jenis.equals("IGD")){
+        if(Jenis.getText().equals("IGD")){
             setPilihan(LayananTujuan,"LY007");
         }
         try {
@@ -2082,7 +2092,7 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
                     "inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis inner join dokter on dokter.kd_dokter=reg_periksa.kd_dokter "+
                     "left join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat where reg_periksa.no_rawat=?");
             try {
-                ps.setString(1,norawat);
+                ps.setString(1,TNoRw.getText());
                 rs=ps.executeQuery();
                 if(rs.next()){
                     TNoRM.setText(rs.getString("no_rkm_medis"));
@@ -2102,11 +2112,11 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
                 }
             }
 
-            if(jenis.equals("Ranap")){
+            if(Jenis.getText().equals("Ranap")){
                 ps=koneksi.prepareStatement(
                         "select dpjp_ranap.kd_dokter,dokter.nm_dokter from dpjp_ranap inner join dokter on dokter.kd_dokter=dpjp_ranap.kd_dokter where dpjp_ranap.no_rawat=? limit 1");
                 try {
-                    ps.setString(1,norawat);
+                    ps.setString(1,TNoRw.getText());
                     rs=ps.executeQuery();
                     if(rs.next()){
                         KdDokter.setText(rs.getString("kd_dokter"));
@@ -2128,8 +2138,8 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
                     "select diagnosa_pasien.kd_penyakit,penyakit.nm_penyakit from diagnosa_pasien inner join penyakit on penyakit.kd_penyakit=diagnosa_pasien.kd_penyakit "+
                     "where diagnosa_pasien.no_rawat=? and diagnosa_pasien.prioritas='1' order by if(diagnosa_pasien.status=?,0,1) limit 1");
             try {
-                ps.setString(1,norawat);
-                ps.setString(2,(jenis.equals("Ranap")?"Ranap":"Ralan"));
+                ps.setString(1,TNoRw.getText());
+                ps.setString(2,(Jenis.getText().equals("Ranap")?"Ranap":"Ralan"));
                 rs=ps.executeQuery();
                 if(rs.next()){
                     KdPenyakit.setText(rs.getString("kd_penyakit"));
@@ -2148,11 +2158,8 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
-        tampilTersimpan();
-    }
 
-    //proses yang belum selesai dibuka kembali dari database, kuesioner tidak diberikan ulang oleh Satu Sehat untuk kunjungan yang sama
-    private void tampilTersimpan() {
+        //proses yang belum selesai dibuka lagi dari database, kuesioner tidak diberikan ulang oleh Satu Sehat untuk kunjungan yang sama
         try {
             ps=koneksi.prepareStatement(
                     "select satu_sehat_rujukan_keluar.kd_dokter,dokter.nm_dokter,satu_sehat_rujukan_keluar.kd_penyakit,satu_sehat_rujukan_keluar.nm_penyakit,satu_sehat_rujukan_keluar.id_condition,"+
@@ -2796,6 +2803,89 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
                 jumlah++;
             }
         }
+        String rencana="";
+        if(idcareplan.equals("")){
+            rencana=","+
+                "{" +
+                    "\"fullUrl\": \""+idrencana+"\"," +
+                    "\"resource\": {" +
+                        "\"resourceType\": \"CarePlan\"," +
+                        "\"identifier\": [" +
+                            "{" +
+                                "\"system\": \"http://sys-ids.kemkes.go.id/careplan/"+idorganisasi+"\"," +
+                                "\"value\": \""+TNoRw.getText()+"\"" +
+                            "}," +
+                            "{" +
+                                "\"system\": \"http://sys-ids.kemkes.go.id/careplan/authoring-organization\"," +
+                                "\"value\": \""+idorganisasi+"\"" +
+                            "}" +
+                        "]," +
+                        "\"title\": \"Rencana Rujukan Pasien\"," +
+                        "\"status\": \"active\"," +
+                        "\"intent\": \"plan\"," +
+                        "\"category\": [" +
+                            "{" +
+                                "\"coding\": [" +
+                                    "{" +
+                                        "\"system\": \""+(Jenis.getText().equals("Ranap")?"http://snomed.info/sct":"http://terminology.kemkes.go.id")+"\"," +
+                                        "\"code\": \""+(Jenis.getText().equals("Ranap")?"736353004":"TK000068")+"\"," +
+                                        "\"display\": \""+(Jenis.getText().equals("Ranap")?"Inpatient care plan":"Emergency care plan")+"\"" +
+                                    "}" +
+                                "]" +
+                            "}," +
+                            "{" +
+                                "\"coding\": [" +
+                                    "{" +
+                                        "\"system\": \"http://snomed.info/sct\"," +
+                                        "\"code\": \"3457005\"," +
+                                        "\"display\": \"Patient referral\"" +
+                                    "}" +
+                                "]" +
+                            "}" +
+                        "]," +
+                        "\"description\": \""+Valid.teksJson(Keterangan.getText().trim().equals("")?"Rujukan pasien dengan diagnosa "+KdPenyakit.getText()+" "+NmPenyakit.getText():Keterangan.getText())+"\"," +
+                        "\"subject\": {" +
+                            "\"reference\": \"Patient/"+IDPasien.getText()+"\"," +
+                            "\"display\": \""+Valid.teksJson(TPasien.getText())+"\"" +
+                        "}," +
+                        "\"encounter\": {" +
+                            "\"reference\": \"Encounter/"+IDEncounter.getText()+"\"" +
+                        "}," +
+                        "\"created\": \""+getWaktu()+"\"," +
+                        "\"author\": {" +
+                            "\"reference\": \"Practitioner/"+IDDokter.getText()+"\"," +
+                            "\"display\": \""+Valid.teksJson(NmDokter.getText())+"\"" +
+                        "}," +
+                        "\"contributor\": [" +
+                            "{" +
+                                "\"reference\": \"Organization/"+idorganisasi+"\"" +
+                            "}" +
+                        "]," +
+                        "\"activity\": [" +
+                            "{" +
+                                "\"detail\": {" +
+                                    "\"kind\": \"ServiceRequest\"," +
+                                    "\"code\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://terminology.kemkes.go.id/CodeSystem/clinical-speciality\"," +
+                                                "\"code\": \""+getKode(LayananTujuan)+"\"," +
+                                                "\"display\": \""+Valid.teksJson(getNama(LayananTujuan))+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"text\": \"Permintaan Layanan "+Valid.teksJson(getNama(LayananTujuan))+"\"" +
+                                    "}," +
+                                    "\"status\": \"not-started\"" +
+                                "}" +
+                            "}" +
+                        "]" +
+                    "}," +
+                    "\"request\": {" +
+                        "\"method\": \"POST\"," +
+                        "\"url\": \"CarePlan\"" +
+                    "}" +
+               "}";
+        }
         json="{" +
                 "\"resourceType\": \"Bundle\"," +
                 "\"meta\": {" +
@@ -2809,7 +2899,7 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
                 "}," +
                 "\"type\": \"transaction\"," +
                 "\"entry\": [" +
-                    task.toString()+(idcareplan.equals("")?","+getCarePlan(idrencana):"")+(taskfaskes==null?"":","+getRekomendasi(taskfaskes)) +
+                    task.toString()+rencana+(taskfaskes==null?"":","+getRekomendasi(taskfaskes)) +
                 "]" +
              "}";
         task=null;
@@ -3162,7 +3252,15 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
                 nomor=getNomorRujukan(root);
             }
         }
-        Sequel.mengedittf("satu_sehat_rujukan_keluar","no_rawat=?","no_rujukan_satusehat=?,alamat_tujuan=?",3,new String[]{nomor,BridgingLogAPI.teks(getAlamat(idfaskes),250),TNoRw.getText()});
+        String alamat="";
+        root=api.get("/Organization/"+idfaskes);
+        if(root!=null){
+            for(JsonNode list:root.path("address").path(0).path("line")){
+                alamat=alamat+list.asText()+", ";
+            }
+            alamat=alamat+root.path("address").path(0).path("city").asText();
+        }
+        Sequel.mengedittf("satu_sehat_rujukan_keluar","no_rawat=?","no_rujukan_satusehat=?,alamat_tujuan=?",3,new String[]{nomor,BridgingLogAPI.teks(alamat,250),TNoRw.getText()});
         for(int r=0;r<tbFaskes.getRowCount();r++){
             if((!tbFaskes.getValueAt(r,1).toString().equals(idfaskes))&&(tbFaskes.getValueAt(r,9).toString().equals("Menunggu")||tbFaskes.getValueAt(r,9).toString().equals("Tidak Dijawab")||tbFaskes.getValueAt(r,9).toString().equals("Diterima"))){
                 batalkan(tbFaskes.getValueAt(r,1).toString(),tbFaskes.getValueAt(r,8).toString());
@@ -3193,20 +3291,6 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
             }
         }
         return "";
-    }
-
-    private String getAlamat(String idfaskes) {
-        String alamat="";
-        JsonNode faskes=api.get("/Organization/"+idfaskes);
-        if(faskes!=null){
-            for(JsonNode list:faskes.path("address").path(0).path("line")){
-                alamat=alamat+(alamat.equals("")?"":", ")+list.asText();
-            }
-            if(!faskes.path("address").path(0).path("city").asText().equals("")){
-                alamat=alamat+(alamat.equals("")?"":", ")+faskes.path("address").path(0).path("city").asText();
-            }
-        }
-        return alamat;
     }
 
     private String getID(JsonNode entry,String resource) {
@@ -3296,88 +3380,6 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
         String hasil=kriteria.toString();
         kriteria=null;
         return hasil;
-    }
-
-    private String getCarePlan(String idrencana) {
-        return "{" +
-                    "\"fullUrl\": \""+idrencana+"\"," +
-                    "\"resource\": {" +
-                        "\"resourceType\": \"CarePlan\"," +
-                        "\"identifier\": [" +
-                            "{" +
-                                "\"system\": \"http://sys-ids.kemkes.go.id/careplan/"+idorganisasi+"\"," +
-                                "\"value\": \""+TNoRw.getText()+"\"" +
-                            "}," +
-                            "{" +
-                                "\"system\": \"http://sys-ids.kemkes.go.id/careplan/authoring-organization\"," +
-                                "\"value\": \""+idorganisasi+"\"" +
-                            "}" +
-                        "]," +
-                        "\"title\": \"Rencana Rujukan Pasien\"," +
-                        "\"status\": \"active\"," +
-                        "\"intent\": \"plan\"," +
-                        "\"category\": [" +
-                            "{" +
-                                "\"coding\": [" +
-                                    "{" +
-                                        "\"system\": \""+(Jenis.getText().equals("Ranap")?"http://snomed.info/sct":"http://terminology.kemkes.go.id")+"\"," +
-                                        "\"code\": \""+(Jenis.getText().equals("Ranap")?"736353004":"TK000068")+"\"," +
-                                        "\"display\": \""+(Jenis.getText().equals("Ranap")?"Inpatient care plan":"Emergency care plan")+"\"" +
-                                    "}" +
-                                "]" +
-                            "}," +
-                            "{" +
-                                "\"coding\": [" +
-                                    "{" +
-                                        "\"system\": \"http://snomed.info/sct\"," +
-                                        "\"code\": \"3457005\"," +
-                                        "\"display\": \"Patient referral\"" +
-                                    "}" +
-                                "]" +
-                            "}" +
-                        "]," +
-                        "\"description\": \""+Valid.teksJson(Keterangan.getText().trim().equals("")?"Rujukan pasien dengan diagnosa "+KdPenyakit.getText()+" "+NmPenyakit.getText():Keterangan.getText())+"\"," +
-                        "\"subject\": {" +
-                            "\"reference\": \"Patient/"+IDPasien.getText()+"\"," +
-                            "\"display\": \""+Valid.teksJson(TPasien.getText())+"\"" +
-                        "}," +
-                        "\"encounter\": {" +
-                            "\"reference\": \"Encounter/"+IDEncounter.getText()+"\"" +
-                        "}," +
-                        "\"created\": \""+getWaktu()+"\"," +
-                        "\"author\": {" +
-                            "\"reference\": \"Practitioner/"+IDDokter.getText()+"\"," +
-                            "\"display\": \""+Valid.teksJson(NmDokter.getText())+"\"" +
-                        "}," +
-                        "\"contributor\": [" +
-                            "{" +
-                                "\"reference\": \"Organization/"+idorganisasi+"\"" +
-                            "}" +
-                        "]," +
-                        "\"activity\": [" +
-                            "{" +
-                                "\"detail\": {" +
-                                    "\"kind\": \"ServiceRequest\"," +
-                                    "\"code\": {" +
-                                        "\"coding\": [" +
-                                            "{" +
-                                                "\"system\": \"http://terminology.kemkes.go.id/CodeSystem/clinical-speciality\"," +
-                                                "\"code\": \""+getKode(LayananTujuan)+"\"," +
-                                                "\"display\": \""+Valid.teksJson(getNama(LayananTujuan))+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"text\": \"Permintaan Layanan "+Valid.teksJson(getNama(LayananTujuan))+"\"" +
-                                    "}," +
-                                    "\"status\": \"not-started\"" +
-                                "}" +
-                            "}" +
-                        "]" +
-                    "}," +
-                    "\"request\": {" +
-                        "\"method\": \"POST\"," +
-                        "\"url\": \"CarePlan\"" +
-                    "}" +
-               "}";
     }
 
     //rekomendasi faskes disalin dari Task pencarian, strata dan tempat tidur yang tidak lengkap ditolak validasi Satu Sehat
@@ -3594,19 +3596,6 @@ public final class SatuSehatRujukanKeluar extends javax.swing.JDialog {
             return false;
         }
         return true;
-    }
-
-    private int getPilihan() {
-        int pilih= -1,jumlah=0;
-        for(i=0;i<tbFaskes.getRowCount();i++){
-            if(tbFaskes.getValueAt(i,0).toString().equals("true")){
-                jumlah++;
-                if(tbFaskes.getValueAt(i,9).toString().equals("Diterima")){
-                    pilih=i;
-                }
-            }
-        }
-        return (jumlah==1?pilih: -1);
     }
 
     private String getPencarian() {

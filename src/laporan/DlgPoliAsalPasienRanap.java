@@ -722,6 +722,30 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
     public void tampil(){        
         Valid.tabelKosong(tabMode);
         try{
+            HashMap<String,Integer> jumlahpoli=new HashMap<>();
+            ps=koneksi.prepareStatement(
+                    "select reg_periksa.kd_poli,count(reg_periksa.no_rawat) as jumlah from reg_periksa where reg_periksa.status_lanjut='Ranap' and reg_periksa.tgl_registrasi between ? and ? "+
+                    (kdpenjab.getText().trim().equals("")?"":"and reg_periksa.kd_pj=? ")+"group by reg_periksa.kd_poli");
+            try {
+                ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                if(!kdpenjab.getText().trim().equals("")){
+                    ps.setString(3,kdpenjab.getText());
+                }
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    jumlahpoli.put(rs.getString("kd_poli"),rs.getInt("jumlah"));
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
             ps=koneksi.prepareStatement(
                     "select poliklinik.kd_poli,poliklinik.nm_poli from poliklinik where poliklinik.status='1' "+
                     (TCari.getText().trim().equals("")?"":"and (poliklinik.kd_poli like ? or poliklinik.nm_poli like ?) ")+
@@ -734,11 +758,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 rs=ps.executeQuery();
                 int jumlahpasien=0,totaljumlahpasien=0;
                 while(rs.next()){
-                    if(kdpenjab.getText().trim().equals("")){
-                        jumlahpasien=Sequel.cariInteger("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.status_lanjut='Ranap' and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"'");
-                    }else{
-                        jumlahpasien=Sequel.cariInteger("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.status_lanjut='Ranap' and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"' and reg_periksa.kd_pj='"+kdpenjab.getText()+"'");
-                    }
+                    jumlahpasien=jumlahpoli.getOrDefault(rs.getString("kd_poli"),0);
                        
                     totaljumlahpasien=totaljumlahpasien+jumlahpasien;
                     tabMode.addRow(new Object[]{

@@ -1381,7 +1381,10 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
 
     public void setNoRm(String norawat,String status) {
         TabRawat.setSelectedIndex(0);
-        isRawat(norawat,status);
+        emptTeks();
+        TNoRw.setText(norawat);
+        Status.setText(status);
+        isRawat();
         TCari.setText(norawat);
         if(TPasien.getText().equals("")){
             JOptionPane.showMessageDialog(null,"Maaf, data registrasi pasien tidak ditemukan..!!");
@@ -1400,7 +1403,10 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
         if((tbObat.getSelectedRow()== -1)||(ceksukses==true)){
             return;
         }
-        isRawat(tbObat.getValueAt(tbObat.getSelectedRow(),0).toString(),Sequel.cariIsi("select reg_periksa.status_lanjut from reg_periksa where reg_periksa.no_rawat=?",tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()));
+        emptTeks();
+        TNoRw.setText(tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
+        Status.setText(Sequel.cariIsi("select reg_periksa.status_lanjut from reg_periksa where reg_periksa.no_rawat=?",TNoRw.getText()));
+        isRawat();
         try {
             ps=koneksi.prepareStatement(
                     "select satu_sehat_rujuk_balik.kd_dokter,dokter.nm_dokter,satu_sehat_rujuk_balik.id_pasien,satu_sehat_rujuk_balik.kd_penyakit,satu_sehat_rujuk_balik.nm_penyakit,satu_sehat_rujuk_balik.id_faskes_tujuan,"+
@@ -1448,10 +1454,7 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
         return KdDokter.getText()+"|"+KdPenyakit.getText()+"|"+IDFaskes.getText()+"|"+Instruksi.getText()+"|"+TenagaMedis.getSelectedItem();
     }
 
-    private void isRawat(String norawat,String status) {
-        emptTeks();
-        Status.setText(status);
-        TNoRw.setText(norawat);
+    private void isRawat() {
         try {
             ps=koneksi.prepareStatement(
                     "select reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_peserta,reg_periksa.kd_dokter,dokter.nm_dokter,ifnull(satu_sehat_encounter.id_encounter,'') as id_encounter,"+
@@ -1461,7 +1464,7 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
                     "left join satu_sehat_mapping_penjab on satu_sehat_mapping_penjab.kd_pj=reg_periksa.kd_pj "+
                     "left join satu_sehat_rujukan_masuk on satu_sehat_rujukan_masuk.no_rawat=reg_periksa.no_rawat where reg_periksa.no_rawat=?");
             try {
-                ps.setString(1,norawat);
+                ps.setString(1,TNoRw.getText());
                 rs=ps.executeQuery();
                 if(rs.next()){
                     TNoRM.setText(rs.getString("no_rkm_medis"));
@@ -1485,11 +1488,11 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
                 }
             }
 
-            if(status.equals("Ranap")){
+            if(Status.getText().equals("Ranap")){
                 ps=koneksi.prepareStatement(
                         "select dpjp_ranap.kd_dokter,dokter.nm_dokter from dpjp_ranap inner join dokter on dokter.kd_dokter=dpjp_ranap.kd_dokter where dpjp_ranap.no_rawat=? limit 1");
                 try {
-                    ps.setString(1,norawat);
+                    ps.setString(1,TNoRw.getText());
                     rs=ps.executeQuery();
                     if(rs.next()){
                         KdDokter.setText(rs.getString("kd_dokter"));
@@ -1511,8 +1514,8 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
                     "select diagnosa_pasien.kd_penyakit,penyakit.nm_penyakit from diagnosa_pasien inner join penyakit on penyakit.kd_penyakit=diagnosa_pasien.kd_penyakit "+
                     "where diagnosa_pasien.no_rawat=? and diagnosa_pasien.prioritas='1' order by if(diagnosa_pasien.status=?,0,1) limit 1");
             try {
-                ps.setString(1,norawat);
-                ps.setString(2,status);
+                ps.setString(1,TNoRw.getText());
+                ps.setString(2,Status.getText());
                 rs=ps.executeQuery();
                 if(rs.next()){
                     KdPenyakit.setText(rs.getString("kd_penyakit"));

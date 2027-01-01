@@ -122,10 +122,7 @@ public final class BPJSCekReferensiSpesialistikSisrute extends javax.swing.JDial
         } catch (Exception e) {
             System.out.println("E : "+e);
         }
-
     }
-
-
 
     /** This method is called from within the constructor to
      * initialize the form.
@@ -540,39 +537,43 @@ public final class BPJSCekReferensiSpesialistikSisrute extends javax.swing.JDial
 
     public void tampil(String cari) {
         try {
-            headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_JSON);
-            headers.add("X-Cons-ID",koneksiDB.CONSIDAPIBPJSRUJUKANSISRUTE());
-            utc=String.valueOf(api.GetUTCdatetimeAsString());
-            headers.add("X-Timestamp",utc);
-            headers.add("X-Signature",api.getHmac(utc));
-            headers.add("user_key",koneksiDB.USERKEYAPIBPJSRUJUKANSISRUTE());
-            requestEntity = new HttpEntity(headers);
-            URL = link+"/Rujukan/GetSpesialistik";
-            System.out.println("URL : "+URL);
-            root = api.kirim(HttpMethod.GET,URL,requestEntity,utc);
-            nameNode = root.path("metaData");
-            if(nameNode.path("code").asText().equals("200")){
-                Valid.tabelKosong(tabMode);
-                response = root.path("response");
-                if(response.isTextual()){
-                    response = mapper.readTree(api.Decrypt(response.asText(),utc));
+            //daftar cukup diambil sekali dari server, pencarian berikutnya menyaring daftar yang sudah ada
+            if(response==null){
+                headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_JSON);
+                headers.add("X-Cons-ID",koneksiDB.CONSIDAPIBPJSRUJUKANSISRUTE());
+                utc=String.valueOf(api.GetUTCdatetimeAsString());
+                headers.add("X-Timestamp",utc);
+                headers.add("X-Signature",api.getHmac(utc));
+                headers.add("user_key",koneksiDB.USERKEYAPIBPJSRUJUKANSISRUTE());
+                requestEntity = new HttpEntity(headers);
+                URL = link+"/Rujukan/GetSpesialistik";
+                System.out.println("URL : "+URL);
+                root = api.kirim(HttpMethod.GET,URL,requestEntity,utc);
+                nameNode = root.path("metaData");
+                if(nameNode.path("code").asText().equals("200")){
+                    response = root.path("response");
+                    if(response.isTextual()){
+                        response = mapper.readTree(api.Decrypt(response.asText(),utc));
+                    }
+                }else {
+                    JOptionPane.showMessageDialog(null,nameNode.path("message").asText());
                 }
-                if(response.isArray()){
-                    i=1;
-                    for(JsonNode list:response){
-                        if(list.path("kodeSpesialis").asText().toLowerCase().contains(cari.trim().toLowerCase())||list.path("namaSpesialis").asText().toLowerCase().contains(cari.trim().toLowerCase())){
-                            tabMode.addRow(new Object[]{
-                                i+".",list.path("kodeSpesialis").asText(),list.path("namaSpesialis").asText()
-                            });
-                            i++;
-                        }
+            }
+            if(response!=null){
+                Valid.tabelKosong(tabMode);
+                i=1;
+                for(JsonNode list:response){
+                    if(list.path("kodeSpesialis").asText().toLowerCase().contains(cari.trim().toLowerCase())||list.path("namaSpesialis").asText().toLowerCase().contains(cari.trim().toLowerCase())){
+                        tabMode.addRow(new Object[]{
+                            i+".",list.path("kodeSpesialis").asText(),list.path("namaSpesialis").asText()
+                        });
+                        i++;
                     }
                 }
-            }else {
-                JOptionPane.showMessageDialog(null,nameNode.path("message").asText());
             }
         } catch (Exception ex) {
+            response=null;
             System.out.println("Notifikasi : "+ex);
             if(ex.toString().contains("UnknownHostException")){
                 JOptionPane.showMessageDialog(rootPane,"Koneksi ke server BPJS terputus...!");

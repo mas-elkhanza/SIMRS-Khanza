@@ -8195,7 +8195,7 @@ public class frmUtama extends javax.swing.JFrame {
                             "]," +
                             "\"patient\": {" +
                                 "\"reference\": \"Patient/"+idpasien+"\"," +
-                                "\"display\": \""+namapasien+"\"" +
+                                "\"display\": \""+namapasien.replace("\\", "/").replace("\"", "'")+"\"" +
                             "}," +
                             "\"period\": {" +
                                 "\"start\": \""+mulai+"\"" +

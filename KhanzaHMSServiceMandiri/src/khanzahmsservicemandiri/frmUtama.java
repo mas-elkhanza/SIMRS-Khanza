@@ -215,11 +215,11 @@ public class frmUtama extends javax.swing.JFrame {
                                                 data.append(json+";");
                                             }
                                         }   
+                                        sc.close();
+                                        if(data.length()>0){
                                         json="{"+data.toString().replaceAll(";:86:","\",\"referensi\":\"").replaceAll(";:61:","\"},{\"transaksi\":\"").replaceAll(":61:","\"transaksi\":\"")+"}";
                                         json="{\"data\":["+json.substring(0,json.length()-2)+"\"}]}";
-                                        sc.close();   
                                         TeksArea.append("--> "+json+"\n");
-                                        if(!json.equals("")){
                                             root = mapper.readTree(json);
                                             if(root.path("data").isArray()){
                                                 for(JsonNode list:root.path("data")){

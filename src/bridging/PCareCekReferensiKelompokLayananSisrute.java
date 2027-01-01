@@ -123,10 +123,7 @@ public final class PCareCekReferensiKelompokLayananSisrute extends javax.swing.J
         } catch (Exception e) {
             System.out.println("E : "+e);
         }
-
     }
-
-
 
     /** This method is called from within the constructor to
      * initialize the form.
@@ -541,40 +538,44 @@ public final class PCareCekReferensiKelompokLayananSisrute extends javax.swing.J
 
     public void tampil(String cari) {
         try {
-            headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_JSON);
-            headers.add("X-Cons-ID",koneksiDB.CONSIDAPIPCARE());
-            utc=String.valueOf(api.GetUTCdatetimeAsString());
-            headers.add("X-Timestamp",utc);
-            headers.add("X-Signature",api.getHmac(utc));
-            headers.add("X-Authorization","Basic "+Base64.encodeBase64String((koneksiDB.USERPCARE()+":"+koneksiDB.PASSPCARE()+":095").getBytes()));
-            headers.add("user_key",koneksiDB.USERKEYAPIPCARE());
-            requestEntity = new HttpEntity(headers);
-            URL = link+"/Referensi/kelompoklayanan"+(diagnosa.equals("")?"":"/diagnosa/"+diagnosa);
-            System.out.println("URL : "+URL);
-            root = api.kirim(HttpMethod.GET,URL,requestEntity,utc);
-            nameNode = root.path("metaData");
-            if(nameNode.path("code").asText().equals("200")){
-                Valid.tabelKosong(tabMode);
-                response = root.path("response");
-                if(response.isTextual()){
-                    response = mapper.readTree(api.Decrypt(response.asText(),utc));
+            //daftar cukup diambil sekali dari server, pencarian berikutnya menyaring daftar yang sudah ada
+            if(response==null){
+                headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_JSON);
+                headers.add("X-Cons-ID",koneksiDB.CONSIDAPIPCARE());
+                utc=String.valueOf(api.GetUTCdatetimeAsString());
+                headers.add("X-Timestamp",utc);
+                headers.add("X-Signature",api.getHmac(utc));
+                headers.add("X-Authorization","Basic "+Base64.encodeBase64String((koneksiDB.USERPCARE()+":"+koneksiDB.PASSPCARE()+":095").getBytes()));
+                headers.add("user_key",koneksiDB.USERKEYAPIPCARE());
+                requestEntity = new HttpEntity(headers);
+                URL = link+"/Referensi/kelompoklayanan"+(diagnosa.equals("")?"":"/diagnosa/"+diagnosa);
+                System.out.println("URL : "+URL);
+                root = api.kirim(HttpMethod.GET,URL,requestEntity,utc);
+                nameNode = root.path("metaData");
+                if(nameNode.path("code").asText().equals("200")){
+                    response = root.path("response");
+                    if(response.isTextual()){
+                        response = mapper.readTree(api.Decrypt(response.asText(),utc));
+                    }
+                }else {
+                    JOptionPane.showMessageDialog(null,nameNode.path("message").asText());
                 }
-                if(response.path("list").isArray()){
-                    i=1;
-                    for(JsonNode list:response.path("list")){
-                        if(list.path("id").asText().toLowerCase().contains(cari.trim().toLowerCase())||list.path("nama").asText().toLowerCase().contains(cari.trim().toLowerCase())){
-                            tabMode.addRow(new Object[]{
-                                i+".",list.path("id").asText(),list.path("nama").asText()
-                            });
-                            i++;
-                        }
+            }
+            if(response!=null){
+                Valid.tabelKosong(tabMode);
+                i=1;
+                for(JsonNode list:response.path("list")){
+                    if(list.path("id").asText().toLowerCase().contains(cari.trim().toLowerCase())||list.path("nama").asText().toLowerCase().contains(cari.trim().toLowerCase())){
+                        tabMode.addRow(new Object[]{
+                            i+".",list.path("id").asText(),list.path("nama").asText()
+                        });
+                        i++;
                     }
                 }
-            }else {
-                JOptionPane.showMessageDialog(null,nameNode.path("message").asText());
             }
         } catch (Exception ex) {
+            response=null;
             System.out.println("Notifikasi : "+ex);
             if(ex.toString().contains("UnknownHostException")){
                 JOptionPane.showMessageDialog(rootPane,"Koneksi ke server PCare terputus...!");
@@ -584,6 +585,7 @@ public final class PCareCekReferensiKelompokLayananSisrute extends javax.swing.J
 
     public void setDiagnosa(String diagnosa){
         this.diagnosa=diagnosa;
+        response=null;
         Valid.tabelKosong(tabMode);
         Kelompok.setText("");
         runBackground(() ->tampil(""));

@@ -650,7 +650,11 @@ public final class DlgPendapatanPerCaraBayar extends javax.swing.JDialog {
                 ps.setString(2,tgl2);
                 rs=ps.executeQuery();
                 while(rs.next()){
-                    nilai=nilaicarabayar.computeIfAbsent(rs.getString("kd_pj"),kode->new double[9]);
+                    nilai=nilaicarabayar.get(rs.getString("kd_pj"));
+                    if(nilai==null){
+                        nilai=new double[9];
+                        nilaicarabayar.put(rs.getString("kd_pj"),nilai);
+                    }
                     nilai[0]=rs.getDouble("ralan");
                     nilai[1]=rs.getDouble("mcu");
                 }
@@ -672,7 +676,11 @@ public final class DlgPendapatanPerCaraBayar extends javax.swing.JDialog {
                 ps.setString(2,tgl2);
                 rs=ps.executeQuery();
                 while(rs.next()){
-                    nilai=nilaicarabayar.computeIfAbsent(rs.getString("kd_pj"),kode->new double[9]);
+                    nilai=nilaicarabayar.get(rs.getString("kd_pj"));
+                    if(nilai==null){
+                        nilai=new double[9];
+                        nilaicarabayar.put(rs.getString("kd_pj"),nilai);
+                    }
                     nilai[2]=rs.getDouble("ranap");
                 }
             } catch (Exception e) {
@@ -693,7 +701,11 @@ public final class DlgPendapatanPerCaraBayar extends javax.swing.JDialog {
                 ps.setString(2,tgl2);
                 rs=ps.executeQuery();
                 while(rs.next()){
-                    nilai=nilaicarabayar.computeIfAbsent(rs.getString("kd_pj"),kode->new double[9]);
+                    nilai=nilaicarabayar.get(rs.getString("kd_pj"));
+                    if(nilai==null){
+                        nilai=new double[9];
+                        nilaicarabayar.put(rs.getString("kd_pj"),nilai);
+                    }
                     nilai[3]=rs.getDouble("ralan");
                     nilai[4]=rs.getDouble("mcu");
                 }
@@ -715,7 +727,11 @@ public final class DlgPendapatanPerCaraBayar extends javax.swing.JDialog {
                 ps.setString(2,tgl2);
                 rs=ps.executeQuery();
                 while(rs.next()){
-                    nilai=nilaicarabayar.computeIfAbsent(rs.getString("kd_pj"),kode->new double[9]);
+                    nilai=nilaicarabayar.get(rs.getString("kd_pj"));
+                    if(nilai==null){
+                        nilai=new double[9];
+                        nilaicarabayar.put(rs.getString("kd_pj"),nilai);
+                    }
                     nilai[5]=nilai[5]+rs.getDouble("ranap");
                 }
             } catch (Exception e) {
@@ -736,7 +752,11 @@ public final class DlgPendapatanPerCaraBayar extends javax.swing.JDialog {
                 ps.setString(2,tgl2);
                 rs=ps.executeQuery();
                 while(rs.next()){
-                    nilai=nilaicarabayar.computeIfAbsent(rs.getString("kd_pj"),kode->new double[9]);
+                    nilai=nilaicarabayar.get(rs.getString("kd_pj"));
+                    if(nilai==null){
+                        nilai=new double[9];
+                        nilaicarabayar.put(rs.getString("kd_pj"),nilai);
+                    }
                     nilai[5]=nilai[5]+rs.getDouble("ranap");
                 }
             } catch (Exception e) {
@@ -757,7 +777,11 @@ public final class DlgPendapatanPerCaraBayar extends javax.swing.JDialog {
                 ps.setString(2,tgl2);
                 rs=ps.executeQuery();
                 while(rs.next()){
-                    nilai=nilaicarabayar.computeIfAbsent(rs.getString("kd_pj"),kode->new double[9]);
+                    nilai=nilaicarabayar.get(rs.getString("kd_pj"));
+                    if(nilai==null){
+                        nilai=new double[9];
+                        nilaicarabayar.put(rs.getString("kd_pj"),nilai);
+                    }
                     nilai[5]=nilai[5]-rs.getDouble("ranap");
                 }
             } catch (Exception e) {
@@ -778,7 +802,11 @@ public final class DlgPendapatanPerCaraBayar extends javax.swing.JDialog {
                 ps.setString(2,tgl2);
                 rs=ps.executeQuery();
                 while(rs.next()){
-                    nilai=nilaicarabayar.computeIfAbsent(rs.getString("kd_pj"),kode->new double[9]);
+                    nilai=nilaicarabayar.get(rs.getString("kd_pj"));
+                    if(nilai==null){
+                        nilai=new double[9];
+                        nilaicarabayar.put(rs.getString("kd_pj"),nilai);
+                    }
                     nilai[6]=rs.getDouble("ralan");
                     nilai[7]=rs.getDouble("mcu");
                 }
@@ -800,7 +828,11 @@ public final class DlgPendapatanPerCaraBayar extends javax.swing.JDialog {
                 ps.setString(2,tgl2);
                 rs=ps.executeQuery();
                 while(rs.next()){
-                    nilai=nilaicarabayar.computeIfAbsent(rs.getString("kd_pj"),kode->new double[9]);
+                    nilai=nilaicarabayar.get(rs.getString("kd_pj"));
+                    if(nilai==null){
+                        nilai=new double[9];
+                        nilaicarabayar.put(rs.getString("kd_pj"),nilai);
+                    }
                     nilai[8]=rs.getDouble("ranap");
                 }
             } catch (Exception e) {
@@ -818,7 +850,10 @@ public final class DlgPendapatanPerCaraBayar extends javax.swing.JDialog {
                 rs=ps.executeQuery();
                 i=1;
                 while(rs.next()){
-                    nilai=nilaicarabayar.getOrDefault(rs.getString("kd_pj"),new double[9]);
+                    nilai=nilaicarabayar.get(rs.getString("kd_pj"));
+                    if(nilai==null){
+                        nilai=new double[9];
+                    }
                     jmlralan=(int)nilai[0];
                     jmlmcu=(int)nilai[1];
                     jmlranap=(int)nilai[2];

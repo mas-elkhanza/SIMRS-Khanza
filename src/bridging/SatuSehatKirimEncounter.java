@@ -1199,7 +1199,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                             "]," +
                             "\"patient\": {" +
                                 "\"reference\": \"Patient/"+idpasien+"\"," +
-                                "\"display\": \""+namapasien+"\"" +
+                                "\"display\": \""+namapasien.replace("\\", "/").replace("\"", "'")+"\"" +
                             "}," +
                             "\"period\": {" +
                                 "\"start\": \""+mulai+"\"" +

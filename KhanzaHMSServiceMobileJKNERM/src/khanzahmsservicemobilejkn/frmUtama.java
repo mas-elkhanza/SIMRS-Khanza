@@ -410,7 +410,7 @@ public class frmUtama extends javax.swing.JFrame {
                                        parsedDate = dateFormat.parse(datajam);
 
                                        try {
-                                          TeksArea.append("Menjalankan WS taskid mulai tunggu poli Mobile JKN Pasien BPJS\n");
+                                          TeksArea.append("Menjalankan WS taskid mulai tunggu admisi Mobile JKN Pasien BPJS\n");
                                           headers = new HttpHeaders();
                                           headers.setContentType(MediaType.APPLICATION_JSON);
                                           headers.add("x-cons-id", considapi);
@@ -452,7 +452,7 @@ public class frmUtama extends javax.swing.JFrame {
                                        parsedDate = dateFormat.parse(datajam);
 
                                        try {
-                                          TeksArea.append("Menjalankan WS taskid mulai tunggu poli Mobile JKN Pasien BPJS\n");
+                                          TeksArea.append("Menjalankan WS taskid mulai pelayanan admisi Mobile JKN Pasien BPJS\n");
                                           headers = new HttpHeaders();
                                           headers.setContentType(MediaType.APPLICATION_JSON);
                                           headers.add("x-cons-id", considapi);
@@ -882,7 +882,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                    parsedDate = dateFormat.parse(datajam);
 
                                                    try {
-                                                      TeksArea.append("Menjalankan WS taskid mulai tunggu poli Mobile JKN Pasien BPJS\n");
+                                                      TeksArea.append("Menjalankan WS taskid mulai tunggu admisi Mobile JKN Pasien Non BPJS/BPJS Onsite\n");
                                                       headers = new HttpHeaders();
                                                       headers.setContentType(MediaType.APPLICATION_JSON);
                                                       headers.add("x-cons-id", considapi);
@@ -924,7 +924,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                    parsedDate = dateFormat.parse(datajam);
 
                                                    try {
-                                                      TeksArea.append("Menjalankan WS taskid mulai tunggu poli Mobile JKN Pasien BPJS\n");
+                                                      TeksArea.append("Menjalankan WS taskid mulai pelayanan admisi Mobile JKN Pasien Non BPJS/BPJS Onsite\n");
                                                       headers = new HttpHeaders();
                                                       headers.setContentType(MediaType.APPLICATION_JSON);
                                                       headers.add("x-cons-id", considapi);
@@ -957,7 +957,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     if(Sequel.menyimpantf2("referensi_mobilejkn_bpjs_taskid","?,?,?","task id",3,new String[]{rs.getString("no_rawat"),"3",datajam})==true){
                                                         parsedDate = dateFormat.parse(datajam);
                                                         try {     
-                                                            TeksArea.append("Menjalankan WS taskid mulai tunggu poli Mobile JKN Pasien Non BPJS/BPS Onsite\n");
+                                                            TeksArea.append("Menjalankan WS taskid mulai tunggu poli Mobile JKN Pasien Non BPJS/BPJS Onsite\n");
                                                             headers = new HttpHeaders();
                                                             headers.setContentType(MediaType.APPLICATION_JSON);
                                                             headers.add("x-cons-id",considapi);
@@ -998,7 +998,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     if(Sequel.menyimpantf2("referensi_mobilejkn_bpjs_taskid","?,?,?","task id",3,new String[]{rs.getString("no_rawat"),"4",datajam})==true){
                                                         parsedDate = dateFormat.parse(datajam);
                                                         try {     
-                                                            TeksArea.append("Menjalankan WS taskid mulai pelayanan poli Mobile JKN Pasien Non BPJS/BPS Onsite\n");
+                                                            TeksArea.append("Menjalankan WS taskid mulai pelayanan poli Mobile JKN Pasien Non BPJS/BPJS Onsite\n");
                                                             headers = new HttpHeaders();
                                                             headers.setContentType(MediaType.APPLICATION_JSON);
                                                             headers.add("x-cons-id",considapi);
@@ -1039,7 +1039,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     if(Sequel.menyimpantf2("referensi_mobilejkn_bpjs_taskid","?,?,?","task id",3,new String[]{rs.getString("no_rawat"),"5",datajam})==true){
                                                         parsedDate = dateFormat.parse(datajam);
                                                         try {     
-                                                            TeksArea.append("Menjalankan WS taskid selesai pelayanan poli Mobile JKN Pasien Non BPJS/BPS Onsite\n");
+                                                            TeksArea.append("Menjalankan WS taskid selesai pelayanan poli Mobile JKN Pasien Non BPJS/BPJS Onsite\n");
                                                             headers = new HttpHeaders();
                                                             headers.setContentType(MediaType.APPLICATION_JSON);
                                                             headers.add("x-cons-id",considapi);
@@ -1075,7 +1075,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                 noresep=Sequel.cariIsi("select resep_obat.no_resep from resep_obat where resep_obat.no_rawat=?",rs.getString("no_rawat"));
                                                 if(!noresep.equals("")){
                                                     try {     
-                                                        TeksArea.append("Menjalankan WS tambah antrian farmasi Mobile JKN Pasien Non BPJS/BPS Onsite\n");
+                                                        TeksArea.append("Menjalankan WS tambah antrian farmasi Mobile JKN Pasien Non BPJS/BPJS Onsite\n");
                                                         headers = new HttpHeaders();
                                                         headers.setContentType(MediaType.APPLICATION_JSON);
                                                         headers.add("x-cons-id",considapi);
@@ -1107,7 +1107,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     if(Sequel.menyimpantf2("referensi_mobilejkn_bpjs_taskid","?,?,?","task id",3,new String[]{rs.getString("no_rawat"),"6",datajam})==true){
                                                         parsedDate = dateFormat.parse(datajam);
                                                         try {     
-                                                            TeksArea.append("Menjalankan WS taskid permintaan resep poli Mobile JKN Pasien Non BPJS/BPS Onsite\n");
+                                                            TeksArea.append("Menjalankan WS taskid permintaan resep poli Mobile JKN Pasien Non BPJS/BPJS Onsite\n");
                                                             headers = new HttpHeaders();
                                                             headers.setContentType(MediaType.APPLICATION_JSON);
                                                             headers.add("x-cons-id",considapi);
@@ -1145,7 +1145,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     if(Sequel.menyimpantf2("referensi_mobilejkn_bpjs_taskid","?,?,?","task id",3,new String[]{rs.getString("no_rawat"),"7",datajam})==true){
                                                         parsedDate = dateFormat.parse(datajam);
                                                         try {     
-                                                            TeksArea.append("Menjalankan WS taskid validasi resep poli Mobile JKN Pasien Non BPJS/BPS Onsite\n");
+                                                            TeksArea.append("Menjalankan WS taskid validasi resep poli Mobile JKN Pasien Non BPJS/BPJS Onsite\n");
                                                             headers = new HttpHeaders();
                                                             headers.setContentType(MediaType.APPLICATION_JSON);
                                                             headers.add("x-cons-id",considapi);
@@ -1183,7 +1183,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     if(Sequel.menyimpantf2("referensi_mobilejkn_bpjs_taskid","?,?,?","task id",3,new String[]{rs.getString("no_rawat"),"99",datajam})==true){
                                                         parsedDate = dateFormat.parse(datajam);
                                                         try {     
-                                                            TeksArea.append("Menjalankan WS taskid batal pelayanan poli Mobile JKN Pasien Non BPJS/BPS Onsite\n");
+                                                            TeksArea.append("Menjalankan WS taskid batal pelayanan poli Mobile JKN Pasien Non BPJS/BPJS Onsite\n");
                                                             headers = new HttpHeaders();
                                                             headers.setContentType(MediaType.APPLICATION_JSON);
                                                             headers.add("x-cons-id",considapi);
