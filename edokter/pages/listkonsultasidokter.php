@@ -25,17 +25,17 @@
                         <tbody>
                         <?php 
                             $queryperiksa = bukaquery(
-                                "SELECT date_format(konsultasi_medik.tanggal,'%d/%m/%Y %H:%i:%s') as tanggalperiksa,konsultasi_medik.no_permintaan,reg_periksa.no_rkm_medis,pasien.nm_pasien,dokter.nm_dokter FROM konsultasi_medik ".
+                                "SELECT date_format(konsultasi_medik.tanggal,'%d/%m/%Y %H:%i:%s') as tanggalperiksa,konsultasi_medik.tanggal,konsultasi_medik.no_permintaan,reg_periksa.no_rkm_medis,pasien.nm_pasien,dokter.nm_dokter FROM konsultasi_medik ".
                                 "inner join reg_periksa on konsultasi_medik.no_rawat=reg_periksa.no_rawat inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join dokter on konsultasi_medik.kd_dokter=dokter.kd_dokter ".
                                 "WHERE NOT EXISTS (SELECT 1 FROM jawaban_konsultasi_medik WHERE jawaban_konsultasi_medik.no_permintaan = konsultasi_medik.no_permintaan) AND konsultasi_medik.kd_dokter_dikonsuli='".validTeks4(encrypt_decrypt($_SESSION["ses_dokter"],"d"),20)."'"
                             );
                             while($rsqueryperiksa = mysqli_fetch_array($queryperiksa)) {
                                echo "<tr>
-                                        <td align='center' valign='middle'>".$rsqueryperiksa["tanggalperiksa"]."</td>
+                                        <td align='center' valign='middle' data-order='".$rsqueryperiksa["tanggal"]."'>".$rsqueryperiksa["tanggalperiksa"]."</td>
                                         <td align='center' valign='middle'>".$rsqueryperiksa["no_permintaan"]."</td>
                                         <td align='center' valign='middle'>".$rsqueryperiksa["no_rkm_medis"]."</td>
-                                        <td align='center' valign='middle'>".$rsqueryperiksa["nm_pasien"]."</td>
-                                        <td align='center' valign='middle'>".$rsqueryperiksa["nm_dokter"]."</td>
+                                        <td align='center' valign='middle'>".htmlspecialchars($rsqueryperiksa["nm_pasien"]??"",ENT_QUOTES|ENT_SUBSTITUTE)."</td>
+                                        <td align='center' valign='middle'>".htmlspecialchars($rsqueryperiksa["nm_dokter"]??"",ENT_QUOTES|ENT_SUBSTITUTE)."</td>
                                         <td align='center' valign='middle'><a href='index.php?act=BalasKonsultasiDokter&iyem=".encrypt_decrypt("{\"nopermintaan\":\"".$rsqueryperiksa["no_permintaan"]."\"}","e")."' class='btn btn-warning waves-effect'>Lihat & Jawab</a></td>
                                      </tr>";
                             }

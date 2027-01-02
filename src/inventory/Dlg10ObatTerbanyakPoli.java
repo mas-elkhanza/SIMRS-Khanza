@@ -62,6 +62,7 @@ public final class Dlg10ObatTerbanyakPoli extends javax.swing.JDialog {
     private ObjectMapper mapper = new ObjectMapper();
     private JsonNode root,response;
     private StringBuilder iyembuilder;
+    private String kode="";
     private double jmlresep=0;
     private StringBuilder kodebarang;
     private int i=0,a=0,c;   
@@ -1227,8 +1228,9 @@ public final class Dlg10ObatTerbanyakPoli extends javax.swing.JDialog {
                                     a=1;
                                     while(rsobat.next()){
                                         jmlresep=0;
+                                        kode=rsobat.getString("kode_brng");
                                         for(JsonNode list:response){
-                                            if(list.path("KodeBarang").asText().equals(rsobat.getString("kode_brng"))){
+                                            if(list.path("KodeBarang").asText().equals(kode)){
                                                 jmlresep=list.path("Jumlah").asDouble();
                                                 break;
                                             }
@@ -1420,8 +1422,9 @@ public final class Dlg10ObatTerbanyakPoli extends javax.swing.JDialog {
                                     a=1;
                                     while(rsobat.next()){
                                         jmlresep=0;
+                                        kode=rsobat.getString("kode_brng");
                                         for(JsonNode list:response){
-                                            if(list.path("KodeBarang").asText().equals(rsobat.getString("kode_brng"))){
+                                            if(list.path("KodeBarang").asText().equals(kode)){
                                                 jmlresep=list.path("Jumlah").asDouble();
                                                 break;
                                             }

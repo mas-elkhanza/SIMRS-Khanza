@@ -22,7 +22,7 @@
     <meta name="robots" content="noindex,nofollow">
     <meta http-equiv="X-UA-Compatible" content="IE=Edge">
     <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
-    <title>Selamat Datang di Aplikasi E-Dokter <?=$_SESSION["nama_instansi"];?></title>
+    <title>Selamat Datang di Aplikasi E-Dokter <?=htmlspecialchars($_SESSION["nama_instansi"]??"",ENT_QUOTES|ENT_SUBSTITUTE);?></title>
     <link rel="icon" href="favicon.ico" type="image/x-icon">
     <link href="css/style3.css" rel="stylesheet" type="text/css">
     <link href="css/style4.css" rel="stylesheet" type="text/css">
@@ -49,7 +49,7 @@
             <div class="navbar-header">
                 <a href="javascript:void(0);" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse" aria-expanded="false"></a>
                 <a href="javascript:void(0);" class="bars"></a>
-                <a class="navbar-brand" href="index.php?act=HomeUser"><b>Aplikasi E-Dokter <?=$_SESSION["nama_instansi"];?></b></a>
+                <a class="navbar-brand" href="index.php?act=HomeUser"><b>Aplikasi E-Dokter <?=htmlspecialchars($_SESSION["nama_instansi"]??"",ENT_QUOTES|ENT_SUBSTITUTE);?></b></a>
             </div>
         </div>
     </nav>
@@ -58,7 +58,7 @@
         <aside id="leftsidebar" class="sidebar">
             <div class="user-info">
                 <div class="info-container">
-                    <div class="name" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><?=$_SESSION["nm_dokter"];?></div>
+                    <div class="name" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><?=htmlspecialchars($_SESSION["nm_dokter"]??"",ENT_QUOTES|ENT_SUBSTITUTE);?></div>
                     <div class="btn-group user-helper-dropdown">
                         <i class="material-icons" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">keyboard_arrow_down</i>
                         <ul class="dropdown-menu pull-right">
@@ -82,6 +82,24 @@
                             <span>Daftar Pasien</span>
                         </a>
                     </li>
+                    <li <?=$halaman=="RujukanPoli"?"class='active'":""?>>
+                        <a href="index.php?act=RujukanPoli">
+                            <i class="material-icons">transfer_within_a_station</i>
+                            <span>Rujukan Poli</span>
+                        </a>
+                    </li>
+                    <li <?=$halaman=="RawatInap"?"class='active'":""?>>
+                        <a href="index.php?act=RawatInap">
+                            <i class="material-icons">local_hotel</i>
+                            <span>Rawat Inap</span>
+                        </a>
+                    </li>
+                    <li <?=$halaman=="JadwalOperasi"?"class='active'":""?>>
+                        <a href="index.php?act=JadwalOperasi">
+                            <i class="material-icons">event</i>
+                            <span>Jadwal Operasi</span>
+                        </a>
+                    </li>
                     <div id="datakonsul"></div>
                 </ul>
             </div>
@@ -89,7 +107,7 @@
             <!-- Footer -->
             <div class="legal">
                 <div class="copyright">
-                    &copy; 2010 - <?=date("Y");?> <a href="javascript:void(0);"><?=$_SESSION["nama_instansi"];?></a>.
+                    &copy; 2010 - <?=date("Y");?> <a href="javascript:void(0);"><?=htmlspecialchars($_SESSION["nama_instansi"]??"",ENT_QUOTES|ENT_SUBSTITUTE);?></a>.
                 </div>
             </div>
             <!-- #Footer -->
@@ -116,7 +134,7 @@
     <script src="conf/validator.js" type="text/javascript"></script>
     <script type="text/javascript"> 
         function loadKonsul(withBell){
-            fetch('pages/listdatakonsul.php?bell=' + (withBell ? '1' : '0'))
+            fetch('pages/listdatakonsul.php?act=<?=rawurlencode((string)$halaman);?>&bell=' + (withBell ? '1' : '0'))
                 .then(function(response){ return response.text(); })
                 .then(function(html){ 
                     document.getElementById('datakonsul').innerHTML = html; 

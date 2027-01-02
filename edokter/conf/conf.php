@@ -180,8 +180,12 @@
 
     function bukaquery($sql){    
         $konektor=bukakoneksi();
-        $result=mysqli_query($konektor, $sql)
-        or die (/*mysqli_error($konektor)*/"<br/><font color=red><b>Terjadi Kesalahan</b></font>".JSRedirect2("index.php?act=Home",4));
+        try{
+            $result=mysqli_query($konektor, $sql);
+        }catch(mysqli_sql_exception $e){
+            $result=false;
+        }
+        $result or die (/*mysqli_error($konektor)*/"<br/><font color=red><b>Terjadi Kesalahan</b></font>".JSRedirect2("index.php?act=Home",4));
         return $result;
     }
      

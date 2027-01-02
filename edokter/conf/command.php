@@ -34,7 +34,7 @@
         if (!cekSessiAdmin()) {
             $form = array (
                 'HomeUser','Pasien','KonsultasiDokter','KonsultasiPerawat','BalasKonsultasiDokter','BalasKonsultasiPerawat',
-                'HasilRadiologi','BacaanRadiologi'            
+                'HasilRadiologi','BacaanRadiologi','RawatInap','RujukanPoli','JadwalOperasi'            
             );
             foreach ($form as $page) {
                 if ($aksi==$page) {
@@ -44,6 +44,11 @@
                 }
             }
         }	
+    }
+
+    //simbol yang tidak dikenal tabel latin1 diganti padanannya, enter dihitung 1 karakter
+    function rapikanTeks($data) {
+        return trim(str_replace(array("\r\n","≤","≥","→","−","≈"),array("\n","<=",">=","->","-","~"),$data));
     }
 
     function actionPages() {
@@ -58,6 +63,9 @@
             case "BalasKonsultasiPerawat"   : include_once("pages/listbalaskonsultasiperawat.php"); break;
             case "HasilRadiologi"           : include_once("pages/listhasilradiologi.php"); break;
             case "BacaanRadiologi"          : include_once("pages/listbacaanradiologi.php"); break;
+            case "RawatInap"                : include_once("pages/listrawatinap.php"); break;
+            case "RujukanPoli"              : include_once("pages/listrujukanpoli.php"); break;
+            case "JadwalOperasi"            : include_once("pages/listjadwaloperasi.php"); break;
             default                         : include_once("pages/listhome.php");
         }   
     }

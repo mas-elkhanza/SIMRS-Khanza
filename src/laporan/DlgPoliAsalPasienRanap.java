@@ -68,6 +68,7 @@ public final class DlgPoliAsalPasienRanap extends javax.swing.JDialog {
     private ObjectMapper mapper = new ObjectMapper();
     private JsonNode root,response;
     private StringBuilder iyembuilder;
+    private String kode="";
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
     private int i=0;
@@ -782,8 +783,9 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 int jumlahpasien=0,totaljumlahpasien=0;
                 while(rs.next()){
                     jumlahpasien=0;
+                    kode=rs.getString("kd_poli");
                     for(JsonNode list:response){
-                        if(list.path("KodePoli").asText().equals(rs.getString("kd_poli"))){
+                        if(list.path("KodePoli").asText().equals(kode)){
                             jumlahpasien=list.path("Jumlah").asInt();
                             break;
                         }

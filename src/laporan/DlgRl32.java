@@ -63,6 +63,7 @@ public final class DlgRl32 extends javax.swing.JDialog {
     private ObjectMapper mapper = new ObjectMapper();
     private JsonNode root,response;
     private StringBuilder iyembuilder;
+    private String kode="";
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
     private int i=0,rujukan=0,nonrujukan=0,dirawat=0,dirujuk=0,meninggal=0,pulang=0,
@@ -670,6 +671,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             file.createNewFile();
             fileWriter = new FileWriter(file);
             iyembuilder = new StringBuilder();
+            
             ps2=koneksi.prepareStatement(
                     "select reg_periksa.kd_poli,count(rujuk_masuk.no_rawat) as jumlah from reg_periksa inner join rujuk_masuk on rujuk_masuk.no_rawat=reg_periksa.no_rawat "+
                     "where reg_periksa.tgl_registrasi between ? and ? group by reg_periksa.kd_poli");
@@ -690,6 +692,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     ps2.close();
                 }
             }
+            
             ps2=koneksi.prepareStatement(
                     "select reg_periksa.kd_poli,count(reg_periksa.no_rawat) as jumlah from reg_periksa "+
                     "where reg_periksa.tgl_registrasi between ? and ? and reg_periksa.no_rawat not in(select no_rawat from rujuk_masuk) group by reg_periksa.kd_poli");
@@ -710,6 +713,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     ps2.close();
                 }
             }
+            
             ps2=koneksi.prepareStatement(
                     "select reg_periksa.kd_poli,count(reg_periksa.no_rkm_medis) as jumlah from pasien_mati inner join reg_periksa on reg_periksa.no_rkm_medis=pasien_mati.no_rkm_medis "+
                     "where reg_periksa.tgl_registrasi between ? and ? group by reg_periksa.kd_poli");
@@ -730,17 +734,21 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     ps2.close();
                 }
             }
+            
             if (iyembuilder.length() > 0) {
                 iyembuilder.setLength(iyembuilder.length() - 1);
             }
+            
             fileWriter.write("{\"rl32\":["+iyembuilder+"]}");
             fileWriter.flush();
             fileWriter.close();
+            
             iyembuilder=null;
             myObj = new FileReader("./cache/rl32.iyem");
             root = mapper.readTree(myObj);
             response = root.path("rl32");
             myObj.close();
+            
             ps.setString(1,"%"+TCari.getText().trim()+"%");
             rs=ps.executeQuery();
             i=1;
@@ -760,8 +768,9 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 rujukan=0;
                 nonrujukan=0;
                 meninggal=0;
+                kode=rs.getString("kd_poli");
                 for(JsonNode list:response){
-                    if(list.path("KodePoli").asText().equals(rs.getString("kd_poli"))){
+                    if(list.path("KodePoli").asText().equals(kode)){
                         switch (list.path("Jenis").asText()) {
                             case "Rujukan":
                                 rujukan=list.path("Jumlah").asInt();

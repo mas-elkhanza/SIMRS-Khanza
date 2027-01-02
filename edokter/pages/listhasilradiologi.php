@@ -36,11 +36,11 @@
                             );
                             while($rsradiologi = mysqli_fetch_array($queryradiologi)){
                                 echo "<tr>
-                                        <td align='center' valign='middle'>".$rsradiologi["tanggalperiksa"]." ".$rsradiologi["jam"]."</td>
+                                        <td align='center' valign='middle' data-order='".$rsradiologi["tgl_periksa"]." ".$rsradiologi["jam"]."'>".$rsradiologi["tanggalperiksa"]." ".$rsradiologi["jam"]."</td>
                                         <td align='center' valign='middle'>".$rsradiologi["no_rawat"]."</td>
                                         <td align='center' valign='middle'>".$rsradiologi["no_rkm_medis"]."</td>
-                                        <td align='center' valign='middle'>".$rsradiologi["nm_pasien"]."</td>
-                                        <td align='center' valign='middle'>".$rsradiologi["nm_dokter"]."</td>
+                                        <td align='center' valign='middle'>".htmlspecialchars($rsradiologi["nm_pasien"]??"",ENT_QUOTES|ENT_SUBSTITUTE)."</td>
+                                        <td align='center' valign='middle'>".htmlspecialchars($rsradiologi["nm_dokter"]??"",ENT_QUOTES|ENT_SUBSTITUTE)."</td>
                                         <td align='center' valign='middle'><a href='index.php?act=BacaanRadiologi&iyem=".encrypt_decrypt("{\"norawat\":\"".$rsradiologi["no_rawat"]."\",\"tglperiksa\":\"".$rsradiologi["tgl_periksa"]."\",\"jam\":\"".$rsradiologi["jam"]."\"}","e")."' class='btn btn-warning waves-effect'>Lihat & Isi</a></td>
                                       </tr>";
                             }

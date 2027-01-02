@@ -63,6 +63,7 @@ public final class DlgDkkSurveilansRalan extends javax.swing.JDialog {
     private ObjectMapper mapper = new ObjectMapper();
     private JsonNode root,response;
     private StringBuilder iyembuilder;
+    private String kode="";
     private int jmlkunjungan=0;
     private int i=0,hr0s7=0,hr8s28=0,kr1th=0,th1s4=0,th5s9=0,th10s14=0,th15s19=0,th20s44=0,th45s54=0,th55s59=0,
                 th60s69=0,th70plus=0,laki=0,per=0,jml=0,ttl=0,jmltotal;
@@ -694,8 +695,9 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                     ttl=ttl+1;
                     jmltotal=jmltotal+1;
                     jmlkunjungan=0;
+                    kode=rs2.getString("no_rkm_medis");
                     for(JsonNode list:response){
-                        if(list.path("NoRM").asText().equals(rs2.getString("no_rkm_medis"))){
+                        if(list.path("NoRM").asText().equals(kode)){
                             jmlkunjungan=list.path("Kunjungan").asInt();
                             break;
                         }

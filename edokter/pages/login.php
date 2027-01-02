@@ -10,7 +10,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=Edge">
     <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
-    <title>Selamat Datang di Aplikasi E-Dokter <?=$_SESSION["nama_instansi"];?></title>
+    <title>Selamat Datang di Aplikasi E-Dokter <?=htmlspecialchars($_SESSION["nama_instansi"]??"",ENT_QUOTES|ENT_SUBSTITUTE);?></title>
     <link rel="icon" href="favicon.ico" type="image/x-icon">
     <link href="css/style3.css" rel="stylesheet" type="text/css">
     <link href="css/style4.css" rel="stylesheet" type="text/css">
@@ -35,7 +35,7 @@
     <div id="content">
         <div class="login-box">
             <div class="logo">
-                <a href="javascript:void(0);">E-Dokter <?=$_SESSION["nama_instansi"];?> </a>
+                <a href="javascript:void(0);">E-Dokter <?=htmlspecialchars($_SESSION["nama_instansi"]??"",ENT_QUOTES|ENT_SUBSTITUTE);?> </a>
             </div>
             <div class="card">
                 <div class="body">
@@ -46,7 +46,7 @@
                                 <i class="material-icons">person</i>
                             </span>
                             <div class="form-line">
-                                <input type="password" class="form-control" name="username" placeholder="Username" pattern="[a-zA-Z0-9, ./@_]{1,65}" title=" a-zA-Z0-9, ./@_ (Maksimal 65 karakter)" required onkeydown="setDefault(this, document.getElementById('MsgIsi1'));" id="TxtIsi1" autocomplete="off" autofocus>
+                                <input type="password" class="form-control" name="username" placeholder="Username" pattern="[a-zA-Z0-9, ./@_]{1,20}" title=" a-zA-Z0-9, ./@_ (Maksimal 20 karakter)" required onkeydown="setDefault(this, document.getElementById('MsgIsi1'));" id="TxtIsi1" autocomplete="off" autofocus>
                                 <span id="MsgIsi1" style="color:#CC0000; font-size:10px;"></span>
                             </div>
                         </div>
@@ -93,7 +93,7 @@
                             unset($_SESSION["Capcay_edokter"]);
                             if((!empty($capcay))&&($capcay===preg_replace('/[^0-9]/','',(string)(isset($_POST["inputcaptcha"])?$_POST["inputcaptcha"]:"")))){
                                 $username  = validTeks4((isset($_POST['username'])?$_POST['username']:""),20);
-                                $password  = validTeks4((isset($_POST['password'])?$_POST['password']:""),40);
+                                $password  = mysqli_real_escape_string(bukakoneksi(),(isset($_POST['password'])?$_POST['password']:""));
                                 if(getOne2("select count(*) from user where user.id_user=AES_ENCRYPT('$username','nur') and user.password=AES_ENCRYPT('$password','windi')")>0){
                                     if(getOne2("select count(*) from dokter where dokter.kd_dokter='$username'")>0){
                                        if(isset($_COOKIE[session_name()])&&($_COOKIE[session_name()]===session_id())){ session_regenerate_id(true); }

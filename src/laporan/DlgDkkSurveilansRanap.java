@@ -66,6 +66,7 @@ public final class DlgDkkSurveilansRanap extends javax.swing.JDialog {
     private ObjectMapper mapper = new ObjectMapper();
     private JsonNode root,response;
     private StringBuilder iyembuilder;
+    private String kode="";
     private int jmlkunjungan=0;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
@@ -1237,8 +1238,9 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                             ttl=ttl+1;
                             jmltotal=jmltotal+1;
                             jmlkunjungan=0;
+                            kode=rs2.getString("no_rkm_medis");
                             for(JsonNode list:response){
-                                if(list.path("NoRM").asText().equals(rs2.getString("no_rkm_medis"))){
+                                if(list.path("NoRM").asText().equals(kode)){
                                     jmlkunjungan=list.path("Kunjungan").asInt();
                                     break;
                                 }
@@ -1386,8 +1388,9 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                             ttl=ttl+1;
                             jmltotal=jmltotal+1;
                             jmlkunjungan=0;
+                            kode=rs2.getString("no_rkm_medis");
                             for(JsonNode list:response){
-                                if(list.path("NoRM").asText().equals(rs2.getString("no_rkm_medis"))){
+                                if(list.path("NoRM").asText().equals(kode)){
                                     jmlkunjungan=list.path("Kunjungan").asInt();
                                     break;
                                 }

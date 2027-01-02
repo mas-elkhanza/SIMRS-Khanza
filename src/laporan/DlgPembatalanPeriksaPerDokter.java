@@ -64,6 +64,7 @@ public final class DlgPembatalanPeriksaPerDokter extends javax.swing.JDialog {
     private ObjectMapper mapper = new ObjectMapper();
     private JsonNode root,response;
     private StringBuilder iyembuilder;
+    private String kode="";
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
     private int i=0,ttltotal=0,total=0,ttlperiksa=0,periksa=0,ttlbatal=0,batal=0;   
@@ -713,8 +714,9 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 while(rs.next()){
                     total=0;
                     batal=0;
+                    kode=rs.getString("kd_dokter");
                     for(JsonNode list:response){
-                        if(list.path("KodeDokter").asText().equals(rs.getString("kd_dokter"))){
+                        if(list.path("KodeDokter").asText().equals(kode)){
                             total=list.path("Total").asInt();
                             batal=list.path("Batal").asInt();
                             break;

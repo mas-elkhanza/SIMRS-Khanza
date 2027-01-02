@@ -53,6 +53,7 @@ public final class DlgPendapatanPerCaraBayar extends javax.swing.JDialog {
     private ObjectMapper mapper = new ObjectMapper();
     private JsonNode root,response;
     private StringBuilder iyembuilder;
+    private String kode="";
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
     private double nilairalancash=0,nilaimcucash=0,nilairanapcash=0,nilairalanpenjamin=0,nilaimcupenjamin=0,nilairanappenjamin=0,
@@ -829,8 +830,9 @@ public final class DlgPendapatanPerCaraBayar extends javax.swing.JDialog {
                 i=1;
                 while(rs.next()){
                     jmlralan=0;jmlmcu=0;jmlranap=0;nilairalancash=0;nilaimcucash=0;nilairanapcash=0;nilairalanpenjamin=0;nilaimcupenjamin=0;nilairanappenjamin=0;
+                    kode=rs.getString("kd_pj");
                     for(JsonNode list:response){
-                        if(list.path("KodeCaraBayar").asText().equals(rs.getString("kd_pj"))){
+                        if(list.path("KodeCaraBayar").asText().equals(kode)){
                             switch (list.path("Jenis").asText()) {
                                 case "JumlahRalan":
                                     jmlralan=list.path("Nilai1").asInt();

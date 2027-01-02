@@ -32,7 +32,7 @@
                                        <td align='left'>".$rsquerypasien["no_reg"]."</td>
                                        <td align='left'>".$rsquerypasien["no_rawat"]."</td>
                                        <td align='left'>".$rsquerypasien["no_rkm_medis"]."</td>
-                                       <td align='left'>".$rsquerypasien["nm_pasien"]."</td>
+                                       <td align='left'>".htmlspecialchars($rsquerypasien["nm_pasien"]??"",ENT_QUOTES|ENT_SUBSTITUTE)."</td>
                                        <td align='left'>".$rsquerypasien["jk"]."</td>
                                        <td align='left'>".$rsquerypasien["umur"]."</td>
                                        <td align='left'>".$rsquerypasien["stts"]."</td>
