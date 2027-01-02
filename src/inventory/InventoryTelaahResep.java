@@ -1588,10 +1588,10 @@ public final class InventoryTelaahResep extends javax.swing.JDialog {
                                 "inner join dokter on resep_obat.kd_dokter=dokter.kd_dokter "+
                                 "inner join petugas on telaah_farmasi.nip=petugas.nip "+
                                 "where resep_obat.tgl_perawatan between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' "+
-                                (TCari.getText().equals("")?"":"and (telaah_farmasi.no_resep like '%"+TCari.getText().trim()+"%' or resep_obat.no_rawat like '%"+TCari.getText().trim()+"%' or "+
-                                "reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or resep_obat.kd_dokter like '%"+TCari.getText().trim()+"%' or "+
-                                "dokter.nm_dokter like '%"+TCari.getText().trim()+"%' or resep_obat.status like '%"+TCari.getText().trim()+"%' or telaah_farmasi.nip like '%"+TCari.getText().trim()+"%' or "+
-                                "petugas.nama like '%"+TCari.getText().trim()+"%') ")+"order by resep_obat.tgl_perawatan",param);
+                                (TCari.getText().equals("")?"":"and (telaah_farmasi.no_resep like '%"+Valid.SetCari(TCari.getText().trim())+"%' or resep_obat.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or resep_obat.kd_dokter like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "dokter.nm_dokter like '%"+Valid.SetCari(TCari.getText().trim())+"%' or resep_obat.status like '%"+Valid.SetCari(TCari.getText().trim())+"%' or telaah_farmasi.nip like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "petugas.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%') ")+"order by resep_obat.tgl_perawatan",param);
                             break;
                     }
                 }catch(Exception e){

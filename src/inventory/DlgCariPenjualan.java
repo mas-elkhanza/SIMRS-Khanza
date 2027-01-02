@@ -2133,12 +2133,12 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
             statusbayar=" and penjualan.status='"+Status.getSelectedItem().toString()+"' ";
         }
         if(!TCari.getText().trim().equals("")){
-            datacari=" and (penjualan.nota_jual like '%"+TCari.getText()+"%' or penjualan.no_rkm_medis like '%"+TCari.getText()+"%' or "+
-                    "penjualan.nm_pasien like '%"+TCari.getText()+"%' or  penjualan.nip like '%"+TCari.getText()+"%' or "+
-                    "petugas.nama like '%"+TCari.getText()+"%' or penjualan.keterangan like '%"+TCari.getText()+"%' or "+
-                    "penjualan.jns_jual like '%"+TCari.getText()+"%' or detailjual.kode_brng like '%"+TCari.getText()+"%' or "+
-                    "bangsal.nm_bangsal like '%"+TCari.getText()+"%' or databarang.nama_brng like '%"+TCari.getText()+"%' or "+
-                    "detailjual.kode_sat like '%"+TCari.getText()+"%' or jenis.nama like '%"+TCari.getText()+"%') ";
+            datacari=" and (penjualan.nota_jual like '%"+Valid.SetCari(TCari.getText())+"%' or penjualan.no_rkm_medis like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    "penjualan.nm_pasien like '%"+Valid.SetCari(TCari.getText())+"%' or  penjualan.nip like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    "petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%' or penjualan.keterangan like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    "penjualan.jns_jual like '%"+Valid.SetCari(TCari.getText())+"%' or detailjual.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    "bangsal.nm_bangsal like '%"+Valid.SetCari(TCari.getText())+"%' or databarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    "detailjual.kode_sat like '%"+Valid.SetCari(TCari.getText())+"%' or jenis.nama like '%"+Valid.SetCari(TCari.getText())+"%') ";
         }
 
         Valid.tabelKosong(tabMode);
@@ -2185,8 +2185,8 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                             " on detailjual.kode_brng=databarang.kode_brng and databarang.kdjns=jenis.kdjns "+
                             " and detailjual.kode_sat=kodesatuan.kode_sat where "+
                             " detailjual.nota_jual='"+rs.getString(1)+"' "+sat+bar+" and "+
-                            " (detailjual.kode_brng like '%"+TCari.getText()+"%' or databarang.nama_brng like '%"+TCari.getText()+"%' or "+
-                            " detailjual.kode_sat like '%"+TCari.getText()+"%' or jenis.nama like '%"+TCari.getText()+"%')"+
+                            " (detailjual.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or databarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                            " detailjual.kode_sat like '%"+Valid.SetCari(TCari.getText())+"%' or jenis.nama like '%"+Valid.SetCari(TCari.getText())+"%')"+
                             " order by detailjual.kode_brng");
                     try {
                         rs2=ps2.executeQuery();
@@ -2302,12 +2302,12 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                     " and penjualan.nota_jual=detailjual.nota_jual "+
                     " and penjualan.nip=petugas.nip and databarang.kdjns=jenis.kdjns "+
                     " where "+tanggal+nofak+mem+ptg+sat+bar+statusbayar+" and "+
-                    "(penjualan.nota_jual like '%"+TCari.getText()+"%' or penjualan.no_rkm_medis like '%"+TCari.getText()+"%' or "+
-                    "penjualan.nm_pasien like '%"+TCari.getText()+"%' or  penjualan.nip like '%"+TCari.getText()+"%' or "+
-                    "petugas.nama like '%"+TCari.getText()+"%' or penjualan.keterangan like '%"+TCari.getText()+"%' or "+
-                    "penjualan.jns_jual like '%"+TCari.getText()+"%' or detailjual.kode_brng like '%"+TCari.getText()+"%' or "+
-                    "bangsal.nm_bangsal like '%"+TCari.getText()+"%' or databarang.nama_brng like '%"+TCari.getText()+"%' or "+
-                    "detailjual.kode_sat like '%"+TCari.getText()+"%' or jenis.nama like '%"+TCari.getText()+"%') "+
+                    "(penjualan.nota_jual like '%"+Valid.SetCari(TCari.getText())+"%' or penjualan.no_rkm_medis like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    "penjualan.nm_pasien like '%"+Valid.SetCari(TCari.getText())+"%' or  penjualan.nip like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    "petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%' or penjualan.keterangan like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    "penjualan.jns_jual like '%"+Valid.SetCari(TCari.getText())+"%' or detailjual.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    "bangsal.nm_bangsal like '%"+Valid.SetCari(TCari.getText())+"%' or databarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    "detailjual.kode_sat like '%"+Valid.SetCari(TCari.getText())+"%' or jenis.nama like '%"+Valid.SetCari(TCari.getText())+"%') "+
                     " group by penjualan.nota_jual order by penjualan.tgl_jual,penjualan.nota_jual ");
             try {
                 rs=ps.executeQuery();
@@ -2364,10 +2364,10 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                             " on detailjual.kode_brng=databarang.kode_brng and databarang.kdjns=jenis.kdjns "+
                             " and detailjual.kode_sat=kodesatuan.kode_sat and "+
                             " detailjual.kode_brng not in(select kode_brng from detail_obat_racikan_jual where nota_jual='"+rs.getString("nota_jual")+"' group by kode_brng) where "+
-                            " detailjual.nota_jual='"+rs.getString("nota_jual")+"' "+sat+bar+" and detailjual.kode_brng like '%"+TCari.getText()+"%' or "+
-                            " detailjual.nota_jual='"+rs.getString("nota_jual")+"' "+sat+bar+" and databarang.nama_brng like '%"+TCari.getText()+"%' or "+
-                            " detailjual.nota_jual='"+rs.getString("nota_jual")+"' "+sat+bar+" and detailjual.kode_sat like '%"+TCari.getText()+"%' or "+
-                            " detailjual.nota_jual='"+rs.getString("nota_jual")+"' "+sat+bar+" and jenis.nama like '%"+TCari.getText()+"%' order by detailjual.kode_brng");
+                            " detailjual.nota_jual='"+rs.getString("nota_jual")+"' "+sat+bar+" and detailjual.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                            " detailjual.nota_jual='"+rs.getString("nota_jual")+"' "+sat+bar+" and databarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                            " detailjual.nota_jual='"+rs.getString("nota_jual")+"' "+sat+bar+" and detailjual.kode_sat like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                            " detailjual.nota_jual='"+rs.getString("nota_jual")+"' "+sat+bar+" and jenis.nama like '%"+Valid.SetCari(TCari.getText())+"%' order by detailjual.kode_brng");
                     try {
                         rs2=ps2.executeQuery();
                         subttlall=0;
@@ -2448,10 +2448,10 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                                     " on detailjual.kode_brng=databarang.kode_brng and databarang.kdjns=jenis.kdjns "+
                                     " and detailjual.kode_sat=kodesatuan.kode_sat and detailjual.kode_brng=detail_obat_racikan_jual.kode_brng "+
                                     " and detailjual.nota_jual=detail_obat_racikan_jual.nota_jual where "+
-                                    " detail_obat_racikan_jual.no_racik='"+rs2.getString("no_racik")+"' and detailjual.nota_jual='"+rs.getString("nota_jual")+"' "+sat+bar+" and detailjual.kode_brng like '%"+TCari.getText()+"%' or "+
-                                    " detail_obat_racikan_jual.no_racik='"+rs2.getString("no_racik")+"' and detailjual.nota_jual='"+rs.getString("nota_jual")+"' "+sat+bar+" and databarang.nama_brng like '%"+TCari.getText()+"%' or "+
-                                    " detail_obat_racikan_jual.no_racik='"+rs2.getString("no_racik")+"' and detailjual.nota_jual='"+rs.getString("nota_jual")+"' "+sat+bar+" and detailjual.kode_sat like '%"+TCari.getText()+"%' or "+
-                                    " detail_obat_racikan_jual.no_racik='"+rs2.getString("no_racik")+"' and detailjual.nota_jual='"+rs.getString("nota_jual")+"' "+sat+bar+" and jenis.nama like '%"+TCari.getText()+"%' order by detailjual.kode_brng");
+                                    " detail_obat_racikan_jual.no_racik='"+rs2.getString("no_racik")+"' and detailjual.nota_jual='"+rs.getString("nota_jual")+"' "+sat+bar+" and detailjual.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                    " detail_obat_racikan_jual.no_racik='"+rs2.getString("no_racik")+"' and detailjual.nota_jual='"+rs.getString("nota_jual")+"' "+sat+bar+" and databarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                    " detail_obat_racikan_jual.no_racik='"+rs2.getString("no_racik")+"' and detailjual.nota_jual='"+rs.getString("nota_jual")+"' "+sat+bar+" and detailjual.kode_sat like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                    " detail_obat_racikan_jual.no_racik='"+rs2.getString("no_racik")+"' and detailjual.nota_jual='"+rs.getString("nota_jual")+"' "+sat+bar+" and jenis.nama like '%"+Valid.SetCari(TCari.getText())+"%' order by detailjual.kode_brng");
                             try {
                                 rs3=ps3.executeQuery();
                                 while(rs3.next()){

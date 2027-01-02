@@ -769,11 +769,11 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                                     " pembelian.potongan,pembelian.total2,pembelian.ppn,pembelian.tagihan "+
                                     " from pembelian inner join datasuplier inner join petugas on "+
                                     " pembelian.kode_suplier=datasuplier.kode_suplier and pembelian.nip=petugas.nip "+
-                                    " where pembelian.tgl_beli between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and pembelian.no_faktur like '%"+TCari.getText()+"%' or "+
-                                    " pembelian.tgl_beli between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and pembelian.kode_suplier like '%"+TCari.getText()+"%' or "+
-                                    " pembelian.tgl_beli between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and datasuplier.nama_suplier like '%"+TCari.getText()+"%' or "+
-                                    " pembelian.tgl_beli between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and pembelian.nip like '%"+TCari.getText()+"%' or "+
-                                    " pembelian.tgl_beli between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and petugas.nama like '%"+TCari.getText()+"%' order by pembelian.tgl_beli,pembelian.no_faktur ",param);
+                                    " where pembelian.tgl_beli between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and pembelian.no_faktur like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                    " pembelian.tgl_beli between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and pembelian.kode_suplier like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                    " pembelian.tgl_beli between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and datasuplier.nama_suplier like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                    " pembelian.tgl_beli between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and pembelian.nip like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                    " pembelian.tgl_beli between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%' order by pembelian.tgl_beli,pembelian.no_faktur ",param);
                                 break;
                         }
                     }catch(Exception e){
@@ -978,11 +978,11 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                                     " pemesanan.potongan,pemesanan.total2,pemesanan.ppn,pemesanan.tagihan "+
                                     " from pemesanan inner join datasuplier inner join petugas on "+
                                     " pemesanan.kode_suplier=datasuplier.kode_suplier and pemesanan.nip=petugas.nip "+
-                                    " where pemesanan.tgl_pesan between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and pemesanan.no_faktur like '%"+TCari.getText()+"%' or "+
-                                    " pemesanan.tgl_pesan between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and pemesanan.kode_suplier like '%"+TCari.getText()+"%' or "+
-                                    " pemesanan.tgl_pesan between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and datasuplier.nama_suplier like '%"+TCari.getText()+"%' or "+
-                                    " pemesanan.tgl_pesan between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and pemesanan.nip like '%"+TCari.getText()+"%' or "+
-                                    " pemesanan.tgl_pesan between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and petugas.nama like '%"+TCari.getText()+"%' order by pemesanan.tgl_pesan,pemesanan.no_faktur ",param);
+                                    " where pemesanan.tgl_pesan between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and pemesanan.no_faktur like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                    " pemesanan.tgl_pesan between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and pemesanan.kode_suplier like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                    " pemesanan.tgl_pesan between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and datasuplier.nama_suplier like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                    " pemesanan.tgl_pesan between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and pemesanan.nip like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                    " pemesanan.tgl_pesan between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%' order by pemesanan.tgl_pesan,pemesanan.no_faktur ",param);
                                 break;
                         }
                     }catch(Exception e){
@@ -1391,11 +1391,11 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                                     " from penjualan inner join pasien on penjualan.no_rkm_medis=pasien.no_rkm_medis "+
                                     " inner join petugas on penjualan.nip=petugas.nip inner join detailjual on penjualan.nota_jual=detailjual.nota_jual "+
                                     " where penjualan.status='Sudah Dibayar' and penjualan.tgl_jual between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                                    (TCari.getText().trim().equals("")?"":" and (penjualan.nota_jual like '%"+TCari.getText()+"%' or "+
-                                    " penjualan.no_rkm_medis like '%"+TCari.getText()+"%' or "+
-                                    " penjualan.nm_pasien like '%"+TCari.getText()+"%' or "+
-                                    " penjualan.nip like '%"+TCari.getText()+"%' or "+
-                                    " petugas.nama like '%"+TCari.getText()+"%') ")+" group by penjualan.nota_jual "+
+                                    (TCari.getText().trim().equals("")?"":" and (penjualan.nota_jual like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                    " penjualan.no_rkm_medis like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                    " penjualan.nm_pasien like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                    " penjualan.nip like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                    " petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%') ")+" group by penjualan.nota_jual "+
                                     " order by penjualan.tgl_jual,penjualan.nota_jual ",param);
                                 break;
                         }
@@ -1804,9 +1804,9 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                                     "from piutang inner join pasien on piutang.no_rkm_medis=pasien.no_rkm_medis "+
                                     "inner join petugas on piutang.nip=petugas.nip inner join detailpiutang on piutang.nota_piutang=detailpiutang.nota_piutang "+
                                     "where piutang.tgl_piutang between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                                    (TCari.getText().trim().equals("")?"":" and (piutang.nota_piutang like '%"+TCari.getText()+"%' or "+
-                                    "piutang.no_rkm_medis like '%"+TCari.getText()+"%' or piutang.nm_pasien like '%"+TCari.getText()+"%' or "+
-                                    "piutang.nip like '%"+TCari.getText()+"%' or petugas.nama like '%"+TCari.getText()+"%') ")+
+                                    (TCari.getText().trim().equals("")?"":" and (piutang.nota_piutang like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                    "piutang.no_rkm_medis like '%"+Valid.SetCari(TCari.getText())+"%' or piutang.nm_pasien like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                    "piutang.nip like '%"+Valid.SetCari(TCari.getText())+"%' or petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%') ")+
                                     "group by piutang.nota_piutang order by piutang.tgl_piutang,piutang.nota_piutang ",param);
                                 break;
                         }

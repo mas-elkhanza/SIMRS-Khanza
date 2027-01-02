@@ -681,8 +681,8 @@ public final class DlgMetodeRacik extends javax.swing.JDialog {
                         param.put("kontakrs", akses.getkontakrs());
                         param.put("emailrs", akses.getemailrs());                  
                         Valid.MyReportqry("rptMetodeRacik.jasper","report","::[ Data Racik ]::","select kd_racik, nm_racik "+
-                            " from metode_racik where  kd_racik like '%"+TCari.getText().trim()+"%' or "+
-                            " nm_racik like '%"+TCari.getText().trim()+"%' order by kd_racik",param);
+                            " from metode_racik where  kd_racik like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                            " nm_racik like '%"+Valid.SetCari(TCari.getText().trim())+"%' order by kd_racik",param);
                         break;
                 }
             }catch(Exception e){

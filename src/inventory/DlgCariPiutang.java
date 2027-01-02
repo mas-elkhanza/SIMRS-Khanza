@@ -2325,12 +2325,12 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                     "inner join jenis on databarang.kdjns=jenis.kdjns "+
                     "inner join kodesatuan on detailpiutang.kode_sat=kodesatuan.kode_sat "+
                     "where "+tanggal+nofak+mem+ptg+sat+bar+" and "+
-                    "(piutang.nota_piutang like '%"+TCari.getText()+"%' or piutang.no_rkm_medis like '%"+TCari.getText()+"%' or "+
-                    "piutang.nm_pasien like '%"+TCari.getText()+"%' or piutang.nip like '%"+TCari.getText()+"%' or "+
-                    "petugas.nama like '%"+TCari.getText()+"%' or piutang.catatan like '%"+TCari.getText()+"%' or "+
-                    "bangsal.nm_bangsal like '%"+TCari.getText()+"%' or piutang.jns_jual like '%"+TCari.getText()+"%' or "+
-                    "detailpiutang.kode_brng like '%"+TCari.getText()+"%' or databarang.nama_brng like '%"+TCari.getText()+"%' or "+
-                    "detailpiutang.kode_sat like '%"+TCari.getText()+"%' or jenis.nama like '%"+TCari.getText()+"%') "+
+                    "(piutang.nota_piutang like '%"+Valid.SetCari(TCari.getText())+"%' or piutang.no_rkm_medis like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    "piutang.nm_pasien like '%"+Valid.SetCari(TCari.getText())+"%' or piutang.nip like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    "petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%' or piutang.catatan like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    "bangsal.nm_bangsal like '%"+Valid.SetCari(TCari.getText())+"%' or piutang.jns_jual like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    "detailpiutang.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or databarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    "detailpiutang.kode_sat like '%"+Valid.SetCari(TCari.getText())+"%' or jenis.nama like '%"+Valid.SetCari(TCari.getText())+"%') "+
                     " group by piutang.nota_piutang order by piutang.tgl_piutang,piutang.nota_piutang ");
             try {
                 rs=ps.executeQuery();
@@ -2354,8 +2354,8 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                             " inner join kodesatuan on detailpiutang.kode_sat=kodesatuan.kode_sat "+
                             " inner join jenis on databarang.kdjns=jenis.kdjns "+
                             " where detailpiutang.nota_piutang='"+rs.getString(1)+"' "+sat+bar+" and "+
-                            " (detailpiutang.kode_brng like '%"+TCari.getText()+"%' or databarang.nama_brng like '%"+TCari.getText()+"%' or "+
-                            " detailpiutang.kode_sat like '%"+TCari.getText()+"%' or jenis.nama like '%"+TCari.getText()+"%') "+
+                            " (detailpiutang.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or databarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                            " detailpiutang.kode_sat like '%"+Valid.SetCari(TCari.getText())+"%' or jenis.nama like '%"+Valid.SetCari(TCari.getText())+"%') "+
                             " order by detailpiutang.kode_brng  ");
                     try {
                         rs2=ps2.executeQuery();

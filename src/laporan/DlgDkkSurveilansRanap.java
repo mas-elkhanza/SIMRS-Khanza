@@ -11,6 +11,8 @@
 
 package laporan;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import fungsi.WarnaTable;
 import fungsi.batasInput;
 import fungsi.koneksiDB;
@@ -20,6 +22,7 @@ import fungsi.akses;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileReader;
 import java.io.FileWriter;
 import javax.swing.text.Document;
 import javax.swing.text.html.HTMLEditorKit;
@@ -57,6 +60,13 @@ public final class DlgDkkSurveilansRanap extends javax.swing.JDialog {
     private validasi Valid=new validasi();
     private PreparedStatement ps,ps2,ps3,ps4,ps5;
     private ResultSet rs,rs2,rs3;
+    private File file;
+    private FileWriter fileWriter;
+    private FileReader myObj;
+    private ObjectMapper mapper = new ObjectMapper();
+    private JsonNode root,response;
+    private StringBuilder iyembuilder;
+    private int jmlkunjungan=0;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
     private int i=0,hr0s7=0,hr8s28=0,kr1th=0,th1s4=0,th5s9=0,th10s14=0,th15s19=0,th20s44=0,th45s54=0,th55s59=0,
@@ -1177,7 +1187,10 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                 while(rs.next()){
                     hr0s7=0;hr8s28=0;kr1th=0;th1s4=0;th5s9=0;th10s14=0;th15s19=0;th20s44=0;th45s54=0;th55s59=0;th60s69=0;th70plus=0;laki=0;per=0;jml=0;ttl=0;meninggal=0;
                     
-                    HashMap<String,Integer> kunjungan=new HashMap<>();
+                    file=new File("./cache/dkksurveilansranap.iyem");
+                    file.createNewFile();
+                    fileWriter = new FileWriter(file);
+                    iyembuilder = new StringBuilder();
                     ps5=koneksi.prepareStatement(
                             "select reg_periksa.no_rkm_medis,count(distinct diagnosa_pasien.no_rawat) as kunjungan from reg_periksa inner join diagnosa_pasien on reg_periksa.no_rawat=diagnosa_pasien.no_rawat where "+
                             "diagnosa_pasien.status='Ranap' and reg_periksa.tgl_registrasi between ? and ? and diagnosa_pasien.kd_penyakit=? group by reg_periksa.no_rkm_medis");
@@ -1187,7 +1200,7 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                         ps5.setString(3,rs.getString("kd_penyakit"));
                         rs3=ps5.executeQuery();
                         while(rs3.next()){
-                            kunjungan.put(rs3.getString("no_rkm_medis"),rs3.getInt("kunjungan"));
+                            iyembuilder.append("{\"NoRM\":\"").append(rs3.getString("no_rkm_medis")).append("\",\"Kunjungan\":\"").append(rs3.getString("kunjungan")).append("\"},");
                         }
                     } catch (Exception e) {
                         System.out.println("Notif : "+e);
@@ -1199,6 +1212,17 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                             ps5.close();
                         }
                     }
+                    if (iyembuilder.length() > 0) {
+                        iyembuilder.setLength(iyembuilder.length() - 1);
+                    }
+                    fileWriter.write("{\"dkksurveilansranap\":["+iyembuilder+"]}");
+                    fileWriter.flush();
+                    fileWriter.close();
+                    iyembuilder=null;
+                    myObj = new FileReader("./cache/dkksurveilansranap.iyem");
+                    root = mapper.readTree(myObj);
+                    response = root.path("dkksurveilansranap");
+                    myObj.close();
                     ps2=koneksi.prepareStatement("select concat(reg_periksa.umurdaftar,' ',reg_periksa.sttsumur) as umur,pasien.jk,pasien.no_rkm_medis,pasien_mati.no_rkm_medis is not null as mati from pasien inner join reg_periksa inner join diagnosa_pasien "+
                                 "on pasien.no_rkm_medis=reg_periksa.no_rkm_medis and reg_periksa.no_rawat=diagnosa_pasien.no_rawat left join pasien_mati on pasien_mati.no_rkm_medis=pasien.no_rkm_medis where "+
                                 "diagnosa_pasien.status='Ranap' and diagnosa_pasien.prioritas='1' and reg_periksa.tgl_registrasi between ? and ? and diagnosa_pasien.kd_penyakit=? "+
@@ -1212,7 +1236,14 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                             meninggal=meninggal+rs2.getInt("mati");
                             ttl=ttl+1;
                             jmltotal=jmltotal+1;
-                            if(kunjungan.getOrDefault(rs2.getString("no_rkm_medis"),0)==1){
+                            jmlkunjungan=0;
+                            for(JsonNode list:response){
+                                if(list.path("NoRM").asText().equals(rs2.getString("no_rkm_medis"))){
+                                    jmlkunjungan=list.path("Kunjungan").asInt();
+                                    break;
+                                }
+                            }
+                            if(jmlkunjungan==1){
                                     switch (rs2.getString("jk")) {
                                         case "L":
                                             laki=laki+1;
@@ -1281,6 +1312,10 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
             this.setCursor(Cursor.getDefaultCursor());
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
+        }finally {
+            if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
+            response = null;
+            root = null;
         }
     }
     
@@ -1301,7 +1336,10 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                 while(rs.next()){
                     hr0s7=0;hr8s28=0;kr1th=0;th1s4=0;th5s9=0;th10s14=0;th15s19=0;th20s44=0;th45s54=0;th55s59=0;th60s69=0;th70plus=0;laki=0;per=0;jml=0;ttl=0;meninggal=0;
                     
-                    HashMap<String,Integer> kunjungan=new HashMap<>();
+                    file=new File("./cache/dkksurveilansranap.iyem");
+                    file.createNewFile();
+                    fileWriter = new FileWriter(file);
+                    iyembuilder = new StringBuilder();
                     ps5=koneksi.prepareStatement(
                             "select reg_periksa.no_rkm_medis,count(distinct diagnosa_pasien.no_rawat) as kunjungan from reg_periksa inner join diagnosa_pasien inner join kamar_inap on reg_periksa.no_rawat=diagnosa_pasien.no_rawat and kamar_inap.no_rawat=reg_periksa.no_rawat where "+
                             "diagnosa_pasien.status='Ranap' and kamar_inap.tgl_keluar between ? and ? and diagnosa_pasien.kd_penyakit=? group by reg_periksa.no_rkm_medis");
@@ -1311,7 +1349,7 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                         ps5.setString(3,rs.getString("kd_penyakit"));
                         rs3=ps5.executeQuery();
                         while(rs3.next()){
-                            kunjungan.put(rs3.getString("no_rkm_medis"),rs3.getInt("kunjungan"));
+                            iyembuilder.append("{\"NoRM\":\"").append(rs3.getString("no_rkm_medis")).append("\",\"Kunjungan\":\"").append(rs3.getString("kunjungan")).append("\"},");
                         }
                     } catch (Exception e) {
                         System.out.println("Notif : "+e);
@@ -1323,6 +1361,17 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                             ps5.close();
                         }
                     }
+                    if (iyembuilder.length() > 0) {
+                        iyembuilder.setLength(iyembuilder.length() - 1);
+                    }
+                    fileWriter.write("{\"dkksurveilansranap\":["+iyembuilder+"]}");
+                    fileWriter.flush();
+                    fileWriter.close();
+                    iyembuilder=null;
+                    myObj = new FileReader("./cache/dkksurveilansranap.iyem");
+                    root = mapper.readTree(myObj);
+                    response = root.path("dkksurveilansranap");
+                    myObj.close();
                     ps4=koneksi.prepareStatement("select concat(reg_periksa.umurdaftar,' ',reg_periksa.sttsumur) as umur,pasien.jk,pasien.no_rkm_medis,pasien_mati.no_rkm_medis is not null as mati from pasien inner join reg_periksa inner join diagnosa_pasien "+
                                 "inner join kamar_inap on pasien.no_rkm_medis=reg_periksa.no_rkm_medis and reg_periksa.no_rawat=diagnosa_pasien.no_rawat and kamar_inap.no_rawat=reg_periksa.no_rawat left join pasien_mati on pasien_mati.no_rkm_medis=pasien.no_rkm_medis where "+
                                 "diagnosa_pasien.status='Ranap' and diagnosa_pasien.prioritas='1' and kamar_inap.tgl_keluar between ? and ? and diagnosa_pasien.kd_penyakit=? "+
@@ -1336,7 +1385,14 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                             meninggal=meninggal+rs2.getInt("mati");
                             ttl=ttl+1;
                             jmltotal=jmltotal+1;
-                            if(kunjungan.getOrDefault(rs2.getString("no_rkm_medis"),0)==1){
+                            jmlkunjungan=0;
+                            for(JsonNode list:response){
+                                if(list.path("NoRM").asText().equals(rs2.getString("no_rkm_medis"))){
+                                    jmlkunjungan=list.path("Kunjungan").asInt();
+                                    break;
+                                }
+                            }
+                            if(jmlkunjungan==1){
                                     switch (rs2.getString("jk")) {
                                         case "L":
                                             laki=laki+1;
@@ -1405,6 +1461,10 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
             this.setCursor(Cursor.getDefaultCursor());
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
+        }finally {
+            if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
+            response = null;
+            root = null;
         }
     }
 

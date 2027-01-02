@@ -1282,12 +1282,12 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                 " and databarang.kode_industri=industrifarmasi.kode_industri "+
                                 " and hibah_obat_bhp.nip=petugas.nip and databarang.kdjns=jenis.kdjns "+
                                 " where hibah_obat_bhp.tgl_hibah between '"+Valid.SetTgl(TglBeli1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(TglBeli2.getSelectedItem()+"")+"' "+
-                                " and hibah_obat_bhp.no_hibah like '%"+NoFaktur.getText()+"%' and pemberihibah.nama_pemberi like '%"+nmsup.getText()+"%' and petugas.nama like '%"+nmptg.getText()+"%' "+
-                                " and jenis.nama like '%"+nmjenis.getText()+"%' and databarang.nama_brng like '%"+nmbar.getText()+"%' and industrifarmasi.nama_industri like '%"+NmIF.getText()+"%' and "+
-                                " (hibah_obat_bhp.no_hibah like '%"+TCari.getText()+"%' or hibah_obat_bhp.kode_pemberi like '%"+TCari.getText()+"%' or pemberihibah.nama_pemberi like '%"+TCari.getText()+"%' or "+
-                                " hibah_obat_bhp.nip like '%"+TCari.getText()+"%' or petugas.nama like '%"+TCari.getText()+"%' or bangsal.nm_bangsal like '%"+TCari.getText()+"%' or "+
-                                " detailhibah_obat_bhp.kode_brng like '%"+TCari.getText()+"%' or databarang.nama_brng like '%"+TCari.getText()+"%' or databarang.kode_sat like '%"+TCari.getText()+"%' or "+
-                                " detailhibah_obat_bhp.no_batch like '%"+TCari.getText()+"%' or industrifarmasi.nama_industri like '%"+TCari.getText()+"%' or jenis.nama like '%"+TCari.getText()+"%') "+
+                                " and hibah_obat_bhp.no_hibah like '%"+Valid.SetCari(NoFaktur.getText())+"%' and pemberihibah.nama_pemberi like '%"+Valid.SetCari(nmsup.getText())+"%' and petugas.nama like '%"+Valid.SetCari(nmptg.getText())+"%' "+
+                                " and jenis.nama like '%"+Valid.SetCari(nmjenis.getText())+"%' and databarang.nama_brng like '%"+Valid.SetCari(nmbar.getText())+"%' and industrifarmasi.nama_industri like '%"+Valid.SetCari(NmIF.getText())+"%' and "+
+                                " (hibah_obat_bhp.no_hibah like '%"+Valid.SetCari(TCari.getText())+"%' or hibah_obat_bhp.kode_pemberi like '%"+Valid.SetCari(TCari.getText())+"%' or pemberihibah.nama_pemberi like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                " hibah_obat_bhp.nip like '%"+Valid.SetCari(TCari.getText())+"%' or petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%' or bangsal.nm_bangsal like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                " detailhibah_obat_bhp.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or databarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or databarang.kode_sat like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                " detailhibah_obat_bhp.no_batch like '%"+Valid.SetCari(TCari.getText())+"%' or industrifarmasi.nama_industri like '%"+Valid.SetCari(TCari.getText())+"%' or jenis.nama like '%"+Valid.SetCari(TCari.getText())+"%') "+
                                 " group by detailhibah_obat_bhp.kode_brng "+order,param); 
                         break;
                 }

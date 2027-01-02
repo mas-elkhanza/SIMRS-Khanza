@@ -10,6 +10,8 @@
  */
 
 package keuangan;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import fungsi.batasInput;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
@@ -20,11 +22,11 @@ import java.awt.Desktop;
 import java.awt.event.KeyEvent;
 import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileReader;
 import java.io.FileWriter;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.util.HashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
@@ -45,7 +47,12 @@ public final class DlgPendapatanPerAKunClosing extends javax.swing.JDialog {
     private final validasi Valid=new validasi();
     private PreparedStatement ps,psakunbayar,psakunpiutang,psbayar;
     private ResultSet rs,rsakunbayar,rsakunpiutang,rsbayar;
-    private HashMap<String,Double> nilaibayar;
+    private File file;
+    private FileWriter fileWriter;
+    private FileReader myObj;
+    private ObjectMapper mapper = new ObjectMapper();
+    private JsonNode root,response;
+    private StringBuilder iyembuilder;
     private double all=0,bayar=0,piutangobat=0;
     private int i,kolom=0,kolom2=0,kolompiutang=0,no=0;
     private String nonota="",norawatjalan="",norawatinap="",notajual="",carabayar="",nodeposit="",notakesling="",
@@ -698,7 +705,10 @@ public final class DlgPendapatanPerAKunClosing extends javax.swing.JDialog {
                                     "<table width='100%' border='0' align='left' cellpadding='3px' cellspacing='0' class='tbl_form'>"
                         );
                         
-                        nilaibayar=new HashMap<>();
+                        file=new File("./cache/pendapatanperakunclosing.iyem");
+                        file.createNewFile();
+                        fileWriter = new FileWriter(file);
+                        iyembuilder = new StringBuilder();
                         psbayar=null;
                         if(!norawatinap.equals("")){
                             psbayar=koneksi.prepareStatement("select detail_nota_inap.nama_bayar as kunci,sum(detail_nota_inap.besar_bayar) as bayar from detail_nota_inap where detail_nota_inap.no_rawat=? group by detail_nota_inap.nama_bayar");
@@ -720,7 +730,7 @@ public final class DlgPendapatanPerAKunClosing extends javax.swing.JDialog {
                             try {
                                 rsbayar=psbayar.executeQuery();
                                 while(rsbayar.next()){
-                                    nilaibayar.put(rsbayar.getString("kunci"),rsbayar.getDouble("bayar"));
+                                    iyembuilder.append("{\"Kunci\":\"").append(rsbayar.getString("kunci")).append("\",\"Bayar\":\"").append(rsbayar.getString("bayar")).append("\"},");
                                 }
                             } catch (Exception e) {
                                 System.out.println("Notif Bayar : "+e);
@@ -733,8 +743,25 @@ public final class DlgPendapatanPerAKunClosing extends javax.swing.JDialog {
                                 }
                             }
                         }
+                        if (iyembuilder.length() > 0) {
+                            iyembuilder.setLength(iyembuilder.length() - 1);
+                        }
+                        fileWriter.write("{\"pendapatanperakunclosing\":["+iyembuilder+"]}");
+                        fileWriter.flush();
+                        fileWriter.close();
+                        iyembuilder=null;
+                        myObj = new FileReader("./cache/pendapatanperakunclosing.iyem");
+                        root = mapper.readTree(myObj);
+                        response = root.path("pendapatanperakunclosing");
+                        myObj.close();
                         for(i=0;i<kolom;i++){
-                            bayar=nilaibayar.getOrDefault(namabayar[i],0.0);
+                            bayar=0;
+                            for(JsonNode list:response){
+                                if(list.path("Kunci").asText().equals(namabayar[i])){
+                                    bayar=list.path("Bayar").asDouble();
+                                    break;
+                                }
+                            }
                             if(bayar>0){
                                 htmlContent.append("<tr class='isi'><td valign='middle' width='70%' align='left' border='0'>").append(namabayar[i]).append("</td><td valign='middle' width='30%' align='right' border='0'>").append(Valid.SetAngka(bayar)).append("</td></tr>");
                             }
@@ -742,13 +769,16 @@ public final class DlgPendapatanPerAKunClosing extends javax.swing.JDialog {
                             totalbayar[i]=totalbayar[i]+bayar;
                         }
                         
-                        nilaibayar=new HashMap<>();
+                        file=new File("./cache/pendapatanperakunclosing.iyem");
+                        file.createNewFile();
+                        fileWriter = new FileWriter(file);
+                        iyembuilder = new StringBuilder();
                         psbayar=koneksi.prepareStatement("select detail_piutang_pasien.nama_bayar as kunci,sum(detail_piutang_pasien.totalpiutang) as bayar from detail_piutang_pasien where detail_piutang_pasien.no_rawat=? group by detail_piutang_pasien.nama_bayar");
                         psbayar.setString(1,rs.getString("no_nota"));
                         try {
                             rsbayar=psbayar.executeQuery();
                             while(rsbayar.next()){
-                                nilaibayar.put(rsbayar.getString("kunci"),rsbayar.getDouble("bayar"));
+                                iyembuilder.append("{\"Kunci\":\"").append(rsbayar.getString("kunci")).append("\",\"Bayar\":\"").append(rsbayar.getString("bayar")).append("\"},");
                             }
                         } catch (Exception e) {
                             System.out.println("Notif Bayar : "+e);
@@ -760,8 +790,25 @@ public final class DlgPendapatanPerAKunClosing extends javax.swing.JDialog {
                                 psbayar.close();
                             }
                         }
+                        if (iyembuilder.length() > 0) {
+                            iyembuilder.setLength(iyembuilder.length() - 1);
+                        }
+                        fileWriter.write("{\"pendapatanperakunclosing\":["+iyembuilder+"]}");
+                        fileWriter.flush();
+                        fileWriter.close();
+                        iyembuilder=null;
+                        myObj = new FileReader("./cache/pendapatanperakunclosing.iyem");
+                        root = mapper.readTree(myObj);
+                        response = root.path("pendapatanperakunclosing");
+                        myObj.close();
                         for(i=0;i<kolompiutang;i++){
-                            bayar=nilaibayar.getOrDefault(namapiutang[i],0.0);
+                            bayar=0;
+                            for(JsonNode list:response){
+                                if(list.path("Kunci").asText().equals(namapiutang[i])){
+                                    bayar=list.path("Bayar").asDouble();
+                                    break;
+                                }
+                            }
                             if(bayar>0){
                                 htmlContent.append("<tr class='isi'><td valign='middle' width='70%' align='left' border='0'>").append(namapiutang[i]).append("</td><td valign='middle' width='30%' align='right' border='0'>").append(Valid.SetAngka(bayar)).append("</td></tr>");
                             }
@@ -809,13 +856,16 @@ public final class DlgPendapatanPerAKunClosing extends javax.swing.JDialog {
                                 "<td valign='middle' align='center'>Pemasukan Lain-lain</td>").append(
                                 "<td>").append(
                                     "<table width='100%' border='0' align='left' cellpadding='3px' cellspacing='0' class='tbl_form'>");
-                        nilaibayar=new HashMap<>();
+                        file=new File("./cache/pendapatanperakunclosing.iyem");
+                        file.createNewFile();
+                        fileWriter = new FileWriter(file);
+                        iyembuilder = new StringBuilder();
                         psbayar=koneksi.prepareStatement("select kategori_pemasukan_lain.kd_rek2 as kunci,sum(pemasukan_lain.besar) as bayar from pemasukan_lain inner join kategori_pemasukan_lain on kategori_pemasukan_lain.kode_kategori=pemasukan_lain.kode_kategori where pemasukan_lain.no_masuk=? group by kategori_pemasukan_lain.kd_rek2");
                         psbayar.setString(1,rs.getString("no_nota"));
                         try {
                             rsbayar=psbayar.executeQuery();
                             while(rsbayar.next()){
-                                nilaibayar.put(rsbayar.getString("kunci"),rsbayar.getDouble("bayar"));
+                                iyembuilder.append("{\"Kunci\":\"").append(rsbayar.getString("kunci")).append("\",\"Bayar\":\"").append(rsbayar.getString("bayar")).append("\"},");
                             }
                         } catch (Exception e) {
                             System.out.println("Notif Bayar : "+e);
@@ -827,8 +877,25 @@ public final class DlgPendapatanPerAKunClosing extends javax.swing.JDialog {
                                 psbayar.close();
                             }
                         }
+                        if (iyembuilder.length() > 0) {
+                            iyembuilder.setLength(iyembuilder.length() - 1);
+                        }
+                        fileWriter.write("{\"pendapatanperakunclosing\":["+iyembuilder+"]}");
+                        fileWriter.flush();
+                        fileWriter.close();
+                        iyembuilder=null;
+                        myObj = new FileReader("./cache/pendapatanperakunclosing.iyem");
+                        root = mapper.readTree(myObj);
+                        response = root.path("pendapatanperakunclosing");
+                        myObj.close();
                         for(i=0;i<kolom2;i++){
-                            bayar=nilaibayar.getOrDefault(akunrekening[i],0.0);
+                            bayar=0;
+                            for(JsonNode list:response){
+                                if(list.path("Kunci").asText().equals(akunrekening[i])){
+                                    bayar=list.path("Bayar").asDouble();
+                                    break;
+                                }
+                            }
                             if(bayar>0){
                                 htmlContent.append("<tr class='isi'><td valign='middle' width='70%' align='left' border='0'>").append(namarekening[i]).append("</td><td valign='middle' width='30%' align='right' border='0'>").append(Valid.SetAngka(bayar)).append("</td></tr>");
                             }
@@ -878,13 +945,16 @@ public final class DlgPendapatanPerAKunClosing extends javax.swing.JDialog {
                                 "<table width='100%' border='0' align='left' cellpadding='3px' cellspacing='0' class='tbl_form'>"
                     );
 
-                    nilaibayar=new HashMap<>();
+                    file=new File("./cache/pendapatanperakunclosing.iyem");
+                    file.createNewFile();
+                    fileWriter = new FileWriter(file);
+                    iyembuilder = new StringBuilder();
                     psbayar=koneksi.prepareStatement("select detail_piutang_pasien.nama_bayar as kunci,sum(detail_piutang_pasien.totalpiutang) as bayar from detail_piutang_pasien where detail_piutang_pasien.no_rawat=? group by detail_piutang_pasien.nama_bayar");
                     psbayar.setString(1,rs.getString("no_rawat"));
                     try {
                         rsbayar=psbayar.executeQuery();
                         while(rsbayar.next()){
-                            nilaibayar.put(rsbayar.getString("kunci"),rsbayar.getDouble("bayar"));
+                            iyembuilder.append("{\"Kunci\":\"").append(rsbayar.getString("kunci")).append("\",\"Bayar\":\"").append(rsbayar.getString("bayar")).append("\"},");
                         }
                     } catch (Exception e) {
                         System.out.println("Notif Bayar : "+e);
@@ -896,8 +966,25 @@ public final class DlgPendapatanPerAKunClosing extends javax.swing.JDialog {
                             psbayar.close();
                         }
                     }
+                    if (iyembuilder.length() > 0) {
+                        iyembuilder.setLength(iyembuilder.length() - 1);
+                    }
+                    fileWriter.write("{\"pendapatanperakunclosing\":["+iyembuilder+"]}");
+                    fileWriter.flush();
+                    fileWriter.close();
+                    iyembuilder=null;
+                    myObj = new FileReader("./cache/pendapatanperakunclosing.iyem");
+                    root = mapper.readTree(myObj);
+                    response = root.path("pendapatanperakunclosing");
+                    myObj.close();
                     for(i=0;i<kolompiutang;i++){
-                        bayar=nilaibayar.getOrDefault(namapiutang[i],0.0);
+                        bayar=0;
+                        for(JsonNode list:response){
+                            if(list.path("Kunci").asText().equals(namapiutang[i])){
+                                bayar=list.path("Bayar").asDouble();
+                                break;
+                            }
+                        }
                         if(bayar>0){
                             htmlContent.append("<tr class='isi'><td valign='middle' width='70%' align='left' border='0'>").append(namapiutang[i]).append("</td><td valign='middle' width='30%' align='right' border='0'>").append(Valid.SetAngka(bayar)).append("</td></tr>");
                         }
@@ -1030,6 +1117,10 @@ public final class DlgPendapatanPerAKunClosing extends javax.swing.JDialog {
             htmlContent=null;
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
+        }finally {
+            if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
+            response = null;
+            root = null;
         }
         this.setCursor(Cursor.getDefaultCursor());
     }    
@@ -1187,7 +1278,10 @@ public final class DlgPendapatanPerAKunClosing extends javax.swing.JDialog {
                                     "<table width='100%' border='0' align='left' cellpadding='3px' cellspacing='0' class='tbl_form'>"
                         );
                         
-                        nilaibayar=new HashMap<>();
+                        file=new File("./cache/pendapatanperakunclosing.iyem");
+                        file.createNewFile();
+                        fileWriter = new FileWriter(file);
+                        iyembuilder = new StringBuilder();
                         psbayar=null;
                         if(!norawatinap.equals("")){
                             psbayar=koneksi.prepareStatement("select detail_nota_inap.nama_bayar as kunci,sum(detail_nota_inap.besar_bayar) as bayar from detail_nota_inap where detail_nota_inap.no_rawat=? group by detail_nota_inap.nama_bayar");
@@ -1209,7 +1303,7 @@ public final class DlgPendapatanPerAKunClosing extends javax.swing.JDialog {
                             try {
                                 rsbayar=psbayar.executeQuery();
                                 while(rsbayar.next()){
-                                    nilaibayar.put(rsbayar.getString("kunci"),rsbayar.getDouble("bayar"));
+                                    iyembuilder.append("{\"Kunci\":\"").append(rsbayar.getString("kunci")).append("\",\"Bayar\":\"").append(rsbayar.getString("bayar")).append("\"},");
                                 }
                             } catch (Exception e) {
                                 System.out.println("Notif Bayar : "+e);
@@ -1222,8 +1316,25 @@ public final class DlgPendapatanPerAKunClosing extends javax.swing.JDialog {
                                 }
                             }
                         }
+                        if (iyembuilder.length() > 0) {
+                            iyembuilder.setLength(iyembuilder.length() - 1);
+                        }
+                        fileWriter.write("{\"pendapatanperakunclosing\":["+iyembuilder+"]}");
+                        fileWriter.flush();
+                        fileWriter.close();
+                        iyembuilder=null;
+                        myObj = new FileReader("./cache/pendapatanperakunclosing.iyem");
+                        root = mapper.readTree(myObj);
+                        response = root.path("pendapatanperakunclosing");
+                        myObj.close();
                         for(i=0;i<kolom;i++){
-                            bayar=nilaibayar.getOrDefault(namabayar[i],0.0);
+                            bayar=0;
+                            for(JsonNode list:response){
+                                if(list.path("Kunci").asText().equals(namabayar[i])){
+                                    bayar=list.path("Bayar").asDouble();
+                                    break;
+                                }
+                            }
                             if(bayar>0){
                                 htmlContent.append("<tr class='isi'><td valign='middle' width='70%' align='left' border='0'>").append(namabayar[i]).append("</td><td valign='middle' width='30%' align='right' border='0'>").append(Math.round(bayar)).append("</td></tr>");
                             }
@@ -1231,13 +1342,16 @@ public final class DlgPendapatanPerAKunClosing extends javax.swing.JDialog {
                             totalbayar[i]=totalbayar[i]+bayar;
                         }
                         
-                        nilaibayar=new HashMap<>();
+                        file=new File("./cache/pendapatanperakunclosing.iyem");
+                        file.createNewFile();
+                        fileWriter = new FileWriter(file);
+                        iyembuilder = new StringBuilder();
                         psbayar=koneksi.prepareStatement("select detail_piutang_pasien.nama_bayar as kunci,sum(detail_piutang_pasien.totalpiutang) as bayar from detail_piutang_pasien where detail_piutang_pasien.no_rawat=? group by detail_piutang_pasien.nama_bayar");
                         psbayar.setString(1,rs.getString("no_nota"));
                         try {
                             rsbayar=psbayar.executeQuery();
                             while(rsbayar.next()){
-                                nilaibayar.put(rsbayar.getString("kunci"),rsbayar.getDouble("bayar"));
+                                iyembuilder.append("{\"Kunci\":\"").append(rsbayar.getString("kunci")).append("\",\"Bayar\":\"").append(rsbayar.getString("bayar")).append("\"},");
                             }
                         } catch (Exception e) {
                             System.out.println("Notif Bayar : "+e);
@@ -1249,8 +1363,25 @@ public final class DlgPendapatanPerAKunClosing extends javax.swing.JDialog {
                                 psbayar.close();
                             }
                         }
+                        if (iyembuilder.length() > 0) {
+                            iyembuilder.setLength(iyembuilder.length() - 1);
+                        }
+                        fileWriter.write("{\"pendapatanperakunclosing\":["+iyembuilder+"]}");
+                        fileWriter.flush();
+                        fileWriter.close();
+                        iyembuilder=null;
+                        myObj = new FileReader("./cache/pendapatanperakunclosing.iyem");
+                        root = mapper.readTree(myObj);
+                        response = root.path("pendapatanperakunclosing");
+                        myObj.close();
                         for(i=0;i<kolompiutang;i++){
-                            bayar=nilaibayar.getOrDefault(namapiutang[i],0.0);
+                            bayar=0;
+                            for(JsonNode list:response){
+                                if(list.path("Kunci").asText().equals(namapiutang[i])){
+                                    bayar=list.path("Bayar").asDouble();
+                                    break;
+                                }
+                            }
                             if(bayar>0){
                                 htmlContent.append("<tr class='isi'><td valign='middle' width='70%' align='left' border='0'>").append(namapiutang[i]).append("</td><td valign='middle' width='30%' align='right' border='0'>").append(Math.round(bayar)).append("</td></tr>");
                             }
@@ -1298,13 +1429,16 @@ public final class DlgPendapatanPerAKunClosing extends javax.swing.JDialog {
                                 "<td valign='middle' align='center'>Pemasukan Lain-lain</td>").append(
                                 "<td>").append(
                                     "<table width='100%' border='0' align='left' cellpadding='3px' cellspacing='0' class='tbl_form'>");
-                        nilaibayar=new HashMap<>();
+                        file=new File("./cache/pendapatanperakunclosing.iyem");
+                        file.createNewFile();
+                        fileWriter = new FileWriter(file);
+                        iyembuilder = new StringBuilder();
                         psbayar=koneksi.prepareStatement("select kategori_pemasukan_lain.kd_rek2 as kunci,sum(pemasukan_lain.besar) as bayar from pemasukan_lain inner join kategori_pemasukan_lain on kategori_pemasukan_lain.kode_kategori=pemasukan_lain.kode_kategori where pemasukan_lain.no_masuk=? group by kategori_pemasukan_lain.kd_rek2");
                         psbayar.setString(1,rs.getString("no_nota"));
                         try {
                             rsbayar=psbayar.executeQuery();
                             while(rsbayar.next()){
-                                nilaibayar.put(rsbayar.getString("kunci"),rsbayar.getDouble("bayar"));
+                                iyembuilder.append("{\"Kunci\":\"").append(rsbayar.getString("kunci")).append("\",\"Bayar\":\"").append(rsbayar.getString("bayar")).append("\"},");
                             }
                         } catch (Exception e) {
                             System.out.println("Notif Bayar : "+e);
@@ -1316,8 +1450,25 @@ public final class DlgPendapatanPerAKunClosing extends javax.swing.JDialog {
                                 psbayar.close();
                             }
                         }
+                        if (iyembuilder.length() > 0) {
+                            iyembuilder.setLength(iyembuilder.length() - 1);
+                        }
+                        fileWriter.write("{\"pendapatanperakunclosing\":["+iyembuilder+"]}");
+                        fileWriter.flush();
+                        fileWriter.close();
+                        iyembuilder=null;
+                        myObj = new FileReader("./cache/pendapatanperakunclosing.iyem");
+                        root = mapper.readTree(myObj);
+                        response = root.path("pendapatanperakunclosing");
+                        myObj.close();
                         for(i=0;i<kolom2;i++){
-                            bayar=nilaibayar.getOrDefault(akunrekening[i],0.0);
+                            bayar=0;
+                            for(JsonNode list:response){
+                                if(list.path("Kunci").asText().equals(akunrekening[i])){
+                                    bayar=list.path("Bayar").asDouble();
+                                    break;
+                                }
+                            }
                             if(bayar>0){
                                 htmlContent.append("<tr class='isi'><td valign='middle' width='70%' align='left' border='0'>").append(namarekening[i]).append("</td><td valign='middle' width='30%' align='right' border='0'>").append(Math.round(bayar)).append("</td></tr>");
                             }
@@ -1367,13 +1518,16 @@ public final class DlgPendapatanPerAKunClosing extends javax.swing.JDialog {
                                 "<table width='100%' border='0' align='left' cellpadding='3px' cellspacing='0' class='tbl_form'>"
                     );
 
-                    nilaibayar=new HashMap<>();
+                    file=new File("./cache/pendapatanperakunclosing.iyem");
+                    file.createNewFile();
+                    fileWriter = new FileWriter(file);
+                    iyembuilder = new StringBuilder();
                     psbayar=koneksi.prepareStatement("select detail_piutang_pasien.nama_bayar as kunci,sum(detail_piutang_pasien.totalpiutang) as bayar from detail_piutang_pasien where detail_piutang_pasien.no_rawat=? group by detail_piutang_pasien.nama_bayar");
                     psbayar.setString(1,rs.getString("no_rawat"));
                     try {
                         rsbayar=psbayar.executeQuery();
                         while(rsbayar.next()){
-                            nilaibayar.put(rsbayar.getString("kunci"),rsbayar.getDouble("bayar"));
+                            iyembuilder.append("{\"Kunci\":\"").append(rsbayar.getString("kunci")).append("\",\"Bayar\":\"").append(rsbayar.getString("bayar")).append("\"},");
                         }
                     } catch (Exception e) {
                         System.out.println("Notif Bayar : "+e);
@@ -1385,8 +1539,25 @@ public final class DlgPendapatanPerAKunClosing extends javax.swing.JDialog {
                             psbayar.close();
                         }
                     }
+                    if (iyembuilder.length() > 0) {
+                        iyembuilder.setLength(iyembuilder.length() - 1);
+                    }
+                    fileWriter.write("{\"pendapatanperakunclosing\":["+iyembuilder+"]}");
+                    fileWriter.flush();
+                    fileWriter.close();
+                    iyembuilder=null;
+                    myObj = new FileReader("./cache/pendapatanperakunclosing.iyem");
+                    root = mapper.readTree(myObj);
+                    response = root.path("pendapatanperakunclosing");
+                    myObj.close();
                     for(i=0;i<kolompiutang;i++){
-                        bayar=nilaibayar.getOrDefault(namapiutang[i],0.0);
+                        bayar=0;
+                        for(JsonNode list:response){
+                            if(list.path("Kunci").asText().equals(namapiutang[i])){
+                                bayar=list.path("Bayar").asDouble();
+                                break;
+                            }
+                        }
                         if(bayar>0){
                             htmlContent.append("<tr class='isi'><td valign='middle' width='70%' align='left' border='0'>").append(namapiutang[i]).append("</td><td valign='middle' width='30%' align='right' border='0'>").append(Math.round(bayar)).append("</td></tr>");
                         }
@@ -1519,6 +1690,10 @@ public final class DlgPendapatanPerAKunClosing extends javax.swing.JDialog {
             htmlContent=null;
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
+        }finally {
+            if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
+            response = null;
+            root = null;
         }
         this.setCursor(Cursor.getDefaultCursor());
     } 

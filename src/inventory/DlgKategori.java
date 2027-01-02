@@ -675,8 +675,8 @@ public final class DlgKategori extends javax.swing.JDialog {
                         param.put("kontakrs", akses.getkontakrs());
                         param.put("emailrs", akses.getemailrs());          
                         Valid.MyReportqry("rptKategori.jasper","report","::[ Data Kategori ]::","select kode, nama "+
-                            " from kategori_barang where  kode like '%"+TCari.getText().trim()+"%' or "+
-                            " nama like '%"+TCari.getText().trim()+"%' order by kode",param);
+                            " from kategori_barang where  kode like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                            " nama like '%"+Valid.SetCari(TCari.getText().trim())+"%' order by kode",param);
                         break;
                 }
             }catch(Exception e){

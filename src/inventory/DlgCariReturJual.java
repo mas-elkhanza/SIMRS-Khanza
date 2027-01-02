@@ -1225,11 +1225,11 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                 "inner join petugas on returjual.nip=petugas.nip inner join pasien on returjual.no_rkm_medis=pasien.no_rkm_medis "+
                 "inner join bangsal on returjual.kd_bangsal=bangsal.kd_bangsal inner join detreturjual on returjual.no_retur_jual=detreturjual.no_retur_jual "+
                 "inner join databarang on detreturjual.kode_brng=databarang.kode_brng inner join kodesatuan on detreturjual.kode_sat=kodesatuan.kode_sat "+
-                "where "+tanggal+noret+ptg+sat+bar+(TCari.getText().trim().equals("")?"":" and (returjual.no_retur_jual like '%"+TCari.getText()+"%' or "+
-                "returjual.nip like '%"+TCari.getText()+"%' or petugas.nama like '%"+TCari.getText()+"%' or detreturjual.kode_brng like '%"+TCari.getText()+"%' or "+
-                "databarang.nama_brng like '%"+TCari.getText()+"%' or pasien.no_rkm_medis like '%"+TCari.getText()+"%' or pasien.nm_pasien like '%"+TCari.getText()+"%' or "+
-                "bangsal.nm_bangsal like '%"+TCari.getText()+"%' or detreturjual.nota_jual like '%"+TCari.getText()+"%' or kodesatuan.satuan like '%"+TCari.getText()+"%' or "+
-                "detreturjual.kode_sat like '%"+TCari.getText()+"%') ")+" group by returjual.no_retur_jual order by returjual.tgl_retur,returjual.no_retur_jual"
+                "where "+tanggal+noret+ptg+sat+bar+(TCari.getText().trim().equals("")?"":" and (returjual.no_retur_jual like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                "returjual.nip like '%"+Valid.SetCari(TCari.getText())+"%' or petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%' or detreturjual.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                "databarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or pasien.no_rkm_medis like '%"+Valid.SetCari(TCari.getText())+"%' or pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                "bangsal.nm_bangsal like '%"+Valid.SetCari(TCari.getText())+"%' or detreturjual.nota_jual like '%"+Valid.SetCari(TCari.getText())+"%' or kodesatuan.satuan like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                "detreturjual.kode_sat like '%"+Valid.SetCari(TCari.getText())+"%') ")+" group by returjual.no_retur_jual order by returjual.tgl_retur,returjual.no_retur_jual"
             );
             try {
                 rs=ps.executeQuery();
@@ -1242,9 +1242,9 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                         "select detreturjual.nota_jual,detreturjual.kode_brng,databarang.nama_brng,detreturjual.kode_sat,kodesatuan.satuan,detreturjual.h_retur,detreturjual.jml_retur, "+
                         "detreturjual.subtotal,detreturjual.no_batch,detreturjual.no_faktur from detreturjual inner join databarang on detreturjual.kode_brng=databarang.kode_brng "+
                         "inner join kodesatuan on detreturjual.kode_sat=kodesatuan.kode_sat "+
-                        "where detreturjual.no_retur_jual='"+rs.getString(1)+"' "+sat+bar+nonot+(TCari.getText().trim().equals("")?"":"and (detreturjual.kode_brng like '%"+TCari.getText()+"%' or "+
-                        "databarang.nama_brng like '%"+TCari.getText()+"%' or detreturjual.nota_jual like '%"+TCari.getText()+"%' or detreturjual.kode_sat like '%"+TCari.getText()+"%' or "+
-                        "detreturjual.nota_jual like '%"+TCari.getText()+"%' or kodesatuan.satuan like '%"+TCari.getText()+"%')")+" order by detreturjual.kode_brng  ");
+                        "where detreturjual.no_retur_jual='"+rs.getString(1)+"' "+sat+bar+nonot+(TCari.getText().trim().equals("")?"":"and (detreturjual.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                        "databarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or detreturjual.nota_jual like '%"+Valid.SetCari(TCari.getText())+"%' or detreturjual.kode_sat like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                        "detreturjual.nota_jual like '%"+Valid.SetCari(TCari.getText())+"%' or kodesatuan.satuan like '%"+Valid.SetCari(TCari.getText())+"%')")+" order by detreturjual.kode_brng  ");
                     try {
                         subtotal=0;
                         no=1;

@@ -1249,12 +1249,12 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                 " and penjualan.nota_jual=detailjual.nota_jual "+
                                 " and penjualan.nip=petugas.nip and databarang.kdjns=jenis.kdjns "+
                                 " where penjualan.status='Sudah Dibayar' and "+tanggal+nofak+mem+ptg+sat+bar+" and "+
-                                "(penjualan.nota_jual like '%"+TCari.getText()+"%' or penjualan.no_rkm_medis like '%"+TCari.getText()+"%' or "+
-                                "penjualan.nm_pasien like '%"+TCari.getText()+"%' or  penjualan.nip like '%"+TCari.getText()+"%' or "+
-                                "petugas.nama like '%"+TCari.getText()+"%' or penjualan.keterangan like '%"+TCari.getText()+"%' or "+
-                                "penjualan.jns_jual like '%"+TCari.getText()+"%' or detailjual.kode_brng like '%"+TCari.getText()+"%' or "+
-                                "bangsal.nm_bangsal like '%"+TCari.getText()+"%' or databarang.nama_brng like '%"+TCari.getText()+"%' or "+
-                                "databarang.kode_sat like '%"+TCari.getText()+"%' or jenis.nama like '%"+TCari.getText()+"%') "+
+                                "(penjualan.nota_jual like '%"+Valid.SetCari(TCari.getText())+"%' or penjualan.no_rkm_medis like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                "penjualan.nm_pasien like '%"+Valid.SetCari(TCari.getText())+"%' or  penjualan.nip like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                "petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%' or penjualan.keterangan like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                "penjualan.jns_jual like '%"+Valid.SetCari(TCari.getText())+"%' or detailjual.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                "bangsal.nm_bangsal like '%"+Valid.SetCari(TCari.getText())+"%' or databarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                "databarang.kode_sat like '%"+Valid.SetCari(TCari.getText())+"%' or jenis.nama like '%"+Valid.SetCari(TCari.getText())+"%') "+
                                 " group by detailjual.kode_brng "+order,param); 
                         break;
                 }
@@ -1463,11 +1463,11 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                 "select detailjual.kode_brng,databarang.nama_brng, detailjual.kode_sat,kodesatuan.satuan,jenis.nama as namajenis,sum(detailjual.jumlah) as jumlah,sum(detailjual.total) as total "+
                 "from penjualan inner join petugas on penjualan.nip=petugas.nip inner join bangsal on penjualan.kd_bangsal=bangsal.kd_bangsal inner join detailjual on penjualan.nota_jual=detailjual.nota_jual  "+
                 "inner join databarang on detailjual.kode_brng=databarang.kode_brng inner join jenis on databarang.kdjns=jenis.kdjns inner join kodesatuan on databarang.kode_sat=kodesatuan.kode_sat "+
-                "where penjualan.status='Sudah Dibayar' and "+tanggal+nofak+mem+ptg+sat+bar+(TCari.getText().trim().equals("")?"":" and (penjualan.nota_jual like '%"+TCari.getText()+"%' or "+
-                "penjualan.no_rkm_medis like '%"+TCari.getText()+"%' or penjualan.nm_pasien like '%"+TCari.getText()+"%' or  penjualan.nip like '%"+TCari.getText()+"%' or "+
-                "petugas.nama like '%"+TCari.getText()+"%' or penjualan.keterangan like '%"+TCari.getText()+"%' or penjualan.jns_jual like '%"+TCari.getText()+"%' or "+
-                "detailjual.kode_brng like '%"+TCari.getText()+"%' or bangsal.nm_bangsal like '%"+TCari.getText()+"%' or databarang.nama_brng like '%"+TCari.getText()+"%' or "+
-                "databarang.kode_sat like '%"+TCari.getText()+"%' or jenis.nama like '%"+TCari.getText()+"%') ")+"group by detailjual.kode_brng "+order
+                "where penjualan.status='Sudah Dibayar' and "+tanggal+nofak+mem+ptg+sat+bar+(TCari.getText().trim().equals("")?"":" and (penjualan.nota_jual like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                "penjualan.no_rkm_medis like '%"+Valid.SetCari(TCari.getText())+"%' or penjualan.nm_pasien like '%"+Valid.SetCari(TCari.getText())+"%' or  penjualan.nip like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                "petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%' or penjualan.keterangan like '%"+Valid.SetCari(TCari.getText())+"%' or penjualan.jns_jual like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                "detailjual.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or bangsal.nm_bangsal like '%"+Valid.SetCari(TCari.getText())+"%' or databarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                "databarang.kode_sat like '%"+Valid.SetCari(TCari.getText())+"%' or jenis.nama like '%"+Valid.SetCari(TCari.getText())+"%') ")+"group by detailjual.kode_brng "+order
             );
             try {
                 rs=ps.executeQuery();

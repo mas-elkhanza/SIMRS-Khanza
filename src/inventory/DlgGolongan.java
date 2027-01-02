@@ -675,8 +675,8 @@ public final class DlgGolongan extends javax.swing.JDialog {
                         param.put("kontakrs", akses.getkontakrs());
                         param.put("emailrs", akses.getemailrs());          
                         Valid.MyReportqry("rptGolongan.jasper","report","::[ Data Golongan ]::","select kode, nama "+
-                            " from golongan_barang where  kode like '%"+TCari.getText().trim()+"%' or "+
-                            " nama like '%"+TCari.getText().trim()+"%' order by kode",param);
+                            " from golongan_barang where  kode like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                            " nama like '%"+Valid.SetCari(TCari.getText().trim())+"%' order by kode",param);
                         break;
                 }
             }catch(Exception e){

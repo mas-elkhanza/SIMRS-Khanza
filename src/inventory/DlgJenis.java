@@ -800,9 +800,9 @@ public final class DlgJenis extends javax.swing.JDialog {
                             param.put("emailrs",akses.getemailrs());   
                             param.put("logo",cachelogo.getLogo()); 
                         Valid.MyReportqry("rptJenis.jasper","report","::[ Data Jenis ]::","select kdjns, nama, keterangan "+
-                            " from jenis where  kdjns like '%"+TCari.getText().trim()+"%' or "+
-                            " nama like '%"+TCari.getText().trim()+"%' or "+
-                            " keterangan like '%"+TCari.getText().trim()+"%' order by kdjns",param);
+                            " from jenis where  kdjns like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                            " nama like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                            " keterangan like '%"+Valid.SetCari(TCari.getText().trim())+"%' order by kdjns",param);
                         break;
                 }
             }catch(Exception e){

@@ -908,8 +908,8 @@ public final class DlgObatPenyakit extends javax.swing.JDialog {
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());   
                             param.put("logo",cachelogo.getLogo()); 
-                            sql=" nm_kategori like '%"+KtgCari.getText()+"%' "+
-                            " and nm_penyakit like '%"+PenyakitCari.getText()+"%' ";
+                            sql=" nm_kategori like '%"+Valid.SetCari(KtgCari.getText())+"%' "+
+                            " and nm_penyakit like '%"+Valid.SetCari(PenyakitCari.getText())+"%' ";
 
                             Valid.MyReportqry("rptObtPenyakit.jasper","report","::[ Data Obat Penyakit ]::",
                                     "select obat_penyakit.kd_penyakit,nm_penyakit,ciri_ciri,penyakit.keterangan, "+
@@ -919,16 +919,16 @@ public final class DlgObatPenyakit extends javax.swing.JDialog {
                                     "databarang.kdjns=jenis.kdjns and "+
                                     "obat_penyakit.kd_penyakit=penyakit.kd_penyakit and "+
                                     "obat_penyakit.kode_brng=databarang.kode_brng where "+
-                                     sql+"and obat_penyakit.kd_penyakit like '%"+TCari.getText().trim()+"%' or "+
-                                     sql+"and nm_penyakit like '%"+TCari.getText().trim()+"%' or "+
-                                     sql+"and ciri_ciri like '%"+TCari.getText().trim()+"%' or "+
-                                     sql+"and penyakit.keterangan like '%"+TCari.getText().trim()+"%' or "+
-                                     sql+"and nm_kategori like '%"+TCari.getText().trim()+"%' or "+
-                                     sql+"and ciri_umum like '%"+TCari.getText().trim()+"%' or "+
-                                     sql+"and obat_penyakit.kode_brng like '%"+TCari.getText().trim()+"%' or "+
-                                     sql+"and nama_brng like '%"+TCari.getText().trim()+"%' or "+
-                                     sql+"and jenis.nama like '%"+TCari.getText().trim()+"%' or "+
-                                     sql+"and referensi like '%"+TCari.getText().trim()+"%' "+
+                                     sql+"and obat_penyakit.kd_penyakit like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                     sql+"and nm_penyakit like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                     sql+"and ciri_ciri like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                     sql+"and penyakit.keterangan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                     sql+"and nm_kategori like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                     sql+"and ciri_umum like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                     sql+"and obat_penyakit.kode_brng like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                     sql+"and nama_brng like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                     sql+"and jenis.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                     sql+"and referensi like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
                                      "order by obat_penyakit.kd_penyakit ",param);
                         }else{
                             JOptionPane.showMessageDialog(null,"Masih proses menampilkan data, harap tunggu terlebih dahulu...!");
@@ -1306,8 +1306,8 @@ private void btnPenyakitCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST
     private void tampil() {
         Valid.tabelKosong(tabMode);
         try{
-            sql=" nm_kategori like '%"+KtgCari.getText()+"%' "+
-                " and nm_penyakit like '%"+PenyakitCari.getText()+"%' ";
+            sql=" nm_kategori like '%"+Valid.SetCari(KtgCari.getText())+"%' "+
+                " and nm_penyakit like '%"+Valid.SetCari(PenyakitCari.getText())+"%' ";
             ps=koneksi.prepareStatement("select obat_penyakit.kd_penyakit,nm_penyakit,ciri_ciri,penyakit.keterangan, "+
                    "nm_kategori,ciri_umum,obat_penyakit.kode_brng,nama_brng,jenis.nama,h_beli,referensi "+
                    "from obat_penyakit inner join penyakit inner join kategori_penyakit inner join databarang inner join jenis "+
@@ -1315,16 +1315,16 @@ private void btnPenyakitCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST
                    "databarang.kdjns=jenis.kdjns and "+
                    "obat_penyakit.kd_penyakit=penyakit.kd_penyakit and "+
                    "obat_penyakit.kode_brng=databarang.kode_brng where "+
-                    sql+"and obat_penyakit.kd_penyakit like '%"+TCari.getText().trim()+"%' or "+
-                    sql+"and nm_penyakit like '%"+TCari.getText().trim()+"%' or "+
-                    sql+"and ciri_ciri like '%"+TCari.getText().trim()+"%' or "+
-                    sql+"and penyakit.keterangan like '%"+TCari.getText().trim()+"%' or "+
-                    sql+"and nm_kategori like '%"+TCari.getText().trim()+"%' or "+
-                    sql+"and ciri_umum like '%"+TCari.getText().trim()+"%' or "+
-                    sql+"and obat_penyakit.kode_brng like '%"+TCari.getText().trim()+"%' or "+
-                    sql+"and nama_brng like '%"+TCari.getText().trim()+"%' or "+
-                    sql+"and jenis.nama like '%"+TCari.getText().trim()+"%' or "+
-                    sql+"and referensi like '%"+TCari.getText().trim()+"%' "+
+                    sql+"and obat_penyakit.kd_penyakit like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                    sql+"and nm_penyakit like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                    sql+"and ciri_ciri like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                    sql+"and penyakit.keterangan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                    sql+"and nm_kategori like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                    sql+"and ciri_umum like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                    sql+"and obat_penyakit.kode_brng like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                    sql+"and nama_brng like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                    sql+"and jenis.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                    sql+"and referensi like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
                     "order by obat_penyakit.kd_penyakit ");
             try {
                 rs=ps.executeQuery();

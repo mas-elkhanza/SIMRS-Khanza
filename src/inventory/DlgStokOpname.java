@@ -1353,14 +1353,14 @@ public final class DlgStokOpname extends javax.swing.JDialog {
                                  "inner join kategori_barang on databarang.kode_kategori=kategori_barang.kode "+
                                  "inner join golongan_barang on databarang.kode_golongan=golongan_barang.kode where "+
                                  "opname.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                                 "and concat(databarang.kdjns,jenis.nama) like '%"+kdjenis.getText()+nmjns.getText().trim()+"%' "+
-                                 "and concat(databarang.kode_kategori,kategori_barang.nama) like '%"+kdkategori.getText()+nmkategori.getText().trim()+"%' "+
-                                 "and concat(databarang.kode_golongan,golongan_barang.nama) like '%"+kdgolongan.getText()+nmgolongan.getText().trim()+"%' "+
-                                 "and concat(bangsal.kd_bangsal,bangsal.nm_bangsal) like '%"+KdGudang.getText()+NmGudang.getText().trim()+"%' "+
-                                 "and (opname.kode_brng like '%"+TCari.getText().trim()+"%' or databarang.nama_brng like '%"+TCari.getText().trim()+"%' or "+
-                                 "opname.kode_brng like '%"+TCari.getText().trim()+"%' or bangsal.kd_bangsal like '%"+TCari.getText().trim()+"%' or "+
-                                 "bangsal.nm_bangsal like '%"+TCari.getText().trim()+"%' or databarang.kode_sat like '%"+TCari.getText().trim()+"%' or "+
-                                 "opname.keterangan like '%"+TCari.getText().trim()+"%') order by opname.tanggal",param);
+                                 "and concat(databarang.kdjns,jenis.nama) like '%"+Valid.SetCari(kdjenis.getText()+nmjns.getText().trim())+"%' "+
+                                 "and concat(databarang.kode_kategori,kategori_barang.nama) like '%"+Valid.SetCari(kdkategori.getText()+nmkategori.getText().trim())+"%' "+
+                                 "and concat(databarang.kode_golongan,golongan_barang.nama) like '%"+Valid.SetCari(kdgolongan.getText()+nmgolongan.getText().trim())+"%' "+
+                                 "and concat(bangsal.kd_bangsal,bangsal.nm_bangsal) like '%"+Valid.SetCari(KdGudang.getText()+NmGudang.getText().trim())+"%' "+
+                                 "and (opname.kode_brng like '%"+Valid.SetCari(TCari.getText().trim())+"%' or databarang.nama_brng like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                 "opname.kode_brng like '%"+Valid.SetCari(TCari.getText().trim())+"%' or bangsal.kd_bangsal like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                 "bangsal.nm_bangsal like '%"+Valid.SetCari(TCari.getText().trim())+"%' or databarang.kode_sat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                 "opname.keterangan like '%"+Valid.SetCari(TCari.getText().trim())+"%') order by opname.tanggal",param);
                         }
                 
                         break;

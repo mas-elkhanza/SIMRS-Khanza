@@ -1240,17 +1240,17 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                     " and detreturpiutang.kode_sat=kodesatuan.kode_sat "+
                     " and returpiutang.no_retur_piutang=detreturpiutang.no_retur_piutang "+
                     " and returpiutang.nip=petugas.nip "+
-                    " where "+tanggal+noret+ptg+sat+bar+" and returpiutang.no_retur_piutang like '%"+TCari.getText()+"%' or "+
-                    tanggal+noret+ptg+sat+bar+" and returpiutang.nip like '%"+TCari.getText()+"%' or "+
-                    tanggal+noret+ptg+sat+bar+" and petugas.nama like '%"+TCari.getText()+"%' or "+
-                    tanggal+noret+ptg+sat+bar+" and detreturpiutang.kode_brng like '%"+TCari.getText()+"%' or "+
-                    tanggal+noret+ptg+sat+bar+" and databarang.nama_brng like '%"+TCari.getText()+"%' or "+
-                    tanggal+noret+ptg+sat+bar+" and bangsal.nm_bangsal like '%"+TCari.getText()+"%' or "+
-                    tanggal+noret+ptg+sat+bar+" and pasien.no_rkm_medis like '%"+TCari.getText()+"%' or "+
-                    tanggal+noret+ptg+sat+bar+" and pasien.nm_pasien like '%"+TCari.getText()+"%' or "+
-                    tanggal+noret+ptg+sat+bar+" and detreturpiutang.nota_piutang like '%"+TCari.getText()+"%' or "+
-                    tanggal+noret+ptg+sat+bar+" and kodesatuan.satuan like '%"+TCari.getText()+"%' or "+
-                    tanggal+noret+ptg+sat+bar+" and detreturpiutang.kode_sat like '%"+TCari.getText()+"%' "+
+                    " where "+tanggal+noret+ptg+sat+bar+" and returpiutang.no_retur_piutang like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    tanggal+noret+ptg+sat+bar+" and returpiutang.nip like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    tanggal+noret+ptg+sat+bar+" and petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    tanggal+noret+ptg+sat+bar+" and detreturpiutang.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    tanggal+noret+ptg+sat+bar+" and databarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    tanggal+noret+ptg+sat+bar+" and bangsal.nm_bangsal like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    tanggal+noret+ptg+sat+bar+" and pasien.no_rkm_medis like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    tanggal+noret+ptg+sat+bar+" and pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    tanggal+noret+ptg+sat+bar+" and detreturpiutang.nota_piutang like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    tanggal+noret+ptg+sat+bar+" and kodesatuan.satuan like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    tanggal+noret+ptg+sat+bar+" and detreturpiutang.kode_sat like '%"+Valid.SetCari(TCari.getText())+"%' "+
                     " group by returpiutang.no_retur_piutang order by returpiutang.tgl_retur,returpiutang.no_retur_piutang ");
             try {
                 ttlretur=0;
@@ -1265,12 +1265,12 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                             "detreturpiutang.subtotal,detreturpiutang.no_batch,detreturpiutang.no_faktur from detreturpiutang inner join databarang inner join kodesatuan "+
                             " on detreturpiutang.kode_brng=databarang.kode_brng "+
                             " and detreturpiutang.kode_sat=kodesatuan.kode_sat where "+
-                            " detreturpiutang.no_retur_piutang='"+rs.getString(1)+"' "+sat+bar+nonot+" and detreturpiutang.kode_brng like '%"+TCari.getText()+"%' or "+
-                            " detreturpiutang.no_retur_piutang='"+rs.getString(1)+"' "+sat+bar+nonot+" and databarang.nama_brng like '%"+TCari.getText()+"%' or "+
-                            " detreturpiutang.no_retur_piutang='"+rs.getString(1)+"' "+sat+bar+nonot+" and detreturpiutang.nota_piutang like '%"+TCari.getText()+"%' or "+
-                            " detreturpiutang.no_retur_piutang='"+rs.getString(1)+"' "+sat+bar+nonot+" and detreturpiutang.kode_sat like '%"+TCari.getText()+"%' or "+
-                            " detreturpiutang.no_retur_piutang='"+rs.getString(1)+"' "+sat+bar+nonot+" and detreturpiutang.nota_piutang like '%"+TCari.getText()+"%' or "+
-                            " detreturpiutang.no_retur_piutang='"+rs.getString(1)+"' "+sat+bar+nonot+" and kodesatuan.satuan like '%"+TCari.getText()+"%' order by detreturpiutang.kode_brng  ");
+                            " detreturpiutang.no_retur_piutang='"+rs.getString(1)+"' "+sat+bar+nonot+" and detreturpiutang.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                            " detreturpiutang.no_retur_piutang='"+rs.getString(1)+"' "+sat+bar+nonot+" and databarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                            " detreturpiutang.no_retur_piutang='"+rs.getString(1)+"' "+sat+bar+nonot+" and detreturpiutang.nota_piutang like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                            " detreturpiutang.no_retur_piutang='"+rs.getString(1)+"' "+sat+bar+nonot+" and detreturpiutang.kode_sat like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                            " detreturpiutang.no_retur_piutang='"+rs.getString(1)+"' "+sat+bar+nonot+" and detreturpiutang.nota_piutang like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                            " detreturpiutang.no_retur_piutang='"+rs.getString(1)+"' "+sat+bar+nonot+" and kodesatuan.satuan like '%"+Valid.SetCari(TCari.getText())+"%' order by detreturpiutang.kode_brng  ");
                     try {
                         rs2=ps2.executeQuery();
                         subtotal=0;

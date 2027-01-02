@@ -678,8 +678,8 @@ public final class DlgSatuan extends javax.swing.JDialog {
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());             
                         Valid.MyReportqry("rptSatuan.jasper","report","::[ Data Satuan ]::","select kode_sat, satuan "+
-                            " from kodesatuan where  kode_sat like '%"+TCari.getText().trim()+"%' or "+
-                            " satuan like '%"+TCari.getText().trim()+"%' order by kode_sat",param);
+                            " from kodesatuan where  kode_sat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                            " satuan like '%"+Valid.SetCari(TCari.getText().trim())+"%' order by kode_sat",param);
                         break;
                 }
             }catch(Exception e){

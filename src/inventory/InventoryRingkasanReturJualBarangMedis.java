@@ -1038,17 +1038,17 @@ public class InventoryRingkasanReturJualBarangMedis extends javax.swing.JDialog 
                                 " and detreturjual.kode_sat=kodesatuan.kode_sat "+
                                 " and returjual.no_retur_jual=detreturjual.no_retur_jual "+
                                 " and returjual.nip=petugas.nip and databarang.kdjns=jenis.kdjns  "+
-                                " where "+tanggal+noret+ptg+sat+bar+nonot+" and returjual.no_retur_jual like '%"+TCari.getText()+"%' or "+
-                                tanggal+noret+ptg+sat+bar+nonot+" and returjual.nip like '%"+TCari.getText()+"%' or "+
-                                tanggal+noret+ptg+sat+bar+nonot+" and petugas.nama like '%"+TCari.getText()+"%' or "+
-                                tanggal+noret+ptg+sat+bar+nonot+" and detreturjual.kode_brng like '%"+TCari.getText()+"%' or "+
-                                tanggal+noret+ptg+sat+bar+nonot+" and databarang.nama_brng like '%"+TCari.getText()+"%' or "+
-                                tanggal+noret+ptg+sat+bar+nonot+" and pasien.no_rkm_medis like '%"+TCari.getText()+"%' or "+
-                                tanggal+noret+ptg+sat+bar+nonot+" and pasien.nm_pasien like '%"+TCari.getText()+"%' or "+
-                                tanggal+noret+ptg+sat+bar+nonot+" and bangsal.nm_bangsal like '%"+TCari.getText()+"%' or "+
-                                tanggal+noret+ptg+sat+bar+nonot+" and detreturjual.nota_jual like '%"+TCari.getText()+"%' or "+
-                                tanggal+noret+ptg+sat+bar+nonot+" and kodesatuan.satuan like '%"+TCari.getText()+"%' or "+
-                                tanggal+noret+ptg+sat+bar+nonot+" and detreturjual.kode_sat like '%"+TCari.getText()+"%' "+
+                                " where "+tanggal+noret+ptg+sat+bar+nonot+" and returjual.no_retur_jual like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                tanggal+noret+ptg+sat+bar+nonot+" and returjual.nip like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                tanggal+noret+ptg+sat+bar+nonot+" and petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                tanggal+noret+ptg+sat+bar+nonot+" and detreturjual.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                tanggal+noret+ptg+sat+bar+nonot+" and databarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                tanggal+noret+ptg+sat+bar+nonot+" and pasien.no_rkm_medis like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                tanggal+noret+ptg+sat+bar+nonot+" and pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                tanggal+noret+ptg+sat+bar+nonot+" and bangsal.nm_bangsal like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                tanggal+noret+ptg+sat+bar+nonot+" and detreturjual.nota_jual like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                tanggal+noret+ptg+sat+bar+nonot+" and kodesatuan.satuan like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                tanggal+noret+ptg+sat+bar+nonot+" and detreturjual.kode_sat like '%"+Valid.SetCari(TCari.getText())+"%' "+
                                 " group by detreturjual.kode_brng "+order,param); 
                         break;
                 }
@@ -1345,10 +1345,10 @@ public class InventoryRingkasanReturJualBarangMedis extends javax.swing.JDialog 
                 "from returjual inner join petugas on returjual.nip=petugas.nip inner join pasien on returjual.no_rkm_medis=pasien.no_rkm_medis inner join bangsal on returjual.kd_bangsal=bangsal.kd_bangsal "+
                 "inner join detreturjual on returjual.no_retur_jual=detreturjual.no_retur_jual inner join databarang on detreturjual.kode_brng=databarang.kode_brng "+
                 "inner join kodesatuan on detreturjual.kode_sat=kodesatuan.kode_sat inner join jenis on databarang.kdjns=jenis.kdjns  "+
-                "where "+tanggal+noret+ptg+sat+bar+nonot+(TCari.getText().trim().equals("")?"":"and (returjual.no_retur_jual like '%"+TCari.getText()+"%' or returjual.nip like '%"+TCari.getText()+"%' or "+
-                "petugas.nama like '%"+TCari.getText()+"%' or detreturjual.kode_brng like '%"+TCari.getText()+"%' or databarang.nama_brng like '%"+TCari.getText()+"%' or "+
-                "pasien.no_rkm_medis like '%"+TCari.getText()+"%' or pasien.nm_pasien like '%"+TCari.getText()+"%' or bangsal.nm_bangsal like '%"+TCari.getText()+"%' or "+
-                "detreturjual.nota_jual like '%"+TCari.getText()+"%' or kodesatuan.satuan like '%"+TCari.getText()+"%' or detreturjual.kode_sat like '%"+TCari.getText()+"%') ")+
+                "where "+tanggal+noret+ptg+sat+bar+nonot+(TCari.getText().trim().equals("")?"":"and (returjual.no_retur_jual like '%"+Valid.SetCari(TCari.getText())+"%' or returjual.nip like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                "petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%' or detreturjual.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or databarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                "pasien.no_rkm_medis like '%"+Valid.SetCari(TCari.getText())+"%' or pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText())+"%' or bangsal.nm_bangsal like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                "detreturjual.nota_jual like '%"+Valid.SetCari(TCari.getText())+"%' or kodesatuan.satuan like '%"+Valid.SetCari(TCari.getText())+"%' or detreturjual.kode_sat like '%"+Valid.SetCari(TCari.getText())+"%') ")+
                 "group by detreturjual.kode_brng "+order);
             try {
                 rs=ps.executeQuery();

@@ -1282,12 +1282,12 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                 " and databarang.kode_industri=industrifarmasi.kode_industri "+
                                 " and pembelian.nip=petugas.nip and databarang.kdjns=jenis.kdjns "+
                                 " where pembelian.tgl_beli between '"+Valid.SetTgl(TglBeli1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(TglBeli2.getSelectedItem()+"")+"' and "+
-                                " pembelian.no_faktur like '%"+NoFaktur.getText()+"%' and datasuplier.nama_suplier like '%"+nmsup.getText()+"%' and petugas.nama like '%"+nmptg.getText()+"%' and "+
-                                " jenis.nama like '%"+nmjenis.getText()+"%' and databarang.nama_brng like '%"+nmbar.getText()+"%' and industrifarmasi.nama_industri like '%"+NmIF.getText()+"%' and "+
-                                " (pembelian.no_faktur like '%"+TCari.getText()+"%' or pembelian.kode_suplier like '%"+TCari.getText()+"%' or datasuplier.nama_suplier like '%"+TCari.getText()+"%' "+
-                                " or pembelian.nip like '%"+TCari.getText()+"%' or petugas.nama like '%"+TCari.getText()+"%' or bangsal.nm_bangsal like '%"+TCari.getText()+"%' or "+
-                                " detailbeli.kode_brng like '%"+TCari.getText()+"%' or databarang.nama_brng like '%"+TCari.getText()+"%' or databarang.kode_sat like '%"+TCari.getText()+"%' or "+
-                                " detailbeli.no_batch like '%"+TCari.getText()+"%' or industrifarmasi.nama_industri like '%"+TCari.getText()+"%' or jenis.nama like '%"+TCari.getText()+"%') "+
+                                " pembelian.no_faktur like '%"+Valid.SetCari(NoFaktur.getText())+"%' and datasuplier.nama_suplier like '%"+Valid.SetCari(nmsup.getText())+"%' and petugas.nama like '%"+Valid.SetCari(nmptg.getText())+"%' and "+
+                                " jenis.nama like '%"+Valid.SetCari(nmjenis.getText())+"%' and databarang.nama_brng like '%"+Valid.SetCari(nmbar.getText())+"%' and industrifarmasi.nama_industri like '%"+Valid.SetCari(NmIF.getText())+"%' and "+
+                                " (pembelian.no_faktur like '%"+Valid.SetCari(TCari.getText())+"%' or pembelian.kode_suplier like '%"+Valid.SetCari(TCari.getText())+"%' or datasuplier.nama_suplier like '%"+Valid.SetCari(TCari.getText())+"%' "+
+                                " or pembelian.nip like '%"+Valid.SetCari(TCari.getText())+"%' or petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%' or bangsal.nm_bangsal like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                " detailbeli.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or databarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or databarang.kode_sat like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                " detailbeli.no_batch like '%"+Valid.SetCari(TCari.getText())+"%' or industrifarmasi.nama_industri like '%"+Valid.SetCari(TCari.getText())+"%' or jenis.nama like '%"+Valid.SetCari(TCari.getText())+"%') "+
                                 " group by detailbeli.kode_brng "+order,param); 
                         break;
                 }

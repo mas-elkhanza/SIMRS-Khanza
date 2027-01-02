@@ -1932,9 +1932,9 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
             }
             
             if(!TCari.getText().trim().equals("")){
-                datacari=" and (pemesanan.no_faktur like '%"+TCari.getText()+"%' or pemesanan.kode_suplier like '%"+TCari.getText()+"%' or datasuplier.nama_suplier like '%"+TCari.getText()+"%' or pemesanan.nip like '%"+TCari.getText()+"%' or "+
-                         " petugas.nama like '%"+TCari.getText()+"%' or bangsal.nm_bangsal like '%"+TCari.getText()+"%' or detailpesan.kode_brng like '%"+TCari.getText()+"%' or databarang.nama_brng like '%"+TCari.getText()+"%' or detailpesan.kode_sat like '%"+TCari.getText()+"%' or "+
-                         " detailpesan.no_batch like '%"+TCari.getText()+"%' or industrifarmasi.nama_industri like '%"+TCari.getText()+"%' or pemesanan.no_order like '%"+TCari.getText()+"%' or jenis.nama like '%"+TCari.getText()+"%') ";
+                datacari=" and (pemesanan.no_faktur like '%"+Valid.SetCari(TCari.getText())+"%' or pemesanan.kode_suplier like '%"+Valid.SetCari(TCari.getText())+"%' or datasuplier.nama_suplier like '%"+Valid.SetCari(TCari.getText())+"%' or pemesanan.nip like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                         " petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%' or bangsal.nm_bangsal like '%"+Valid.SetCari(TCari.getText())+"%' or detailpesan.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or databarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or detailpesan.kode_sat like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                         " detailpesan.no_batch like '%"+Valid.SetCari(TCari.getText())+"%' or industrifarmasi.nama_industri like '%"+Valid.SetCari(TCari.getText())+"%' or pemesanan.no_order like '%"+Valid.SetCari(TCari.getText())+"%' or jenis.nama like '%"+Valid.SetCari(TCari.getText())+"%') ";
             }
             
             ps=koneksi.prepareStatement(
@@ -2075,9 +2075,9 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
             }
             
             if(!TCari.getText().trim().equals("")){
-                datacari=" and (pemesanan.no_faktur like '%"+TCari.getText()+"%' or pemesanan.kode_suplier like '%"+TCari.getText()+"%' or datasuplier.nama_suplier like '%"+TCari.getText()+"%' or pemesanan.nip like '%"+TCari.getText()+"%' or "+
-                         " petugas.nama like '%"+TCari.getText()+"%' or bangsal.nm_bangsal like '%"+TCari.getText()+"%' or detailpesan.kode_brng like '%"+TCari.getText()+"%' or databarang.nama_brng like '%"+TCari.getText()+"%' or detailpesan.kode_sat like '%"+TCari.getText()+"%' or "+
-                         " detailpesan.no_batch like '%"+TCari.getText()+"%' or industrifarmasi.nama_industri like '%"+TCari.getText()+"%' or pemesanan.no_order like '%"+TCari.getText()+"%' or jenis.nama like '%"+TCari.getText()+"%') ";
+                datacari=" and (pemesanan.no_faktur like '%"+Valid.SetCari(TCari.getText())+"%' or pemesanan.kode_suplier like '%"+Valid.SetCari(TCari.getText())+"%' or datasuplier.nama_suplier like '%"+Valid.SetCari(TCari.getText())+"%' or pemesanan.nip like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                         " petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%' or bangsal.nm_bangsal like '%"+Valid.SetCari(TCari.getText())+"%' or detailpesan.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or databarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or detailpesan.kode_sat like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                         " detailpesan.no_batch like '%"+Valid.SetCari(TCari.getText())+"%' or industrifarmasi.nama_industri like '%"+Valid.SetCari(TCari.getText())+"%' or pemesanan.no_order like '%"+Valid.SetCari(TCari.getText())+"%' or jenis.nama like '%"+Valid.SetCari(TCari.getText())+"%') ";
             }
             
             StringBuilder htmlContent = new StringBuilder();

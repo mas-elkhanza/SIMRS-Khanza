@@ -1906,19 +1906,19 @@ public class DlgBarang extends javax.swing.JDialog {
                                     + " inner join industrifarmasi on databarang.kode_industri=industrifarmasi.kode_industri "
                                     + " inner join golongan_barang on databarang.kode_golongan=golongan_barang.kode "
                                     + " inner join kategori_barang on databarang.kode_kategori=kategori_barang.kode "
-                                    + " where databarang.status='1' and databarang.kode_brng like '%" + TCari.getText().trim() + "%' or "
-                                    + " databarang.status='1' and databarang.nama_brng like '%" + TCari.getText().trim() + "%' or "
-                                    + " databarang.status='1' and databarang.kode_sat like '%" + TCari.getText().trim() + "%' or "
-                                    + " databarang.status='1' and kodesatuan.satuan like '%" + TCari.getText().trim() + "%' or "
-                                    + " databarang.status='1' and databarang.kode_satbesar like '%" + TCari.getText().trim() + "%' or "
-                                    + " databarang.status='1' and satuanbesar.satuan like '%" + TCari.getText().trim() + "%' or "
-                                    + " databarang.status='1' and databarang.letak_barang like '%" + TCari.getText().trim() + "%' or "
-                                    + " databarang.status='1' and databarang.kdjns like '%" + TCari.getText().trim() + "%' or "
-                                    + " databarang.status='1' and jenis.nama like '%" + TCari.getText().trim() + "%' or "
-                                    + " databarang.status='1' and databarang.kode_industri like '%" + TCari.getText().trim() + "%' or "
-                                    + " databarang.status='1' and kategori_barang.nama like '%" + TCari.getText().trim() + "%' or "
-                                    + " databarang.status='1' and golongan_barang.nama like '%" + TCari.getText().trim() + "%' or "
-                                    + " databarang.status='1' and industrifarmasi.nama_industri like '%" + TCari.getText().trim() + "%' order by databarang.nama_brng", param);
+                                    + " where databarang.status='1' and databarang.kode_brng like '%" + Valid.SetCari(TCari.getText().trim())+"%' or "
+                                    + " databarang.status='1' and databarang.nama_brng like '%" + Valid.SetCari(TCari.getText().trim())+"%' or "
+                                    + " databarang.status='1' and databarang.kode_sat like '%" + Valid.SetCari(TCari.getText().trim())+"%' or "
+                                    + " databarang.status='1' and kodesatuan.satuan like '%" + Valid.SetCari(TCari.getText().trim())+"%' or "
+                                    + " databarang.status='1' and databarang.kode_satbesar like '%" + Valid.SetCari(TCari.getText().trim())+"%' or "
+                                    + " databarang.status='1' and satuanbesar.satuan like '%" + Valid.SetCari(TCari.getText().trim())+"%' or "
+                                    + " databarang.status='1' and databarang.letak_barang like '%" + Valid.SetCari(TCari.getText().trim())+"%' or "
+                                    + " databarang.status='1' and databarang.kdjns like '%" + Valid.SetCari(TCari.getText().trim())+"%' or "
+                                    + " databarang.status='1' and jenis.nama like '%" + Valid.SetCari(TCari.getText().trim())+"%' or "
+                                    + " databarang.status='1' and databarang.kode_industri like '%" + Valid.SetCari(TCari.getText().trim())+"%' or "
+                                    + " databarang.status='1' and kategori_barang.nama like '%" + Valid.SetCari(TCari.getText().trim())+"%' or "
+                                    + " databarang.status='1' and golongan_barang.nama like '%" + Valid.SetCari(TCari.getText().trim())+"%' or "
+                                    + " databarang.status='1' and industrifarmasi.nama_industri like '%" + Valid.SetCari(TCari.getText().trim())+"%' order by databarang.nama_brng", param);
                         }
                         break;
                 }
@@ -2244,17 +2244,17 @@ private void stok_minimalKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:ev
                     + " on databarang.kode_sat=kodesatuan.kode_sat and databarang.kdjns=jenis.kdjns "
                     + " and databarang.kode_golongan=golongan_barang.kode and databarang.kode_kategori=kategori_barang.kode "
                     + " and databarang.kode_industri=industrifarmasi.kode_industri "
-                    + " where databarang.status='1' and databarang.kode_brng like '%" + TCari.getText().trim() + "%' or "
-                    + " databarang.status='1' and databarang.nama_brng like '%" + TCari.getText().trim() + "%' or "
-                    + " databarang.status='1' and databarang.kode_sat like '%" + TCari.getText().trim() + "%' or "
-                    + " databarang.status='1' and kodesatuan.satuan like '%" + TCari.getText().trim() + "%' or "
-                    + " databarang.status='1' and databarang.letak_barang like '%" + TCari.getText().trim() + "%' or "
-                    + " databarang.status='1' and databarang.kdjns like '%" + TCari.getText().trim() + "%' or "
-                    + " databarang.status='1' and jenis.nama like '%" + TCari.getText().trim() + "%' or "
-                    + " databarang.status='1' and databarang.kode_industri like '%" + TCari.getText().trim() + "%' or "
-                    + " databarang.status='1' and kategori_barang.nama like '%" + TCari.getText().trim() + "%' or "
-                    + " databarang.status='1' and golongan_barang.nama like '%" + TCari.getText().trim() + "%' or "
-                    + " databarang.status='1' and industrifarmasi.nama_industri like '%" + TCari.getText().trim() + "%' order by databarang.nama_brng",param);
+                    + " where databarang.status='1' and databarang.kode_brng like '%" + Valid.SetCari(TCari.getText().trim())+"%' or "
+                    + " databarang.status='1' and databarang.nama_brng like '%" + Valid.SetCari(TCari.getText().trim())+"%' or "
+                    + " databarang.status='1' and databarang.kode_sat like '%" + Valid.SetCari(TCari.getText().trim())+"%' or "
+                    + " databarang.status='1' and kodesatuan.satuan like '%" + Valid.SetCari(TCari.getText().trim())+"%' or "
+                    + " databarang.status='1' and databarang.letak_barang like '%" + Valid.SetCari(TCari.getText().trim())+"%' or "
+                    + " databarang.status='1' and databarang.kdjns like '%" + Valid.SetCari(TCari.getText().trim())+"%' or "
+                    + " databarang.status='1' and jenis.nama like '%" + Valid.SetCari(TCari.getText().trim())+"%' or "
+                    + " databarang.status='1' and databarang.kode_industri like '%" + Valid.SetCari(TCari.getText().trim())+"%' or "
+                    + " databarang.status='1' and kategori_barang.nama like '%" + Valid.SetCari(TCari.getText().trim())+"%' or "
+                    + " databarang.status='1' and golongan_barang.nama like '%" + Valid.SetCari(TCari.getText().trim())+"%' or "
+                    + " databarang.status='1' and industrifarmasi.nama_industri like '%" + Valid.SetCari(TCari.getText().trim())+"%' order by databarang.nama_brng",param);
         }
         this.setCursor(Cursor.getDefaultCursor());
     }//GEN-LAST:event_ppBarcodeBtnPrintActionPerformed

@@ -790,11 +790,11 @@ public class DlgIndustriFarmasi extends javax.swing.JDialog {
                         }else if(!TCari.getText().equals("")){
                             sql="select industrifarmasi.kode_industri, industrifarmasi.nama_industri, "+
                                 " industrifarmasi.alamat,industrifarmasi.kota, industrifarmasi.no_telp from industrifarmasi "+
-                                " where industrifarmasi.kode_industri like '%"+TCari.getText().trim()+"%' or "+
-                                " industrifarmasi.nama_industri like '%"+TCari.getText().trim()+"%' or "+
-                                " industrifarmasi.alamat like '%"+TCari.getText().trim()+"%' or "+
-                                " industrifarmasi.kota like '%"+TCari.getText().trim()+"%' or "+
-                                " industrifarmasi.no_telp like '%"+TCari.getText().trim()+"%' order by industrifarmasi.kode_industri";
+                                " where industrifarmasi.kode_industri like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " industrifarmasi.nama_industri like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " industrifarmasi.alamat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " industrifarmasi.kota like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " industrifarmasi.no_telp like '%"+Valid.SetCari(TCari.getText().trim())+"%' order by industrifarmasi.kode_industri";
                         } 
                         Map<String, Object> param = new HashMap<>(); 
                             param.put("namars",akses.getnamars());

@@ -1,7 +1,6 @@
 package keuangan;
 import fungsi.WarnaTable;
 import fungsi.koneksiDB;
-import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
 import fungsi.cachelogo;
@@ -16,8 +15,8 @@ import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.text.DecimalFormat;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ExecutorService;
@@ -31,17 +30,18 @@ import javax.swing.table.TableColumn;
 
 public class DlgLabaRugi extends javax.swing.JDialog {
     private final DefaultTableModel tabMode,tabMode2,tabMode3;
-    private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
-    private ResultSet rs,rs2,rs3,rs4,rs5,rs6,rs7,rs8,rs9,rs10,rs11,rs12,rs13;
-    private DecimalFormat df2 = new DecimalFormat("###,###,###,###,###,###,###");    
-    private double pendapatan=0,biaya=0,labatahun=0,modal=0,aktiva=0,pasiva=0,saldoawal,debkret,saldoakhir;
+    private PreparedStatement ps;
+    private ResultSet rs;
+    private String[] kodeakun,namaakun,tipeakun,balanceakun,levelakun,indukakun;
+    private double[] saldoperiode,saldotahun;
+    private double pendapatan=0,biaya=0,labatahun=0,modal=0,aktiva=0,pasiva=0;
+    private int jumlah;
     private Connection koneksi=koneksiDB.condb();
-    private int no=0;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
 
-    /** Creates new form DlgProgramStudi
+    /** Creates new form DlgLabaRugi
      * @param parent
      * @param modal */
     public DlgLabaRugi(java.awt.Frame parent, boolean modal) {
@@ -148,7 +148,6 @@ public class DlgLabaRugi extends javax.swing.JDialog {
         LoadHTML = new widget.editorpane();
         LoadHTML.setBorder(null);
         LoadHTML.setName("LoadHTML"); // NOI18N
-        Kd2 = new widget.TextBox();
         Popup = new widget.PopupMenu();
         RiwayatTransaksi = new widget.MenuItem();
         internalFrame1 = new widget.InternalFrame();
@@ -172,8 +171,6 @@ public class DlgLabaRugi extends javax.swing.JDialog {
         scrollPane3 = new widget.ScrollPane();
         Table3 = new widget.Table();
 
-        Kd2.setName("Kd2"); // NOI18N
-        Kd2.setPreferredSize(new java.awt.Dimension(207, 23));
 
         Popup.setName("Popup"); // NOI18N
 
@@ -293,11 +290,6 @@ public class DlgLabaRugi extends javax.swing.JDialog {
         TabRawat.setForeground(new java.awt.Color(50, 50, 50));
         TabRawat.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabRawat.setName("TabRawat"); // NOI18N
-        TabRawat.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                TabRawatMouseClicked(evt);
-            }
-        });
 
         internalFrame2.setBackground(new java.awt.Color(235, 255, 235));
         internalFrame2.setBorder(null);
@@ -386,18 +378,15 @@ public class DlgLabaRugi extends javax.swing.JDialog {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-/*
-private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKeyPressed
-    Valid.pindah(evt,BtnCari,Nm);
-}//GEN-LAST:event_TKdKeyPressed
-*/
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
             JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             Tgl1.requestFocus();
-        }else if(tabMode.getRowCount()!=0){
+        }else if(ceksukses){
+            JOptionPane.showMessageDialog(null,"Maaf, data masih dimuat. Silahkan tunggu sampai selesai...!!!!");
+        }else{
             try{
                 File g = new File("file2.css");
                 BufferedWriter bg = new BufferedWriter(new FileWriter(g));
@@ -440,9 +429,23 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                     append("</tr>");
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append("<tr class='isi'>").
-                                            append("<td valign='top'>").append(Table1.getValueAt(i,0).toString()).append("</td>").
-                                            append("<td valign='top'>").append(Table1.getValueAt(i,1).toString()).append("</td>").
-                                            append("<td valign='top'>").append(Table1.getValueAt(i,2).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tabMode.getValueAt(i,0).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tabMode.getValueAt(i,1).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tabMode.getValueAt(i,2).toString()).append("</td>").
+                                        append("</tr>");
+                        }
+                        for (int i = 0; i < tabMode2.getRowCount(); i++) {
+                            htmlContent.append("<tr class='isi'>").
+                                            append("<td valign='top'>").append(tabMode2.getValueAt(i,0).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tabMode2.getValueAt(i,1).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tabMode2.getValueAt(i,2).toString()).append("</td>").
+                                        append("</tr>");
+                        }
+                        for (int i = 0; i < tabMode3.getRowCount(); i++) {
+                            htmlContent.append("<tr class='isi'>").
+                                            append("<td valign='top'>").append(tabMode3.getValueAt(i,0).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tabMode3.getValueAt(i,1).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tabMode3.getValueAt(i,2).toString()).append("</td>").
                                         append("</tr>");
                         }
                         LoadHTML.setText(
@@ -480,9 +483,23 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                     append("</tr>");
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append("<tr class='isi'>").
-                                            append("<td valign='top'>").append(Table1.getValueAt(i,0).toString()).append("</td>").
-                                            append("<td valign='top'>").append(Table1.getValueAt(i,1).toString()).append("</td>").
-                                            append("<td valign='top'>").append(Table1.getValueAt(i,2).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tabMode.getValueAt(i,0).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tabMode.getValueAt(i,1).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tabMode.getValueAt(i,2).toString()).append("</td>").
+                                        append("</tr>");
+                        }
+                        for (int i = 0; i < tabMode2.getRowCount(); i++) {
+                            htmlContent.append("<tr class='isi'>").
+                                            append("<td valign='top'>").append(tabMode2.getValueAt(i,0).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tabMode2.getValueAt(i,1).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tabMode2.getValueAt(i,2).toString()).append("</td>").
+                                        append("</tr>");
+                        }
+                        for (int i = 0; i < tabMode3.getRowCount(); i++) {
+                            htmlContent.append("<tr class='isi'>").
+                                            append("<td valign='top'>").append(tabMode3.getValueAt(i,0).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tabMode3.getValueAt(i,1).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tabMode3.getValueAt(i,2).toString()).append("</td>").
                                         append("</tr>");
                         }
                         LoadHTML.setText(
@@ -520,9 +537,23 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                     append("</tr>");
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append("<tr class='isi'>").
-                                            append("<td valign='top'>").append(Table1.getValueAt(i,0).toString()).append("</td>").
-                                            append("<td valign='top'>").append(Table1.getValueAt(i,1).toString()).append("</td>").
-                                            append("<td valign='top'>").append(Table1.getValueAt(i,2).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tabMode.getValueAt(i,0).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tabMode.getValueAt(i,1).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tabMode.getValueAt(i,2).toString()).append("</td>").
+                                        append("</tr>");
+                        }
+                        for (int i = 0; i < tabMode2.getRowCount(); i++) {
+                            htmlContent.append("<tr class='isi'>").
+                                            append("<td valign='top'>").append(tabMode2.getValueAt(i,0).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tabMode2.getValueAt(i,1).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tabMode2.getValueAt(i,2).toString()).append("</td>").
+                                        append("</tr>");
+                        }
+                        for (int i = 0; i < tabMode3.getRowCount(); i++) {
+                            htmlContent.append("<tr class='isi'>").
+                                            append("<td valign='top'>").append(tabMode3.getValueAt(i,0).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tabMode3.getValueAt(i,1).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tabMode3.getValueAt(i,2).toString()).append("</td>").
                                         append("</tr>");
                         }
                         LoadHTML.setText(
@@ -549,7 +580,13 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             "\"\";\"\";\"\"\n"
                         );
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
-                            htmlContent.append("\"").append(Table1.getValueAt(i,0).toString()).append("\";\"").append(Table1.getValueAt(i,1).toString()).append("\";\"").append(Table1.getValueAt(i,2).toString()).append("\"\n");
+                            htmlContent.append("\"").append(tabMode.getValueAt(i,0).toString()).append("\";\"").append(tabMode.getValueAt(i,1).toString()).append("\";\"").append(tabMode.getValueAt(i,2).toString()).append("\"\n");
+                        }
+                        for (int i = 0; i < tabMode2.getRowCount(); i++) {
+                            htmlContent.append("\"").append(tabMode2.getValueAt(i,0).toString()).append("\";\"").append(tabMode2.getValueAt(i,1).toString()).append("\";\"").append(tabMode2.getValueAt(i,2).toString()).append("\"\n");
+                        }
+                        for (int i = 0; i < tabMode3.getRowCount(); i++) {
+                            htmlContent.append("\"").append(tabMode3.getValueAt(i,0).toString()).append("\";\"").append(tabMode3.getValueAt(i,1).toString()).append("\";\"").append(tabMode3.getValueAt(i,2).toString()).append("\"\n");
                         }
                         f = new File("LaporanKeuangan.csv");
                         bw = new BufferedWriter(new FileWriter(f));
@@ -562,7 +599,6 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
 
                         StringBuilder iyemcetak = new StringBuilder();
                         int row=tabMode.getRowCount();
-                        no=0;
                         for(int i=0;i<row;i++){
                             iyemcetak.append("{").
                                             append("\"temp1\":\"").append(Valid.teksJson(tabMode.getValueAt(i,0).toString())).append("\",").
@@ -570,7 +606,6 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                             append("\"temp3\":\"").append(Valid.teksJson(tabMode.getValueAt(i,2).toString())).append("\"").
                                         append("},");
                         }
-                        no++;
                         int row2=tabMode2.getRowCount();
                         for(int i=0;i<row2;i++){
                             iyemcetak.append("{").
@@ -579,7 +614,6 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                             append("\"temp3\":\"").append(Valid.teksJson(tabMode2.getValueAt(i,2).toString())).append("\"").
                                         append("},");
                         }
-                        no++;
                         int row3=tabMode3.getRowCount();
                         for(int i=0;i<row3;i++){
                             iyemcetak.append("{").
@@ -642,55 +676,26 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
         runBackground(() ->prosesCari());
     }//GEN-LAST:event_formWindowOpened
 
-    private void TabRawatMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TabRawatMouseClicked
-        
-    }//GEN-LAST:event_TabRawatMouseClicked
-
     private void RiwayatTransaksiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RiwayatTransaksiActionPerformed
         int lebar=internalFrame1.getWidth()-20;
         int tinggi=internalFrame1.getHeight()-20;
-        switch (TabRawat.getSelectedIndex()) {
-            case 0:
-                if(Table1.getSelectedRow()>-1){
-                    this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                    KeuanganBubes form=new KeuanganBubes(null,false);
-                    form.isCek();
-                    form.setSize(lebar,tinggi);
-                    form.setLocationRelativeTo(internalFrame1);
-                    form.setRiwayatTransaksi(Table1.getValueAt(Table1.getSelectedRow(),3).toString());
-                    form.setVisible(true);
-                    this.setCursor(Cursor.getDefaultCursor());
-                }else{
-                    JOptionPane.showMessageDialog(null,"Maaf, pilih dulu data yang mau ditampilkan riwayat transaksinya.\nKlik data pada table untuk memilih...!!!!");
-                }   break;
-            case 1:
-                if(Table2.getSelectedRow()>-1){
-                    this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                    KeuanganBubes form=new KeuanganBubes(null,false);
-                    form.isCek();
-                    form.setSize(lebar,tinggi);
-                    form.setLocationRelativeTo(internalFrame1);
-                    form.setRiwayatTransaksi(Table2.getValueAt(Table2.getSelectedRow(),3).toString());
-                    form.setVisible(true);
-                    this.setCursor(Cursor.getDefaultCursor());
-                }else{
-                    JOptionPane.showMessageDialog(null,"Maaf, pilih dulu data yang mau ditampilkan riwayat transaksinya.\nKlik data pada table untuk memilih...!!!!");
-                }   break;
-            case 2:
-                if(Table3.getSelectedRow()>-1){
-                    this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                    KeuanganBubes form=new KeuanganBubes(null,false);
-                    form.isCek();
-                    form.setSize(lebar,tinggi);
-                    form.setLocationRelativeTo(internalFrame1);
-                    form.setRiwayatTransaksi(Table3.getValueAt(Table3.getSelectedRow(),3).toString());
-                    form.setVisible(true);
-                    this.setCursor(Cursor.getDefaultCursor());
-                }else{
-                    JOptionPane.showMessageDialog(null,"Maaf, pilih dulu data yang mau ditampilkan riwayat transaksinya.\nKlik data pada table untuk memilih...!!!!");
-                }   break;   
-            default:
-                break;
+        JTable tabel=Table1;
+        if(TabRawat.getSelectedIndex()==1){
+            tabel=Table2;
+        }else if(TabRawat.getSelectedIndex()==2){
+            tabel=Table3;
+        }
+        if((tabel.getSelectedRow()>-1)&&(!tabel.getValueAt(tabel.getSelectedRow(),3).toString().equals(""))){
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            KeuanganBubes form=new KeuanganBubes(null,false);
+            form.isCek();
+            form.setSize(lebar,tinggi);
+            form.setLocationRelativeTo(internalFrame1);
+            form.setRiwayatTransaksi(tabel.getValueAt(tabel.getSelectedRow(),3).toString());
+            form.setVisible(true);
+            this.setCursor(Cursor.getDefaultCursor());
+        }else{
+            JOptionPane.showMessageDialog(null,"Maaf, pilih dulu data yang mau ditampilkan riwayat transaksinya.\nKlik data pada table untuk memilih...!!!!");
         }
     }//GEN-LAST:event_RiwayatTransaksiActionPerformed
 
@@ -715,7 +720,6 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
     private widget.Button BtnCari;
     private widget.Button BtnKeluar;
     private widget.Button BtnPrint;
-    private widget.TextBox Kd2;
     private widget.PopupMenu Popup;
     private widget.MenuItem RiwayatTransaksi;
     private widget.TabPane TabRawat;
@@ -739,1496 +743,135 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
 
     
     private void prosesCari(){
-        String[] data = {"","",""};
-        pendapatan=0;biaya=0;labatahun=0;modal=0;aktiva=0;pasiva=0;
+        pendapatan=0;biaya=0;labatahun=0;modal=0;aktiva=0;pasiva=0;jumlah=0;
+        Valid.tabelKosong(tabMode);
+        Valid.tabelKosong(tabMode2);
+        Valid.tabelKosong(tabMode3);
         try {
-            Valid.tabelKosong(tabMode);
-            String thnAkhir = Valid.SetTgl(Tgl2.getSelectedItem()+"").substring(0,4);
-            String tglAwal  = Valid.SetTgl(Tgl1.getSelectedItem()+"");
-            String tglAkhir = Valid.SetTgl(Tgl2.getSelectedItem()+"");
-
+            ps=koneksi.prepareStatement(
+                "select rekening.kd_rek,rekening.nm_rek,rekening.tipe,rekening.balance,rekening.level,ifnull(subrekening.kd_rek,'') as induk,"+
+                "ifnull(saldo.awalperiode,0) as awalperiode,ifnull(saldo.awaltahun,0) as awaltahun,ifnull(mutasi.periode,0) as periode,ifnull(mutasi.tahun,0) as tahun "+
+                "from rekening left join subrekening on subrekening.kd_rek2=rekening.kd_rek "+
+                "left join (select rekeningtahun.kd_rek,sum(if(concat(rekeningtahun.thn,'-01-01') between ? and ?,rekeningtahun.saldo_awal,0)) as awalperiode,"+
+                "sum(if(rekeningtahun.thn=?,rekeningtahun.saldo_awal,0)) as awaltahun from rekeningtahun group by rekeningtahun.kd_rek) as saldo on saldo.kd_rek=rekening.kd_rek "+
+                "left join (select detailjurnal.kd_rek,sum(if(jurnal.tgl_jurnal>=?,detailjurnal.debet-detailjurnal.kredit,0)) as periode,"+
+                "sum(if(jurnal.tgl_jurnal>=?,detailjurnal.debet-detailjurnal.kredit,0)) as tahun from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal "+
+                "where jurnal.tgl_jurnal between least(?,?) and ? group by detailjurnal.kd_rek) as mutasi on mutasi.kd_rek=rekening.kd_rek order by rekening.kd_rek"
+            );
             try {
-                saldoawal=0;debkret=0;saldoakhir=0;
+                ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                ps.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+"").substring(0,4));
+                ps.setString(4,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                ps.setString(5,Valid.SetTgl(Tgl2.getSelectedItem()+"").substring(0,4)+"-01-01");
+                ps.setString(6,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                ps.setString(7,Valid.SetTgl(Tgl2.getSelectedItem()+"").substring(0,4)+"-01-01");
+                ps.setString(8,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                rs=ps.executeQuery();
+                rs.last();
+                kodeakun=new String[rs.getRow()];
+                namaakun=new String[kodeakun.length];
+                tipeakun=new String[kodeakun.length];
+                balanceakun=new String[kodeakun.length];
+                levelakun=new String[kodeakun.length];
+                indukakun=new String[kodeakun.length];
+                saldoperiode=new double[kodeakun.length];
+                saldotahun=new double[kodeakun.length];
+                rs.beforeFirst();
+                jumlah=0;
+                while(rs.next()){
+                    kodeakun[jumlah]=rs.getString("kd_rek");
+                    namaakun[jumlah]=rs.getString("nm_rek");
+                    tipeakun[jumlah]=rs.getString("tipe")+"";
+                    balanceakun[jumlah]=rs.getString("balance")+"";
+                    levelakun[jumlah]=rs.getString("level")+"";
+                    indukakun[jumlah]=rs.getString("induk");
+                    if(tipeakun[jumlah].equals("M")||balanceakun[jumlah].equals("K")){
+                        saldoperiode[jumlah]=rs.getDouble("awalperiode")-rs.getDouble("periode");
+                        saldotahun[jumlah]=rs.getDouble("awaltahun")-rs.getDouble("tahun");
+                    }else{
+                        saldoperiode[jumlah]=rs.getDouble("awalperiode")+rs.getDouble("periode");
+                        saldotahun[jumlah]=rs.getDouble("awaltahun")+rs.getDouble("tahun");
+                    }
+                    if(tipeakun[jumlah].equals("R")){
+                        if(balanceakun[jumlah].equals("K")){
+                            labatahun=labatahun+saldotahun[jumlah];
+                        }else{
+                            labatahun=labatahun-saldotahun[jumlah];
+                        }
+                    }
+                    jumlah++;
+                }
+
                 tabMode.addRow(new Object[]{"Pendapatan : ","","",""});
                 tabMode.addRow(new Object[]{"","Nama Rekening","Saldo Akhir",""});
-                rs=koneksi.prepareStatement(
-                    "select rekening.kd_rek, rekening.nm_rek, "+
-                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
-                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
-                    "from rekening where rekening.level='0' and rekening.tipe='R' and rekening.balance='K' order by rekening.kd_rek").executeQuery();
-                while(rs.next()){
-                    saldoawal=rs.getDouble("saldo_awal");
-                    debkret=rs.getDouble("debkret");
-                    saldoakhir=saldoawal+debkret;
-                    pendapatan=pendapatan+saldoakhir;
-                    tabMode.addRow(new Object[]{"",rs.getString(1)+" "+rs.getString(2),"  "+df2.format(saldoakhir),rs.getString(1)});
-                    try {
-                        rs2=koneksi.prepareStatement(
-                            "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
-                            "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
-                            " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                            " where subrekening.kd_rek='"+rs.getString(1)+"' and rekening.level='1' and "+
-                            "rekening.tipe='R' and rekening.balance='K' order by rekening.kd_rek").executeQuery();
-                        while(rs2.next()){
-                            saldoawal=rs2.getDouble("saldo_awal");
-                            debkret=rs2.getDouble("debkret");
-                            saldoakhir=saldoawal+debkret;
-                            pendapatan=pendapatan+saldoakhir;
-                            tabMode.addRow(new Object[]{""," "+rs2.getString(1)+" "+rs2.getString(2),"  "+df2.format(saldoakhir),rs2.getString(1)});
-                            try {
-                                rs3=koneksi.prepareStatement(
-                                    "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
-                                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
-                                    " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                    " where subrekening.kd_rek='"+rs2.getString(1)+"' and rekening.level='1' and "+
-                                    "rekening.tipe='R' and rekening.balance='K' order by rekening.kd_rek").executeQuery();
-                                while(rs3.next()){
-                                    saldoawal=rs3.getDouble("saldo_awal");
-                                    debkret=rs3.getDouble("debkret");
-                                    saldoakhir=saldoawal+debkret;
-                                    pendapatan=pendapatan+saldoakhir;
-                                    tabMode.addRow(new Object[]{"","  "+rs3.getString(1)+" "+rs3.getString(2),"  "+df2.format(saldoakhir),rs3.getString(1)});
-                                    try {
-                                        rs4=koneksi.prepareStatement(
-                                            "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
-                                            "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
-                                            " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                            " where subrekening.kd_rek='"+rs3.getString(1)+"' and rekening.level='1' and "+
-                                            "rekening.tipe='R' and rekening.balance='K' order by rekening.kd_rek").executeQuery();
-                                        while(rs4.next()){
-                                            saldoawal=rs4.getDouble("saldo_awal");
-                                            debkret=rs4.getDouble("debkret");
-                                            saldoakhir=saldoawal+debkret;
-                                            pendapatan=pendapatan+saldoakhir;
-                                            tabMode.addRow(new Object[]{"","   "+rs4.getString(1)+" "+rs4.getString(2),"  "+df2.format(saldoakhir),rs4.getString(1)});
-                                            try {
-                                                rs5=koneksi.prepareStatement(
-                                                    "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
-                                                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
-                                                    " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                                    " where subrekening.kd_rek='"+rs4.getString(1)+"' and rekening.level='1' and "+
-                                                    "rekening.tipe='R' and rekening.balance='K' order by rekening.kd_rek").executeQuery();
-                                                while(rs5.next()){
-                                                    saldoawal=rs5.getDouble("saldo_awal");
-                                                    debkret=rs5.getDouble("debkret");
-                                                    saldoakhir=saldoawal+debkret;
-                                                    pendapatan=pendapatan+saldoakhir;
-                                                    tabMode.addRow(new Object[]{"","    "+rs5.getString(1)+" "+rs5.getString(2),"  "+df2.format(saldoakhir),rs5.getString(1)});
-                                                    try {
-                                                        rs6=koneksi.prepareStatement(
-                                                            "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
-                                                            "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
-                                                            " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                                            " where subrekening.kd_rek='"+rs5.getString(1)+"' and rekening.level='1' and "+
-                                                            "rekening.tipe='R' and rekening.balance='K' order by rekening.kd_rek").executeQuery();
-                                                        while(rs6.next()){
-                                                            saldoawal=rs6.getDouble("saldo_awal");
-                                                            debkret=rs6.getDouble("debkret");
-                                                            saldoakhir=saldoawal+debkret;
-                                                            pendapatan=pendapatan+saldoakhir;
-                                                            tabMode.addRow(new Object[]{"","     "+rs6.getString(1)+" "+rs6.getString(2),"  "+df2.format(saldoakhir),rs6.getString(1)});
-                                                            try {
-                                                                rs7=koneksi.prepareStatement(
-                                                                    "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
-                                                                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
-                                                                    " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                                                    " where subrekening.kd_rek='"+rs6.getString(1)+"' and rekening.level='1' and "+
-                                                                    "rekening.tipe='R' and rekening.balance='K' order by rekening.kd_rek").executeQuery();
-                                                                while(rs7.next()){
-                                                                    saldoawal=rs7.getDouble("saldo_awal");
-                                                                    debkret=rs7.getDouble("debkret");
-                                                                    saldoakhir=saldoawal+debkret;
-                                                                    pendapatan=pendapatan+saldoakhir;
-                                                                    tabMode.addRow(new Object[]{"","      "+rs7.getString(1)+" "+rs7.getString(2),"  "+df2.format(saldoakhir),rs7.getString(1)});
-                                                                    try {
-                                                                        rs8=koneksi.prepareStatement(
-                                                                            "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
-                                                                            "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
-                                                                            " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                                                            " where subrekening.kd_rek='"+rs7.getString(1)+"' and rekening.level='1' and "+
-                                                                            "rekening.tipe='R' and rekening.balance='K' order by rekening.kd_rek").executeQuery();
-                                                                        while(rs8.next()){
-                                                                            saldoawal=rs8.getDouble("saldo_awal");
-                                                                            debkret=rs8.getDouble("debkret");
-                                                                            saldoakhir=saldoawal+debkret;
-                                                                            pendapatan=pendapatan+saldoakhir;
-                                                                            tabMode.addRow(new Object[]{"","       "+rs8.getString(1)+" "+rs8.getString(2),"  "+df2.format(saldoakhir),rs8.getString(1)});
-                                                                            try {
-                                                                                rs9=koneksi.prepareStatement(
-                                                                                    "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
-                                                                                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
-                                                                                    " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                                                                    " where subrekening.kd_rek='"+rs8.getString(1)+"' and rekening.level='1' and "+
-                                                                                    "rekening.tipe='R' and rekening.balance='K' order by rekening.kd_rek").executeQuery();
-                                                                                while(rs9.next()){
-                                                                                    saldoawal=rs9.getDouble("saldo_awal");
-                                                                                    debkret=rs9.getDouble("debkret");
-                                                                                    saldoakhir=saldoawal+debkret;
-                                                                                    pendapatan=pendapatan+saldoakhir;
-                                                                                    tabMode.addRow(new Object[]{"","        "+rs9.getString(1)+" "+rs9.getString(2),"  "+df2.format(saldoakhir),rs9.getString(1)});
-                                                                                    try {
-                                                                                        rs10=koneksi.prepareStatement(
-                                                                                            "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
-                                                                                            "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
-                                                                                            " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                                                                            " where subrekening.kd_rek='"+rs9.getString(1)+"' and rekening.level='1' and "+
-                                                                                            "rekening.tipe='R' and rekening.balance='K' order by rekening.kd_rek").executeQuery();
-                                                                                        while(rs10.next()){
-                                                                                            saldoawal=rs10.getDouble("saldo_awal");
-                                                                                            debkret=rs10.getDouble("debkret");
-                                                                                            saldoakhir=saldoawal+debkret;
-                                                                                            pendapatan=pendapatan+saldoakhir;
-                                                                                            tabMode.addRow(new Object[]{"","         "+rs10.getString(1)+" "+rs10.getString(2),"  "+df2.format(saldoakhir),rs10.getString(1)});
-                                                                                            try {
-                                                                                                rs11=koneksi.prepareStatement(
-                                                                                                    "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
-                                                                                                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
-                                                                                                    " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                                                                                    " where subrekening.kd_rek='"+rs10.getString(1)+"' and rekening.level='1' and "+
-                                                                                                    "rekening.tipe='R' and rekening.balance='K' order by rekening.kd_rek").executeQuery();
-                                                                                                while(rs11.next()){
-                                                                                                    saldoawal=rs11.getDouble("saldo_awal");
-                                                                                                    debkret=rs11.getDouble("debkret");
-                                                                                                    saldoakhir=saldoawal+debkret;
-                                                                                                    pendapatan=pendapatan+saldoakhir;
-                                                                                                    tabMode.addRow(new Object[]{"","          "+rs11.getString(1)+" "+rs11.getString(2),"  "+df2.format(saldoakhir),rs11.getString(1)});
-                                                                                                    try {
-                                                                                                        rs12=koneksi.prepareStatement(
-                                                                                                            "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
-                                                                                                            "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
-                                                                                                            " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                                                                                            " where subrekening.kd_rek='"+rs11.getString(1)+"' and rekening.level='1' and "+
-                                                                                                            "rekening.tipe='R' and rekening.balance='K' order by rekening.kd_rek").executeQuery();
-                                                                                                        while(rs12.next()){
-                                                                                                            saldoawal=rs12.getDouble("saldo_awal");
-                                                                                                            debkret=rs12.getDouble("debkret");
-                                                                                                            saldoakhir=saldoawal+debkret;
-                                                                                                            pendapatan=pendapatan+saldoakhir;
-                                                                                                            tabMode.addRow(new Object[]{"","           "+rs12.getString(1)+" "+rs12.getString(2),"  "+df2.format(saldoakhir),rs12.getString(1)});
-                                                                                                            try {
-                                                                                                                rs13=koneksi.prepareStatement(
-                                                                                                                    "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
-                                                                                                                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
-                                                                                                                    " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                                                                                                    " where subrekening.kd_rek='"+rs12.getString(1)+"' and rekening.level='1' and "+
-                                                                                                                    "rekening.tipe='R' and rekening.balance='K' order by rekening.kd_rek").executeQuery();
-                                                                                                                while(rs13.next()){
-                                                                                                                    saldoawal=rs13.getDouble("saldo_awal");
-                                                                                                                    debkret=rs13.getDouble("debkret");
-                                                                                                                    saldoakhir=saldoawal+debkret;
-                                                                                                                    pendapatan=pendapatan+saldoakhir;
-                                                                                                                    tabMode.addRow(new Object[]{"","            "+rs13.getString(1)+" "+rs13.getString(2),"  "+df2.format(saldoakhir),rs13.getString(1)});
-                                                                                                                }
-                                                                                                            } catch (Exception e) {
-                                                                                                                System.out.println("Notif Pendapatan 13 : "+e);
-                                                                                                            } finally{
-                                                                                                                if(rs13!=null){
-                                                                                                                    rs13.close();
-                                                                                                                }
-                                                                                                            }
-                                                                                                        }
-                                                                                                    } catch (Exception e) {
-                                                                                                        System.out.println("Notif Pendapatan 12 : "+e);
-                                                                                                    } finally{
-                                                                                                        if(rs12!=null){
-                                                                                                            rs12.close();
-                                                                                                        }
-                                                                                                    }
-                                                                                                }
-                                                                                            } catch (Exception e) {
-                                                                                                System.out.println("Notif Pendapatan 11 : "+e);
-                                                                                            } finally{
-                                                                                                if(rs11!=null){
-                                                                                                    rs11.close();
-                                                                                                }
-                                                                                            }
-                                                                                        }
-                                                                                    } catch (Exception e) {
-                                                                                        System.out.println("Notif Pendapatan 10 : "+e);
-                                                                                    } finally{
-                                                                                        if(rs10!=null){
-                                                                                            rs10.close();
-                                                                                        }
-                                                                                    }
-                                                                                }
-                                                                            } catch (Exception e) {
-                                                                                System.out.println("Notif Pendapatan 9 : "+e);
-                                                                            } finally{
-                                                                                if(rs9!=null){
-                                                                                    rs9.close();
-                                                                                }
-                                                                            }
-                                                                        }
-                                                                    } catch (Exception e) {
-                                                                        System.out.println("Notif Pendapatan 8 : "+e);
-                                                                    } finally{
-                                                                        if(rs8!=null){
-                                                                            rs8.close();
-                                                                        }
-                                                                    }
-                                                                }
-                                                            } catch (Exception e) {
-                                                                System.out.println("Notif Pendapatan 7 : "+e);
-                                                            } finally{
-                                                                if(rs7!=null){
-                                                                    rs7.close();
-                                                                }
-                                                            }
-                                                        }
-                                                    } catch (Exception e) {
-                                                        System.out.println("Notif Pendapatan 6 : "+e);
-                                                    } finally{
-                                                        if(rs6!=null){
-                                                            rs6.close();
-                                                        }
-                                                    }
-                                                }
-                                            } catch (Exception e) {
-                                                System.out.println("Notif Pendapatan 5 : "+e);
-                                            } finally{
-                                                if(rs5!=null){
-                                                    rs5.close();
-                                                }
-                                            }
-                                        }
-                                    } catch (Exception e) {
-                                        System.out.println("Notif Pendapatan 4 : "+e);
-                                    } finally{
-                                        if(rs4!=null){
-                                            rs4.close();
-                                        }
-                                    }
-                                }
-                            } catch (Exception e) {
-                                System.out.println("Notif Pendapatan 3 : "+e);
-                            } finally{
-                                if(rs3!=null){
-                                    rs3.close();
-                                }
-                            }
-                        }
-                    } catch (Exception e) {
-                        System.out.println("Notif Pendapatan 2 : "+e);
-                    } finally{
-                        if(rs2!=null){
-                            rs2.close();
-                        }
-                    }
-                }
-                tabMode.addRow(new Object[]{"","Total Pendapatan ",df2.format(pendapatan),""});
-                tabMode.addRow(data);
-            } catch (Exception e) {
-                System.out.println("Notif Pendapatan 1 : "+e);
-            } finally{
-                if(rs!=null){
-                    rs.close();
-                }
-            }
-
-            try {
-                saldoawal=0;debkret=0;saldoakhir=0;
+                pendapatan=tampilAkun(tabMode,"","0","R","K","");
+                tabMode.addRow(new Object[]{"","Total Pendapatan ",Valid.SetAngka(pendapatan),""});
+                tabMode.addRow(new Object[]{"","","",""});
                 tabMode.addRow(new Object[]{"Biaya-Biaya :","","",""});
                 tabMode.addRow(new Object[]{"","Nama Rekening","Saldo Akhir",""});
-                rs=koneksi.prepareStatement(
-                    "select rekening.kd_rek, rekening.nm_rek, "+
-                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
-                    "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
-                    "from rekening where rekening.level='0' and rekening.tipe='R' and rekening.balance='D' order by rekening.kd_rek").executeQuery();
-                while(rs.next()){
-                    saldoawal=rs.getDouble("saldo_awal");
-                    debkret=rs.getDouble("debkret");
-                    saldoakhir=saldoawal+debkret;
-                    biaya=biaya+saldoakhir;
-                    tabMode.addRow(new Object[]{"",rs.getString(1)+" "+rs.getString(2),"  "+df2.format(saldoakhir),rs.getString(1)});
-                    try {
-                        rs2=koneksi.prepareStatement(
-                            "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
-                            "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
-                            " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                            " where subrekening.kd_rek='"+rs.getString(1)+"' and rekening.level='1' and "+
-                            "rekening.tipe='R' and rekening.balance='D' order by rekening.kd_rek").executeQuery();
-                        while(rs2.next()){
-                            saldoawal=rs2.getDouble("saldo_awal");
-                            debkret=rs2.getDouble("debkret");
-                            saldoakhir=saldoawal+debkret;
-                            biaya=biaya+saldoakhir;
-                            tabMode.addRow(new Object[]{""," "+rs2.getString(1)+" "+rs2.getString(2),"  "+df2.format(saldoakhir),rs2.getString(1)});
-                            try {
-                                rs3=koneksi.prepareStatement(
-                                    "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
-                                    "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
-                                    " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                    " where subrekening.kd_rek='"+rs2.getString(1)+"' and rekening.level='1' and "+
-                                    "rekening.tipe='R' and rekening.balance='D' order by rekening.kd_rek").executeQuery();
-                                while(rs3.next()){
-                                    saldoawal=rs3.getDouble("saldo_awal");
-                                    debkret=rs3.getDouble("debkret");
-                                    saldoakhir=saldoawal+debkret;
-                                    biaya=biaya+saldoakhir;
-                                    tabMode.addRow(new Object[]{"","  "+rs3.getString(1)+" "+rs3.getString(2),"  "+df2.format(saldoakhir),rs3.getString(1)});
-                                    try {
-                                        rs4=koneksi.prepareStatement(
-                                            "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
-                                            "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
-                                            " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                            " where subrekening.kd_rek='"+rs3.getString(1)+"' and rekening.level='1' and "+
-                                            "rekening.tipe='R' and rekening.balance='D' order by rekening.kd_rek").executeQuery();
-                                        while(rs4.next()){
-                                            saldoawal=rs4.getDouble("saldo_awal");
-                                            debkret=rs4.getDouble("debkret");
-                                            saldoakhir=saldoawal+debkret;
-                                            biaya=biaya+saldoakhir;
-                                            tabMode.addRow(new Object[]{"","   "+rs4.getString(1)+" "+rs4.getString(2),"  "+df2.format(saldoakhir),rs4.getString(1)});
-                                            try {
-                                                rs5=koneksi.prepareStatement(
-                                                    "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
-                                                    "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
-                                                    " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                                    " where subrekening.kd_rek='"+rs4.getString(1)+"' and rekening.level='1' and "+
-                                                    "rekening.tipe='R' and rekening.balance='D' order by rekening.kd_rek").executeQuery();
-                                                while(rs5.next()){
-                                                    saldoawal=rs5.getDouble("saldo_awal");
-                                                    debkret=rs5.getDouble("debkret");
-                                                    saldoakhir=saldoawal+debkret;
-                                                    biaya=biaya+saldoakhir;
-                                                    tabMode.addRow(new Object[]{"","    "+rs5.getString(1)+" "+rs5.getString(2),"  "+df2.format(saldoakhir),rs5.getString(1)});
-                                                    try {
-                                                        rs6=koneksi.prepareStatement(
-                                                            "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
-                                                            "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
-                                                            " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                                            " where subrekening.kd_rek='"+rs5.getString(1)+"' and rekening.level='1' and "+
-                                                            "rekening.tipe='R' and rekening.balance='D' order by rekening.kd_rek").executeQuery();
-                                                        while(rs6.next()){
-                                                            saldoawal=rs6.getDouble("saldo_awal");
-                                                            debkret=rs6.getDouble("debkret");
-                                                            saldoakhir=saldoawal+debkret;
-                                                            biaya=biaya+saldoakhir;
-                                                            tabMode.addRow(new Object[]{"","     "+rs6.getString(1)+" "+rs6.getString(2),"  "+df2.format(saldoakhir),rs6.getString(1)});
-                                                            try {
-                                                                rs7=koneksi.prepareStatement(
-                                                                    "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
-                                                                    "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
-                                                                    " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                                                    " where subrekening.kd_rek='"+rs6.getString(1)+"' and rekening.level='1' and "+
-                                                                    "rekening.tipe='R' and rekening.balance='D' order by rekening.kd_rek").executeQuery();
-                                                                while(rs7.next()){
-                                                                    saldoawal=rs7.getDouble("saldo_awal");
-                                                                    debkret=rs7.getDouble("debkret");
-                                                                    saldoakhir=saldoawal+debkret;
-                                                                    biaya=biaya+saldoakhir;
-                                                                    tabMode.addRow(new Object[]{"","      "+rs7.getString(1)+" "+rs7.getString(2),"  "+df2.format(saldoakhir),rs7.getString(1)});
-                                                                    try {
-                                                                        rs8=koneksi.prepareStatement(
-                                                                            "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
-                                                                            "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
-                                                                            " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                                                            " where subrekening.kd_rek='"+rs7.getString(1)+"' and rekening.level='1' and "+
-                                                                            "rekening.tipe='R' and rekening.balance='D' order by rekening.kd_rek").executeQuery();
-                                                                        while(rs8.next()){
-                                                                            saldoawal=rs8.getDouble("saldo_awal");
-                                                                            debkret=rs8.getDouble("debkret");
-                                                                            saldoakhir=saldoawal+debkret;
-                                                                            biaya=biaya+saldoakhir;
-                                                                            tabMode.addRow(new Object[]{"","       "+rs8.getString(1)+" "+rs8.getString(2),"  "+df2.format(saldoakhir),rs8.getString(1)});
-                                                                            try {
-                                                                                rs9=koneksi.prepareStatement(
-                                                                                    "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
-                                                                                    "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
-                                                                                    " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                                                                    " where subrekening.kd_rek='"+rs8.getString(1)+"' and rekening.level='1' and "+
-                                                                                    "rekening.tipe='R' and rekening.balance='D' order by rekening.kd_rek").executeQuery();
-                                                                                while(rs9.next()){
-                                                                                    saldoawal=rs9.getDouble("saldo_awal");
-                                                                                    debkret=rs9.getDouble("debkret");
-                                                                                    saldoakhir=saldoawal+debkret;
-                                                                                    biaya=biaya+saldoakhir;
-                                                                                    tabMode.addRow(new Object[]{"","        "+rs9.getString(1)+" "+rs9.getString(2),"  "+df2.format(saldoakhir),rs9.getString(1)});
-                                                                                    try {
-                                                                                        rs10=koneksi.prepareStatement(
-                                                                                            "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
-                                                                                            "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
-                                                                                            " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                                                                            " where subrekening.kd_rek='"+rs9.getString(1)+"' and rekening.level='1' and "+
-                                                                                            "rekening.tipe='R' and rekening.balance='D' order by rekening.kd_rek").executeQuery();
-                                                                                        while(rs10.next()){
-                                                                                            saldoawal=rs10.getDouble("saldo_awal");
-                                                                                            debkret=rs10.getDouble("debkret");
-                                                                                            saldoakhir=saldoawal+debkret;
-                                                                                            biaya=biaya+saldoakhir;
-                                                                                            tabMode.addRow(new Object[]{"","         "+rs10.getString(1)+" "+rs10.getString(2),"  "+df2.format(saldoakhir),rs10.getString(1)});
-                                                                                            try {
-                                                                                                rs11=koneksi.prepareStatement(
-                                                                                                    "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
-                                                                                                    "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
-                                                                                                    " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                                                                                    " where subrekening.kd_rek='"+rs10.getString(1)+"' and rekening.level='1' and "+
-                                                                                                    "rekening.tipe='R' and rekening.balance='D' order by rekening.kd_rek").executeQuery();
-                                                                                                while(rs11.next()){
-                                                                                                    saldoawal=rs11.getDouble("saldo_awal");
-                                                                                                    debkret=rs11.getDouble("debkret");
-                                                                                                    saldoakhir=saldoawal+debkret;
-                                                                                                    biaya=biaya+saldoakhir;
-                                                                                                    tabMode.addRow(new Object[]{"","          "+rs11.getString(1)+" "+rs11.getString(2),"  "+df2.format(saldoakhir),rs11.getString(1)});
-                                                                                                    try {
-                                                                                                        rs12=koneksi.prepareStatement(
-                                                                                                            "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
-                                                                                                            "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
-                                                                                                            " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                                                                                            " where subrekening.kd_rek='"+rs11.getString(1)+"' and rekening.level='1' and "+
-                                                                                                            "rekening.tipe='R' and rekening.balance='D' order by rekening.kd_rek").executeQuery();
-                                                                                                        while(rs12.next()){
-                                                                                                            saldoawal=rs12.getDouble("saldo_awal");
-                                                                                                            debkret=rs12.getDouble("debkret");
-                                                                                                            saldoakhir=saldoawal+debkret;
-                                                                                                            biaya=biaya+saldoakhir;
-                                                                                                            tabMode.addRow(new Object[]{"","           "+rs12.getString(1)+" "+rs12.getString(2),"  "+df2.format(saldoakhir),rs12.getString(1)});
-                                                                                                            try {
-                                                                                                                rs13=koneksi.prepareStatement(
-                                                                                                                    "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and concat(rekeningtahun.thn,'-01-01') between '"+tglAwal+"' and '"+tglAkhir+"'),0) as saldo_awal, "+
-                                                                                                                    "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+tglAwal+"' and '"+tglAkhir+"'),0) as debkret "+
-                                                                                                                    " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                                                                                                    " where subrekening.kd_rek='"+rs12.getString(1)+"' and rekening.level='1' and "+
-                                                                                                                    "rekening.tipe='R' and rekening.balance='D' order by rekening.kd_rek").executeQuery();
-                                                                                                                while(rs13.next()){
-                                                                                                                    saldoawal=rs13.getDouble("saldo_awal");
-                                                                                                                    debkret=rs13.getDouble("debkret");
-                                                                                                                    saldoakhir=saldoawal+debkret;
-                                                                                                                    biaya=biaya+saldoakhir;
-                                                                                                                    tabMode.addRow(new Object[]{"","            "+rs13.getString(1)+" "+rs13.getString(2),"  "+df2.format(saldoakhir),rs13.getString(1)});
-                                                                                                                }
-                                                                                                            } catch (Exception e) {
-                                                                                                                System.out.println("Notif Biaya 13 : "+e);
-                                                                                                            } finally{
-                                                                                                                if(rs13!=null){
-                                                                                                                    rs13.close();
-                                                                                                                }
-                                                                                                            }
-                                                                                                        }
-                                                                                                    } catch (Exception e) {
-                                                                                                        System.out.println("Notif Biaya 12 : "+e);
-                                                                                                    } finally{
-                                                                                                        if(rs12!=null){
-                                                                                                            rs12.close();
-                                                                                                        }
-                                                                                                    }
-                                                                                                }
-                                                                                            } catch (Exception e) {
-                                                                                                System.out.println("Notif Biaya 11 : "+e);
-                                                                                            } finally{
-                                                                                                if(rs11!=null){
-                                                                                                    rs11.close();
-                                                                                                }
-                                                                                            }
-                                                                                        }
-                                                                                    } catch (Exception e) {
-                                                                                        System.out.println("Notif Biaya 10 : "+e);
-                                                                                    } finally{
-                                                                                        if(rs10!=null){
-                                                                                            rs10.close();
-                                                                                        }
-                                                                                    }
-                                                                                }
-                                                                            } catch (Exception e) {
-                                                                                System.out.println("Notif Biaya 9 : "+e);
-                                                                            } finally{
-                                                                                if(rs9!=null){
-                                                                                    rs9.close();
-                                                                                }
-                                                                            }
-                                                                        }
-                                                                    } catch (Exception e) {
-                                                                        System.out.println("Notif Biaya 8 : "+e);
-                                                                    } finally{
-                                                                        if(rs8!=null){
-                                                                            rs8.close();
-                                                                        }
-                                                                    }
-                                                                }
-                                                            } catch (Exception e) {
-                                                                System.out.println("Notif Biaya 7 : "+e);
-                                                            } finally{
-                                                                if(rs7!=null){
-                                                                    rs7.close();
-                                                                }
-                                                            }
-                                                        }
-                                                    } catch (Exception e) {
-                                                        System.out.println("Notif Biaya 6 : "+e);
-                                                    } finally{
-                                                        if(rs6!=null){
-                                                            rs6.close();
-                                                        }
-                                                    }
-                                                }
-                                            } catch (Exception e) {
-                                                System.out.println("Notif Biaya 5 : "+e);
-                                            } finally{
-                                                if(rs5!=null){
-                                                    rs5.close();
-                                                }
-                                            }
-                                        }
-                                    } catch (Exception e) {
-                                        System.out.println("Notif Biaya 4 : "+e);
-                                    } finally{
-                                        if(rs4!=null){
-                                            rs4.close();
-                                        }
-                                    }
-                                }
-                            } catch (Exception e) {
-                                System.out.println("Notif Biaya 3 : "+e);
-                            } finally{
-                                if(rs3!=null){
-                                    rs3.close();
-                                }
-                            }
-                        }
-                    } catch (Exception e) {
-                        System.out.println("Notif Biaya 2 : "+e);
-                    } finally{
-                        if(rs2!=null){
-                            rs2.close();
-                        }
-                    }
-                }
-                tabMode.addRow(new Object[]{"","Total Biaya-Biaya ",df2.format(biaya),""});
-                tabMode.addRow(data);
-            } catch (Exception e) {
-                System.out.println("Notif Biaya 1 : "+e);
-            } finally{
-                if(rs!=null){
-                    rs.close();
-                }
-            }
+                biaya=tampilAkun(tabMode,"","0","R","D","");
+                tabMode.addRow(new Object[]{"","Total Biaya-Biaya ",Valid.SetAngka(biaya),""});
+                tabMode.addRow(new Object[]{"","","",""});
+                tabMode.addRow(new Object[]{"","Laba Bersih : Total Pendapatan - Total Biaya-Biaya",Valid.SetAngka(pendapatan-biaya),""});
+                tabMode.addRow(new Object[]{"","","",""});
 
-            tabMode.addRow(new Object[]{"","Laba Bersih : Total Pendapatan - Total Biaya-Biaya",df2.format(pendapatan-biaya),""});
-            tabMode.addRow(data);
-
-            if(tglAwal.equals(thnAkhir+"-01-01")){
-                labatahun=pendapatan-biaya;
-            }else{
-                try {
-                    rs=koneksi.prepareStatement(
-                        "select IFNULL((select sum(if(rekening.balance='K',rekeningtahun.saldo_awal,-rekeningtahun.saldo_awal)) from rekeningtahun inner join rekening on rekening.kd_rek=rekeningtahun.kd_rek where rekening.tipe='R' and rekeningtahun.thn='"+thnAkhir+"'),0)+"+
-                        "IFNULL((select sum(mutasi.jumlah) from (select detailjurnal.kd_rek,sum(detailjurnal.kredit-detailjurnal.debet) as jumlah from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal "+
-                        "where jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"' group by detailjurnal.kd_rek) as mutasi inner join rekening on rekening.kd_rek=mutasi.kd_rek where rekening.tipe='R'),0)").executeQuery();
-                    if(rs.next()){
-                        labatahun=rs.getDouble(1);
-                    }
-                } catch (Exception e) {
-                    System.out.println("Notif Laba Tahun Berjalan : "+e);
-                } finally{
-                    if(rs!=null){
-                        rs.close();
-                    }
-                }
-            }
-
-            Valid.tabelKosong(tabMode2);
-            try {
-                saldoawal=0;debkret=0;saldoakhir=0;
                 tabMode2.addRow(new Object[]{"Modal Awal :","","",""});
                 tabMode2.addRow(new Object[]{"","Nama Rekening","Saldo Akhir",""});
-                rs=koneksi.prepareStatement(
-                    "select rekening.kd_rek, rekening.nm_rek, "+
-                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
-                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
-                    "from rekening where rekening.level='0' and rekening.tipe='M' order by rekening.kd_rek").executeQuery();
-                while(rs.next()){
-                    saldoawal=rs.getDouble("saldo_awal");
-                    debkret=rs.getDouble("debkret");
-                    saldoakhir=saldoawal+debkret;
-                    modal=modal+saldoakhir;
-                    tabMode2.addRow(new Object[]{"",rs.getString(1)+" "+rs.getString(2),"  "+df2.format(saldoakhir),rs.getString(1)});
-                    try {
-                        rs2=koneksi.prepareStatement(
-                            "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
-                            "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
-                            " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                            " where subrekening.kd_rek='"+rs.getString(1)+"' and rekening.level='1' and "+
-                            "rekening.tipe='M' order by rekening.kd_rek").executeQuery();
-                        while(rs2.next()){
-                            saldoawal=rs2.getDouble("saldo_awal");
-                            debkret=rs2.getDouble("debkret");
-                            saldoakhir=saldoawal+debkret;
-                            modal=modal+saldoakhir;
-                            tabMode2.addRow(new Object[]{""," "+rs2.getString(1)+" "+rs2.getString(2),"  "+df2.format(saldoakhir),rs2.getString(1)});
-                            try {
-                                rs3=koneksi.prepareStatement(
-                                    "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
-                                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
-                                    " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                    " where subrekening.kd_rek='"+rs2.getString(1)+"' and rekening.level='1' and "+
-                                    "rekening.tipe='M' order by rekening.kd_rek").executeQuery();
-                                while(rs3.next()){
-                                    saldoawal=rs3.getDouble("saldo_awal");
-                                    debkret=rs3.getDouble("debkret");
-                                    saldoakhir=saldoawal+debkret;
-                                    modal=modal+saldoakhir;
-                                    tabMode2.addRow(new Object[]{"","  "+rs3.getString(1)+" "+rs3.getString(2),"  "+df2.format(saldoakhir),rs3.getString(1)});
-                                    try {
-                                        rs4=koneksi.prepareStatement(
-                                            "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
-                                            "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
-                                            " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                            " where subrekening.kd_rek='"+rs3.getString(1)+"' and rekening.level='1' and "+
-                                            "rekening.tipe='M' order by rekening.kd_rek").executeQuery();
-                                        while(rs4.next()){
-                                            saldoawal=rs4.getDouble("saldo_awal");
-                                            debkret=rs4.getDouble("debkret");
-                                            saldoakhir=saldoawal+debkret;
-                                            modal=modal+saldoakhir;
-                                            tabMode2.addRow(new Object[]{"","   "+rs4.getString(1)+" "+rs4.getString(2),"  "+df2.format(saldoakhir),rs4.getString(1)});
-                                            try {
-                                                rs5=koneksi.prepareStatement(
-                                                    "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
-                                                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
-                                                    " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                                    " where subrekening.kd_rek='"+rs4.getString(1)+"' and rekening.level='1' and "+
-                                                    "rekening.tipe='M' order by rekening.kd_rek").executeQuery();
-                                                while(rs5.next()){
-                                                    saldoawal=rs5.getDouble("saldo_awal");
-                                                    debkret=rs5.getDouble("debkret");
-                                                    saldoakhir=saldoawal+debkret;
-                                                    modal=modal+saldoakhir;
-                                                    tabMode2.addRow(new Object[]{"","    "+rs5.getString(1)+" "+rs5.getString(2),"  "+df2.format(saldoakhir),rs5.getString(1)});
-                                                    try {
-                                                        rs6=koneksi.prepareStatement(
-                                                            "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
-                                                            "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
-                                                            " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                                            " where subrekening.kd_rek='"+rs5.getString(1)+"' and rekening.level='1' and "+
-                                                            "rekening.tipe='M' order by rekening.kd_rek").executeQuery();
-                                                        while(rs6.next()){
-                                                            saldoawal=rs6.getDouble("saldo_awal");
-                                                            debkret=rs6.getDouble("debkret");
-                                                            saldoakhir=saldoawal+debkret;
-                                                            modal=modal+saldoakhir;
-                                                            tabMode2.addRow(new Object[]{"","     "+rs6.getString(1)+" "+rs6.getString(2),"  "+df2.format(saldoakhir),rs6.getString(1)});
-                                                            try {
-                                                                rs7=koneksi.prepareStatement(
-                                                                    "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
-                                                                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
-                                                                    " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                                                    " where subrekening.kd_rek='"+rs6.getString(1)+"' and rekening.level='1' and "+
-                                                                    "rekening.tipe='M' order by rekening.kd_rek").executeQuery();
-                                                                while(rs7.next()){
-                                                                    saldoawal=rs7.getDouble("saldo_awal");
-                                                                    debkret=rs7.getDouble("debkret");
-                                                                    saldoakhir=saldoawal+debkret;
-                                                                    modal=modal+saldoakhir;
-                                                                    tabMode2.addRow(new Object[]{"","      "+rs7.getString(1)+" "+rs7.getString(2),"  "+df2.format(saldoakhir),rs7.getString(1)});
-                                                                    try {
-                                                                        rs8=koneksi.prepareStatement(
-                                                                            "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
-                                                                            "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
-                                                                            " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                                                            " where subrekening.kd_rek='"+rs7.getString(1)+"' and rekening.level='1' and "+
-                                                                            "rekening.tipe='M' order by rekening.kd_rek").executeQuery();
-                                                                        while(rs8.next()){
-                                                                            saldoawal=rs8.getDouble("saldo_awal");
-                                                                            debkret=rs8.getDouble("debkret");
-                                                                            saldoakhir=saldoawal+debkret;
-                                                                            modal=modal+saldoakhir;
-                                                                            tabMode2.addRow(new Object[]{"","       "+rs8.getString(1)+" "+rs8.getString(2),"  "+df2.format(saldoakhir),rs8.getString(1)});
-                                                                            try {
-                                                                                rs9=koneksi.prepareStatement(
-                                                                                    "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
-                                                                                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
-                                                                                    " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                                                                    " where subrekening.kd_rek='"+rs8.getString(1)+"' and rekening.level='1' and "+
-                                                                                    "rekening.tipe='M' order by rekening.kd_rek").executeQuery();
-                                                                                while(rs9.next()){
-                                                                                    saldoawal=rs9.getDouble("saldo_awal");
-                                                                                    debkret=rs9.getDouble("debkret");
-                                                                                    saldoakhir=saldoawal+debkret;
-                                                                                    modal=modal+saldoakhir;
-                                                                                    tabMode2.addRow(new Object[]{"","        "+rs9.getString(1)+" "+rs9.getString(2),"  "+df2.format(saldoakhir),rs9.getString(1)});
-                                                                                    try {
-                                                                                        rs10=koneksi.prepareStatement(
-                                                                                            "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
-                                                                                            "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
-                                                                                            " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                                                                            " where subrekening.kd_rek='"+rs9.getString(1)+"' and rekening.level='1' and "+
-                                                                                            "rekening.tipe='M' order by rekening.kd_rek").executeQuery();
-                                                                                        while(rs10.next()){
-                                                                                            saldoawal=rs10.getDouble("saldo_awal");
-                                                                                            debkret=rs10.getDouble("debkret");
-                                                                                            saldoakhir=saldoawal+debkret;
-                                                                                            modal=modal+saldoakhir;
-                                                                                            tabMode2.addRow(new Object[]{"","         "+rs10.getString(1)+" "+rs10.getString(2),"  "+df2.format(saldoakhir),rs10.getString(1)});
-                                                                                            try {
-                                                                                                rs11=koneksi.prepareStatement(
-                                                                                                    "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
-                                                                                                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
-                                                                                                    " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                                                                                    " where subrekening.kd_rek='"+rs10.getString(1)+"' and rekening.level='1' and "+
-                                                                                                    "rekening.tipe='M' order by rekening.kd_rek").executeQuery();
-                                                                                                while(rs11.next()){
-                                                                                                    saldoawal=rs11.getDouble("saldo_awal");
-                                                                                                    debkret=rs11.getDouble("debkret");
-                                                                                                    saldoakhir=saldoawal+debkret;
-                                                                                                    modal=modal+saldoakhir;
-                                                                                                    tabMode2.addRow(new Object[]{"","          "+rs11.getString(1)+" "+rs11.getString(2),"  "+df2.format(saldoakhir),rs11.getString(1)});
-                                                                                                    try {
-                                                                                                        rs12=koneksi.prepareStatement(
-                                                                                                            "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
-                                                                                                            "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
-                                                                                                            " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                                                                                            " where subrekening.kd_rek='"+rs11.getString(1)+"' and rekening.level='1' and "+
-                                                                                                            "rekening.tipe='M' order by rekening.kd_rek").executeQuery();
-                                                                                                        while(rs12.next()){
-                                                                                                            saldoawal=rs12.getDouble("saldo_awal");
-                                                                                                            debkret=rs12.getDouble("debkret");
-                                                                                                            saldoakhir=saldoawal+debkret;
-                                                                                                            modal=modal+saldoakhir;
-                                                                                                            tabMode2.addRow(new Object[]{"","           "+rs12.getString(1)+" "+rs12.getString(2),"  "+df2.format(saldoakhir),rs12.getString(1)});
-                                                                                                            try {
-                                                                                                                rs13=koneksi.prepareStatement(
-                                                                                                                    "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
-                                                                                                                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
-                                                                                                                    " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                                                                                                    " where subrekening.kd_rek='"+rs12.getString(1)+"' and rekening.level='1' and "+
-                                                                                                                    "rekening.tipe='M' order by rekening.kd_rek").executeQuery();
-                                                                                                                while(rs13.next()){
-                                                                                                                    saldoawal=rs13.getDouble("saldo_awal");
-                                                                                                                    debkret=rs13.getDouble("debkret");
-                                                                                                                    saldoakhir=saldoawal+debkret;
-                                                                                                                    modal=modal+saldoakhir;
-                                                                                                                    tabMode2.addRow(new Object[]{"","            "+rs13.getString(1)+" "+rs13.getString(2),"  "+df2.format(saldoakhir),rs13.getString(1)});
-                                                                                                                }
-                                                                                                            } catch (Exception e) {
-                                                                                                                System.out.println("Notif Modal Awal 13 : "+e);
-                                                                                                            } finally{
-                                                                                                                if(rs13!=null){
-                                                                                                                    rs13.close();
-                                                                                                                }
-                                                                                                            }
-                                                                                                        }
-                                                                                                    } catch (Exception e) {
-                                                                                                        System.out.println("Notif Modal Awal 12 : "+e);
-                                                                                                    } finally{
-                                                                                                        if(rs12!=null){
-                                                                                                            rs12.close();
-                                                                                                        }
-                                                                                                    }
-                                                                                                }
-                                                                                            } catch (Exception e) {
-                                                                                                System.out.println("Notif Modal Awal 11 : "+e);
-                                                                                            } finally{
-                                                                                                if(rs11!=null){
-                                                                                                    rs11.close();
-                                                                                                }
-                                                                                            }
-                                                                                        }
-                                                                                    } catch (Exception e) {
-                                                                                        System.out.println("Notif Modal Awal 10 : "+e);
-                                                                                    } finally{
-                                                                                        if(rs10!=null){
-                                                                                            rs10.close();
-                                                                                        }
-                                                                                    }
-                                                                                }
-                                                                            } catch (Exception e) {
-                                                                                System.out.println("Notif Modal Awal 9 : "+e);
-                                                                            } finally{
-                                                                                if(rs9!=null){
-                                                                                    rs9.close();
-                                                                                }
-                                                                            }
-                                                                        }
-                                                                    } catch (Exception e) {
-                                                                        System.out.println("Notif Modal Awal 8 : "+e);
-                                                                    } finally{
-                                                                        if(rs8!=null){
-                                                                            rs8.close();
-                                                                        }
-                                                                    }
-                                                                }
-                                                            } catch (Exception e) {
-                                                                System.out.println("Notif Modal Awal 7 : "+e);
-                                                            } finally{
-                                                                if(rs7!=null){
-                                                                    rs7.close();
-                                                                }
-                                                            }
-                                                        }
-                                                    } catch (Exception e) {
-                                                        System.out.println("Notif Modal Awal 6 : "+e);
-                                                    } finally{
-                                                        if(rs6!=null){
-                                                            rs6.close();
-                                                        }
-                                                    }
-                                                }
-                                            } catch (Exception e) {
-                                                System.out.println("Notif Modal Awal 5 : "+e);
-                                            } finally{
-                                                if(rs5!=null){
-                                                    rs5.close();
-                                                }
-                                            }
-                                        }
-                                    } catch (Exception e) {
-                                        System.out.println("Notif Modal Awal 4 : "+e);
-                                    } finally{
-                                        if(rs4!=null){
-                                            rs4.close();
-                                        }
-                                    }
-                                }
-                            } catch (Exception e) {
-                                System.out.println("Notif Modal Awal 3 : "+e);
-                            } finally{
-                                if(rs3!=null){
-                                    rs3.close();
-                                }
-                            }
-                        }
-                    } catch (Exception e) {
-                        System.out.println("Notif Modal Awal 2 : "+e);
-                    } finally{
-                        if(rs2!=null){
-                            rs2.close();
-                        }
-                    }
-                }
-                tabMode2.addRow(new Object[]{"","Total Modal ",df2.format(modal),""});
-                tabMode2.addRow(data);
-            } catch (Exception e) {
-                System.out.println("Notif Modal Awal 1 : "+e);
-            } finally{
-                if(rs!=null){
-                    rs.close();
-                }
-            }
+                modal=tampilAkun(tabMode2,"","0","M","K","");
+                tabMode2.addRow(new Object[]{"","Total Modal ",Valid.SetAngka(modal),""});
+                tabMode2.addRow(new Object[]{"","","",""});
+                tabMode2.addRow(new Object[]{"","Modal Akhir : Laba Bersih Sejak 1 Januari + Total Modal",Valid.SetAngka(modal+labatahun),""});
+                tabMode2.addRow(new Object[]{"","","",""});
 
-            tabMode2.addRow(new Object[]{"","Modal Akhir : Laba Bersih Sejak 1 Januari + Total Modal",df2.format(modal+labatahun),""});
-            tabMode2.addRow(data);
-
-            Valid.tabelKosong(tabMode3);
-            try {
-                saldoawal=0;debkret=0;saldoakhir=0;
                 tabMode3.addRow(new Object[]{"Aktiva :","","",""});
                 tabMode3.addRow(new Object[]{"","Nama Rekening","Saldo Akhir",""});
-                rs=koneksi.prepareStatement(
-                    "select rekening.kd_rek, rekening.nm_rek, "+
-                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
-                    "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
-                    "from rekening where rekening.level='0' and rekening.tipe='N' and rekening.balance='D' order by rekening.kd_rek").executeQuery();
-                while(rs.next()){
-                    saldoawal=rs.getDouble("saldo_awal");
-                    debkret=rs.getDouble("debkret");
-                    saldoakhir=saldoawal+debkret;
-                    aktiva=aktiva+saldoakhir;
-                    tabMode3.addRow(new Object[]{"",rs.getString(1)+" "+rs.getString(2),"  "+df2.format(saldoakhir),rs.getString(1)});
-                    try {
-                        rs2=koneksi.prepareStatement(
-                            "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
-                            "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
-                            " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                            " where subrekening.kd_rek='"+rs.getString(1)+"' and rekening.level='1' and "+
-                            "rekening.tipe='N' and rekening.balance='D' order by rekening.kd_rek").executeQuery();
-                        while(rs2.next()){
-                            saldoawal=rs2.getDouble("saldo_awal");
-                            debkret=rs2.getDouble("debkret");
-                            saldoakhir=saldoawal+debkret;
-                            aktiva=aktiva+saldoakhir;
-                            tabMode3.addRow(new Object[]{""," "+rs2.getString(1)+" "+rs2.getString(2),"  "+df2.format(saldoakhir),rs2.getString(1)});
-                            try {
-                                rs3=koneksi.prepareStatement(
-                                    "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
-                                    "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
-                                    " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                    " where subrekening.kd_rek='"+rs2.getString(1)+"' and rekening.level='1' and "+
-                                    "rekening.tipe='N' and rekening.balance='D' order by rekening.kd_rek").executeQuery();
-                                while(rs3.next()){
-                                    saldoawal=rs3.getDouble("saldo_awal");
-                                    debkret=rs3.getDouble("debkret");
-                                    saldoakhir=saldoawal+debkret;
-                                    aktiva=aktiva+saldoakhir;
-                                    tabMode3.addRow(new Object[]{"","  "+rs3.getString(1)+" "+rs3.getString(2),"  "+df2.format(saldoakhir),rs3.getString(1)});
-                                    try {
-                                        rs4=koneksi.prepareStatement(
-                                            "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
-                                            "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
-                                            " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                            " where subrekening.kd_rek='"+rs3.getString(1)+"' and rekening.level='1' and "+
-                                            "rekening.tipe='N' and rekening.balance='D' order by rekening.kd_rek").executeQuery();
-                                        while(rs4.next()){
-                                            saldoawal=rs4.getDouble("saldo_awal");
-                                            debkret=rs4.getDouble("debkret");
-                                            saldoakhir=saldoawal+debkret;
-                                            aktiva=aktiva+saldoakhir;
-                                            tabMode3.addRow(new Object[]{"","   "+rs4.getString(1)+" "+rs4.getString(2),"  "+df2.format(saldoakhir),rs4.getString(1)});
-                                            try {
-                                                rs5=koneksi.prepareStatement(
-                                                    "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
-                                                    "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
-                                                    " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                                    " where subrekening.kd_rek='"+rs4.getString(1)+"' and rekening.level='1' and "+
-                                                    "rekening.tipe='N' and rekening.balance='D' order by rekening.kd_rek").executeQuery();
-                                                while(rs5.next()){
-                                                    saldoawal=rs5.getDouble("saldo_awal");
-                                                    debkret=rs5.getDouble("debkret");
-                                                    saldoakhir=saldoawal+debkret;
-                                                    aktiva=aktiva+saldoakhir;
-                                                    tabMode3.addRow(new Object[]{"","    "+rs5.getString(1)+" "+rs5.getString(2),"  "+df2.format(saldoakhir),rs5.getString(1)});
-                                                    try {
-                                                        rs6=koneksi.prepareStatement(
-                                                            "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
-                                                            "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
-                                                            " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                                            " where subrekening.kd_rek='"+rs5.getString(1)+"' and rekening.level='1' and "+
-                                                            "rekening.tipe='N' and rekening.balance='D' order by rekening.kd_rek").executeQuery();
-                                                        while(rs6.next()){
-                                                            saldoawal=rs6.getDouble("saldo_awal");
-                                                            debkret=rs6.getDouble("debkret");
-                                                            saldoakhir=saldoawal+debkret;
-                                                            aktiva=aktiva+saldoakhir;
-                                                            tabMode3.addRow(new Object[]{"","     "+rs6.getString(1)+" "+rs6.getString(2),"  "+df2.format(saldoakhir),rs6.getString(1)});
-                                                            try {
-                                                                rs7=koneksi.prepareStatement(
-                                                                    "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
-                                                                    "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
-                                                                    " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                                                    " where subrekening.kd_rek='"+rs6.getString(1)+"' and rekening.level='1' and "+
-                                                                    "rekening.tipe='N' and rekening.balance='D' order by rekening.kd_rek").executeQuery();
-                                                                while(rs7.next()){
-                                                                    saldoawal=rs7.getDouble("saldo_awal");
-                                                                    debkret=rs7.getDouble("debkret");
-                                                                    saldoakhir=saldoawal+debkret;
-                                                                    aktiva=aktiva+saldoakhir;
-                                                                    tabMode3.addRow(new Object[]{"","      "+rs7.getString(1)+" "+rs7.getString(2),"  "+df2.format(saldoakhir),rs7.getString(1)});
-                                                                    try {
-                                                                        rs8=koneksi.prepareStatement(
-                                                                            "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
-                                                                            "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
-                                                                            " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                                                            " where subrekening.kd_rek='"+rs7.getString(1)+"' and rekening.level='1' and "+
-                                                                            "rekening.tipe='N' and rekening.balance='D' order by rekening.kd_rek").executeQuery();
-                                                                        while(rs8.next()){
-                                                                            saldoawal=rs8.getDouble("saldo_awal");
-                                                                            debkret=rs8.getDouble("debkret");
-                                                                            saldoakhir=saldoawal+debkret;
-                                                                            aktiva=aktiva+saldoakhir;
-                                                                            tabMode3.addRow(new Object[]{"","       "+rs8.getString(1)+" "+rs8.getString(2),"  "+df2.format(saldoakhir),rs8.getString(1)});
-                                                                            try {
-                                                                                rs9=koneksi.prepareStatement(
-                                                                                    "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
-                                                                                    "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
-                                                                                    " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                                                                    " where subrekening.kd_rek='"+rs8.getString(1)+"' and rekening.level='1' and "+
-                                                                                    "rekening.tipe='N' and rekening.balance='D' order by rekening.kd_rek").executeQuery();
-                                                                                while(rs9.next()){
-                                                                                    saldoawal=rs9.getDouble("saldo_awal");
-                                                                                    debkret=rs9.getDouble("debkret");
-                                                                                    saldoakhir=saldoawal+debkret;
-                                                                                    aktiva=aktiva+saldoakhir;
-                                                                                    tabMode3.addRow(new Object[]{"","        "+rs9.getString(1)+" "+rs9.getString(2),"  "+df2.format(saldoakhir),rs9.getString(1)});
-                                                                                    try {
-                                                                                        rs10=koneksi.prepareStatement(
-                                                                                            "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
-                                                                                            "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
-                                                                                            " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                                                                            " where subrekening.kd_rek='"+rs9.getString(1)+"' and rekening.level='1' and "+
-                                                                                            "rekening.tipe='N' and rekening.balance='D' order by rekening.kd_rek").executeQuery();
-                                                                                        while(rs10.next()){
-                                                                                            saldoawal=rs10.getDouble("saldo_awal");
-                                                                                            debkret=rs10.getDouble("debkret");
-                                                                                            saldoakhir=saldoawal+debkret;
-                                                                                            aktiva=aktiva+saldoakhir;
-                                                                                            tabMode3.addRow(new Object[]{"","         "+rs10.getString(1)+" "+rs10.getString(2),"  "+df2.format(saldoakhir),rs10.getString(1)});
-                                                                                            try {
-                                                                                                rs11=koneksi.prepareStatement(
-                                                                                                    "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
-                                                                                                    "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
-                                                                                                    " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                                                                                    " where subrekening.kd_rek='"+rs10.getString(1)+"' and rekening.level='1' and "+
-                                                                                                    "rekening.tipe='N' and rekening.balance='D' order by rekening.kd_rek").executeQuery();
-                                                                                                while(rs11.next()){
-                                                                                                    saldoawal=rs11.getDouble("saldo_awal");
-                                                                                                    debkret=rs11.getDouble("debkret");
-                                                                                                    saldoakhir=saldoawal+debkret;
-                                                                                                    aktiva=aktiva+saldoakhir;
-                                                                                                    tabMode3.addRow(new Object[]{"","          "+rs11.getString(1)+" "+rs11.getString(2),"  "+df2.format(saldoakhir),rs11.getString(1)});
-                                                                                                    try {
-                                                                                                        rs12=koneksi.prepareStatement(
-                                                                                                            "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
-                                                                                                            "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
-                                                                                                            " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                                                                                            " where subrekening.kd_rek='"+rs11.getString(1)+"' and rekening.level='1' and "+
-                                                                                                            "rekening.tipe='N' and rekening.balance='D' order by rekening.kd_rek").executeQuery();
-                                                                                                        while(rs12.next()){
-                                                                                                            saldoawal=rs12.getDouble("saldo_awal");
-                                                                                                            debkret=rs12.getDouble("debkret");
-                                                                                                            saldoakhir=saldoawal+debkret;
-                                                                                                            aktiva=aktiva+saldoakhir;
-                                                                                                            tabMode3.addRow(new Object[]{"","           "+rs12.getString(1)+" "+rs12.getString(2),"  "+df2.format(saldoakhir),rs12.getString(1)});
-                                                                                                            try {
-                                                                                                                rs13=koneksi.prepareStatement(
-                                                                                                                    "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
-                                                                                                                    "IFNULL((select sum(detailjurnal.debet)-sum(detailjurnal.kredit) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
-                                                                                                                    " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                                                                                                    " where subrekening.kd_rek='"+rs12.getString(1)+"' and rekening.level='1' and "+
-                                                                                                                    "rekening.tipe='N' and rekening.balance='D' order by rekening.kd_rek").executeQuery();
-                                                                                                                while(rs13.next()){
-                                                                                                                    saldoawal=rs13.getDouble("saldo_awal");
-                                                                                                                    debkret=rs13.getDouble("debkret");
-                                                                                                                    saldoakhir=saldoawal+debkret;
-                                                                                                                    aktiva=aktiva+saldoakhir;
-                                                                                                                    tabMode3.addRow(new Object[]{"","            "+rs13.getString(1)+" "+rs13.getString(2),"  "+df2.format(saldoakhir),rs13.getString(1)});
-                                                                                                                }
-                                                                                                            } catch (Exception e) {
-                                                                                                                System.out.println("Notif Aktiva 13 : "+e);
-                                                                                                            } finally{
-                                                                                                                if(rs13!=null){
-                                                                                                                    rs13.close();
-                                                                                                                }
-                                                                                                            }
-                                                                                                        }
-                                                                                                    } catch (Exception e) {
-                                                                                                        System.out.println("Notif Aktiva 12 : "+e);
-                                                                                                    } finally{
-                                                                                                        if(rs12!=null){
-                                                                                                            rs12.close();
-                                                                                                        }
-                                                                                                    }
-                                                                                                }
-                                                                                            } catch (Exception e) {
-                                                                                                System.out.println("Notif Aktiva 11 : "+e);
-                                                                                            } finally{
-                                                                                                if(rs11!=null){
-                                                                                                    rs11.close();
-                                                                                                }
-                                                                                            }
-                                                                                        }
-                                                                                    } catch (Exception e) {
-                                                                                        System.out.println("Notif Aktiva 10 : "+e);
-                                                                                    } finally{
-                                                                                        if(rs10!=null){
-                                                                                            rs10.close();
-                                                                                        }
-                                                                                    }
-                                                                                }
-                                                                            } catch (Exception e) {
-                                                                                System.out.println("Notif Aktiva 9 : "+e);
-                                                                            } finally{
-                                                                                if(rs9!=null){
-                                                                                    rs9.close();
-                                                                                }
-                                                                            }
-                                                                        }
-                                                                    } catch (Exception e) {
-                                                                        System.out.println("Notif Aktiva 8 : "+e);
-                                                                    } finally{
-                                                                        if(rs8!=null){
-                                                                            rs8.close();
-                                                                        }
-                                                                    }
-                                                                }
-                                                            } catch (Exception e) {
-                                                                System.out.println("Notif Aktiva 7 : "+e);
-                                                            } finally{
-                                                                if(rs7!=null){
-                                                                    rs7.close();
-                                                                }
-                                                            }
-                                                        }
-                                                    } catch (Exception e) {
-                                                        System.out.println("Notif Aktiva 6 : "+e);
-                                                    } finally{
-                                                        if(rs6!=null){
-                                                            rs6.close();
-                                                        }
-                                                    }
-                                                }
-                                            } catch (Exception e) {
-                                                System.out.println("Notif Aktiva 5 : "+e);
-                                            } finally{
-                                                if(rs5!=null){
-                                                    rs5.close();
-                                                }
-                                            }
-                                        }
-                                    } catch (Exception e) {
-                                        System.out.println("Notif Aktiva 4 : "+e);
-                                    } finally{
-                                        if(rs4!=null){
-                                            rs4.close();
-                                        }
-                                    }
-                                }
-                            } catch (Exception e) {
-                                System.out.println("Notif Aktiva 3 : "+e);
-                            } finally{
-                                if(rs3!=null){
-                                    rs3.close();
-                                }
-                            }
-                        }
-                    } catch (Exception e) {
-                        System.out.println("Notif Aktiva 2 : "+e);
-                    } finally{
-                        if(rs2!=null){
-                            rs2.close();
-                        }
-                    }
-                }
-                tabMode3.addRow(new Object[]{"","Total Aktiva ",df2.format(aktiva),""});
-                tabMode3.addRow(data);
-            } catch (Exception e) {
-                System.out.println("Notif Aktiva 1 : "+e);
-            } finally{
-                if(rs!=null){
-                    rs.close();
-                }
-            }
-
-            try {
-                saldoawal=0;debkret=0;saldoakhir=0;
+                aktiva=tampilAkun(tabMode3,"","0","N","D","");
+                tabMode3.addRow(new Object[]{"","Total Aktiva ",Valid.SetAngka(aktiva),""});
+                tabMode3.addRow(new Object[]{"","","",""});
                 tabMode3.addRow(new Object[]{"Pasiva :","","",""});
                 tabMode3.addRow(new Object[]{"","Nama Rekening","Saldo Akhir",""});
-                rs=koneksi.prepareStatement(
-                    "select rekening.kd_rek, rekening.nm_rek, "+
-                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
-                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
-                    "from rekening where rekening.level='0' and rekening.tipe='N' and rekening.balance='K' order by rekening.kd_rek").executeQuery();
-                while(rs.next()){
-                    saldoawal=rs.getDouble("saldo_awal");
-                    debkret=rs.getDouble("debkret");
-                    saldoakhir=saldoawal+debkret;
-                    pasiva=pasiva+saldoakhir;
-                    tabMode3.addRow(new Object[]{"",rs.getString(1)+" "+rs.getString(2),"  "+df2.format(saldoakhir),rs.getString(1)});
-                    try {
-                        rs2=koneksi.prepareStatement(
-                            "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
-                            "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
-                            " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                            " where subrekening.kd_rek='"+rs.getString(1)+"' and rekening.level='1' and "+
-                            "rekening.tipe='N' and rekening.balance='K' order by rekening.kd_rek").executeQuery();
-                        while(rs2.next()){
-                            saldoawal=rs2.getDouble("saldo_awal");
-                            debkret=rs2.getDouble("debkret");
-                            saldoakhir=saldoawal+debkret;
-                            pasiva=pasiva+saldoakhir;
-                            tabMode3.addRow(new Object[]{""," "+rs2.getString(1)+" "+rs2.getString(2),"  "+df2.format(saldoakhir),rs2.getString(1)});
-                            try {
-                                rs3=koneksi.prepareStatement(
-                                    "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
-                                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
-                                    " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                    " where subrekening.kd_rek='"+rs2.getString(1)+"' and rekening.level='1' and "+
-                                    "rekening.tipe='N' and rekening.balance='K' order by rekening.kd_rek").executeQuery();
-                                while(rs3.next()){
-                                    saldoawal=rs3.getDouble("saldo_awal");
-                                    debkret=rs3.getDouble("debkret");
-                                    saldoakhir=saldoawal+debkret;
-                                    pasiva=pasiva+saldoakhir;
-                                    tabMode3.addRow(new Object[]{"","  "+rs3.getString(1)+" "+rs3.getString(2),"  "+df2.format(saldoakhir),rs3.getString(1)});
-                                    try {
-                                        rs4=koneksi.prepareStatement(
-                                            "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
-                                            "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
-                                            " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                            " where subrekening.kd_rek='"+rs3.getString(1)+"' and rekening.level='1' and "+
-                                            "rekening.tipe='N' and rekening.balance='K' order by rekening.kd_rek").executeQuery();
-                                        while(rs4.next()){
-                                            saldoawal=rs4.getDouble("saldo_awal");
-                                            debkret=rs4.getDouble("debkret");
-                                            saldoakhir=saldoawal+debkret;
-                                            pasiva=pasiva+saldoakhir;
-                                            tabMode3.addRow(new Object[]{"","   "+rs4.getString(1)+" "+rs4.getString(2),"  "+df2.format(saldoakhir),rs4.getString(1)});
-                                            try {
-                                                rs5=koneksi.prepareStatement(
-                                                    "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
-                                                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
-                                                    " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                                    " where subrekening.kd_rek='"+rs4.getString(1)+"' and rekening.level='1' and "+
-                                                    "rekening.tipe='N' and rekening.balance='K' order by rekening.kd_rek").executeQuery();
-                                                while(rs5.next()){
-                                                    saldoawal=rs5.getDouble("saldo_awal");
-                                                    debkret=rs5.getDouble("debkret");
-                                                    saldoakhir=saldoawal+debkret;
-                                                    pasiva=pasiva+saldoakhir;
-                                                    tabMode3.addRow(new Object[]{"","    "+rs5.getString(1)+" "+rs5.getString(2),"  "+df2.format(saldoakhir),rs5.getString(1)});
-                                                    try {
-                                                        rs6=koneksi.prepareStatement(
-                                                            "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
-                                                            "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
-                                                            " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                                            " where subrekening.kd_rek='"+rs5.getString(1)+"' and rekening.level='1' and "+
-                                                            "rekening.tipe='N' and rekening.balance='K' order by rekening.kd_rek").executeQuery();
-                                                        while(rs6.next()){
-                                                            saldoawal=rs6.getDouble("saldo_awal");
-                                                            debkret=rs6.getDouble("debkret");
-                                                            saldoakhir=saldoawal+debkret;
-                                                            pasiva=pasiva+saldoakhir;
-                                                            tabMode3.addRow(new Object[]{"","     "+rs6.getString(1)+" "+rs6.getString(2),"  "+df2.format(saldoakhir),rs6.getString(1)});
-                                                            try {
-                                                                rs7=koneksi.prepareStatement(
-                                                                    "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
-                                                                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
-                                                                    " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                                                    " where subrekening.kd_rek='"+rs6.getString(1)+"' and rekening.level='1' and "+
-                                                                    "rekening.tipe='N' and rekening.balance='K' order by rekening.kd_rek").executeQuery();
-                                                                while(rs7.next()){
-                                                                    saldoawal=rs7.getDouble("saldo_awal");
-                                                                    debkret=rs7.getDouble("debkret");
-                                                                    saldoakhir=saldoawal+debkret;
-                                                                    pasiva=pasiva+saldoakhir;
-                                                                    tabMode3.addRow(new Object[]{"","      "+rs7.getString(1)+" "+rs7.getString(2),"  "+df2.format(saldoakhir),rs7.getString(1)});
-                                                                    try {
-                                                                        rs8=koneksi.prepareStatement(
-                                                                            "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
-                                                                            "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
-                                                                            " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                                                            " where subrekening.kd_rek='"+rs7.getString(1)+"' and rekening.level='1' and "+
-                                                                            "rekening.tipe='N' and rekening.balance='K' order by rekening.kd_rek").executeQuery();
-                                                                        while(rs8.next()){
-                                                                            saldoawal=rs8.getDouble("saldo_awal");
-                                                                            debkret=rs8.getDouble("debkret");
-                                                                            saldoakhir=saldoawal+debkret;
-                                                                            pasiva=pasiva+saldoakhir;
-                                                                            tabMode3.addRow(new Object[]{"","       "+rs8.getString(1)+" "+rs8.getString(2),"  "+df2.format(saldoakhir),rs8.getString(1)});
-                                                                            try {
-                                                                                rs9=koneksi.prepareStatement(
-                                                                                    "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
-                                                                                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
-                                                                                    " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                                                                    " where subrekening.kd_rek='"+rs8.getString(1)+"' and rekening.level='1' and "+
-                                                                                    "rekening.tipe='N' and rekening.balance='K' order by rekening.kd_rek").executeQuery();
-                                                                                while(rs9.next()){
-                                                                                    saldoawal=rs9.getDouble("saldo_awal");
-                                                                                    debkret=rs9.getDouble("debkret");
-                                                                                    saldoakhir=saldoawal+debkret;
-                                                                                    pasiva=pasiva+saldoakhir;
-                                                                                    tabMode3.addRow(new Object[]{"","        "+rs9.getString(1)+" "+rs9.getString(2),"  "+df2.format(saldoakhir),rs9.getString(1)});
-                                                                                    try {
-                                                                                        rs10=koneksi.prepareStatement(
-                                                                                            "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
-                                                                                            "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
-                                                                                            " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                                                                            " where subrekening.kd_rek='"+rs9.getString(1)+"' and rekening.level='1' and "+
-                                                                                            "rekening.tipe='N' and rekening.balance='K' order by rekening.kd_rek").executeQuery();
-                                                                                        while(rs10.next()){
-                                                                                            saldoawal=rs10.getDouble("saldo_awal");
-                                                                                            debkret=rs10.getDouble("debkret");
-                                                                                            saldoakhir=saldoawal+debkret;
-                                                                                            pasiva=pasiva+saldoakhir;
-                                                                                            tabMode3.addRow(new Object[]{"","         "+rs10.getString(1)+" "+rs10.getString(2),"  "+df2.format(saldoakhir),rs10.getString(1)});
-                                                                                            try {
-                                                                                                rs11=koneksi.prepareStatement(
-                                                                                                    "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
-                                                                                                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
-                                                                                                    " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                                                                                    " where subrekening.kd_rek='"+rs10.getString(1)+"' and rekening.level='1' and "+
-                                                                                                    "rekening.tipe='N' and rekening.balance='K' order by rekening.kd_rek").executeQuery();
-                                                                                                while(rs11.next()){
-                                                                                                    saldoawal=rs11.getDouble("saldo_awal");
-                                                                                                    debkret=rs11.getDouble("debkret");
-                                                                                                    saldoakhir=saldoawal+debkret;
-                                                                                                    pasiva=pasiva+saldoakhir;
-                                                                                                    tabMode3.addRow(new Object[]{"","          "+rs11.getString(1)+" "+rs11.getString(2),"  "+df2.format(saldoakhir),rs11.getString(1)});
-                                                                                                    try {
-                                                                                                        rs12=koneksi.prepareStatement(
-                                                                                                            "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                                            "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
-                                                                                                            "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
-                                                                                                            " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                                                                                            " where subrekening.kd_rek='"+rs11.getString(1)+"' and rekening.level='1' and "+
-                                                                                                            "rekening.tipe='N' and rekening.balance='K' order by rekening.kd_rek").executeQuery();
-                                                                                                        while(rs12.next()){
-                                                                                                            saldoawal=rs12.getDouble("saldo_awal");
-                                                                                                            debkret=rs12.getDouble("debkret");
-                                                                                                            saldoakhir=saldoawal+debkret;
-                                                                                                            pasiva=pasiva+saldoakhir;
-                                                                                                            tabMode3.addRow(new Object[]{"","           "+rs12.getString(1)+" "+rs12.getString(2),"  "+df2.format(saldoakhir),rs12.getString(1)});
-                                                                                                            try {
-                                                                                                                rs13=koneksi.prepareStatement(
-                                                                                                                    "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+
-                                                                                                                    "IFNULL((select sum(rekeningtahun.saldo_awal) from rekeningtahun where rekeningtahun.kd_rek=rekening.kd_rek and rekeningtahun.thn='"+thnAkhir+"'),0) as saldo_awal, "+
-                                                                                                                    "IFNULL((select sum(detailjurnal.kredit)-sum(detailjurnal.debet) from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where detailjurnal.kd_rek=rekening.kd_rek and jurnal.tgl_jurnal between '"+thnAkhir+"-01-01' and '"+tglAkhir+"'),0) as debkret "+
-                                                                                                                    " from rekening inner join subrekening on rekening.kd_rek=subrekening.kd_rek2 "+
-                                                                                                                    " where subrekening.kd_rek='"+rs12.getString(1)+"' and rekening.level='1' and "+
-                                                                                                                    "rekening.tipe='N' and rekening.balance='K' order by rekening.kd_rek").executeQuery();
-                                                                                                                while(rs13.next()){
-                                                                                                                    saldoawal=rs13.getDouble("saldo_awal");
-                                                                                                                    debkret=rs13.getDouble("debkret");
-                                                                                                                    saldoakhir=saldoawal+debkret;
-                                                                                                                    pasiva=pasiva+saldoakhir;
-                                                                                                                    tabMode3.addRow(new Object[]{"","            "+rs13.getString(1)+" "+rs13.getString(2),"  "+df2.format(saldoakhir),rs13.getString(1)});
-                                                                                                                }
-                                                                                                            } catch (Exception e) {
-                                                                                                                System.out.println("Notif Pasiva 13 : "+e);
-                                                                                                            } finally{
-                                                                                                                if(rs13!=null){
-                                                                                                                    rs13.close();
-                                                                                                                }
-                                                                                                            }
-                                                                                                        }
-                                                                                                    } catch (Exception e) {
-                                                                                                        System.out.println("Notif Pasiva 12 : "+e);
-                                                                                                    } finally{
-                                                                                                        if(rs12!=null){
-                                                                                                            rs12.close();
-                                                                                                        }
-                                                                                                    }
-                                                                                                }
-                                                                                            } catch (Exception e) {
-                                                                                                System.out.println("Notif Pasiva 11 : "+e);
-                                                                                            } finally{
-                                                                                                if(rs11!=null){
-                                                                                                    rs11.close();
-                                                                                                }
-                                                                                            }
-                                                                                        }
-                                                                                    } catch (Exception e) {
-                                                                                        System.out.println("Notif Pasiva 10 : "+e);
-                                                                                    } finally{
-                                                                                        if(rs10!=null){
-                                                                                            rs10.close();
-                                                                                        }
-                                                                                    }
-                                                                                }
-                                                                            } catch (Exception e) {
-                                                                                System.out.println("Notif Pasiva 9 : "+e);
-                                                                            } finally{
-                                                                                if(rs9!=null){
-                                                                                    rs9.close();
-                                                                                }
-                                                                            }
-                                                                        }
-                                                                    } catch (Exception e) {
-                                                                        System.out.println("Notif Pasiva 8 : "+e);
-                                                                    } finally{
-                                                                        if(rs8!=null){
-                                                                            rs8.close();
-                                                                        }
-                                                                    }
-                                                                }
-                                                            } catch (Exception e) {
-                                                                System.out.println("Notif Pasiva 7 : "+e);
-                                                            } finally{
-                                                                if(rs7!=null){
-                                                                    rs7.close();
-                                                                }
-                                                            }
-                                                        }
-                                                    } catch (Exception e) {
-                                                        System.out.println("Notif Pasiva 6 : "+e);
-                                                    } finally{
-                                                        if(rs6!=null){
-                                                            rs6.close();
-                                                        }
-                                                    }
-                                                }
-                                            } catch (Exception e) {
-                                                System.out.println("Notif Pasiva 5 : "+e);
-                                            } finally{
-                                                if(rs5!=null){
-                                                    rs5.close();
-                                                }
-                                            }
-                                        }
-                                    } catch (Exception e) {
-                                        System.out.println("Notif Pasiva 4 : "+e);
-                                    } finally{
-                                        if(rs4!=null){
-                                            rs4.close();
-                                        }
-                                    }
-                                }
-                            } catch (Exception e) {
-                                System.out.println("Notif Pasiva 3 : "+e);
-                            } finally{
-                                if(rs3!=null){
-                                    rs3.close();
-                                }
-                            }
-                        }
-                    } catch (Exception e) {
-                        System.out.println("Notif Pasiva 2 : "+e);
-                    } finally{
-                        if(rs2!=null){
-                            rs2.close();
-                        }
-                    }
-                }
-                tabMode3.addRow(new Object[]{"","Total Pasiva : Pasiva + Modal Akhir",df2.format(pasiva+modal+labatahun),""});
-                tabMode3.addRow(data);
+                pasiva=tampilAkun(tabMode3,"","0","N","K","");
+                tabMode3.addRow(new Object[]{"","Total Pasiva : Pasiva + Modal Akhir",Valid.SetAngka(pasiva+modal+labatahun),""});
+                tabMode3.addRow(new Object[]{"","","",""});
             } catch (Exception e) {
-                System.out.println("Notif Pasiva 1 : "+e);
+                System.out.println("Notifikasi : "+e);
             } finally{
                 if(rs!=null){
                     rs.close();
                 }
+                if(ps!=null){
+                    ps.close();
+                }
+                kodeakun=null;
+                namaakun=null;
+                tipeakun=null;
+                balanceakun=null;
+                levelakun=null;
+                indukakun=null;
+                saldoperiode=null;
+                saldotahun=null;
             }
         } catch (Exception e) {
             System.out.println("Notifikasi : "+e);
         }
     }
-    
+
+    private double tampilAkun(DefaultTableModel model,String induk,String level,String tipe,String balance,String spasi){
+        double total=0,saldo;
+        for(int x=0;x<jumlah;x++){
+            if(levelakun[x].equals(level)&&tipeakun[x].equals(tipe)&&(tipe.equals("M")||balanceakun[x].equals(balance))&&(level.equals("0")||indukakun[x].equals(induk))){
+                if(tipe.equals("R")){
+                    saldo=saldoperiode[x];
+                }else{
+                    saldo=saldotahun[x];
+                }
+                model.addRow(new Object[]{"",spasi+kodeakun[x]+" "+namaakun[x],"  "+Valid.SetAngka(saldo),kodeakun[x]});
+                total=total+saldo+tampilAkun(model,kodeakun[x],"1",tipe,balance,spasi+" ");
+            }
+        }
+        return total;
+    }
     
     public void isCek(){
         BtnPrint.setEnabled(akses.getkeuangan());

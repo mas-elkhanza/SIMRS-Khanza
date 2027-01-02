@@ -859,12 +859,12 @@ public class InventorySuplier extends javax.swing.JDialog {
                                 " select datasuplier.kode_suplier, datasuplier.nama_suplier, "+
                                 " datasuplier.alamat,datasuplier.kota, datasuplier.no_telp,"+
                                 " datasuplier.nama_bank,datasuplier.rekening from datasuplier "+
-                                " where datasuplier.kode_suplier like '%"+TCari.getText().trim()+"%' or "+
-                                " datasuplier.nama_suplier like '%"+TCari.getText().trim()+"%' or "+
-                                " datasuplier.alamat like '%"+TCari.getText().trim()+"%' or "+
-                                " datasuplier.kota like '%"+TCari.getText().trim()+"%' or "+
-                                " datasuplier.nama_bank like '%"+TCari.getText().trim()+"%' or "+
-                                " datasuplier.no_telp like '%"+TCari.getText().trim()+"%' order by datasuplier.kode_suplier",param);            
+                                " where datasuplier.kode_suplier like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " datasuplier.nama_suplier like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " datasuplier.alamat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " datasuplier.kota like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " datasuplier.nama_bank like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " datasuplier.no_telp like '%"+Valid.SetCari(TCari.getText().trim())+"%' order by datasuplier.kode_suplier",param);            
                         break;
                 }
             }catch(Exception e){

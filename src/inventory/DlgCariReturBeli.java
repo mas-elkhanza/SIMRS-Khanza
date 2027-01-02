@@ -1245,10 +1245,10 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                 "inner join detreturbeli on returbeli.no_retur_beli=detreturbeli.no_retur_beli inner join databarang on detreturbeli.kode_brng=databarang.kode_brng "+
                 "inner join kodesatuan on detreturbeli.kode_sat=kodesatuan.kode_sat inner join datasuplier on returbeli.kode_suplier=datasuplier.kode_suplier "+
                 "where "+tanggal+noret+ptg+sat+bar+(TCari.getText().trim().equals("")?"":
-                "and (returbeli.no_retur_beli like '%"+TCari.getText()+"%' or returbeli.nip like '%"+TCari.getText()+"%' or petugas.nama like '%"+TCari.getText()+"%' or "+
-                "detreturbeli.kode_brng like '%"+TCari.getText()+"%' or databarang.nama_brng like '%"+TCari.getText()+"%' or returbeli.kode_suplier like '%"+TCari.getText()+"%' or "+
-                "bangsal.nm_bangsal like '%"+TCari.getText()+"%' or datasuplier.nama_suplier like '%"+TCari.getText()+"%' or detreturbeli.no_faktur like '%"+TCari.getText()+"%' or "+
-                "detreturbeli.no_batch like '%"+TCari.getText()+"%' or kodesatuan.satuan like '%"+TCari.getText()+"%' or detreturbeli.kode_sat like '%"+TCari.getText()+"%') ")+
+                "and (returbeli.no_retur_beli like '%"+Valid.SetCari(TCari.getText())+"%' or returbeli.nip like '%"+Valid.SetCari(TCari.getText())+"%' or petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                "detreturbeli.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or databarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or returbeli.kode_suplier like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                "bangsal.nm_bangsal like '%"+Valid.SetCari(TCari.getText())+"%' or datasuplier.nama_suplier like '%"+Valid.SetCari(TCari.getText())+"%' or detreturbeli.no_faktur like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                "detreturbeli.no_batch like '%"+Valid.SetCari(TCari.getText())+"%' or kodesatuan.satuan like '%"+Valid.SetCari(TCari.getText())+"%' or detreturbeli.kode_sat like '%"+Valid.SetCari(TCari.getText())+"%') ")+
                 "group by returbeli.no_retur_beli order by returbeli.tgl_retur,returbeli.no_retur_beli "
             );
             try {
@@ -1264,9 +1264,9 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                             "detreturbeli.total,detreturbeli.no_batch from detreturbeli inner join databarang on detreturbeli.kode_brng=databarang.kode_brng "+
                             "inner join kodesatuan on detreturbeli.kode_sat=kodesatuan.kode_sat "+
                             "where detreturbeli.no_retur_beli='"+rs.getString(1)+"' "+sat+bar+nofak+
-                            (TCari.getText().trim().equals("")?"":"and (detreturbeli.kode_brng like '%"+TCari.getText()+"%' or databarang.nama_brng like '%"+TCari.getText()+"%' or "+
-                            "detreturbeli.no_faktur like '%"+TCari.getText()+"%' or detreturbeli.no_batch like '%"+TCari.getText()+"%' or detreturbeli.kode_sat like '%"+TCari.getText()+"%' or "+
-                            "kodesatuan.satuan like '%"+TCari.getText()+"%')")+" order by detreturbeli.kode_brng");
+                            (TCari.getText().trim().equals("")?"":"and (detreturbeli.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or databarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                            "detreturbeli.no_faktur like '%"+Valid.SetCari(TCari.getText())+"%' or detreturbeli.no_batch like '%"+Valid.SetCari(TCari.getText())+"%' or detreturbeli.kode_sat like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                            "kodesatuan.satuan like '%"+Valid.SetCari(TCari.getText())+"%')")+" order by detreturbeli.kode_brng");
                     try {
                         subtotal=0;
                         int no=1;
