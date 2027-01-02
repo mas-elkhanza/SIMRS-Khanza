@@ -102,8 +102,8 @@ public final class InventorySuhuPenyimpananObat extends javax.swing.JDialog {
         tbObat.setDefaultRenderer(Object.class, new WarnaTable());
 
         Tempat.setDocument(new batasInput((int)40).getKata(Tempat));
-        Suhu.setDocument(new batasInput((byte)5).getKata(Suhu));
-        Kelembapan.setDocument(new batasInput((byte)5).getKata(Kelembapan));
+        Suhu.setDocument(new batasInput((byte)5).getOnlyAngka(Suhu));
+        Kelembapan.setDocument(new batasInput((byte)5).getOnlyAngka(Kelembapan));
         Keterangan.setDocument(new batasInput((int)70).getKata(Keterangan));
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
         
