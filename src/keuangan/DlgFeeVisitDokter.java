@@ -123,38 +123,6 @@ public class DlgFeeVisitDokter extends javax.swing.JDialog {
         
         kddokter.setDocument(new batasInput((byte)10).getKata(kddokter));
                 
-        try {            
-            pskamar=koneksi.prepareStatement(
-                    "select kamar_inap.no_rawat,pasien.nm_pasien,penjab.png_jawab,kamar_inap.kd_kamar,bangsal.kd_bangsal,bangsal.nm_bangsal,kamar_inap.tgl_masuk,kamar_inap.tgl_keluar "+
-                    "from kamar_inap inner join kamar inner join bangsal inner join reg_periksa inner join pasien inner join penjab on kamar_inap.no_rawat=reg_periksa.no_rawat and "+
-                    "reg_periksa.no_rkm_medis=pasien.no_rkm_medis and reg_periksa.kd_pj=penjab.kd_pj and kamar_inap.kd_kamar=kamar.kd_kamar and kamar.kd_bangsal=bangsal.kd_bangsal "+
-                    "where kamar_inap.tgl_keluar between ? and ? and kamar_inap.tgl_keluar<>'0000-00-00' group by kamar_inap.kd_kamar, kamar_inap.no_rawat");
-            psvisit=koneksi.prepareStatement(
-                    "select count(rawat_inap_dr.kd_jenis_prw) as jml,"+
-                    "sum(rawat_inap_dr.bhp)as bhp,"+
-                    "sum(rawat_inap_dr.material)as material,"+
-                    "rawat_inap_dr.biaya_rawat as tarif,"+
-                    "sum(rawat_inap_dr.tarif_tindakandr)as bayardokter,"+
-                    "sum(rawat_inap_dr.biaya_rawat) as totalbiaya  "+
-                    "from rawat_inap_dr inner join jns_perawatan_inap "+
-                    "on jns_perawatan_inap.kd_jenis_prw=rawat_inap_dr.kd_jenis_prw where "+
-                    "rawat_inap_dr.tarif_tindakandr>0 and rawat_inap_dr.kd_dokter=? "+
-                    "and rawat_inap_dr.no_rawat=? and jns_perawatan_inap.nm_perawatan like '%visit%' ");
-            psbyphone=koneksi.prepareStatement(
-                    "select count(rawat_inap_dr.kd_jenis_prw) as jml,"+
-                    "sum(rawat_inap_dr.bhp)as bhp,"+
-                    "sum(rawat_inap_dr.material)as material,"+
-                    "rawat_inap_dr.biaya_rawat as tarif,"+
-                    "sum(rawat_inap_dr.tarif_tindakandr)as bayardokter,"+
-                    "sum(rawat_inap_dr.biaya_rawat) as totalbiaya  "+
-                    "from rawat_inap_dr inner join jns_perawatan_inap "+
-                    "on jns_perawatan_inap.kd_jenis_prw=rawat_inap_dr.kd_jenis_prw where "+
-                    "rawat_inap_dr.tarif_tindakandr>0 and rawat_inap_dr.kd_dokter=? "+
-                    "and rawat_inap_dr.no_rawat=? and jns_perawatan_inap.nm_perawatan like '%konsul%' "+
-                    "and jns_perawatan_inap.nm_perawatan like '%phone%' ");
-        } catch (SQLException e) {
-            System.out.println(e);
-        }
      
     }
 
@@ -835,53 +803,114 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
     private void prosesCari(){
         Valid.tabelKosong(tabMode);      
         try{  
-            pskamar.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-            pskamar.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-            rskamar=pskamar.executeQuery();
-            i=1;ttljmlvisit=0;ttljmlbyphone=0;ttlvisit=0;ttlbyphone=0;ttlbruto=0;ttljasa=0;ttluangrs=0;
-            while(rskamar.next()){
-                jmlvisit=0;jmlbyphone=0;visit=0;byphone=0;bruto=0;jasa=0;uangrs=0;
+            pskamar=koneksi.prepareStatement(
+                    "select kamar_inap.no_rawat,pasien.nm_pasien,penjab.png_jawab,kamar_inap.kd_kamar,bangsal.kd_bangsal,bangsal.nm_bangsal,kamar_inap.tgl_masuk,kamar_inap.tgl_keluar "+
+                    "from kamar_inap inner join kamar inner join bangsal inner join reg_periksa inner join pasien inner join penjab on kamar_inap.no_rawat=reg_periksa.no_rawat and "+
+                    "reg_periksa.no_rkm_medis=pasien.no_rkm_medis and reg_periksa.kd_pj=penjab.kd_pj and kamar_inap.kd_kamar=kamar.kd_kamar and kamar.kd_bangsal=bangsal.kd_bangsal "+
+                    "where kamar_inap.tgl_keluar between ? and ? and kamar_inap.tgl_keluar<>'0000-00-00' group by kamar_inap.kd_kamar, kamar_inap.no_rawat");
+            try {
+                pskamar.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                pskamar.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                rskamar=pskamar.executeQuery();
+                i=1;ttljmlvisit=0;ttljmlbyphone=0;ttlvisit=0;ttlbyphone=0;ttlbruto=0;ttljasa=0;ttluangrs=0;
+                while(rskamar.next()){
+                    jmlvisit=0;jmlbyphone=0;visit=0;byphone=0;bruto=0;jasa=0;uangrs=0;
                 
-                psvisit.setString(1,kddokter.getText());
-                psvisit.setString(2,rskamar.getString("no_rawat"));
-                rsvisit=psvisit.executeQuery();
-                if(rsvisit.next()){
-                    jmlvisit=rsvisit.getInt("jml");
-                    visit=rsvisit.getDouble("totalbiaya");
-                    tarifvisit=rsvisit.getDouble("tarif");
-                    bruto=rsvisit.getDouble("totalbiaya");
-                    jasa=rsvisit.getDouble("bayardokter");
-                    uangrs=rsvisit.getDouble("material")+rsvisit.getDouble("bhp");
-                }
+                    psvisit=koneksi.prepareStatement(
+                            "select count(rawat_inap_dr.kd_jenis_prw) as jml,"+
+                            "sum(rawat_inap_dr.bhp)as bhp,"+
+                            "sum(rawat_inap_dr.material)as material,"+
+                            "rawat_inap_dr.biaya_rawat as tarif,"+
+                            "sum(rawat_inap_dr.tarif_tindakandr)as bayardokter,"+
+                            "sum(rawat_inap_dr.biaya_rawat) as totalbiaya  "+
+                            "from rawat_inap_dr inner join jns_perawatan_inap "+
+                            "on jns_perawatan_inap.kd_jenis_prw=rawat_inap_dr.kd_jenis_prw where "+
+                            "rawat_inap_dr.tarif_tindakandr>0 and rawat_inap_dr.kd_dokter=? "+
+                            "and rawat_inap_dr.no_rawat=? and jns_perawatan_inap.nm_perawatan like '%visit%' ");
+                    try {
+                        psvisit.setString(1,kddokter.getText());
+                        psvisit.setString(2,rskamar.getString("no_rawat"));
+                        rsvisit=psvisit.executeQuery();
+                        if(rsvisit.next()){
+                            jmlvisit=rsvisit.getInt("jml");
+                            visit=rsvisit.getDouble("totalbiaya");
+                            tarifvisit=rsvisit.getDouble("tarif");
+                            bruto=rsvisit.getDouble("totalbiaya");
+                            jasa=rsvisit.getDouble("bayardokter");
+                            uangrs=rsvisit.getDouble("material")+rsvisit.getDouble("bhp");
+                        }
+                    } catch (Exception e) {
+                        System.out.println("Notif : "+e);
+                    } finally{
+                        if(rsvisit!=null){
+                            rsvisit.close();
+                        }
+                        if(psvisit!=null){
+                            psvisit.close();
+                        }
+                    }
                 
-                psbyphone.setString(1,kddokter.getText());
-                psbyphone.setString(2,rskamar.getString("no_rawat"));
-                rsbyphone=psbyphone.executeQuery();
-                if(rsbyphone.next()){
-                    jmlbyphone=rsbyphone.getInt("jml");
-                    byphone=rsbyphone.getDouble("totalbiaya");
-                    tarifbyphone=rsbyphone.getDouble("tarif");
-                    bruto=bruto+rsbyphone.getDouble("totalbiaya");
-                    jasa=jasa+rsbyphone.getDouble("bayardokter");
-                    uangrs=uangrs+rsbyphone.getDouble("material")+rsbyphone.getDouble("bhp");
-                }
+                    psbyphone=koneksi.prepareStatement(
+                            "select count(rawat_inap_dr.kd_jenis_prw) as jml,"+
+                            "sum(rawat_inap_dr.bhp)as bhp,"+
+                            "sum(rawat_inap_dr.material)as material,"+
+                            "rawat_inap_dr.biaya_rawat as tarif,"+
+                            "sum(rawat_inap_dr.tarif_tindakandr)as bayardokter,"+
+                            "sum(rawat_inap_dr.biaya_rawat) as totalbiaya  "+
+                            "from rawat_inap_dr inner join jns_perawatan_inap "+
+                            "on jns_perawatan_inap.kd_jenis_prw=rawat_inap_dr.kd_jenis_prw where "+
+                            "rawat_inap_dr.tarif_tindakandr>0 and rawat_inap_dr.kd_dokter=? "+
+                            "and rawat_inap_dr.no_rawat=? and jns_perawatan_inap.nm_perawatan like '%konsul%' "+
+                            "and jns_perawatan_inap.nm_perawatan like '%phone%' ");
+                    try {
+                        psbyphone.setString(1,kddokter.getText());
+                        psbyphone.setString(2,rskamar.getString("no_rawat"));
+                        rsbyphone=psbyphone.executeQuery();
+                        if(rsbyphone.next()){
+                            jmlbyphone=rsbyphone.getInt("jml");
+                            byphone=rsbyphone.getDouble("totalbiaya");
+                            tarifbyphone=rsbyphone.getDouble("tarif");
+                            bruto=bruto+rsbyphone.getDouble("totalbiaya");
+                            jasa=jasa+rsbyphone.getDouble("bayardokter");
+                            uangrs=uangrs+rsbyphone.getDouble("material")+rsbyphone.getDouble("bhp");
+                        }
+                    } catch (Exception e) {
+                        System.out.println("Notif : "+e);
+                    } finally{
+                        if(rsbyphone!=null){
+                            rsbyphone.close();
+                        }
+                        if(psbyphone!=null){
+                            psbyphone.close();
+                        }
+                    }
                 
-                if(bruto>0){
-                    tabMode.addRow(new Object[]{
-                        i,rskamar.getString("tgl_masuk"),rskamar.getString("tgl_keluar"),
-                        rskamar.getString("nm_pasien"),rskamar.getString("kd_kamar")+
-                        " "+rskamar.getString("nm_bangsal"),rskamar.getString("png_jawab"),
-                        jmlvisit,jmlbyphone,tarifvisit,tarifbyphone,visit,byphone,bruto,jasa,uangrs
-                    });
+                    if(bruto>0){
+                        tabMode.addRow(new Object[]{
+                            i,rskamar.getString("tgl_masuk"),rskamar.getString("tgl_keluar"),
+                            rskamar.getString("nm_pasien"),rskamar.getString("kd_kamar")+
+                            " "+rskamar.getString("nm_bangsal"),rskamar.getString("png_jawab"),
+                            jmlvisit,jmlbyphone,tarifvisit,tarifbyphone,visit,byphone,bruto,jasa,uangrs
+                        });
+                    }
+                    i++;
+                    ttljmlvisit=ttljmlvisit+jmlvisit;
+                    ttljmlbyphone=ttljmlbyphone+jmlbyphone;
+                    ttlvisit=ttlvisit+visit;
+                    ttlbyphone=ttlbyphone+byphone;
+                    ttlbruto=ttlbruto+bruto;
+                    ttljasa=ttljasa+jasa;
+                    ttluangrs=ttluangrs+uangrs;
                 }
-                i++;
-                ttljmlvisit=ttljmlvisit+jmlvisit;
-                ttljmlbyphone=ttljmlbyphone+jmlbyphone;
-                ttlvisit=ttlvisit+visit;
-                ttlbyphone=ttlbyphone+byphone;
-                ttlbruto=ttlbruto+bruto;
-                ttljasa=ttljasa+jasa;
-                ttluangrs=ttluangrs+uangrs;
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rskamar!=null){
+                    rskamar.close();
+                }
+                if(pskamar!=null){
+                    pskamar.close();
+                }
             }
             
             if(ttlbruto>0){
@@ -929,19 +958,6 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
     @Override
     public void dispose() {
         executor.shutdownNow();
-        try {
-            if(pskamar!=null){
-                pskamar.close();
-            }
-            if(psvisit!=null){
-                psvisit.close();
-            }
-            if(psbyphone!=null){
-                psbyphone.close();
-            }
-        } catch (Exception e) {
-            System.out.println("Notifikasi : "+e);
-        }
         super.dispose();
     }
 }

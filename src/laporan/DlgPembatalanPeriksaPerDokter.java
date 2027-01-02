@@ -752,6 +752,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             System.out.println("Notifikasi : "+e);
         }finally {
             if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
+            if (myObj != null) try { myObj.close(); } catch (Exception e) {}
             response = null;
             root = null;
         }

@@ -112,18 +112,6 @@ public class DlgFeePeriksaRalan extends javax.swing.JDialog {
         
         kddokter.setDocument(new batasInput((byte)10).getKata(kddokter));
                 
-        try {        
-            pspasien=koneksi.prepareStatement(
-                    "select rawat_jl_dr.no_rawat,reg_periksa.tgl_registrasi,pasien.nm_pasien,penjab.png_jawab,"+
-                    "rawat_jl_dr.bhp,rawat_jl_dr.material,rawat_jl_dr.biaya_rawat,rawat_jl_dr.tarif_tindakandr "+
-                    "from rawat_jl_dr inner join reg_periksa inner join pasien inner join jns_perawatan "+
-                    "inner join penjab on rawat_jl_dr.no_rawat=reg_periksa.no_rawat "+
-                    "and reg_periksa.no_rkm_medis=pasien.no_rkm_medis and jns_perawatan.kd_jenis_prw=rawat_jl_dr.kd_jenis_prw "+
-                    "and reg_periksa.kd_pj=penjab.kd_pj where rawat_jl_dr.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? "+
-                    "and rawat_jl_dr.tarif_tindakandr>0 and jns_perawatan.nm_perawatan like '%riksa%'");            
-        } catch (Exception e) {
-            System.out.println(e);
-        }
      
     }
 
@@ -712,25 +700,44 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
     private void prosesCari(){
         Valid.tabelKosong(tabMode);      
         try{  
-            pspasien.setString(1,kddokter.getText());
-            pspasien.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-            pspasien.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-            rspasien=pspasien.executeQuery();
-            i=1;
-            ttlbiaya=0;ttljm=0;ttlrs=0;
-            while(rspasien.next()){
-                ttlbiaya=ttlbiaya+rspasien.getDouble("biaya_rawat");
-                ttljm=ttljm+rspasien.getDouble("tarif_tindakandr");
-                ttlrs=ttlrs+(rspasien.getDouble("bhp")+rspasien.getDouble("material"));
-                tabMode.addRow(new Object[]{
-                    i,rspasien.getString("tgl_registrasi"),
-                    rspasien.getString("nm_pasien"),
-                    rspasien.getString("png_jawab"),
-                    rspasien.getDouble("biaya_rawat"),
-                    rspasien.getDouble("tarif_tindakandr"),
-                    (rspasien.getDouble("bhp")+rspasien.getDouble("material"))
-                });
-                i++;
+            pspasien=koneksi.prepareStatement(
+                    "select rawat_jl_dr.no_rawat,reg_periksa.tgl_registrasi,pasien.nm_pasien,penjab.png_jawab,"+
+                    "rawat_jl_dr.bhp,rawat_jl_dr.material,rawat_jl_dr.biaya_rawat,rawat_jl_dr.tarif_tindakandr "+
+                    "from rawat_jl_dr inner join reg_periksa inner join pasien inner join jns_perawatan "+
+                    "inner join penjab on rawat_jl_dr.no_rawat=reg_periksa.no_rawat "+
+                    "and reg_periksa.no_rkm_medis=pasien.no_rkm_medis and jns_perawatan.kd_jenis_prw=rawat_jl_dr.kd_jenis_prw "+
+                    "and reg_periksa.kd_pj=penjab.kd_pj where rawat_jl_dr.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? "+
+                    "and rawat_jl_dr.tarif_tindakandr>0 and jns_perawatan.nm_perawatan like '%riksa%'");
+            try {
+                pspasien.setString(1,kddokter.getText());
+                pspasien.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                pspasien.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                rspasien=pspasien.executeQuery();
+                i=1;
+                ttlbiaya=0;ttljm=0;ttlrs=0;
+                while(rspasien.next()){
+                    ttlbiaya=ttlbiaya+rspasien.getDouble("biaya_rawat");
+                    ttljm=ttljm+rspasien.getDouble("tarif_tindakandr");
+                    ttlrs=ttlrs+(rspasien.getDouble("bhp")+rspasien.getDouble("material"));
+                    tabMode.addRow(new Object[]{
+                        i,rspasien.getString("tgl_registrasi"),
+                        rspasien.getString("nm_pasien"),
+                        rspasien.getString("png_jawab"),
+                        rspasien.getDouble("biaya_rawat"),
+                        rspasien.getDouble("tarif_tindakandr"),
+                        (rspasien.getDouble("bhp")+rspasien.getDouble("material"))
+                    });
+                    i++;
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rspasien!=null){
+                    rspasien.close();
+                }
+                if(pspasien!=null){
+                    pspasien.close();
+                }
             }
             if(ttlbiaya>0){
                 tabMode.addRow(new Object[]{
@@ -776,13 +783,6 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
     @Override
     public void dispose() {
         executor.shutdownNow();
-        try {
-            if(pspasien!=null){
-                pspasien.close();
-            }
-        } catch (Exception e) {
-            System.out.println("Notifikasi : "+e);
-        }
         super.dispose();
     }
     

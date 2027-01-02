@@ -116,19 +116,6 @@ public final class DlgDkkPenyakitTidakMenularRalan extends javax.swing.JDialog {
         tbBangsal.setDefaultRenderer(Object.class, new WarnaTable());
 
         TKd.setDocument(new batasInput((byte)20).getKata(TKd));
-        try {
-            ps=koneksi.prepareStatement("select diagnosa_pasien.kd_penyakit,SUBSTRING(penyakit.nm_penyakit,1,80) as nm_penyakit from diagnosa_pasien inner join penyakit "+
-                    "inner join reg_periksa on diagnosa_pasien.kd_penyakit=penyakit.kd_penyakit and reg_periksa.no_rawat=diagnosa_pasien.no_rawat "+
-                    "where diagnosa_pasien.status='Ralan' and diagnosa_pasien.prioritas='1'  and reg_periksa.tgl_registrasi between ? and ? and left(upper(diagnosa_pasien.kd_penyakit),1)<>'A' and "+
-                    "diagnosa_pasien.status='Ralan' and diagnosa_pasien.prioritas='1'  and reg_periksa.tgl_registrasi between ? and ? and left(upper(diagnosa_pasien.kd_penyakit),1)<>'B' and "+
-                    "diagnosa_pasien.status='Ralan' and diagnosa_pasien.prioritas='1'  and reg_periksa.tgl_registrasi between ? and ? and left(upper(diagnosa_pasien.kd_penyakit),1)<>'-' group by diagnosa_pasien.kd_penyakit ");
-            ps2=koneksi.prepareStatement("select concat(reg_periksa.umurdaftar,' ',reg_periksa.sttsumur) as umur,pasien.jk,pasien.no_rkm_medis,pasien_mati.no_rkm_medis is not null as mati from pasien inner join reg_periksa inner join diagnosa_pasien "+
-                    "on pasien.no_rkm_medis=reg_periksa.no_rkm_medis and reg_periksa.no_rawat=diagnosa_pasien.no_rawat left join pasien_mati on pasien_mati.no_rkm_medis=pasien.no_rkm_medis where "+
-                    "diagnosa_pasien.status='Ralan' and diagnosa_pasien.prioritas='1' and reg_periksa.tgl_registrasi between ? and ? and diagnosa_pasien.kd_penyakit=? "+
-                    "group by diagnosa_pasien.no_rawat");
-        } catch (Exception e) {
-            System.out.println(e);
-        }
     }    
 
     /** This method is called from within the constructor to
@@ -688,116 +675,147 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
         try{   
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR)); 
             Valid.tabelKosong(tabMode);    
-            ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-            ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-            ps.setString(3,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-            ps.setString(4,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-            ps.setString(5,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-            ps.setString(6,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-            rs=ps.executeQuery();
-            i=1;
-            tkr1l=0;tkr1p=0;tth1s4l=0;tth1s4p=0;tth5s14l=0;tth5s14p=0;tth15s44l=0;tth15S44p=0;tth45s64l=0;
-            tth45s64p=0;tth65plusl=0;tth65plusp=0;ttotall=0;ttotalp=0;ttotaljml=0;tmatil=0;tmatip=0;
-            while(rs.next()){
-                kr1l=0;kr1p=0;th1s4l=0;th1s4p=0;th5s14l=0;th5s14p=0;th15s44l=0;th15S44p=0;th45s64l=0;th45s64p=0;th65plusl=0;th65plusp=0;totall=0;totalp=0;totaljml=0;matil=0;matip=0;
-                ps2.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-                ps2.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-                ps2.setString(3,rs.getString("kd_penyakit"));
-                rs2=ps2.executeQuery();
-                while(rs2.next()){   
-                    mati=rs2.getInt("mati");
-                    switch (rs2.getString("jk")) {
-                        case "L":
-                            matil=matil+mati;
-                            tmatil=tmatil+mati;
-                            break;
-                        case "P": 
-                            matip=matip+mati;
-                            tmatip=tmatip+mati;
-                            break;
-                    }
+            ps=koneksi.prepareStatement("select diagnosa_pasien.kd_penyakit,SUBSTRING(penyakit.nm_penyakit,1,80) as nm_penyakit from diagnosa_pasien inner join penyakit "+
+                    "inner join reg_periksa on diagnosa_pasien.kd_penyakit=penyakit.kd_penyakit and reg_periksa.no_rawat=diagnosa_pasien.no_rawat "+
+                    "where diagnosa_pasien.status='Ralan' and diagnosa_pasien.prioritas='1'  and reg_periksa.tgl_registrasi between ? and ? and left(upper(diagnosa_pasien.kd_penyakit),1)<>'A' and "+
+                    "diagnosa_pasien.status='Ralan' and diagnosa_pasien.prioritas='1'  and reg_periksa.tgl_registrasi between ? and ? and left(upper(diagnosa_pasien.kd_penyakit),1)<>'B' and "+
+                    "diagnosa_pasien.status='Ralan' and diagnosa_pasien.prioritas='1'  and reg_periksa.tgl_registrasi between ? and ? and left(upper(diagnosa_pasien.kd_penyakit),1)<>'-' group by diagnosa_pasien.kd_penyakit ");
+            try {
+                ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                ps.setString(3,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                ps.setString(4,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                ps.setString(5,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                ps.setString(6,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                rs=ps.executeQuery();
+                i=1;
+                tkr1l=0;tkr1p=0;tth1s4l=0;tth1s4p=0;tth5s14l=0;tth5s14p=0;tth15s44l=0;tth15S44p=0;tth45s64l=0;
+                tth45s64p=0;tth65plusl=0;tth65plusp=0;ttotall=0;ttotalp=0;ttotaljml=0;tmatil=0;tmatip=0;
+                while(rs.next()){
+                    kr1l=0;kr1p=0;th1s4l=0;th1s4p=0;th5s14l=0;th5s14p=0;th15s44l=0;th15S44p=0;th45s64l=0;th45s64p=0;th65plusl=0;th65plusp=0;totall=0;totalp=0;totaljml=0;matil=0;matip=0;
+                    ps2=koneksi.prepareStatement("select concat(reg_periksa.umurdaftar,' ',reg_periksa.sttsumur) as umur,pasien.jk,pasien.no_rkm_medis,pasien_mati.no_rkm_medis is not null as mati from pasien inner join reg_periksa inner join diagnosa_pasien "+
+                            "on pasien.no_rkm_medis=reg_periksa.no_rkm_medis and reg_periksa.no_rawat=diagnosa_pasien.no_rawat left join pasien_mati on pasien_mati.no_rkm_medis=pasien.no_rkm_medis where "+
+                            "diagnosa_pasien.status='Ralan' and diagnosa_pasien.prioritas='1' and reg_periksa.tgl_registrasi between ? and ? and diagnosa_pasien.kd_penyakit=? "+
+                            "group by diagnosa_pasien.no_rawat");
+                    try {
+                        ps2.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                        ps2.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                        ps2.setString(3,rs.getString("kd_penyakit"));
+                        rs2=ps2.executeQuery();
+                        while(rs2.next()){   
+                            mati=rs2.getInt("mati");
+                            switch (rs2.getString("jk")) {
+                                case "L":
+                                    matil=matil+mati;
+                                    tmatil=tmatil+mati;
+                                    break;
+                                case "P": 
+                                    matip=matip+mati;
+                                    tmatip=tmatip+mati;
+                                    break;
+                            }
                     
-                    if(rs2.getString("umur").contains("Hr")||rs2.getString("umur").contains("Bl")){
-                        switch (rs2.getString("jk")) {
-                            case "L":
-                                kr1l=kr1l+1;
-                                tkr1l=tkr1l+1;
-                                break;
-                            case "P":
-                                kr1p=kr1p+1;
-                                tkr1p=tkr1p+1;
-                                break;
+                            if(rs2.getString("umur").contains("Hr")||rs2.getString("umur").contains("Bl")){
+                                switch (rs2.getString("jk")) {
+                                    case "L":
+                                        kr1l=kr1l+1;
+                                        tkr1l=tkr1l+1;
+                                        break;
+                                    case "P":
+                                        kr1p=kr1p+1;
+                                        tkr1p=tkr1p+1;
+                                        break;
+                                }
+                            }else if(rs2.getString("umur").contains("Th")){
+                                if(Valid.SetAngka(rs2.getString("umur").replaceAll(" Th","").replaceAll("Th","").replaceAll(" ",""))<=4){
+                                    switch (rs2.getString("jk")) {
+                                        case "L":
+                                            th1s4l=th1s4l+1;
+                                            tth1s4l=tth1s4l+1;
+                                            break;
+                                        case "P":
+                                            th1s4p=th1s4p+1;
+                                            tth1s4p=tth1s4p+1;
+                                            break;
+                                    }
+                                }else if(Valid.SetAngka(rs2.getString("umur").replaceAll(" Th","").replaceAll("Th","").replaceAll(" ",""))<=14){
+                                    switch (rs2.getString("jk")) {
+                                        case "L":
+                                            th5s14l=th5s14l+1;
+                                            tth5s14l=tth5s14l+1;
+                                            break;
+                                        case "P":
+                                            th5s14p=th5s14p+1;
+                                            tth5s14p=tth5s14p+1;
+                                            break;
+                                    }
+                                }else if(Valid.SetAngka(rs2.getString("umur").replaceAll(" Th","").replaceAll("Th","").replaceAll(" ",""))<=44){
+                                    switch (rs2.getString("jk")) {
+                                        case "L":
+                                            th15s44l=th15s44l+1;
+                                            tth15s44l=tth15s44l+1;
+                                            break;
+                                        case "P":
+                                            th15S44p=th15S44p+1;
+                                            tth15S44p=tth15S44p+1;
+                                            break;
+                                    }
+                                }else if(Valid.SetAngka(rs2.getString("umur").replaceAll(" Th","").replaceAll("Th","").replaceAll(" ",""))<=64){
+                                    switch (rs2.getString("jk")) {
+                                        case "L":
+                                            th45s64l=th45s64l+1;
+                                            tth45s64l=tth45s64l+1;
+                                            break;
+                                        case "P":
+                                            th45s64p=th45s64p+1;
+                                            tth45s64p=tth45s64p+1;
+                                            break;
+                                    }
+                                }else if(Valid.SetAngka(rs2.getString("umur").replaceAll(" Th","").replaceAll("Th","").replaceAll(" ",""))>64){
+                                    switch (rs2.getString("jk")) {
+                                        case "L":
+                                            th65plusl=th65plusl+1;
+                                            tth65plusl=tth65plusl+1;
+                                            break;
+                                        case "P":
+                                            th65plusp=th65plusp+1;
+                                            tth65plusp=tth65plusp+1;
+                                            break;
+                                    }
+                                }
+                            }
                         }
-                    }else if(rs2.getString("umur").contains("Th")){
-                        if(Valid.SetAngka(rs2.getString("umur").replaceAll(" Th","").replaceAll("Th","").replaceAll(" ",""))<=4){
-                            switch (rs2.getString("jk")) {
-                                case "L":
-                                    th1s4l=th1s4l+1;
-                                    tth1s4l=tth1s4l+1;
-                                    break;
-                                case "P":
-                                    th1s4p=th1s4p+1;
-                                    tth1s4p=tth1s4p+1;
-                                    break;
-                            }
-                        }else if(Valid.SetAngka(rs2.getString("umur").replaceAll(" Th","").replaceAll("Th","").replaceAll(" ",""))<=14){
-                            switch (rs2.getString("jk")) {
-                                case "L":
-                                    th5s14l=th5s14l+1;
-                                    tth5s14l=tth5s14l+1;
-                                    break;
-                                case "P":
-                                    th5s14p=th5s14p+1;
-                                    tth5s14p=tth5s14p+1;
-                                    break;
-                            }
-                        }else if(Valid.SetAngka(rs2.getString("umur").replaceAll(" Th","").replaceAll("Th","").replaceAll(" ",""))<=44){
-                            switch (rs2.getString("jk")) {
-                                case "L":
-                                    th15s44l=th15s44l+1;
-                                    tth15s44l=tth15s44l+1;
-                                    break;
-                                case "P":
-                                    th15S44p=th15S44p+1;
-                                    tth15S44p=tth15S44p+1;
-                                    break;
-                            }
-                        }else if(Valid.SetAngka(rs2.getString("umur").replaceAll(" Th","").replaceAll("Th","").replaceAll(" ",""))<=64){
-                            switch (rs2.getString("jk")) {
-                                case "L":
-                                    th45s64l=th45s64l+1;
-                                    tth45s64l=tth45s64l+1;
-                                    break;
-                                case "P":
-                                    th45s64p=th45s64p+1;
-                                    tth45s64p=tth45s64p+1;
-                                    break;
-                            }
-                        }else if(Valid.SetAngka(rs2.getString("umur").replaceAll(" Th","").replaceAll("Th","").replaceAll(" ",""))>64){
-                            switch (rs2.getString("jk")) {
-                                case "L":
-                                    th65plusl=th65plusl+1;
-                                    tth65plusl=tth65plusl+1;
-                                    break;
-                                case "P":
-                                    th65plusp=th65plusp+1;
-                                    tth65plusp=tth65plusp+1;
-                                    break;
-                            }
+                    } catch (Exception e) {
+                        System.out.println("Notif : "+e);
+                    } finally{
+                        if(rs2!=null){
+                            rs2.close();
+                        }
+                        if(ps2!=null){
+                            ps2.close();
                         }
                     }
+                    totall=kr1l+th1s4l+th5s14l+th15s44l+th45s64l+th65plusl;
+                    totalp=kr1p+th1s4p+th5s14p+th15S44p+th45s64p+th65plusp;
+                    totaljml=totall+totalp;
+                    ttotall=ttotall+kr1l+th1s4l+th5s14l+th15s44l+th45s64l+th65plusl;
+                    ttotalp=ttotalp+kr1p+th1s4p+th5s14p+th15S44p+th45s64p+th65plusp;
+                    ttotaljml=ttotall+ttotalp;
+                    tabMode.addRow(new Object[]{
+                       i,rs.getString("kd_penyakit"),rs.getString("nm_penyakit"),kr1l,kr1p,th1s4l,th1s4p,th5s14l,th5s14p,th15s44l,th15S44p,th45s64l,th45s64p,th65plusl,th65plusp,totall,totalp,totaljml,matil,matip
+                    });
+                    i++;                
+                } 
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
                 }
-                totall=kr1l+th1s4l+th5s14l+th15s44l+th45s64l+th65plusl;
-                totalp=kr1p+th1s4p+th5s14p+th15S44p+th45s64p+th65plusp;
-                totaljml=totall+totalp;
-                ttotall=ttotall+kr1l+th1s4l+th5s14l+th15s44l+th45s64l+th65plusl;
-                ttotalp=ttotalp+kr1p+th1s4p+th5s14p+th15S44p+th45s64p+th65plusp;
-                ttotaljml=ttotall+ttotalp;
-                tabMode.addRow(new Object[]{
-                   i,rs.getString("kd_penyakit"),rs.getString("nm_penyakit"),kr1l,kr1p,th1s4l,th1s4p,th5s14l,th5s14p,th15s44l,th15S44p,th45s64l,th45s64p,th65plusl,th65plusp,totall,totalp,totaljml,matil,matip
-                });
-                i++;                
-            } 
+                if(ps!=null){
+                    ps.close();
+                }
+            }
             tabMode.addRow(new Object[]{
                    "","","RUMAH SAKIT",tkr1l,tkr1p,tth1s4l,tth1s4p,tth5s14l,tth5s14p,tth15s44l,tth15S44p,tth45s64l,tth45s64p,tth65plusl,tth65plusp,ttotall,ttotalp,ttotaljml,tmatil,tmatip
             });
@@ -844,16 +862,6 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
     @Override
     public void dispose() {
         executor.shutdownNow();
-        try {
-            if(ps!=null){
-                ps.close();
-            }
-            if(ps2!=null){
-                ps2.close();
-            }
-        } catch (Exception e) {
-            System.out.println("Notifikasi : "+e);
-        }
         super.dispose();
     }
 }

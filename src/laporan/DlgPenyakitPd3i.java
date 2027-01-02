@@ -92,14 +92,6 @@ public class DlgPenyakitPd3i extends javax.swing.JDialog {
         kdpenyakit.setDocument(new batasInput((byte)30).getKata(kdpenyakit));
         nmpenyakit.setDocument(new batasInput((byte)30).getKata(nmpenyakit)); 
         
-        try {
-            ps=koneksi.prepareStatement("select penyakit.kd_penyakit,penyakit.nm_penyakit,penyakit.ciri_ciri,penyakit.keterangan, "+
-                "kategori_penyakit.nm_kategori,kategori_penyakit.ciri_umum from kategori_penyakit inner join penyakit inner join penyakit_pd3i "+
-                "on penyakit.kd_ktg=kategori_penyakit.kd_ktg and penyakit_pd3i.kd_penyakit=penyakit.kd_penyakit "+
-                "order by penyakit.kd_penyakit");
-        } catch (SQLException e) {
-            System.out.println(e);
-        }
     }
 
     /** This method is called from within the constructor to
@@ -462,14 +454,29 @@ private void btnBangsalKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:even
     private void tampil() {
         Valid.tabelKosong(tabMode);
         try{   
-            rs=ps.executeQuery();
-            while(rs.next()){
-                tabMode.addRow(new Object[]{rs.getString(1),
-                               rs.getString(2),
-                               rs.getString(3),
-                               rs.getString(4),
-                               rs.getString(5),
-                               rs.getString(6)});
+            ps=koneksi.prepareStatement("select penyakit.kd_penyakit,penyakit.nm_penyakit,penyakit.ciri_ciri,penyakit.keterangan, "+
+                    "kategori_penyakit.nm_kategori,kategori_penyakit.ciri_umum from kategori_penyakit inner join penyakit inner join penyakit_pd3i "+
+                    "on penyakit.kd_ktg=kategori_penyakit.kd_ktg and penyakit_pd3i.kd_penyakit=penyakit.kd_penyakit "+
+                    "order by penyakit.kd_penyakit");
+            try {
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    tabMode.addRow(new Object[]{rs.getString(1),
+                                   rs.getString(2),
+                                   rs.getString(3),
+                                   rs.getString(4),
+                                   rs.getString(5),
+                                   rs.getString(6)});
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
             }
         }catch(SQLException e){
             System.out.println("Notifikasi : "+e);
@@ -519,13 +526,6 @@ private void btnBangsalKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:even
     @Override
     public void dispose() {
         executor.shutdownNow();
-        try {
-            if(ps!=null){
-                ps.close();
-            }
-        } catch (Exception e) {
-            System.out.println("Notifikasi : "+e);
-        }
         super.dispose();
     }
 }

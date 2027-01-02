@@ -110,37 +110,6 @@ public class DlgFeeBacaanEKG extends javax.swing.JDialog {
         
         kddokter.setDocument(new batasInput((byte)10).getKata(kddokter));
                 
-        try {            
-            pskamar=koneksi.prepareStatement(
-                    "select kamar_inap.no_rawat,pasien.nm_pasien,penjab.png_jawab,kamar_inap.kd_kamar,bangsal.kd_bangsal,bangsal.nm_bangsal,kamar_inap.tgl_masuk,kamar_inap.tgl_keluar "+
-                    "from kamar_inap inner join kamar inner join bangsal inner join reg_periksa inner join pasien inner join penjab on kamar_inap.no_rawat=reg_periksa.no_rawat and "+
-                    "reg_periksa.no_rkm_medis=pasien.no_rkm_medis and reg_periksa.kd_pj=penjab.kd_pj and kamar_inap.kd_kamar=kamar.kd_kamar and kamar.kd_bangsal=bangsal.kd_bangsal "+
-                    "where kamar_inap.tgl_keluar between ? and ? and kamar_inap.tgl_keluar<>'0000-00-00' group by kamar_inap.no_rawat");
-            psbacaanranap=koneksi.prepareStatement(
-                    "select count(rawat_inap_dr.kd_jenis_prw) as jml,"+
-                    "rawat_inap_dr.tarif_tindakandr as tarif,"+
-                    "sum(rawat_inap_dr.tarif_tindakandr)as bayardokter "+
-                    "from rawat_inap_dr inner join jns_perawatan_inap "+
-                    "on jns_perawatan_inap.kd_jenis_prw=rawat_inap_dr.kd_jenis_prw where "+
-                    "rawat_inap_dr.tarif_tindakandr>0 and rawat_inap_dr.kd_dokter=? "+
-                    "and rawat_inap_dr.no_rawat=? and jns_perawatan_inap.nm_perawatan like '%bacaan%' "+
-                    "and jns_perawatan_inap.nm_perawatan like '%ekg%' ");
-            psbacaanralan=koneksi.prepareStatement(
-                    "select reg_periksa.tgl_registrasi,pasien.nm_pasien,penjab.png_jawab,"+
-                    "count(rawat_jl_dr.kd_jenis_prw) as jml,rawat_jl_dr.tarif_tindakandr as tarif,"+
-                    "sum(rawat_jl_dr.tarif_tindakandr) as bayardokter "+
-                    "from rawat_jl_dr inner join reg_periksa inner join pasien "+
-                    "inner join penjab inner join jns_perawatan  "+
-                    "on rawat_jl_dr.no_rawat=reg_periksa.no_rawat "+
-                    "and jns_perawatan.kd_jenis_prw=rawat_jl_dr.kd_jenis_prw "+
-                    "and reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                    "and reg_periksa.kd_pj=penjab.kd_pj "+
-                    "where rawat_jl_dr.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? "+
-                    "and rawat_jl_dr.tarif_tindakandr>0 and jns_perawatan.nm_perawatan like '%bacaan%' "+
-                    "and jns_perawatan.nm_perawatan like '%ekg%' group by rawat_jl_dr.no_rawat");
-        } catch (Exception e) {
-            System.out.println(e);
-        }
      
     }
 
@@ -740,52 +709,112 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
     private void prosesCari(){
         Valid.tabelKosong(tabMode);      
         try{  
-            pskamar.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-            pskamar.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-            rskamar=pskamar.executeQuery();
-            i=1;ttljmlbacaan=0;ttljasa=0;
-            while(rskamar.next()){
-                jmlbacaan=0;feebacaan=0;jasa=0;
+            pskamar=koneksi.prepareStatement(
+                    "select kamar_inap.no_rawat,pasien.nm_pasien,penjab.png_jawab,kamar_inap.kd_kamar,bangsal.kd_bangsal,bangsal.nm_bangsal,kamar_inap.tgl_masuk,kamar_inap.tgl_keluar "+
+                    "from kamar_inap inner join kamar inner join bangsal inner join reg_periksa inner join pasien inner join penjab on kamar_inap.no_rawat=reg_periksa.no_rawat and "+
+                    "reg_periksa.no_rkm_medis=pasien.no_rkm_medis and reg_periksa.kd_pj=penjab.kd_pj and kamar_inap.kd_kamar=kamar.kd_kamar and kamar.kd_bangsal=bangsal.kd_bangsal "+
+                    "where kamar_inap.tgl_keluar between ? and ? and kamar_inap.tgl_keluar<>'0000-00-00' group by kamar_inap.no_rawat");
+            try {
+                pskamar.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                pskamar.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                rskamar=pskamar.executeQuery();
+                i=1;ttljmlbacaan=0;ttljasa=0;
+                while(rskamar.next()){
+                    jmlbacaan=0;feebacaan=0;jasa=0;
                 
-                psbacaanranap.setString(1,kddokter.getText());
-                psbacaanranap.setString(2,rskamar.getString("no_rawat"));
-                rsbacaanranap=psbacaanranap.executeQuery();
-                if(rsbacaanranap.next()){
-                    jmlbacaan=rsbacaanranap.getInt("jml");
-                    feebacaan=rsbacaanranap.getDouble("tarif");
-                    jasa=rsbacaanranap.getDouble("bayardokter");
+                    psbacaanranap=koneksi.prepareStatement(
+                            "select count(rawat_inap_dr.kd_jenis_prw) as jml,"+
+                            "rawat_inap_dr.tarif_tindakandr as tarif,"+
+                            "sum(rawat_inap_dr.tarif_tindakandr)as bayardokter "+
+                            "from rawat_inap_dr inner join jns_perawatan_inap "+
+                            "on jns_perawatan_inap.kd_jenis_prw=rawat_inap_dr.kd_jenis_prw where "+
+                            "rawat_inap_dr.tarif_tindakandr>0 and rawat_inap_dr.kd_dokter=? "+
+                            "and rawat_inap_dr.no_rawat=? and jns_perawatan_inap.nm_perawatan like '%bacaan%' "+
+                            "and jns_perawatan_inap.nm_perawatan like '%ekg%' ");
+                    try {
+                        psbacaanranap.setString(1,kddokter.getText());
+                        psbacaanranap.setString(2,rskamar.getString("no_rawat"));
+                        rsbacaanranap=psbacaanranap.executeQuery();
+                        if(rsbacaanranap.next()){
+                            jmlbacaan=rsbacaanranap.getInt("jml");
+                            feebacaan=rsbacaanranap.getDouble("tarif");
+                            jasa=rsbacaanranap.getDouble("bayardokter");
+                        }
+                    } catch (Exception e) {
+                        System.out.println("Notif : "+e);
+                    } finally{
+                        if(rsbacaanranap!=null){
+                            rsbacaanranap.close();
+                        }
+                        if(psbacaanranap!=null){
+                            psbacaanranap.close();
+                        }
+                    }
+                
+                    if(jasa>0){
+                        tabMode.addRow(new Object[]{
+                            i,rskamar.getString("tgl_masuk"),rskamar.getString("tgl_keluar"),
+                            rskamar.getString("nm_pasien"),rskamar.getString("kd_kamar")+
+                            " "+rskamar.getString("nm_bangsal"),rskamar.getString("png_jawab"),
+                            jmlbacaan,feebacaan,jasa
+                        });
+                    }
+                    i++;
+                    ttljmlbacaan=ttljmlbacaan+jmlbacaan;
+                    ttljasa=ttljasa+jasa;
                 }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rskamar!=null){
+                    rskamar.close();
+                }
+                if(pskamar!=null){
+                    pskamar.close();
+                }
+            }
+            
+            psbacaanralan=koneksi.prepareStatement(
+                    "select reg_periksa.tgl_registrasi,pasien.nm_pasien,penjab.png_jawab,"+
+                    "count(rawat_jl_dr.kd_jenis_prw) as jml,rawat_jl_dr.tarif_tindakandr as tarif,"+
+                    "sum(rawat_jl_dr.tarif_tindakandr) as bayardokter "+
+                    "from rawat_jl_dr inner join reg_periksa inner join pasien "+
+                    "inner join penjab inner join jns_perawatan  "+
+                    "on rawat_jl_dr.no_rawat=reg_periksa.no_rawat "+
+                    "and jns_perawatan.kd_jenis_prw=rawat_jl_dr.kd_jenis_prw "+
+                    "and reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
+                    "and reg_periksa.kd_pj=penjab.kd_pj "+
+                    "where rawat_jl_dr.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? "+
+                    "and rawat_jl_dr.tarif_tindakandr>0 and jns_perawatan.nm_perawatan like '%bacaan%' "+
+                    "and jns_perawatan.nm_perawatan like '%ekg%' group by rawat_jl_dr.no_rawat");
+            try {
+                psbacaanralan.setString(1,kddokter.getText());
+                psbacaanralan.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                psbacaanralan.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                rsbacaanralan=psbacaanralan.executeQuery();
+                while(rsbacaanralan.next()){
+                    jmlbacaan=rsbacaanralan.getInt("jml");
+                    feebacaan=rsbacaanralan.getDouble("tarif");
+                    jasa=rsbacaanralan.getDouble("bayardokter");
+                    ttljmlbacaan=ttljmlbacaan+jmlbacaan;
+                    ttljasa=ttljasa+jasa;
                 
-                if(jasa>0){
                     tabMode.addRow(new Object[]{
-                        i,rskamar.getString("tgl_masuk"),rskamar.getString("tgl_keluar"),
-                        rskamar.getString("nm_pasien"),rskamar.getString("kd_kamar")+
-                        " "+rskamar.getString("nm_bangsal"),rskamar.getString("png_jawab"),
+                        i,rsbacaanralan.getString("tgl_registrasi"),"",
+                        rsbacaanralan.getString("nm_pasien"),"Poli",
+                        rsbacaanralan.getString("png_jawab"),
                         jmlbacaan,feebacaan,jasa
                     });
                 }
-                i++;
-                ttljmlbacaan=ttljmlbacaan+jmlbacaan;
-                ttljasa=ttljasa+jasa;
-            }
-            
-            psbacaanralan.setString(1,kddokter.getText());
-            psbacaanralan.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-            psbacaanralan.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-            rsbacaanralan=psbacaanralan.executeQuery();
-            while(rsbacaanralan.next()){
-                jmlbacaan=rsbacaanralan.getInt("jml");
-                feebacaan=rsbacaanralan.getDouble("tarif");
-                jasa=rsbacaanralan.getDouble("bayardokter");
-                ttljmlbacaan=ttljmlbacaan+jmlbacaan;
-                ttljasa=ttljasa+jasa;
-                
-                tabMode.addRow(new Object[]{
-                    i,rsbacaanralan.getString("tgl_registrasi"),"",
-                    rsbacaanralan.getString("nm_pasien"),"Poli",
-                    rsbacaanralan.getString("png_jawab"),
-                    jmlbacaan,feebacaan,jasa
-                });
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rsbacaanralan!=null){
+                    rsbacaanralan.close();
+                }
+                if(psbacaanralan!=null){
+                    psbacaanralan.close();
+                }
             }
             
             if(ttljasa>0){
@@ -805,19 +834,6 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
 
     @Override
     public void dispose() {
-        try {
-            if(pskamar!=null){
-                pskamar.close();
-            }
-            if(psbacaanranap!=null){
-                psbacaanranap.close();
-            }
-            if(psbacaanralan!=null){
-                psbacaanralan.close();
-            }
-        } catch (Exception e) {
-            System.out.println("Notifikasi : "+e);
-        }
         super.dispose();
     }
 }

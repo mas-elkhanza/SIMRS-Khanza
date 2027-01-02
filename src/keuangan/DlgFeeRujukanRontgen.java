@@ -114,32 +114,6 @@ public class DlgFeeRujukanRontgen extends javax.swing.JDialog {
         
         kddokter.setDocument(new batasInput((byte)10).getKata(kddokter));
                 
-        try {        
-            pstanggal=koneksi.prepareStatement(
-                    "select periksa_radiologi.tgl_periksa from periksa_radiologi "+
-                    "where periksa_radiologi.dokter_perujuk=? and "+
-                    "periksa_radiologi.tgl_periksa between ? and ? group by periksa_radiologi.tgl_periksa ");
-            psradiologi=koneksi.prepareStatement(
-                    "select pasien.nm_pasien,penjab.png_jawab,periksa_radiologi.tarif_perujuk "+
-                    "from periksa_radiologi inner join jns_perawatan_radiologi "+
-                    "inner join reg_periksa inner join pasien inner join penjab "+
-                    "on periksa_radiologi.no_rawat=reg_periksa.no_rawat and "+
-                    "periksa_radiologi.kd_jenis_prw=jns_perawatan_radiologi.kd_jenis_prw and "+
-                    "reg_periksa.no_rkm_medis=pasien.no_rkm_medis and reg_periksa.kd_pj=penjab.kd_pj "+
-                    "where periksa_radiologi.dokter_perujuk=? and "+
-                    "periksa_radiologi.tgl_periksa=? and jns_perawatan_radiologi.nm_perawatan like '%rontgen%'");
-            psusg=koneksi.prepareStatement(
-                    "select pasien.nm_pasien,penjab.png_jawab,periksa_radiologi.tarif_perujuk "+
-                    "from periksa_radiologi inner join jns_perawatan_radiologi "+
-                    "inner join reg_periksa inner join pasien inner join penjab "+
-                    "on periksa_radiologi.no_rawat=reg_periksa.no_rawat and "+
-                    "periksa_radiologi.kd_jenis_prw=jns_perawatan_radiologi.kd_jenis_prw and "+
-                    "reg_periksa.no_rkm_medis=pasien.no_rkm_medis and reg_periksa.kd_pj=penjab.kd_pj "+
-                    "where periksa_radiologi.dokter_perujuk=? and periksa_radiologi.tgl_periksa=? and jns_perawatan_radiologi.nm_perawatan like '%usg%' or "+
-                    "periksa_radiologi.dokter_perujuk=? and periksa_radiologi.tgl_periksa=? and jns_perawatan_radiologi.nm_perawatan like '%sono%' ");
-        } catch (Exception e) {
-            System.out.println(e);
-        }
      
     }
 
@@ -730,60 +704,115 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
     private void prosesCari(){
         Valid.tabelKosong(tabMode);      
         try{  
-            pstanggal.setString(1,kddokter.getText());
-            pstanggal.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-            pstanggal.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-            rstanggal=pstanggal.executeQuery();
-            i=1;
-            ttlfeeradiologi=0;ttlfeeusg=0;
-            while(rstanggal.next()){
-                a=1;
-                psradiologi.setString(1,kddokter.getText());
-                psradiologi.setString(2,rstanggal.getString("tgl_periksa"));
-                rsradiologi=psradiologi.executeQuery();
-                while(rsradiologi.next()){
-                    ttlfeeradiologi=ttlfeeradiologi+rsradiologi.getDouble("tarif_perujuk");                    
-                    if(a==1){
-                        tabMode.addRow(new Object[]{
-                            i,rstanggal.getString("tgl_periksa"),
-                            rsradiologi.getString("nm_pasien"),
-                            rsradiologi.getString("png_jawab"),"r",
-                            rsradiologi.getDouble("tarif_perujuk"),0,""
-                        });
-                    }else{
-                        tabMode.addRow(new Object[]{
-                            i,"",rsradiologi.getString("nm_pasien"),
-                            rsradiologi.getString("png_jawab"),"r",
-                            rsradiologi.getDouble("tarif_perujuk"),0,""
-                        });
+            pstanggal=koneksi.prepareStatement(
+                    "select periksa_radiologi.tgl_periksa from periksa_radiologi "+
+                    "where periksa_radiologi.dokter_perujuk=? and "+
+                    "periksa_radiologi.tgl_periksa between ? and ? group by periksa_radiologi.tgl_periksa ");
+            try {
+                pstanggal.setString(1,kddokter.getText());
+                pstanggal.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                pstanggal.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                rstanggal=pstanggal.executeQuery();
+                i=1;
+                ttlfeeradiologi=0;ttlfeeusg=0;
+                while(rstanggal.next()){
+                    a=1;
+                    psradiologi=koneksi.prepareStatement(
+                            "select pasien.nm_pasien,penjab.png_jawab,periksa_radiologi.tarif_perujuk "+
+                            "from periksa_radiologi inner join jns_perawatan_radiologi "+
+                            "inner join reg_periksa inner join pasien inner join penjab "+
+                            "on periksa_radiologi.no_rawat=reg_periksa.no_rawat and "+
+                            "periksa_radiologi.kd_jenis_prw=jns_perawatan_radiologi.kd_jenis_prw and "+
+                            "reg_periksa.no_rkm_medis=pasien.no_rkm_medis and reg_periksa.kd_pj=penjab.kd_pj "+
+                            "where periksa_radiologi.dokter_perujuk=? and "+
+                            "periksa_radiologi.tgl_periksa=? and jns_perawatan_radiologi.nm_perawatan like '%rontgen%'");
+                    try {
+                        psradiologi.setString(1,kddokter.getText());
+                        psradiologi.setString(2,rstanggal.getString("tgl_periksa"));
+                        rsradiologi=psradiologi.executeQuery();
+                        while(rsradiologi.next()){
+                            ttlfeeradiologi=ttlfeeradiologi+rsradiologi.getDouble("tarif_perujuk");                    
+                            if(a==1){
+                                tabMode.addRow(new Object[]{
+                                    i,rstanggal.getString("tgl_periksa"),
+                                    rsradiologi.getString("nm_pasien"),
+                                    rsradiologi.getString("png_jawab"),"r",
+                                    rsradiologi.getDouble("tarif_perujuk"),0,""
+                                });
+                            }else{
+                                tabMode.addRow(new Object[]{
+                                    i,"",rsradiologi.getString("nm_pasien"),
+                                    rsradiologi.getString("png_jawab"),"r",
+                                    rsradiologi.getDouble("tarif_perujuk"),0,""
+                                });
+                            }
+                            a++;
+                            i++;
+                        }
+                    } catch (Exception e) {
+                        System.out.println("Notif : "+e);
+                    } finally{
+                        if(rsradiologi!=null){
+                            rsradiologi.close();
+                        }
+                        if(psradiologi!=null){
+                            psradiologi.close();
+                        }
                     }
-                    a++;
-                    i++;
-                }
                 
-                psusg.setString(1,kddokter.getText());
-                psusg.setString(2,rstanggal.getString("tgl_periksa"));
-                psusg.setString(3,kddokter.getText());
-                psusg.setString(4,rstanggal.getString("tgl_periksa"));
-                rsusg=psusg.executeQuery();
-                while(rsusg.next()){
-                    ttlfeeusg=ttlfeeusg+rsusg.getDouble("tarif_perujuk");
-                    if(a==1){
-                        tabMode.addRow(new Object[]{
-                            i,rstanggal.getString("tgl_periksa"),
-                            rsusg.getString("nm_pasien"),
-                            rsusg.getString("png_jawab"),"u",0,
-                            rsusg.getDouble("tarif_perujuk"),""
-                        });
-                    }else{
-                        tabMode.addRow(new Object[]{
-                            i,"",rsusg.getString("nm_pasien"),
-                            rsusg.getString("png_jawab"),"u",0,
-                            rsusg.getDouble("tarif_perujuk"),""
-                        });
+                    psusg=koneksi.prepareStatement(
+                            "select pasien.nm_pasien,penjab.png_jawab,periksa_radiologi.tarif_perujuk "+
+                            "from periksa_radiologi inner join jns_perawatan_radiologi "+
+                            "inner join reg_periksa inner join pasien inner join penjab "+
+                            "on periksa_radiologi.no_rawat=reg_periksa.no_rawat and "+
+                            "periksa_radiologi.kd_jenis_prw=jns_perawatan_radiologi.kd_jenis_prw and "+
+                            "reg_periksa.no_rkm_medis=pasien.no_rkm_medis and reg_periksa.kd_pj=penjab.kd_pj "+
+                            "where periksa_radiologi.dokter_perujuk=? and periksa_radiologi.tgl_periksa=? and jns_perawatan_radiologi.nm_perawatan like '%usg%' or "+
+                            "periksa_radiologi.dokter_perujuk=? and periksa_radiologi.tgl_periksa=? and jns_perawatan_radiologi.nm_perawatan like '%sono%' ");
+                    try {
+                        psusg.setString(1,kddokter.getText());
+                        psusg.setString(2,rstanggal.getString("tgl_periksa"));
+                        psusg.setString(3,kddokter.getText());
+                        psusg.setString(4,rstanggal.getString("tgl_periksa"));
+                        rsusg=psusg.executeQuery();
+                        while(rsusg.next()){
+                            ttlfeeusg=ttlfeeusg+rsusg.getDouble("tarif_perujuk");
+                            if(a==1){
+                                tabMode.addRow(new Object[]{
+                                    i,rstanggal.getString("tgl_periksa"),
+                                    rsusg.getString("nm_pasien"),
+                                    rsusg.getString("png_jawab"),"u",0,
+                                    rsusg.getDouble("tarif_perujuk"),""
+                                });
+                            }else{
+                                tabMode.addRow(new Object[]{
+                                    i,"",rsusg.getString("nm_pasien"),
+                                    rsusg.getString("png_jawab"),"u",0,
+                                    rsusg.getDouble("tarif_perujuk"),""
+                                });
+                            }
+                            a++;
+                            i++;
+                        }
+                    } catch (Exception e) {
+                        System.out.println("Notif : "+e);
+                    } finally{
+                        if(rsusg!=null){
+                            rsusg.close();
+                        }
+                        if(psusg!=null){
+                            psusg.close();
+                        }
                     }
-                    a++;
-                    i++;
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rstanggal!=null){
+                    rstanggal.close();
+                }
+                if(pstanggal!=null){
+                    pstanggal.close();
                 }
             }
             if((ttlfeeradiologi>0)||(ttlfeeusg>0)){
@@ -830,19 +859,6 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
     @Override
     public void dispose() {
         executor.shutdownNow();
-        try {
-            if(pstanggal!=null){
-                pstanggal.close();
-            }
-            if(psradiologi!=null){
-                psradiologi.close();
-            }
-            if(psusg!=null){
-                psusg.close();
-            }
-        } catch (Exception e) {
-            System.out.println("Notifikasi : "+e);
-        }
         super.dispose();
     }
 }

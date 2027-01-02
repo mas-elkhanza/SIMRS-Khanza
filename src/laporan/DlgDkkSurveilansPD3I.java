@@ -115,18 +115,6 @@ public final class DlgDkkSurveilansPD3I extends javax.swing.JDialog {
         tbBangsal.setDefaultRenderer(Object.class, new WarnaTable());
 
         TKd.setDocument(new batasInput((byte)20).getKata(TKd));
-        try {
-            ps=koneksi.prepareStatement("select reg_periksa.tgl_registrasi,reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.keluarga,pasien.jk,concat(reg_periksa.umurdaftar,' ',reg_periksa.sttsumur) as umur,"+
-                    "concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab) alamat,pasien.namakeluarga,"+
-                    "diagnosa_pasien.kd_penyakit,SUBSTRING(penyakit.ciri_ciri,1,80) as ciri_ciri from diagnosa_pasien inner join reg_periksa inner join pasien inner join "+
-                    "kelurahan inner join kecamatan inner join kabupaten inner join penyakit "+
-                    "on reg_periksa.no_rawat=diagnosa_pasien.no_rawat and pasien.kd_kel=kelurahan.kd_kel "+
-                    "and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab and diagnosa_pasien.kd_penyakit=penyakit.kd_penyakit "+
-                    "and reg_periksa.no_rkm_medis=pasien.no_rkm_medis where "+
-                    "diagnosa_pasien.kd_penyakit in(select penyakit_pd3i.kd_penyakit from penyakit_pd3i) and diagnosa_pasien.prioritas='1' and reg_periksa.tgl_registrasi between ? and ? group by reg_periksa.tgl_registrasi order by reg_periksa.tgl_registrasi");
-        } catch (Exception e) {
-            System.out.println(e);
-        }
     }    
 
     /** This method is called from within the constructor to
@@ -625,43 +613,62 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
         try{   
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR)); 
             Valid.tabelKosong(tabMode);            
-            ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-            ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-            rs=ps.executeQuery();            
-            i=1;
-            while(rs.next()){
-                meninggal="";
-                pulang="";
-                inap="";
-                if(Sequel.cariIsi("select ifnull(kamar_inap.tgl_keluar,'0000-00-00') from kamar_inap where kamar_inap.no_rawat=? "+
-                        "order by STR_TO_DATE(concat(kamar_inap.tgl_masuk,' ',jam_masuk),'%Y-%m-%d %H:%i:%s') "+
-                        "desc limit 1",rs.getString("no_rawat")).equals("0000-00-00")){
-                    inap="Masih dirawat";
-                }else{
-                    pulang="Sudah Pulang";
-                }
-                
-                if(Sequel.cariInteger("select count(no_rkm_medis) from pasien_mati where no_rkm_medis=?",rs.getString("no_rkm_medis"))>0){
-                    meninggal="Meninggal";
-                    inap="";
+            ps=koneksi.prepareStatement("select reg_periksa.tgl_registrasi,reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.keluarga,pasien.jk,concat(reg_periksa.umurdaftar,' ',reg_periksa.sttsumur) as umur,"+
+                    "concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab) alamat,pasien.namakeluarga,"+
+                    "diagnosa_pasien.kd_penyakit,SUBSTRING(penyakit.ciri_ciri,1,80) as ciri_ciri from diagnosa_pasien inner join reg_periksa inner join pasien inner join "+
+                    "kelurahan inner join kecamatan inner join kabupaten inner join penyakit "+
+                    "on reg_periksa.no_rawat=diagnosa_pasien.no_rawat and pasien.kd_kel=kelurahan.kd_kel "+
+                    "and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab and diagnosa_pasien.kd_penyakit=penyakit.kd_penyakit "+
+                    "and reg_periksa.no_rkm_medis=pasien.no_rkm_medis where "+
+                    "diagnosa_pasien.kd_penyakit in(select penyakit_pd3i.kd_penyakit from penyakit_pd3i) and diagnosa_pasien.prioritas='1' and reg_periksa.tgl_registrasi between ? and ? group by reg_periksa.tgl_registrasi order by reg_periksa.tgl_registrasi");
+            try {
+                ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                rs=ps.executeQuery();            
+                i=1;
+                while(rs.next()){
+                    meninggal="";
                     pulang="";
+                    inap="";
+                    if(Sequel.cariIsi("select ifnull(kamar_inap.tgl_keluar,'0000-00-00') from kamar_inap where kamar_inap.no_rawat=? "+
+                            "order by STR_TO_DATE(concat(kamar_inap.tgl_masuk,' ',jam_masuk),'%Y-%m-%d %H:%i:%s') "+
+                            "desc limit 1",rs.getString("no_rawat")).equals("0000-00-00")){
+                        inap="Masih dirawat";
+                    }else{
+                        pulang="Sudah Pulang";
+                    }
+                
+                    if(Sequel.cariInteger("select count(no_rkm_medis) from pasien_mati where no_rkm_medis=?",rs.getString("no_rkm_medis"))>0){
+                        meninggal="Meninggal";
+                        inap="";
+                        pulang="";
+                    }
+                    switch (rs.getString("jk")) {
+                        case "P":
+                            tabMode.addRow(new Object[]{
+                                i+"",rs.getString("no_rawat"),"Penderita : "+rs.getString("nm_pasien")+", "+rs.getString("keluarga")+" : "+rs.getString("namakeluarga"),
+                                rs.getString("alamat"),"",rs.getString("umur"),rs.getString("kd_penyakit")+", "+rs.getString("ciri_ciri"),rs.getString("tgl_registrasi"),
+                                "",inap,pulang,meninggal
+                            }); break;
+                        case "L":
+                            tabMode.addRow(new Object[]{
+                                i+"",rs.getString("no_rawat"),"Penderita : "+rs.getString("nm_pasien")+", "+rs.getString("keluarga")+" : "+rs.getString("namakeluarga"),
+                                rs.getString("alamat"),rs.getString("umur"),"",rs.getString("kd_penyakit")+", "+rs.getString("ciri_ciri"),rs.getString("tgl_registrasi"),
+                                "",inap,pulang,meninggal
+                            }); break;
+                    }
+                    i++;                
+                }    
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
                 }
-                switch (rs.getString("jk")) {
-                    case "P":
-                        tabMode.addRow(new Object[]{
-                            i+"",rs.getString("no_rawat"),"Penderita : "+rs.getString("nm_pasien")+", "+rs.getString("keluarga")+" : "+rs.getString("namakeluarga"),
-                            rs.getString("alamat"),"",rs.getString("umur"),rs.getString("kd_penyakit")+", "+rs.getString("ciri_ciri"),rs.getString("tgl_registrasi"),
-                            "",inap,pulang,meninggal
-                        }); break;
-                    case "L":
-                        tabMode.addRow(new Object[]{
-                            i+"",rs.getString("no_rawat"),"Penderita : "+rs.getString("nm_pasien")+", "+rs.getString("keluarga")+" : "+rs.getString("namakeluarga"),
-                            rs.getString("alamat"),rs.getString("umur"),"",rs.getString("kd_penyakit")+", "+rs.getString("ciri_ciri"),rs.getString("tgl_registrasi"),
-                            "",inap,pulang,meninggal
-                        }); break;
+                if(ps!=null){
+                    ps.close();
                 }
-                i++;                
-            }    
+            }
             this.setCursor(Cursor.getDefaultCursor());
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
@@ -704,13 +711,6 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
     @Override
     public void dispose() {
         executor.shutdownNow();
-        try {
-            if(ps!=null){
-                ps.close();
-            }
-        } catch (Exception e) {
-            System.out.println("Notifikasi : "+e);
-        }
         super.dispose();
     }
 }

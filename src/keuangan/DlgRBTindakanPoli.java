@@ -105,99 +105,7 @@ public class DlgRBTindakanPoli extends javax.swing.JDialog {
         tbDokter.setDefaultRenderer(Object.class, new WarnaTable());   
         
         kdpoli.setDocument(new batasInput((byte)8).getKata(kdpoli));
-                
-        try {
-            pspoli=koneksi.prepareStatement("select kd_poli,nm_poli from poliklinik where  kd_poli like ?");
-            psdokter=koneksi.prepareStatement(
-                    "select dokter.kd_dokter,dokter.nm_dokter,count(dokter.kd_dokter) as jumlah from dokter inner join reg_periksa "+
-                    "on reg_periksa.kd_dokter=dokter.kd_dokter where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and "+
-                    "reg_periksa.kd_poli=? and reg_periksa.tgl_registrasi between ? and ? group by dokter.kd_dokter");
-            pstindakan=koneksi.prepareStatement(
-                    "select sum(rawat_jl_dr.biaya_rawat) from rawat_jl_dr inner join reg_periksa "+
-                    "on reg_periksa.no_rawat=rawat_jl_dr.no_rawat where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and "+
-                    "rawat_jl_dr.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");
-            pstindakan2=koneksi.prepareStatement(
-                    "select sum(rawat_jl_drpr.biaya_rawat) from rawat_jl_drpr inner join reg_periksa "+
-                    "on reg_periksa.no_rawat=rawat_jl_drpr.no_rawat where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and "+
-                    "rawat_jl_drpr.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");
-            psobat=koneksi.prepareStatement(
-                    "select sum(detail_pemberian_obat.total) from detail_pemberian_obat inner join reg_periksa "+
-                    "on detail_pemberian_obat.no_rawat=reg_periksa.no_rawat where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and "+
-                    "reg_periksa.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");  
-            psobatlangsung=koneksi.prepareStatement(
-                    "select sum(tagihan_obat_langsung.besar_tagihan) from tagihan_obat_langsung inner join reg_periksa "+
-                    "on tagihan_obat_langsung.no_rawat=reg_periksa.no_rawat where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and "+
-                    "reg_periksa.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");  
-            pstambahan=koneksi.prepareStatement(
-                    "select sum(tambahan_biaya.besar_biaya) from tambahan_biaya inner join reg_periksa "+
-                    "on tambahan_biaya.no_rawat=reg_periksa.no_rawat where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and "+
-                    "reg_periksa.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?"); 
-            pspotongan=koneksi.prepareStatement(
-                    "select sum(pengurangan_biaya.besar_pengurangan) from pengurangan_biaya inner join reg_periksa "+
-                    "on pengurangan_biaya.no_rawat=reg_periksa.no_rawat where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and "+
-                    "reg_periksa.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?"); 
-            pslaborat=koneksi.prepareStatement(
-                    "select sum(periksa_lab.biaya) from periksa_lab inner join reg_periksa on periksa_lab.no_rawat=reg_periksa.no_rawat "+
-                    "where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and reg_periksa.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");
-            psitemlaborat=koneksi.prepareStatement(
-                    "select sum(detail_periksa_lab.biaya_item) as total from detail_periksa_lab "+
-                    "inner join periksa_lab inner join reg_periksa on periksa_lab.no_rawat=reg_periksa.no_rawat  "+
-                    "and detail_periksa_lab.no_rawat=periksa_lab.no_rawat and detail_periksa_lab.kd_jenis_prw=periksa_lab.kd_jenis_prw "+
-                    "and detail_periksa_lab.tgl_periksa=periksa_lab.tgl_periksa and detail_periksa_lab.jam=periksa_lab.jam "+
-                    "where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and reg_periksa.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");  
-            psradiologi=koneksi.prepareStatement(
-                    "select sum(periksa_radiologi.biaya) from periksa_radiologi inner join reg_periksa "+
-                    "on periksa_radiologi.no_rawat=reg_periksa.no_rawat where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and "+
-                    "reg_periksa.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");                    
-            psdetaillaborat=koneksi.prepareStatement(
-                    "select sum(periksa_lab.biaya) from periksa_lab inner join reg_periksa on periksa_lab.no_rawat=reg_periksa.no_rawat "+
-                    "where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and periksa_lab.no_rawat=? and reg_periksa.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=? ");
-            psdetailradiologi=koneksi.prepareStatement(
-                    "select sum(periksa_radiologi.biaya) from periksa_radiologi inner join reg_periksa on periksa_radiologi.no_rawat=reg_periksa.no_rawat "+
-                    "where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and periksa_radiologi.no_rawat=? and reg_periksa.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=? ");
-            psdetailitemlaborat=koneksi.prepareStatement("select sum(detail_periksa_lab.biaya_item) as total from detail_periksa_lab inner join periksa_lab "+
-                    "inner join reg_periksa on periksa_lab.no_rawat=reg_periksa.no_rawat and detail_periksa_lab.no_rawat=periksa_lab.no_rawat "+
-                    "and detail_periksa_lab.kd_jenis_prw=periksa_lab.kd_jenis_prw  and detail_periksa_lab.tgl_periksa=periksa_lab.tgl_periksa and detail_periksa_lab.jam=periksa_lab.jam "+
-                    "where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and periksa_lab.no_rawat=? and reg_periksa.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");
-            pspasien=koneksi.prepareStatement(
-                    "select reg_periksa.tgl_registrasi,reg_periksa.no_rkm_medis,pasien.nm_pasien,reg_periksa.no_rawat,reg_periksa.kd_pj "+
-                    "from pasien inner join reg_periksa on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                    "where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_dokter=? and reg_periksa.kd_poli=? order by reg_periksa.kd_pj,reg_periksa.tgl_registrasi");
-            psdetailtindakan=koneksi.prepareStatement(
-                    "select sum(rawat_jl_dr.biaya_rawat) from rawat_jl_dr inner join reg_periksa "+
-                    "on reg_periksa.no_rawat=rawat_jl_dr.no_rawat where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and reg_periksa.no_rawat=? and reg_periksa.kd_dokter=? "+
-                    "and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");
-            psdetailtindakan2=koneksi.prepareStatement(
-                    "select sum(rawat_jl_drpr.biaya_rawat) from rawat_jl_drpr inner join reg_periksa "+
-                    "on reg_periksa.no_rawat=rawat_jl_drpr.no_rawat where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and reg_periksa.no_rawat=? and reg_periksa.kd_dokter=? "+
-                    "and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");
-            psdetailobat=koneksi.prepareStatement(
-                    "select sum(detail_pemberian_obat.total) from detail_pemberian_obat inner join reg_periksa "+
-                    "on detail_pemberian_obat.no_rawat=reg_periksa.no_rawat where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) "+
-                    "and reg_periksa.no_rawat=? and reg_periksa.kd_dokter=? "+
-                    "and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");
-            psdetailobatlangsung=koneksi.prepareStatement(
-                    "select sum(tagihan_obat_langsung.besar_tagihan) from tagihan_obat_langsung inner join reg_periksa "+
-                    "on tagihan_obat_langsung.no_rawat=reg_periksa.no_rawat where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and "+
-                    "tagihan_obat_langsung.no_rawat=? and reg_periksa.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=? ");            
-            psdetailtambahan=koneksi.prepareStatement(
-                    "select sum(tambahan_biaya.besar_biaya) from tambahan_biaya inner join reg_periksa "+
-                    "on tambahan_biaya.no_rawat=reg_periksa.no_rawat where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and "+
-                    "tambahan_biaya.no_rawat=? and reg_periksa.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");
-            psdetailpotongan=koneksi.prepareStatement(
-                    "select sum(pengurangan_biaya.besar_pengurangan) from pengurangan_biaya inner join reg_periksa "+
-                    "on pengurangan_biaya.no_rawat=reg_periksa.no_rawat where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and "+
-                    "pengurangan_biaya.no_rawat=? and reg_periksa.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");
-            psregistrasi=koneksi.prepareStatement(
-                    "select sum(reg_periksa.biaya_reg) from reg_periksa where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and reg_periksa.kd_dokter=? "+
-                    "and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");
-            psdetailregistrasi=koneksi.prepareStatement(
-                    "select sum(reg_periksa.biaya_reg) from reg_periksa where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and reg_periksa.no_rawat=? and reg_periksa.kd_dokter=? "+
-                    "and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");
-            pscarabayar=koneksi.prepareStatement("select penjab.png_jawab from penjab where penjab.kd_pj=?");
-        } catch (Exception e) {
-            System.out.println(e);
-        }     
+                     
     }
     
 
@@ -908,137 +816,314 @@ private void ppTampilkanPasienBtnPrintActionPerformed(java.awt.event.ActionEvent
     private void prosesCari() {            
         try{   
            Valid.tabelKosong(tabMode); 
-           pspoli.setString(1,"%"+kdpoli.getText()+"%"); 
-           rspoli=pspoli.executeQuery();
-           i=1;
-           ttlbiaya=0;
-           ttljm=0;
-           ttllaborat=0;
-           ttlobat=0;
-           ttlobatlangsung=0;
-           ttlpotongan=0;
-           ttlregistrasi=0;
-           ttltambahan=0;
-           ttlradiologi=0;
-           while(rspoli.next()){
-               tabMode.addRow(new Object[]{i+". ",rspoli.getString(2),"","","","","","","","",""});
-               psdokter.setString(1,rspoli.getString(1));
-               psdokter.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-               psdokter.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-               rsdokter=psdokter.executeQuery();
-               a=1;
-               while(rsdokter.next()){
-                   jm=0;
-                   pstindakan.setString(1,rsdokter.getString(1));
-                   pstindakan.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-                   pstindakan.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-                   pstindakan.setString(4,rspoli.getString(1));
-                   rstindakan=pstindakan.executeQuery();
-                   if(rstindakan.next()){
-                      jm=rstindakan.getDouble(1); 
-                   }
-                   jm2=0;
-                   pstindakan2.setString(1,rsdokter.getString(1));
-                   pstindakan2.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-                   pstindakan2.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-                   pstindakan2.setString(4,rspoli.getString(1));
-                   rstindakan=pstindakan2.executeQuery();
-                   if(rstindakan.next()){
-                      jm2=rstindakan.getDouble(1); 
-                   }
-                   ttljm=ttljm+jm+jm2;
+           pspoli=koneksi.prepareStatement("select kd_poli,nm_poli from poliklinik where  kd_poli like ?");
+           try {
+               pspoli.setString(1,"%"+kdpoli.getText()+"%"); 
+               rspoli=pspoli.executeQuery();
+               i=1;
+               ttlbiaya=0;
+               ttljm=0;
+               ttllaborat=0;
+               ttlobat=0;
+               ttlobatlangsung=0;
+               ttlpotongan=0;
+               ttlregistrasi=0;
+               ttltambahan=0;
+               ttlradiologi=0;
+               while(rspoli.next()){
+                   tabMode.addRow(new Object[]{i+". ",rspoli.getString(2),"","","","","","","","",""});
+                   psdokter=koneksi.prepareStatement(
+                           "select dokter.kd_dokter,dokter.nm_dokter,count(dokter.kd_dokter) as jumlah from dokter inner join reg_periksa "+
+                           "on reg_periksa.kd_dokter=dokter.kd_dokter where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and "+
+                           "reg_periksa.kd_poli=? and reg_periksa.tgl_registrasi between ? and ? group by dokter.kd_dokter");
+                   try {
+                       psdokter.setString(1,rspoli.getString(1));
+                       psdokter.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                       psdokter.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                       rsdokter=psdokter.executeQuery();
+                       a=1;
+                       while(rsdokter.next()){
+                           jm=0;
+                           pstindakan=koneksi.prepareStatement(
+                                   "select sum(rawat_jl_dr.biaya_rawat) from rawat_jl_dr inner join reg_periksa "+
+                                   "on reg_periksa.no_rawat=rawat_jl_dr.no_rawat where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and "+
+                                   "rawat_jl_dr.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");
+                           try {
+                               pstindakan.setString(1,rsdokter.getString(1));
+                               pstindakan.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                               pstindakan.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                               pstindakan.setString(4,rspoli.getString(1));
+                               rstindakan=pstindakan.executeQuery();
+                               if(rstindakan.next()){
+                                  jm=rstindakan.getDouble(1); 
+                               }
+                           } catch (Exception e) {
+                               System.out.println("Notif : "+e);
+                           } finally{
+                               if(rstindakan!=null){
+                                   rstindakan.close();
+                               }
+                               if(pstindakan!=null){
+                                   pstindakan.close();
+                               }
+                           }
+                           jm2=0;
+                           pstindakan2=koneksi.prepareStatement(
+                                   "select sum(rawat_jl_drpr.biaya_rawat) from rawat_jl_drpr inner join reg_periksa "+
+                                   "on reg_periksa.no_rawat=rawat_jl_drpr.no_rawat where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and "+
+                                   "rawat_jl_drpr.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");
+                           try {
+                               pstindakan2.setString(1,rsdokter.getString(1));
+                               pstindakan2.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                               pstindakan2.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                               pstindakan2.setString(4,rspoli.getString(1));
+                               rstindakan=pstindakan2.executeQuery();
+                               if(rstindakan.next()){
+                                  jm2=rstindakan.getDouble(1); 
+                               }
+                           } catch (Exception e) {
+                               System.out.println("Notif : "+e);
+                           } finally{
+                               if(rstindakan!=null){
+                                   rstindakan.close();
+                               }
+                               if(pstindakan2!=null){
+                                   pstindakan2.close();
+                               }
+                           }
+                           ttljm=ttljm+jm+jm2;
                    
-                   obat=0;
-                   psobat.setString(1,rsdokter.getString(1));
-                   psobat.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-                   psobat.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-                   psobat.setString(4,rspoli.getString(1));
-                   rsobat=psobat.executeQuery();
-                   if(rsobat.next()){
-                      obat=rsobat.getDouble(1); 
-                   }
-                   ttlobat=ttlobat+obat;
+                           obat=0;
+                           psobat=koneksi.prepareStatement(
+                                   "select sum(detail_pemberian_obat.total) from detail_pemberian_obat inner join reg_periksa "+
+                                   "on detail_pemberian_obat.no_rawat=reg_periksa.no_rawat where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and "+
+                                   "reg_periksa.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");
+                           try {
+                               psobat.setString(1,rsdokter.getString(1));
+                               psobat.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                               psobat.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                               psobat.setString(4,rspoli.getString(1));
+                               rsobat=psobat.executeQuery();
+                               if(rsobat.next()){
+                                  obat=rsobat.getDouble(1); 
+                               }
+                           } catch (Exception e) {
+                               System.out.println("Notif : "+e);
+                           } finally{
+                               if(rsobat!=null){
+                                   rsobat.close();
+                               }
+                               if(psobat!=null){
+                                   psobat.close();
+                               }
+                           }
+                           ttlobat=ttlobat+obat;
                    
-                   obatlangsung=0;
-                   psobatlangsung.setString(1,rsdokter.getString(1));
-                   psobatlangsung.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-                   psobatlangsung.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-                   psobatlangsung.setString(4,rspoli.getString(1));
-                   rsobatlangsung=psobatlangsung.executeQuery();
-                   if(rsobatlangsung.next()){
-                      obatlangsung=rsobatlangsung.getDouble(1); 
-                   }
-                   ttlobatlangsung=ttlobatlangsung+obatlangsung;
+                           obatlangsung=0;
+                           psobatlangsung=koneksi.prepareStatement(
+                                   "select sum(tagihan_obat_langsung.besar_tagihan) from tagihan_obat_langsung inner join reg_periksa "+
+                                   "on tagihan_obat_langsung.no_rawat=reg_periksa.no_rawat where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and "+
+                                   "reg_periksa.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");
+                           try {
+                               psobatlangsung.setString(1,rsdokter.getString(1));
+                               psobatlangsung.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                               psobatlangsung.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                               psobatlangsung.setString(4,rspoli.getString(1));
+                               rsobatlangsung=psobatlangsung.executeQuery();
+                               if(rsobatlangsung.next()){
+                                  obatlangsung=rsobatlangsung.getDouble(1); 
+                               }
+                           } catch (Exception e) {
+                               System.out.println("Notif : "+e);
+                           } finally{
+                               if(rsobatlangsung!=null){
+                                   rsobatlangsung.close();
+                               }
+                               if(psobatlangsung!=null){
+                                   psobatlangsung.close();
+                               }
+                           }
+                           ttlobatlangsung=ttlobatlangsung+obatlangsung;
                    
-                   laborat=0;
-                   pslaborat.setString(1,rsdokter.getString(1));
-                   pslaborat.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-                   pslaborat.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-                   pslaborat.setString(4,rspoli.getString(1));
-                   rslaborat=pslaborat.executeQuery();
-                   if(rslaborat.next()){
-                      laborat=rslaborat.getDouble(1); 
-                   }
-                   itemlaborat=0;
-                   psitemlaborat.setString(1,rsdokter.getString(1));
-                   psitemlaborat.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-                   psitemlaborat.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-                   psitemlaborat.setString(4,rspoli.getString(1));
-                   rsitemlaborat=psitemlaborat.executeQuery();
-                   if(rsitemlaborat.next()){
-                      itemlaborat=rsitemlaborat.getDouble(1); 
-                   }
-                   ttllaborat=ttllaborat+laborat+itemlaborat;
+                           laborat=0;
+                           pslaborat=koneksi.prepareStatement(
+                                   "select sum(periksa_lab.biaya) from periksa_lab inner join reg_periksa on periksa_lab.no_rawat=reg_periksa.no_rawat "+
+                                   "where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and reg_periksa.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");
+                           try {
+                               pslaborat.setString(1,rsdokter.getString(1));
+                               pslaborat.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                               pslaborat.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                               pslaborat.setString(4,rspoli.getString(1));
+                               rslaborat=pslaborat.executeQuery();
+                               if(rslaborat.next()){
+                                  laborat=rslaborat.getDouble(1); 
+                               }
+                           } catch (Exception e) {
+                               System.out.println("Notif : "+e);
+                           } finally{
+                               if(rslaborat!=null){
+                                   rslaborat.close();
+                               }
+                               if(pslaborat!=null){
+                                   pslaborat.close();
+                               }
+                           }
+                           itemlaborat=0;
+                           psitemlaborat=koneksi.prepareStatement(
+                                   "select sum(detail_periksa_lab.biaya_item) as total from detail_periksa_lab "+
+                                   "inner join periksa_lab inner join reg_periksa on periksa_lab.no_rawat=reg_periksa.no_rawat  "+
+                                   "and detail_periksa_lab.no_rawat=periksa_lab.no_rawat and detail_periksa_lab.kd_jenis_prw=periksa_lab.kd_jenis_prw "+
+                                   "and detail_periksa_lab.tgl_periksa=periksa_lab.tgl_periksa and detail_periksa_lab.jam=periksa_lab.jam "+
+                                   "where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and reg_periksa.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");
+                           try {
+                               psitemlaborat.setString(1,rsdokter.getString(1));
+                               psitemlaborat.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                               psitemlaborat.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                               psitemlaborat.setString(4,rspoli.getString(1));
+                               rsitemlaborat=psitemlaborat.executeQuery();
+                               if(rsitemlaborat.next()){
+                                  itemlaborat=rsitemlaborat.getDouble(1); 
+                               }
+                           } catch (Exception e) {
+                               System.out.println("Notif : "+e);
+                           } finally{
+                               if(rsitemlaborat!=null){
+                                   rsitemlaborat.close();
+                               }
+                               if(psitemlaborat!=null){
+                                   psitemlaborat.close();
+                               }
+                           }
+                           ttllaborat=ttllaborat+laborat+itemlaborat;
                    
-                   tambahan=0;
-                   pstambahan.setString(1,rsdokter.getString(1));
-                   pstambahan.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-                   pstambahan.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-                   pstambahan.setString(4,rspoli.getString(1));
-                   rstambahan=pstambahan.executeQuery();
-                   if(rstambahan.next()){
-                      tambahan=rstambahan.getDouble(1); 
+                           tambahan=0;
+                           pstambahan=koneksi.prepareStatement(
+                                   "select sum(tambahan_biaya.besar_biaya) from tambahan_biaya inner join reg_periksa "+
+                                   "on tambahan_biaya.no_rawat=reg_periksa.no_rawat where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and "+
+                                   "reg_periksa.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");
+                           try {
+                               pstambahan.setString(1,rsdokter.getString(1));
+                               pstambahan.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                               pstambahan.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                               pstambahan.setString(4,rspoli.getString(1));
+                               rstambahan=pstambahan.executeQuery();
+                               if(rstambahan.next()){
+                                  tambahan=rstambahan.getDouble(1); 
+                               }
+                           } catch (Exception e) {
+                               System.out.println("Notif : "+e);
+                           } finally{
+                               if(rstambahan!=null){
+                                   rstambahan.close();
+                               }
+                               if(pstambahan!=null){
+                                   pstambahan.close();
+                               }
+                           }
+                           ttltambahan=ttltambahan+tambahan;
+                   
+                           potongan=0;
+                           pspotongan=koneksi.prepareStatement(
+                                   "select sum(pengurangan_biaya.besar_pengurangan) from pengurangan_biaya inner join reg_periksa "+
+                                   "on pengurangan_biaya.no_rawat=reg_periksa.no_rawat where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and "+
+                                   "reg_periksa.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");
+                           try {
+                               pspotongan.setString(1,rsdokter.getString(1));
+                               pspotongan.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                               pspotongan.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                               pspotongan.setString(4,rspoli.getString(1));
+                               rspotongan=pspotongan.executeQuery();
+                               if(rspotongan.next()){
+                                  potongan=rspotongan.getDouble(1); 
+                               }
+                           } catch (Exception e) {
+                               System.out.println("Notif : "+e);
+                           } finally{
+                               if(rspotongan!=null){
+                                   rspotongan.close();
+                               }
+                               if(pspotongan!=null){
+                                   pspotongan.close();
+                               }
+                           }
+                           ttlpotongan=ttlpotongan+potongan;
+                   
+                           registrasi=0;
+                           psregistrasi=koneksi.prepareStatement(
+                                   "select sum(reg_periksa.biaya_reg) from reg_periksa where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and reg_periksa.kd_dokter=? "+
+                                   "and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");
+                           try {
+                               psregistrasi.setString(1,rsdokter.getString(1));
+                               psregistrasi.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                               psregistrasi.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                               psregistrasi.setString(4,rspoli.getString(1));
+                               rsregistrasi=psregistrasi.executeQuery();
+                               if(rsregistrasi.next()){
+                                  registrasi=rsregistrasi.getDouble(1); 
+                               }  
+                           } catch (Exception e) {
+                               System.out.println("Notif : "+e);
+                           } finally{
+                               if(rsregistrasi!=null){
+                                   rsregistrasi.close();
+                               }
+                               if(psregistrasi!=null){
+                                   psregistrasi.close();
+                               }
+                           }
+                           ttlregistrasi=ttlregistrasi+registrasi;
+                   
+                           radiologi=0;
+                           psradiologi=koneksi.prepareStatement(
+                                   "select sum(periksa_radiologi.biaya) from periksa_radiologi inner join reg_periksa "+
+                                   "on periksa_radiologi.no_rawat=reg_periksa.no_rawat where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and "+
+                                   "reg_periksa.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");
+                           try {
+                               psradiologi.setString(1,rsdokter.getString(1));
+                               psradiologi.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                               psradiologi.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                               psradiologi.setString(4,rspoli.getString(1));
+                               rsradiologi=psradiologi.executeQuery();
+                               if(rsradiologi.next()){
+                                  radiologi=rsradiologi.getDouble(1); 
+                               }
+                           } catch (Exception e) {
+                               System.out.println("Notif : "+e);
+                           } finally{
+                               if(rsradiologi!=null){
+                                   rsradiologi.close();
+                               }
+                               if(psradiologi!=null){
+                                   psradiologi.close();
+                               }
+                           }
+                           ttlradiologi=ttlradiologi+radiologi;
+                   
+                           ttlbiaya=ttlbiaya+jm+jm2+obat+obatlangsung+laborat+radiologi+itemlaborat+tambahan+registrasi-potongan;
+                           tabMode.addRow(new Object[]{"",a+". "+rsdokter.getString(2),rsdokter.getString(3),Valid.SetAngka(obat+obatlangsung),Valid.SetAngka(laborat+itemlaborat),Valid.SetAngka(jm+jm2),Valid.SetAngka(tambahan),Valid.SetAngka(potongan),Valid.SetAngka(registrasi),Valid.SetAngka(radiologi),Valid.SetAngka(jm+jm2+obat+obatlangsung+laborat+radiologi+itemlaborat+tambahan+registrasi-potongan)});
+                           a++;
+                       }
+                   } catch (Exception e) {
+                       System.out.println("Notif : "+e);
+                   } finally{
+                       if(rsdokter!=null){
+                           rsdokter.close();
+                       }
+                       if(psdokter!=null){
+                           psdokter.close();
+                       }
                    }
-                   ttltambahan=ttltambahan+tambahan;
-                   
-                   potongan=0;
-                   pspotongan.setString(1,rsdokter.getString(1));
-                   pspotongan.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-                   pspotongan.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-                   pspotongan.setString(4,rspoli.getString(1));
-                   rspotongan=pspotongan.executeQuery();
-                   if(rspotongan.next()){
-                      potongan=rspotongan.getDouble(1); 
-                   }
-                   ttlpotongan=ttlpotongan+potongan;
-                   
-                   registrasi=0;
-                   psregistrasi.setString(1,rsdokter.getString(1));
-                   psregistrasi.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-                   psregistrasi.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-                   psregistrasi.setString(4,rspoli.getString(1));
-                   rsregistrasi=psregistrasi.executeQuery();
-                   if(rsregistrasi.next()){
-                      registrasi=rsregistrasi.getDouble(1); 
-                   }  
-                   ttlregistrasi=ttlregistrasi+registrasi;
-                   
-                   radiologi=0;
-                   psradiologi.setString(1,rsdokter.getString(1));
-                   psradiologi.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-                   psradiologi.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-                   psradiologi.setString(4,rspoli.getString(1));
-                   rsradiologi=psradiologi.executeQuery();
-                   if(rsradiologi.next()){
-                      radiologi=rsradiologi.getDouble(1); 
-                   }
-                   ttlradiologi=ttlradiologi+radiologi;
-                   
-                   ttlbiaya=ttlbiaya+jm+jm2+obat+obatlangsung+laborat+radiologi+itemlaborat+tambahan+registrasi-potongan;
-                   tabMode.addRow(new Object[]{"",a+". "+rsdokter.getString(2),rsdokter.getString(3),Valid.SetAngka(obat+obatlangsung),Valid.SetAngka(laborat+itemlaborat),Valid.SetAngka(jm+jm2),Valid.SetAngka(tambahan),Valid.SetAngka(potongan),Valid.SetAngka(registrasi),Valid.SetAngka(radiologi),Valid.SetAngka(jm+jm2+obat+obatlangsung+laborat+radiologi+itemlaborat+tambahan+registrasi-potongan)});
-                   a++;
+                   i++;
                }
-               i++;
+           } catch (Exception e) {
+               System.out.println("Notif : "+e);
+           } finally{
+               if(rspoli!=null){
+                   rspoli.close();
+               }
+               if(pspoli!=null){
+                   pspoli.close();
+               }
            }
            tabMode.addRow(new Object[]{">>","Total :","",Valid.SetAngka(ttlobat+ttlobatlangsung),Valid.SetAngka(ttllaborat),Valid.SetAngka(ttljm),Valid.SetAngka(ttltambahan),Valid.SetAngka(ttlpotongan),Valid.SetAngka(ttlregistrasi),Valid.SetAngka(ttlradiologi),Valid.SetAngka(ttlbiaya)});
         }catch(Exception e){
@@ -1049,262 +1134,614 @@ private void ppTampilkanPasienBtnPrintActionPerformed(java.awt.event.ActionEvent
     private void prosesCari2() {            
         try{ 
            Valid.tabelKosong(tabMode); 
-           pspoli.setString(1,"%"+kdpoli.getText()+"%"); 
-           rspoli=pspoli.executeQuery();
-           i=1;
-           ttlbiaya=0;
-           ttljm=0;
-           ttllaborat=0;
-           ttlobat=0;
-           ttlobatlangsung=0;
-           ttlpotongan=0;
-           ttlregistrasi=0;
-           ttltambahan=0;
-           ttlradiologi=0;
-           while(rspoli.next()){
-               tabMode.addRow(new Object[]{i+". ",rspoli.getString(2),"","","","","","","","",""});
-               psdokter.setString(1,rspoli.getString(1));
-               psdokter.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-               psdokter.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-               rsdokter=psdokter.executeQuery();
-               a=1;
-               while(rsdokter.next()){
-                   jm=0;
-                   pstindakan.setString(1,rsdokter.getString(1));
-                   pstindakan.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-                   pstindakan.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-                   pstindakan.setString(4,rspoli.getString(1));
-                   rstindakan=pstindakan.executeQuery();
-                   if(rstindakan.next()){
-                      jm=rstindakan.getDouble(1); 
-                   }
-                   jm2=0;
-                   pstindakan2.setString(1,rsdokter.getString(1));
-                   pstindakan2.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-                   pstindakan2.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-                   pstindakan2.setString(4,rspoli.getString(1));
-                   rstindakan=pstindakan2.executeQuery();
-                   if(rstindakan.next()){
-                      jm2=rstindakan.getDouble(1); 
-                   }
-                   ttljm=ttljm+jm+jm2;
+           pspoli=koneksi.prepareStatement("select kd_poli,nm_poli from poliklinik where  kd_poli like ?");
+           try {
+               pspoli.setString(1,"%"+kdpoli.getText()+"%"); 
+               rspoli=pspoli.executeQuery();
+               i=1;
+               ttlbiaya=0;
+               ttljm=0;
+               ttllaborat=0;
+               ttlobat=0;
+               ttlobatlangsung=0;
+               ttlpotongan=0;
+               ttlregistrasi=0;
+               ttltambahan=0;
+               ttlradiologi=0;
+               while(rspoli.next()){
+                   tabMode.addRow(new Object[]{i+". ",rspoli.getString(2),"","","","","","","","",""});
+                   psdokter=koneksi.prepareStatement(
+                           "select dokter.kd_dokter,dokter.nm_dokter,count(dokter.kd_dokter) as jumlah from dokter inner join reg_periksa "+
+                           "on reg_periksa.kd_dokter=dokter.kd_dokter where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and "+
+                           "reg_periksa.kd_poli=? and reg_periksa.tgl_registrasi between ? and ? group by dokter.kd_dokter");
+                   try {
+                       psdokter.setString(1,rspoli.getString(1));
+                       psdokter.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                       psdokter.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                       rsdokter=psdokter.executeQuery();
+                       a=1;
+                       while(rsdokter.next()){
+                           jm=0;
+                           pstindakan=koneksi.prepareStatement(
+                                   "select sum(rawat_jl_dr.biaya_rawat) from rawat_jl_dr inner join reg_periksa "+
+                                   "on reg_periksa.no_rawat=rawat_jl_dr.no_rawat where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and "+
+                                   "rawat_jl_dr.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");
+                           try {
+                               pstindakan.setString(1,rsdokter.getString(1));
+                               pstindakan.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                               pstindakan.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                               pstindakan.setString(4,rspoli.getString(1));
+                               rstindakan=pstindakan.executeQuery();
+                               if(rstindakan.next()){
+                                  jm=rstindakan.getDouble(1); 
+                               }
+                           } catch (Exception e) {
+                               System.out.println("Notif : "+e);
+                           } finally{
+                               if(rstindakan!=null){
+                                   rstindakan.close();
+                               }
+                               if(pstindakan!=null){
+                                   pstindakan.close();
+                               }
+                           }
+                           jm2=0;
+                           pstindakan2=koneksi.prepareStatement(
+                                   "select sum(rawat_jl_drpr.biaya_rawat) from rawat_jl_drpr inner join reg_periksa "+
+                                   "on reg_periksa.no_rawat=rawat_jl_drpr.no_rawat where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and "+
+                                   "rawat_jl_drpr.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");
+                           try {
+                               pstindakan2.setString(1,rsdokter.getString(1));
+                               pstindakan2.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                               pstindakan2.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                               pstindakan2.setString(4,rspoli.getString(1));
+                               rstindakan=pstindakan2.executeQuery();
+                               if(rstindakan.next()){
+                                  jm2=rstindakan.getDouble(1); 
+                               }
+                           } catch (Exception e) {
+                               System.out.println("Notif : "+e);
+                           } finally{
+                               if(rstindakan!=null){
+                                   rstindakan.close();
+                               }
+                               if(pstindakan2!=null){
+                                   pstindakan2.close();
+                               }
+                           }
+                           ttljm=ttljm+jm+jm2;
                    
-                   obat=0;
-                   psobat.setString(1,rsdokter.getString(1));
-                   psobat.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-                   psobat.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-                   psobat.setString(4,rspoli.getString(1));
-                   rsobat=psobat.executeQuery();
-                   if(rsobat.next()){
-                      obat=rsobat.getDouble(1); 
-                   }
-                   ttlobat=ttlobat+obat;
+                           obat=0;
+                           psobat=koneksi.prepareStatement(
+                                   "select sum(detail_pemberian_obat.total) from detail_pemberian_obat inner join reg_periksa "+
+                                   "on detail_pemberian_obat.no_rawat=reg_periksa.no_rawat where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and "+
+                                   "reg_periksa.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");
+                           try {
+                               psobat.setString(1,rsdokter.getString(1));
+                               psobat.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                               psobat.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                               psobat.setString(4,rspoli.getString(1));
+                               rsobat=psobat.executeQuery();
+                               if(rsobat.next()){
+                                  obat=rsobat.getDouble(1); 
+                               }
+                           } catch (Exception e) {
+                               System.out.println("Notif : "+e);
+                           } finally{
+                               if(rsobat!=null){
+                                   rsobat.close();
+                               }
+                               if(psobat!=null){
+                                   psobat.close();
+                               }
+                           }
+                           ttlobat=ttlobat+obat;
                    
-                   obatlangsung=0;
-                   psobatlangsung.setString(1,rsdokter.getString(1));
-                   psobatlangsung.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-                   psobatlangsung.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-                   psobatlangsung.setString(4,rspoli.getString(1));
-                   rsobatlangsung=psobatlangsung.executeQuery();
-                   if(rsobatlangsung.next()){
-                      obatlangsung=rsobatlangsung.getDouble(1); 
-                   }
-                   ttlobatlangsung=ttlobatlangsung+obatlangsung;
+                           obatlangsung=0;
+                           psobatlangsung=koneksi.prepareStatement(
+                                   "select sum(tagihan_obat_langsung.besar_tagihan) from tagihan_obat_langsung inner join reg_periksa "+
+                                   "on tagihan_obat_langsung.no_rawat=reg_periksa.no_rawat where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and "+
+                                   "reg_periksa.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");
+                           try {
+                               psobatlangsung.setString(1,rsdokter.getString(1));
+                               psobatlangsung.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                               psobatlangsung.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                               psobatlangsung.setString(4,rspoli.getString(1));
+                               rsobatlangsung=psobatlangsung.executeQuery();
+                               if(rsobatlangsung.next()){
+                                  obatlangsung=rsobatlangsung.getDouble(1); 
+                               }
+                           } catch (Exception e) {
+                               System.out.println("Notif : "+e);
+                           } finally{
+                               if(rsobatlangsung!=null){
+                                   rsobatlangsung.close();
+                               }
+                               if(psobatlangsung!=null){
+                                   psobatlangsung.close();
+                               }
+                           }
+                           ttlobatlangsung=ttlobatlangsung+obatlangsung;
                    
-                   laborat=0;
-                   pslaborat.setString(1,rsdokter.getString(1));
-                   pslaborat.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-                   pslaborat.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-                   pslaborat.setString(4,rspoli.getString(1));
-                   rslaborat=pslaborat.executeQuery();
-                   if(rslaborat.next()){
-                      laborat=rslaborat.getDouble(1); 
-                   }
-                   itemlaborat=0;
-                   psitemlaborat.setString(1,rsdokter.getString(1));
-                   psitemlaborat.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-                   psitemlaborat.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-                   psitemlaborat.setString(4,rspoli.getString(1));
-                   rsitemlaborat=psitemlaborat.executeQuery();
-                   if(rsitemlaborat.next()){
-                      itemlaborat=rsitemlaborat.getDouble(1); 
-                   }
-                   ttllaborat=ttllaborat+laborat+itemlaborat;
+                           laborat=0;
+                           pslaborat=koneksi.prepareStatement(
+                                   "select sum(periksa_lab.biaya) from periksa_lab inner join reg_periksa on periksa_lab.no_rawat=reg_periksa.no_rawat "+
+                                   "where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and reg_periksa.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");
+                           try {
+                               pslaborat.setString(1,rsdokter.getString(1));
+                               pslaborat.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                               pslaborat.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                               pslaborat.setString(4,rspoli.getString(1));
+                               rslaborat=pslaborat.executeQuery();
+                               if(rslaborat.next()){
+                                  laborat=rslaborat.getDouble(1); 
+                               }
+                           } catch (Exception e) {
+                               System.out.println("Notif : "+e);
+                           } finally{
+                               if(rslaborat!=null){
+                                   rslaborat.close();
+                               }
+                               if(pslaborat!=null){
+                                   pslaborat.close();
+                               }
+                           }
+                           itemlaborat=0;
+                           psitemlaborat=koneksi.prepareStatement(
+                                   "select sum(detail_periksa_lab.biaya_item) as total from detail_periksa_lab "+
+                                   "inner join periksa_lab inner join reg_periksa on periksa_lab.no_rawat=reg_periksa.no_rawat  "+
+                                   "and detail_periksa_lab.no_rawat=periksa_lab.no_rawat and detail_periksa_lab.kd_jenis_prw=periksa_lab.kd_jenis_prw "+
+                                   "and detail_periksa_lab.tgl_periksa=periksa_lab.tgl_periksa and detail_periksa_lab.jam=periksa_lab.jam "+
+                                   "where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and reg_periksa.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");
+                           try {
+                               psitemlaborat.setString(1,rsdokter.getString(1));
+                               psitemlaborat.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                               psitemlaborat.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                               psitemlaborat.setString(4,rspoli.getString(1));
+                               rsitemlaborat=psitemlaborat.executeQuery();
+                               if(rsitemlaborat.next()){
+                                  itemlaborat=rsitemlaborat.getDouble(1); 
+                               }
+                           } catch (Exception e) {
+                               System.out.println("Notif : "+e);
+                           } finally{
+                               if(rsitemlaborat!=null){
+                                   rsitemlaborat.close();
+                               }
+                               if(psitemlaborat!=null){
+                                   psitemlaborat.close();
+                               }
+                           }
+                           ttllaborat=ttllaborat+laborat+itemlaborat;
                    
-                   tambahan=0;
-                   pstambahan.setString(1,rsdokter.getString(1));
-                   pstambahan.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-                   pstambahan.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-                   pstambahan.setString(4,rspoli.getString(1));
-                   rstambahan=pstambahan.executeQuery();
-                   if(rstambahan.next()){
-                      tambahan=rstambahan.getDouble(1); 
-                   }
-                   ttltambahan=ttltambahan+tambahan;
+                           tambahan=0;
+                           pstambahan=koneksi.prepareStatement(
+                                   "select sum(tambahan_biaya.besar_biaya) from tambahan_biaya inner join reg_periksa "+
+                                   "on tambahan_biaya.no_rawat=reg_periksa.no_rawat where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and "+
+                                   "reg_periksa.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");
+                           try {
+                               pstambahan.setString(1,rsdokter.getString(1));
+                               pstambahan.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                               pstambahan.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                               pstambahan.setString(4,rspoli.getString(1));
+                               rstambahan=pstambahan.executeQuery();
+                               if(rstambahan.next()){
+                                  tambahan=rstambahan.getDouble(1); 
+                               }
+                           } catch (Exception e) {
+                               System.out.println("Notif : "+e);
+                           } finally{
+                               if(rstambahan!=null){
+                                   rstambahan.close();
+                               }
+                               if(pstambahan!=null){
+                                   pstambahan.close();
+                               }
+                           }
+                           ttltambahan=ttltambahan+tambahan;
                    
-                   potongan=0;
-                   pspotongan.setString(1,rsdokter.getString(1));
-                   pspotongan.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-                   pspotongan.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-                   pspotongan.setString(4,rspoli.getString(1));
-                   rspotongan=pspotongan.executeQuery();
-                   if(rspotongan.next()){
-                      potongan=rspotongan.getDouble(1); 
-                   }
-                   ttlpotongan=ttlpotongan+potongan;
+                           potongan=0;
+                           pspotongan=koneksi.prepareStatement(
+                                   "select sum(pengurangan_biaya.besar_pengurangan) from pengurangan_biaya inner join reg_periksa "+
+                                   "on pengurangan_biaya.no_rawat=reg_periksa.no_rawat where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and "+
+                                   "reg_periksa.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");
+                           try {
+                               pspotongan.setString(1,rsdokter.getString(1));
+                               pspotongan.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                               pspotongan.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                               pspotongan.setString(4,rspoli.getString(1));
+                               rspotongan=pspotongan.executeQuery();
+                               if(rspotongan.next()){
+                                  potongan=rspotongan.getDouble(1); 
+                               }
+                           } catch (Exception e) {
+                               System.out.println("Notif : "+e);
+                           } finally{
+                               if(rspotongan!=null){
+                                   rspotongan.close();
+                               }
+                               if(pspotongan!=null){
+                                   pspotongan.close();
+                               }
+                           }
+                           ttlpotongan=ttlpotongan+potongan;
                    
-                   registrasi=0;
-                   psregistrasi.setString(1,rsdokter.getString(1));
-                   psregistrasi.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-                   psregistrasi.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-                   psregistrasi.setString(4,rspoli.getString(1));
-                   rsregistrasi=psregistrasi.executeQuery();
-                   if(rsregistrasi.next()){
-                      registrasi=rsregistrasi.getDouble(1); 
-                   }  
-                   ttlregistrasi=ttlregistrasi+registrasi;
+                           registrasi=0;
+                           psregistrasi=koneksi.prepareStatement(
+                                   "select sum(reg_periksa.biaya_reg) from reg_periksa where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and reg_periksa.kd_dokter=? "+
+                                   "and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");
+                           try {
+                               psregistrasi.setString(1,rsdokter.getString(1));
+                               psregistrasi.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                               psregistrasi.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                               psregistrasi.setString(4,rspoli.getString(1));
+                               rsregistrasi=psregistrasi.executeQuery();
+                               if(rsregistrasi.next()){
+                                  registrasi=rsregistrasi.getDouble(1); 
+                               }  
+                           } catch (Exception e) {
+                               System.out.println("Notif : "+e);
+                           } finally{
+                               if(rsregistrasi!=null){
+                                   rsregistrasi.close();
+                               }
+                               if(psregistrasi!=null){
+                                   psregistrasi.close();
+                               }
+                           }
+                           ttlregistrasi=ttlregistrasi+registrasi;
                    
-                   radiologi=0;
-                   psradiologi.setString(1,rsdokter.getString(1));
-                   psradiologi.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-                   psradiologi.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-                   psradiologi.setString(4,rspoli.getString(1));
-                   rsradiologi=psradiologi.executeQuery();
-                   if(rsradiologi.next()){
-                      radiologi=rsradiologi.getDouble(1); 
-                   }
-                   ttlradiologi=ttlradiologi+radiologi;
+                           radiologi=0;
+                           psradiologi=koneksi.prepareStatement(
+                                   "select sum(periksa_radiologi.biaya) from periksa_radiologi inner join reg_periksa "+
+                                   "on periksa_radiologi.no_rawat=reg_periksa.no_rawat where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and "+
+                                   "reg_periksa.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");
+                           try {
+                               psradiologi.setString(1,rsdokter.getString(1));
+                               psradiologi.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                               psradiologi.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                               psradiologi.setString(4,rspoli.getString(1));
+                               rsradiologi=psradiologi.executeQuery();
+                               if(rsradiologi.next()){
+                                  radiologi=rsradiologi.getDouble(1); 
+                               }
+                           } catch (Exception e) {
+                               System.out.println("Notif : "+e);
+                           } finally{
+                               if(rsradiologi!=null){
+                                   rsradiologi.close();
+                               }
+                               if(psradiologi!=null){
+                                   psradiologi.close();
+                               }
+                           }
+                           ttlradiologi=ttlradiologi+radiologi;
                    
-                   ttlbiaya=ttlbiaya+jm+jm2+obat+obatlangsung+laborat+radiologi+itemlaborat+tambahan+registrasi-potongan;
-                   tabMode.addRow(new Object[]{"",a+". "+rsdokter.getString(2),rsdokter.getString(3),Valid.SetAngka(obat+obatlangsung),Valid.SetAngka(laborat+itemlaborat),Valid.SetAngka(jm+jm2),Valid.SetAngka(tambahan),Valid.SetAngka(potongan),Valid.SetAngka(registrasi),Valid.SetAngka(radiologi),Valid.SetAngka(jm+jm2+obat+obatlangsung+laborat+radiologi+itemlaborat+tambahan+registrasi-potongan)});
+                           ttlbiaya=ttlbiaya+jm+jm2+obat+obatlangsung+laborat+radiologi+itemlaborat+tambahan+registrasi-potongan;
+                           tabMode.addRow(new Object[]{"",a+". "+rsdokter.getString(2),rsdokter.getString(3),Valid.SetAngka(obat+obatlangsung),Valid.SetAngka(laborat+itemlaborat),Valid.SetAngka(jm+jm2),Valid.SetAngka(tambahan),Valid.SetAngka(potongan),Valid.SetAngka(registrasi),Valid.SetAngka(radiologi),Valid.SetAngka(jm+jm2+obat+obatlangsung+laborat+radiologi+itemlaborat+tambahan+registrasi-potongan)});
                                                         
-                   pspasien.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-                   pspasien.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-                   pspasien.setString(3,rsdokter.getString(1));
-                   pspasien.setString(4,rspoli.getString(1));
-                   rspasien=pspasien.executeQuery();
-                   while(rspasien.next()){
-                       detailtindakan=0;
-                       psdetailtindakan.setString(1,rspasien.getString(4));
-                       psdetailtindakan.setString(2,rsdokter.getString(1));
-                       psdetailtindakan.setString(3,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-                       psdetailtindakan.setString(4,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-                       psdetailtindakan.setString(5,rspoli.getString(1));
-                       rsdetailtindakan=psdetailtindakan.executeQuery();
-                       if(rsdetailtindakan.next()){
-                           detailtindakan=rsdetailtindakan.getDouble(1);
-                       }
-                       detailtindakan2=0;
-                       psdetailtindakan2.setString(1,rspasien.getString(4));
-                       psdetailtindakan2.setString(2,rsdokter.getString(1));
-                       psdetailtindakan2.setString(3,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-                       psdetailtindakan2.setString(4,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-                       psdetailtindakan2.setString(5,rspoli.getString(1));
-                       rsdetailtindakan=psdetailtindakan2.executeQuery();
-                       if(rsdetailtindakan.next()){
-                           detailtindakan2=rsdetailtindakan.getDouble(1);
-                       }
+                           pspasien=koneksi.prepareStatement(
+                                   "select reg_periksa.tgl_registrasi,reg_periksa.no_rkm_medis,pasien.nm_pasien,reg_periksa.no_rawat,reg_periksa.kd_pj "+
+                                   "from pasien inner join reg_periksa on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
+                                   "where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_dokter=? and reg_periksa.kd_poli=? order by reg_periksa.kd_pj,reg_periksa.tgl_registrasi");
+                           try {
+                               pspasien.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                               pspasien.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                               pspasien.setString(3,rsdokter.getString(1));
+                               pspasien.setString(4,rspoli.getString(1));
+                               rspasien=pspasien.executeQuery();
+                               while(rspasien.next()){
+                                   detailtindakan=0;
+                                   psdetailtindakan=koneksi.prepareStatement(
+                                           "select sum(rawat_jl_dr.biaya_rawat) from rawat_jl_dr inner join reg_periksa "+
+                                           "on reg_periksa.no_rawat=rawat_jl_dr.no_rawat where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and reg_periksa.no_rawat=? and reg_periksa.kd_dokter=? "+
+                                           "and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");
+                                   try {
+                                       psdetailtindakan.setString(1,rspasien.getString(4));
+                                       psdetailtindakan.setString(2,rsdokter.getString(1));
+                                       psdetailtindakan.setString(3,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                                       psdetailtindakan.setString(4,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                                       psdetailtindakan.setString(5,rspoli.getString(1));
+                                       rsdetailtindakan=psdetailtindakan.executeQuery();
+                                       if(rsdetailtindakan.next()){
+                                           detailtindakan=rsdetailtindakan.getDouble(1);
+                                       }
+                                   } catch (Exception e) {
+                                       System.out.println("Notif : "+e);
+                                   } finally{
+                                       if(rsdetailtindakan!=null){
+                                           rsdetailtindakan.close();
+                                       }
+                                       if(psdetailtindakan!=null){
+                                           psdetailtindakan.close();
+                                       }
+                                   }
+                                   detailtindakan2=0;
+                                   psdetailtindakan2=koneksi.prepareStatement(
+                                           "select sum(rawat_jl_drpr.biaya_rawat) from rawat_jl_drpr inner join reg_periksa "+
+                                           "on reg_periksa.no_rawat=rawat_jl_drpr.no_rawat where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and reg_periksa.no_rawat=? and reg_periksa.kd_dokter=? "+
+                                           "and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");
+                                   try {
+                                       psdetailtindakan2.setString(1,rspasien.getString(4));
+                                       psdetailtindakan2.setString(2,rsdokter.getString(1));
+                                       psdetailtindakan2.setString(3,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                                       psdetailtindakan2.setString(4,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                                       psdetailtindakan2.setString(5,rspoli.getString(1));
+                                       rsdetailtindakan=psdetailtindakan2.executeQuery();
+                                       if(rsdetailtindakan.next()){
+                                           detailtindakan2=rsdetailtindakan.getDouble(1);
+                                       }
+                                   } catch (Exception e) {
+                                       System.out.println("Notif : "+e);
+                                   } finally{
+                                       if(rsdetailtindakan!=null){
+                                           rsdetailtindakan.close();
+                                       }
+                                       if(psdetailtindakan2!=null){
+                                           psdetailtindakan2.close();
+                                       }
+                                   }
                        
-                       detailobat=0;
-                       psdetailobat.setString(1,rspasien.getString(4));
-                       psdetailobat.setString(2,rsdokter.getString(1));
-                       psdetailobat.setString(3,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-                       psdetailobat.setString(4,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-                       psdetailobat.setString(5,rspoli.getString(1));
-                       rsdetailobat=psdetailobat.executeQuery();
-                       if(rsdetailobat.next()){
-                           detailobat=rsdetailobat.getDouble(1);
+                                   detailobat=0;
+                                   psdetailobat=koneksi.prepareStatement(
+                                           "select sum(detail_pemberian_obat.total) from detail_pemberian_obat inner join reg_periksa "+
+                                           "on detail_pemberian_obat.no_rawat=reg_periksa.no_rawat where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) "+
+                                           "and reg_periksa.no_rawat=? and reg_periksa.kd_dokter=? "+
+                                           "and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");
+                                   try {
+                                       psdetailobat.setString(1,rspasien.getString(4));
+                                       psdetailobat.setString(2,rsdokter.getString(1));
+                                       psdetailobat.setString(3,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                                       psdetailobat.setString(4,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                                       psdetailobat.setString(5,rspoli.getString(1));
+                                       rsdetailobat=psdetailobat.executeQuery();
+                                       if(rsdetailobat.next()){
+                                           detailobat=rsdetailobat.getDouble(1);
+                                       }
+                                   } catch (Exception e) {
+                                       System.out.println("Notif : "+e);
+                                   } finally{
+                                       if(rsdetailobat!=null){
+                                           rsdetailobat.close();
+                                       }
+                                       if(psdetailobat!=null){
+                                           psdetailobat.close();
+                                       }
+                                   }
+                       
+                                   detailobatlangsung=0;
+                                   psdetailobatlangsung=koneksi.prepareStatement(
+                                           "select sum(tagihan_obat_langsung.besar_tagihan) from tagihan_obat_langsung inner join reg_periksa "+
+                                           "on tagihan_obat_langsung.no_rawat=reg_periksa.no_rawat where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and "+
+                                           "tagihan_obat_langsung.no_rawat=? and reg_periksa.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=? ");
+                                   try {
+                                       psdetailobatlangsung.setString(1,rspasien.getString(4));
+                                       psdetailobatlangsung.setString(2,rsdokter.getString(1));
+                                       psdetailobatlangsung.setString(3,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                                       psdetailobatlangsung.setString(4,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                                       psdetailobatlangsung.setString(5,rspoli.getString(1));
+                                       rsdetailobatlangsung=psdetailobatlangsung.executeQuery();
+                                       if(rsdetailobatlangsung.next()){
+                                           detailobatlangsung=rsdetailobatlangsung.getDouble(1);
+                                       }
+                                   } catch (Exception e) {
+                                       System.out.println("Notif : "+e);
+                                   } finally{
+                                       if(rsdetailobatlangsung!=null){
+                                           rsdetailobatlangsung.close();
+                                       }
+                                       if(psdetailobatlangsung!=null){
+                                           psdetailobatlangsung.close();
+                                       }
+                                   }
+                       
+                                   detaillaborat=0;
+                                   psdetaillaborat=koneksi.prepareStatement(
+                                           "select sum(periksa_lab.biaya) from periksa_lab inner join reg_periksa on periksa_lab.no_rawat=reg_periksa.no_rawat "+
+                                           "where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and periksa_lab.no_rawat=? and reg_periksa.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=? ");
+                                   try {
+                                       psdetaillaborat.setString(1,rspasien.getString(4));
+                                       psdetaillaborat.setString(2,rsdokter.getString(1));
+                                       psdetaillaborat.setString(3,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                                       psdetaillaborat.setString(4,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                                       psdetaillaborat.setString(5,rspoli.getString(1));
+                                       rsdetaillaborat=psdetaillaborat.executeQuery();
+                                       if(rsdetaillaborat.next()){
+                                            detailitemlaborat=0;
+                                            psdetailitemlaborat=koneksi.prepareStatement("select sum(detail_periksa_lab.biaya_item) as total from detail_periksa_lab inner join periksa_lab "+
+                                                    "inner join reg_periksa on periksa_lab.no_rawat=reg_periksa.no_rawat and detail_periksa_lab.no_rawat=periksa_lab.no_rawat "+
+                                                    "and detail_periksa_lab.kd_jenis_prw=periksa_lab.kd_jenis_prw  and detail_periksa_lab.tgl_periksa=periksa_lab.tgl_periksa and detail_periksa_lab.jam=periksa_lab.jam "+
+                                                    "where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and periksa_lab.no_rawat=? and reg_periksa.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");
+                                            try {
+                                                psdetailitemlaborat.setString(1,rspasien.getString(4));
+                                                psdetailitemlaborat.setString(2,rsdokter.getString(1));
+                                                psdetailitemlaborat.setString(3,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                                                psdetailitemlaborat.setString(4,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                                                psdetailitemlaborat.setString(5,rspoli.getString(1));
+                                                rsdetailitemlaborat=psdetailitemlaborat.executeQuery();
+                                                if(rsdetailitemlaborat.next()){
+                                                    detailitemlaborat=rsdetailitemlaborat.getDouble(1);
+                                                }
+                                            } catch (Exception e) {
+                                                System.out.println("Notif : "+e);
+                                            } finally{
+                                                if(rsdetailitemlaborat!=null){
+                                                    rsdetailitemlaborat.close();
+                                                }
+                                                if(psdetailitemlaborat!=null){
+                                                    psdetailitemlaborat.close();
+                                                }
+                                            }
+                                            detaillaborat=rsdetaillaborat.getDouble(1)+detailitemlaborat;
+                                       }
+                                   } catch (Exception e) {
+                                       System.out.println("Notif : "+e);
+                                   } finally{
+                                       if(rsdetaillaborat!=null){
+                                           rsdetaillaborat.close();
+                                       }
+                                       if(psdetaillaborat!=null){
+                                           psdetaillaborat.close();
+                                       }
+                                   }
+                       
+                                   detailtambahan=0;
+                                   psdetailtambahan=koneksi.prepareStatement(
+                                           "select sum(tambahan_biaya.besar_biaya) from tambahan_biaya inner join reg_periksa "+
+                                           "on tambahan_biaya.no_rawat=reg_periksa.no_rawat where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and "+
+                                           "tambahan_biaya.no_rawat=? and reg_periksa.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");
+                                   try {
+                                       psdetailtambahan.setString(1,rspasien.getString(4));
+                                       psdetailtambahan.setString(2,rsdokter.getString(1));
+                                       psdetailtambahan.setString(3,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                                       psdetailtambahan.setString(4,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                                       psdetailtambahan.setString(5,rspoli.getString(1));
+                                       rsdetailtambahan=psdetailtambahan.executeQuery();
+                                       if(rsdetailtambahan.next()){
+                                           detailtambahan=rsdetailtambahan.getDouble(1);
+                                       }
+                                   } catch (Exception e) {
+                                       System.out.println("Notif : "+e);
+                                   } finally{
+                                       if(rsdetailtambahan!=null){
+                                           rsdetailtambahan.close();
+                                       }
+                                       if(psdetailtambahan!=null){
+                                           psdetailtambahan.close();
+                                       }
+                                   }
+                       
+                                   detailpotongan=0;
+                                   psdetailpotongan=koneksi.prepareStatement(
+                                           "select sum(pengurangan_biaya.besar_pengurangan) from pengurangan_biaya inner join reg_periksa "+
+                                           "on pengurangan_biaya.no_rawat=reg_periksa.no_rawat where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and "+
+                                           "pengurangan_biaya.no_rawat=? and reg_periksa.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");
+                                   try {
+                                       psdetailpotongan.setString(1,rspasien.getString(4));
+                                       psdetailpotongan.setString(2,rsdokter.getString(1));
+                                       psdetailpotongan.setString(3,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                                       psdetailpotongan.setString(4,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                                       psdetailpotongan.setString(5,rspoli.getString(1));
+                                       rsdetailpotongan=psdetailpotongan.executeQuery();
+                                       if(rsdetailpotongan.next()){
+                                           detailpotongan=rsdetailpotongan.getDouble(1);
+                                       }
+                                   } catch (Exception e) {
+                                       System.out.println("Notif : "+e);
+                                   } finally{
+                                       if(rsdetailpotongan!=null){
+                                           rsdetailpotongan.close();
+                                       }
+                                       if(psdetailpotongan!=null){
+                                           psdetailpotongan.close();
+                                       }
+                                   }
+                       
+                                   detailregistrasi=0;
+                                   psdetailregistrasi=koneksi.prepareStatement(
+                                           "select sum(reg_periksa.biaya_reg) from reg_periksa where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and reg_periksa.no_rawat=? and reg_periksa.kd_dokter=? "+
+                                           "and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");
+                                   try {
+                                       psdetailregistrasi.setString(1,rspasien.getString(4));
+                                       psdetailregistrasi.setString(2,rsdokter.getString(1));
+                                       psdetailregistrasi.setString(3,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                                       psdetailregistrasi.setString(4,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                                       psdetailregistrasi.setString(5,rspoli.getString(1));
+                                       rsdetailregistrasi=psdetailregistrasi.executeQuery();
+                                       if(rsdetailregistrasi.next()){
+                                           detailregistrasi=rsdetailregistrasi.getDouble(1);
+                                       }
+                                   } catch (Exception e) {
+                                       System.out.println("Notif : "+e);
+                                   } finally{
+                                       if(rsdetailregistrasi!=null){
+                                           rsdetailregistrasi.close();
+                                       }
+                                       if(psdetailregistrasi!=null){
+                                           psdetailregistrasi.close();
+                                       }
+                                   }
+                       
+                                   detailradiologi=0;
+                                   psdetailradiologi=koneksi.prepareStatement(
+                                           "select sum(periksa_radiologi.biaya) from periksa_radiologi inner join reg_periksa on periksa_radiologi.no_rawat=reg_periksa.no_rawat "+
+                                           "where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and periksa_radiologi.no_rawat=? and reg_periksa.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=? ");
+                                   try {
+                                       psdetailradiologi.setString(1,rspasien.getString(4));
+                                       psdetailradiologi.setString(2,rsdokter.getString(1));
+                                       psdetailradiologi.setString(3,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                                       psdetailradiologi.setString(4,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                                       psdetailradiologi.setString(5,rspoli.getString(1));
+                                       rsdetailradiologi=psdetailradiologi.executeQuery();
+                                       if(rsdetailradiologi.next()){
+                                            detailradiologi=rsdetailradiologi.getDouble(1);
+                                       }
+                                   } catch (Exception e) {
+                                       System.out.println("Notif : "+e);
+                                   } finally{
+                                       if(rsdetailradiologi!=null){
+                                           rsdetailradiologi.close();
+                                       }
+                                       if(psdetailradiologi!=null){
+                                           psdetailradiologi.close();
+                                       }
+                                   }
+                       
+                                   carabayar="";
+                                   pscarabayar=koneksi.prepareStatement("select penjab.png_jawab from penjab where penjab.kd_pj=?");
+                                   try {
+                                       pscarabayar.setString(1,rspasien.getString(5));
+                                       rscarabayar=pscarabayar.executeQuery();
+                                       if(rscarabayar.next()){
+                                           carabayar=rscarabayar.getString(1);
+                                       }                       
+                                   } catch (Exception e) {
+                                       System.out.println("Notif : "+e);
+                                   } finally{
+                                       if(rscarabayar!=null){
+                                           rscarabayar.close();
+                                       }
+                                       if(pscarabayar!=null){
+                                           pscarabayar.close();
+                                       }
+                                   }
+                       
+                                   tabMode.addRow(new Object[]{"",rspasien.getString(1)+" "+rspasien.getString(3)+" ("+carabayar+")","",Valid.SetAngka(detailobat+detailobatlangsung),Valid.SetAngka(detaillaborat),Valid.SetAngka(detailtindakan+detailtindakan2),
+                                       Valid.SetAngka(detailtambahan),Valid.SetAngka(detailpotongan),Valid.SetAngka(detailregistrasi),Valid.SetAngka(detailradiologi),Valid.SetAngka(detailtindakan+detailtindakan2+detailobat+detailobatlangsung+detaillaborat+detailtambahan+detailregistrasi-detailpotongan+detailradiologi)});
+                               }
+                           } catch (Exception e) {
+                               System.out.println("Notif : "+e);
+                           } finally{
+                               if(rspasien!=null){
+                                   rspasien.close();
+                               }
+                               if(pspasien!=null){
+                                   pspasien.close();
+                               }
+                           }
+                           a++;
                        }
-                       
-                       detailobatlangsung=0;
-                       psdetailobatlangsung.setString(1,rspasien.getString(4));
-                       psdetailobatlangsung.setString(2,rsdokter.getString(1));
-                       psdetailobatlangsung.setString(3,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-                       psdetailobatlangsung.setString(4,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-                       psdetailobatlangsung.setString(5,rspoli.getString(1));
-                       rsdetailobatlangsung=psdetailobatlangsung.executeQuery();
-                       if(rsdetailobatlangsung.next()){
-                           detailobatlangsung=rsdetailobatlangsung.getDouble(1);
+                   } catch (Exception e) {
+                       System.out.println("Notif : "+e);
+                   } finally{
+                       if(rsdokter!=null){
+                           rsdokter.close();
                        }
-                       
-                       detaillaborat=0;
-                       psdetaillaborat.setString(1,rspasien.getString(4));
-                       psdetaillaborat.setString(2,rsdokter.getString(1));
-                       psdetaillaborat.setString(3,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-                       psdetaillaborat.setString(4,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-                       psdetaillaborat.setString(5,rspoli.getString(1));
-                       rsdetaillaborat=psdetaillaborat.executeQuery();
-                       if(rsdetaillaborat.next()){
-                            detailitemlaborat=0;
-                            psdetailitemlaborat.setString(1,rspasien.getString(4));
-                            psdetailitemlaborat.setString(2,rsdokter.getString(1));
-                            psdetailitemlaborat.setString(3,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-                            psdetailitemlaborat.setString(4,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-                            psdetailitemlaborat.setString(5,rspoli.getString(1));
-                            rsdetailitemlaborat=psdetailitemlaborat.executeQuery();
-                            if(rsdetailitemlaborat.next()){
-                                detailitemlaborat=rsdetailitemlaborat.getDouble(1);
-                            }
-                            detaillaborat=rsdetaillaborat.getDouble(1)+detailitemlaborat;
+                       if(psdokter!=null){
+                           psdokter.close();
                        }
-                       
-                       detailtambahan=0;
-                       psdetailtambahan.setString(1,rspasien.getString(4));
-                       psdetailtambahan.setString(2,rsdokter.getString(1));
-                       psdetailtambahan.setString(3,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-                       psdetailtambahan.setString(4,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-                       psdetailtambahan.setString(5,rspoli.getString(1));
-                       rsdetailtambahan=psdetailtambahan.executeQuery();
-                       if(rsdetailtambahan.next()){
-                           detailtambahan=rsdetailtambahan.getDouble(1);
-                       }
-                       
-                       detailpotongan=0;
-                       psdetailpotongan.setString(1,rspasien.getString(4));
-                       psdetailpotongan.setString(2,rsdokter.getString(1));
-                       psdetailpotongan.setString(3,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-                       psdetailpotongan.setString(4,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-                       psdetailpotongan.setString(5,rspoli.getString(1));
-                       rsdetailpotongan=psdetailpotongan.executeQuery();
-                       if(rsdetailpotongan.next()){
-                           detailpotongan=rsdetailpotongan.getDouble(1);
-                       }
-                       
-                       detailregistrasi=0;
-                       psdetailregistrasi.setString(1,rspasien.getString(4));
-                       psdetailregistrasi.setString(2,rsdokter.getString(1));
-                       psdetailregistrasi.setString(3,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-                       psdetailregistrasi.setString(4,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-                       psdetailregistrasi.setString(5,rspoli.getString(1));
-                       rsdetailregistrasi=psdetailregistrasi.executeQuery();
-                       if(rsdetailregistrasi.next()){
-                           detailregistrasi=rsdetailregistrasi.getDouble(1);
-                       }
-                       
-                       detailradiologi=0;
-                       psdetailradiologi.setString(1,rspasien.getString(4));
-                       psdetailradiologi.setString(2,rsdokter.getString(1));
-                       psdetailradiologi.setString(3,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-                       psdetailradiologi.setString(4,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-                       psdetailradiologi.setString(5,rspoli.getString(1));
-                       rsdetailradiologi=psdetailradiologi.executeQuery();
-                       if(rsdetailradiologi.next()){
-                            detailradiologi=rsdetailradiologi.getDouble(1);
-                       }
-                       
-                       carabayar="";
-                       pscarabayar.setString(1,rspasien.getString(5));
-                       rscarabayar=pscarabayar.executeQuery();
-                       if(rscarabayar.next()){
-                           carabayar=rscarabayar.getString(1);
-                       }                       
-                       
-                       tabMode.addRow(new Object[]{"",rspasien.getString(1)+" "+rspasien.getString(3)+" ("+carabayar+")","",Valid.SetAngka(detailobat+detailobatlangsung),Valid.SetAngka(detaillaborat),Valid.SetAngka(detailtindakan+detailtindakan2),
-                           Valid.SetAngka(detailtambahan),Valid.SetAngka(detailpotongan),Valid.SetAngka(detailregistrasi),Valid.SetAngka(detailradiologi),Valid.SetAngka(detailtindakan+detailtindakan2+detailobat+detailobatlangsung+detaillaborat+detailtambahan+detailregistrasi-detailpotongan+detailradiologi)});
                    }
-                   a++;
+                   i++;
                }
-               i++;
+           } catch (Exception e) {
+               System.out.println("Notif : "+e);
+           } finally{
+               if(rspoli!=null){
+                   rspoli.close();
+               }
+               if(pspoli!=null){
+                   pspoli.close();
+               }
            }
            tabMode.addRow(new Object[]{">>","Total :","",Valid.SetAngka(ttlobat+ttlobatlangsung),Valid.SetAngka(ttllaborat),Valid.SetAngka(ttljm),Valid.SetAngka(ttltambahan),Valid.SetAngka(ttlpotongan),Valid.SetAngka(ttlregistrasi),Valid.SetAngka(ttlradiologi),Valid.SetAngka(ttlbiaya)});
         }catch(Exception e){
@@ -1316,165 +1753,367 @@ private void ppTampilkanPasienBtnPrintActionPerformed(java.awt.event.ActionEvent
         try{   
            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR)); 
            Valid.tabelKosong(tabMode); 
-           pspoli.setString(1,"%"+kdpoli.getText()+"%"); 
-           rspoli=pspoli.executeQuery();
-           i=1;
-           ttlbiaya=0;
-           ttljm=0;
-           ttllaborat=0;
-           ttlobat=0;
-           ttlobatlangsung=0;
-           ttlpotongan=0;
-           ttlregistrasi=0;
-           ttlradiologi=0;
-           ttltambahan=0;
-           while(rspoli.next()){
-               tabMode.addRow(new Object[]{i+". ",rspoli.getString(2),"","","","","","","","",""});
-               psdokter.setString(1,rspoli.getString(1));
-               psdokter.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-               psdokter.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-               rsdokter=psdokter.executeQuery();
-               a=1;
-               while(rsdokter.next()){                   
-                   tabMode.addRow(new Object[]{"",a+". "+rsdokter.getString(2),rsdokter.getString(3),"","","","","","","",""});                                                        
-                   pspasien.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-                   pspasien.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-                   pspasien.setString(3,rsdokter.getString(1));
-                   pspasien.setString(4,rspoli.getString(1));
-                   rspasien=pspasien.executeQuery();
-                   while(rspasien.next()){
-                       if(pilihancarabayar.equals(rspasien.getString(5))){
-                            detailtindakan=0;
-                            psdetailtindakan.setString(1,rspasien.getString(4));
-                            psdetailtindakan.setString(2,rsdokter.getString(1));
-                            psdetailtindakan.setString(3,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-                            psdetailtindakan.setString(4,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-                            psdetailtindakan.setString(5,rspoli.getString(1));
-                            rsdetailtindakan=psdetailtindakan.executeQuery();
-                            if(rsdetailtindakan.next()){
-                                detailtindakan=rsdetailtindakan.getDouble(1);
-                            }
-                            detailtindakan2=0;
-                            psdetailtindakan2.setString(1,rspasien.getString(4));
-                            psdetailtindakan2.setString(2,rsdokter.getString(1));
-                            psdetailtindakan2.setString(3,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-                            psdetailtindakan2.setString(4,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-                            psdetailtindakan2.setString(5,rspoli.getString(1));
-                            rsdetailtindakan=psdetailtindakan2.executeQuery();
-                            if(rsdetailtindakan.next()){
-                                detailtindakan2=rsdetailtindakan.getDouble(1);
-                            }
-                            ttljm=ttljm+detailtindakan+detailtindakan2;
+           pspoli=koneksi.prepareStatement("select kd_poli,nm_poli from poliklinik where  kd_poli like ?");
+           try {
+               pspoli.setString(1,"%"+kdpoli.getText()+"%"); 
+               rspoli=pspoli.executeQuery();
+               i=1;
+               ttlbiaya=0;
+               ttljm=0;
+               ttllaborat=0;
+               ttlobat=0;
+               ttlobatlangsung=0;
+               ttlpotongan=0;
+               ttlregistrasi=0;
+               ttlradiologi=0;
+               ttltambahan=0;
+               while(rspoli.next()){
+                   tabMode.addRow(new Object[]{i+". ",rspoli.getString(2),"","","","","","","","",""});
+                   psdokter=koneksi.prepareStatement(
+                           "select dokter.kd_dokter,dokter.nm_dokter,count(dokter.kd_dokter) as jumlah from dokter inner join reg_periksa "+
+                           "on reg_periksa.kd_dokter=dokter.kd_dokter where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and "+
+                           "reg_periksa.kd_poli=? and reg_periksa.tgl_registrasi between ? and ? group by dokter.kd_dokter");
+                   try {
+                       psdokter.setString(1,rspoli.getString(1));
+                       psdokter.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                       psdokter.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                       rsdokter=psdokter.executeQuery();
+                       a=1;
+                       while(rsdokter.next()){                   
+                           tabMode.addRow(new Object[]{"",a+". "+rsdokter.getString(2),rsdokter.getString(3),"","","","","","","",""});                                                        
+                           pspasien=koneksi.prepareStatement(
+                                   "select reg_periksa.tgl_registrasi,reg_periksa.no_rkm_medis,pasien.nm_pasien,reg_periksa.no_rawat,reg_periksa.kd_pj "+
+                                   "from pasien inner join reg_periksa on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
+                                   "where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_dokter=? and reg_periksa.kd_poli=? order by reg_periksa.kd_pj,reg_periksa.tgl_registrasi");
+                           try {
+                               pspasien.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                               pspasien.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                               pspasien.setString(3,rsdokter.getString(1));
+                               pspasien.setString(4,rspoli.getString(1));
+                               rspasien=pspasien.executeQuery();
+                               while(rspasien.next()){
+                                   if(pilihancarabayar.equals(rspasien.getString(5))){
+                                        detailtindakan=0;
+                                        psdetailtindakan=koneksi.prepareStatement(
+                                                "select sum(rawat_jl_dr.biaya_rawat) from rawat_jl_dr inner join reg_periksa "+
+                                                "on reg_periksa.no_rawat=rawat_jl_dr.no_rawat where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and reg_periksa.no_rawat=? and reg_periksa.kd_dokter=? "+
+                                                "and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");
+                                        try {
+                                            psdetailtindakan.setString(1,rspasien.getString(4));
+                                            psdetailtindakan.setString(2,rsdokter.getString(1));
+                                            psdetailtindakan.setString(3,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                                            psdetailtindakan.setString(4,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                                            psdetailtindakan.setString(5,rspoli.getString(1));
+                                            rsdetailtindakan=psdetailtindakan.executeQuery();
+                                            if(rsdetailtindakan.next()){
+                                                detailtindakan=rsdetailtindakan.getDouble(1);
+                                            }
+                                        } catch (Exception e) {
+                                            System.out.println("Notif : "+e);
+                                        } finally{
+                                            if(rsdetailtindakan!=null){
+                                                rsdetailtindakan.close();
+                                            }
+                                            if(psdetailtindakan!=null){
+                                                psdetailtindakan.close();
+                                            }
+                                        }
+                                        detailtindakan2=0;
+                                        psdetailtindakan2=koneksi.prepareStatement(
+                                                "select sum(rawat_jl_drpr.biaya_rawat) from rawat_jl_drpr inner join reg_periksa "+
+                                                "on reg_periksa.no_rawat=rawat_jl_drpr.no_rawat where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and reg_periksa.no_rawat=? and reg_periksa.kd_dokter=? "+
+                                                "and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");
+                                        try {
+                                            psdetailtindakan2.setString(1,rspasien.getString(4));
+                                            psdetailtindakan2.setString(2,rsdokter.getString(1));
+                                            psdetailtindakan2.setString(3,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                                            psdetailtindakan2.setString(4,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                                            psdetailtindakan2.setString(5,rspoli.getString(1));
+                                            rsdetailtindakan=psdetailtindakan2.executeQuery();
+                                            if(rsdetailtindakan.next()){
+                                                detailtindakan2=rsdetailtindakan.getDouble(1);
+                                            }
+                                        } catch (Exception e) {
+                                            System.out.println("Notif : "+e);
+                                        } finally{
+                                            if(rsdetailtindakan!=null){
+                                                rsdetailtindakan.close();
+                                            }
+                                            if(psdetailtindakan2!=null){
+                                                psdetailtindakan2.close();
+                                            }
+                                        }
+                                        ttljm=ttljm+detailtindakan+detailtindakan2;
 
-                            detailobat=0;
-                            psdetailobat.setString(1,rspasien.getString(4));
-                            psdetailobat.setString(2,rsdokter.getString(1));
-                            psdetailobat.setString(3,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-                            psdetailobat.setString(4,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-                            psdetailobat.setString(5,rspoli.getString(1));
-                            rsdetailobat=psdetailobat.executeQuery();
-                            if(rsdetailobat.next()){
-                                detailobat=rsdetailobat.getDouble(1);
-                            }
-                            ttlobat=ttlobat+detailobat;
+                                        detailobat=0;
+                                        psdetailobat=koneksi.prepareStatement(
+                                                "select sum(detail_pemberian_obat.total) from detail_pemberian_obat inner join reg_periksa "+
+                                                "on detail_pemberian_obat.no_rawat=reg_periksa.no_rawat where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) "+
+                                                "and reg_periksa.no_rawat=? and reg_periksa.kd_dokter=? "+
+                                                "and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");
+                                        try {
+                                            psdetailobat.setString(1,rspasien.getString(4));
+                                            psdetailobat.setString(2,rsdokter.getString(1));
+                                            psdetailobat.setString(3,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                                            psdetailobat.setString(4,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                                            psdetailobat.setString(5,rspoli.getString(1));
+                                            rsdetailobat=psdetailobat.executeQuery();
+                                            if(rsdetailobat.next()){
+                                                detailobat=rsdetailobat.getDouble(1);
+                                            }
+                                        } catch (Exception e) {
+                                            System.out.println("Notif : "+e);
+                                        } finally{
+                                            if(rsdetailobat!=null){
+                                                rsdetailobat.close();
+                                            }
+                                            if(psdetailobat!=null){
+                                                psdetailobat.close();
+                                            }
+                                        }
+                                        ttlobat=ttlobat+detailobat;
 
-                            detailobatlangsung=0;
-                            psdetailobatlangsung.setString(1,rspasien.getString(4));
-                            psdetailobatlangsung.setString(2,rsdokter.getString(1));
-                            psdetailobatlangsung.setString(3,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-                            psdetailobatlangsung.setString(4,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-                            psdetailobatlangsung.setString(5,rspoli.getString(1));
-                            rsdetailobatlangsung=psdetailobatlangsung.executeQuery();
-                            if(rsdetailobatlangsung.next()){
-                                detailobatlangsung=rsdetailobatlangsung.getDouble(1);
-                            }
-                            ttlobatlangsung=ttlobatlangsung+detailobatlangsung;
+                                        detailobatlangsung=0;
+                                        psdetailobatlangsung=koneksi.prepareStatement(
+                                                "select sum(tagihan_obat_langsung.besar_tagihan) from tagihan_obat_langsung inner join reg_periksa "+
+                                                "on tagihan_obat_langsung.no_rawat=reg_periksa.no_rawat where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and "+
+                                                "tagihan_obat_langsung.no_rawat=? and reg_periksa.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=? ");
+                                        try {
+                                            psdetailobatlangsung.setString(1,rspasien.getString(4));
+                                            psdetailobatlangsung.setString(2,rsdokter.getString(1));
+                                            psdetailobatlangsung.setString(3,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                                            psdetailobatlangsung.setString(4,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                                            psdetailobatlangsung.setString(5,rspoli.getString(1));
+                                            rsdetailobatlangsung=psdetailobatlangsung.executeQuery();
+                                            if(rsdetailobatlangsung.next()){
+                                                detailobatlangsung=rsdetailobatlangsung.getDouble(1);
+                                            }
+                                        } catch (Exception e) {
+                                            System.out.println("Notif : "+e);
+                                        } finally{
+                                            if(rsdetailobatlangsung!=null){
+                                                rsdetailobatlangsung.close();
+                                            }
+                                            if(psdetailobatlangsung!=null){
+                                                psdetailobatlangsung.close();
+                                            }
+                                        }
+                                        ttlobatlangsung=ttlobatlangsung+detailobatlangsung;
 
-                            detaillaborat=0;
-                            psdetaillaborat.setString(1,rspasien.getString(4));
-                            psdetaillaborat.setString(2,rsdokter.getString(1));
-                            psdetaillaborat.setString(3,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-                            psdetaillaborat.setString(4,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-                            psdetaillaborat.setString(5,rspoli.getString(1));
-                            rsdetaillaborat=psdetaillaborat.executeQuery();
-                            if(rsdetaillaborat.next()){
-                                 detailitemlaborat=0;
-                                 psdetailitemlaborat.setString(1,rspasien.getString(4));
-                                 psdetailitemlaborat.setString(2,rsdokter.getString(1));
-                                 psdetailitemlaborat.setString(3,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-                                 psdetailitemlaborat.setString(4,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-                                 psdetailitemlaborat.setString(5,rspoli.getString(1));
-                                 rsdetailitemlaborat=psdetailitemlaborat.executeQuery();
-                                 if(rsdetailitemlaborat.next()){
-                                     detailitemlaborat=rsdetailitemlaborat.getDouble(1);
-                                 }
-                                 detaillaborat=rsdetaillaborat.getDouble(1)+detailitemlaborat;
-                            }
-                            ttllaborat=ttllaborat+detaillaborat;
+                                        detaillaborat=0;
+                                        psdetaillaborat=koneksi.prepareStatement(
+                                                "select sum(periksa_lab.biaya) from periksa_lab inner join reg_periksa on periksa_lab.no_rawat=reg_periksa.no_rawat "+
+                                                "where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and periksa_lab.no_rawat=? and reg_periksa.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=? ");
+                                        try {
+                                            psdetaillaborat.setString(1,rspasien.getString(4));
+                                            psdetaillaborat.setString(2,rsdokter.getString(1));
+                                            psdetaillaborat.setString(3,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                                            psdetaillaborat.setString(4,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                                            psdetaillaborat.setString(5,rspoli.getString(1));
+                                            rsdetaillaborat=psdetaillaborat.executeQuery();
+                                            if(rsdetaillaborat.next()){
+                                                 detailitemlaborat=0;
+                                                 psdetailitemlaborat=koneksi.prepareStatement("select sum(detail_periksa_lab.biaya_item) as total from detail_periksa_lab inner join periksa_lab "+
+                                                         "inner join reg_periksa on periksa_lab.no_rawat=reg_periksa.no_rawat and detail_periksa_lab.no_rawat=periksa_lab.no_rawat "+
+                                                         "and detail_periksa_lab.kd_jenis_prw=periksa_lab.kd_jenis_prw  and detail_periksa_lab.tgl_periksa=periksa_lab.tgl_periksa and detail_periksa_lab.jam=periksa_lab.jam "+
+                                                         "where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and periksa_lab.no_rawat=? and reg_periksa.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");
+                                                 try {
+                                                     psdetailitemlaborat.setString(1,rspasien.getString(4));
+                                                     psdetailitemlaborat.setString(2,rsdokter.getString(1));
+                                                     psdetailitemlaborat.setString(3,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                                                     psdetailitemlaborat.setString(4,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                                                     psdetailitemlaborat.setString(5,rspoli.getString(1));
+                                                     rsdetailitemlaborat=psdetailitemlaborat.executeQuery();
+                                                     if(rsdetailitemlaborat.next()){
+                                                         detailitemlaborat=rsdetailitemlaborat.getDouble(1);
+                                                     }
+                                                 } catch (Exception e) {
+                                                     System.out.println("Notif : "+e);
+                                                 } finally{
+                                                     if(rsdetailitemlaborat!=null){
+                                                         rsdetailitemlaborat.close();
+                                                     }
+                                                     if(psdetailitemlaborat!=null){
+                                                         psdetailitemlaborat.close();
+                                                     }
+                                                 }
+                                                 detaillaborat=rsdetaillaborat.getDouble(1)+detailitemlaborat;
+                                            }
+                                        } catch (Exception e) {
+                                            System.out.println("Notif : "+e);
+                                        } finally{
+                                            if(rsdetaillaborat!=null){
+                                                rsdetaillaborat.close();
+                                            }
+                                            if(psdetaillaborat!=null){
+                                                psdetaillaborat.close();
+                                            }
+                                        }
+                                        ttllaborat=ttllaborat+detaillaborat;
 
-                            detailtambahan=0;
-                            psdetailtambahan.setString(1,rspasien.getString(4));
-                            psdetailtambahan.setString(2,rsdokter.getString(1));
-                            psdetailtambahan.setString(3,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-                            psdetailtambahan.setString(4,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-                            psdetailtambahan.setString(5,rspoli.getString(1));
-                            rsdetailtambahan=psdetailtambahan.executeQuery();
-                            if(rsdetailtambahan.next()){
-                                detailtambahan=rsdetailtambahan.getDouble(1);
-                            }
-                            ttltambahan=ttltambahan+detailtambahan;
+                                        detailtambahan=0;
+                                        psdetailtambahan=koneksi.prepareStatement(
+                                                "select sum(tambahan_biaya.besar_biaya) from tambahan_biaya inner join reg_periksa "+
+                                                "on tambahan_biaya.no_rawat=reg_periksa.no_rawat where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and "+
+                                                "tambahan_biaya.no_rawat=? and reg_periksa.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");
+                                        try {
+                                            psdetailtambahan.setString(1,rspasien.getString(4));
+                                            psdetailtambahan.setString(2,rsdokter.getString(1));
+                                            psdetailtambahan.setString(3,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                                            psdetailtambahan.setString(4,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                                            psdetailtambahan.setString(5,rspoli.getString(1));
+                                            rsdetailtambahan=psdetailtambahan.executeQuery();
+                                            if(rsdetailtambahan.next()){
+                                                detailtambahan=rsdetailtambahan.getDouble(1);
+                                            }
+                                        } catch (Exception e) {
+                                            System.out.println("Notif : "+e);
+                                        } finally{
+                                            if(rsdetailtambahan!=null){
+                                                rsdetailtambahan.close();
+                                            }
+                                            if(psdetailtambahan!=null){
+                                                psdetailtambahan.close();
+                                            }
+                                        }
+                                        ttltambahan=ttltambahan+detailtambahan;
 
-                            detailpotongan=0;
-                            psdetailpotongan.setString(1,rspasien.getString(4));
-                            psdetailpotongan.setString(2,rsdokter.getString(1));
-                            psdetailpotongan.setString(3,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-                            psdetailpotongan.setString(4,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-                            psdetailpotongan.setString(5,rspoli.getString(1));
-                            rsdetailpotongan=psdetailpotongan.executeQuery();
-                            if(rsdetailpotongan.next()){
-                                detailpotongan=rsdetailpotongan.getDouble(1);
-                            }
-                            ttlpotongan=ttlpotongan+detailpotongan;
+                                        detailpotongan=0;
+                                        psdetailpotongan=koneksi.prepareStatement(
+                                                "select sum(pengurangan_biaya.besar_pengurangan) from pengurangan_biaya inner join reg_periksa "+
+                                                "on pengurangan_biaya.no_rawat=reg_periksa.no_rawat where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and "+
+                                                "pengurangan_biaya.no_rawat=? and reg_periksa.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");
+                                        try {
+                                            psdetailpotongan.setString(1,rspasien.getString(4));
+                                            psdetailpotongan.setString(2,rsdokter.getString(1));
+                                            psdetailpotongan.setString(3,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                                            psdetailpotongan.setString(4,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                                            psdetailpotongan.setString(5,rspoli.getString(1));
+                                            rsdetailpotongan=psdetailpotongan.executeQuery();
+                                            if(rsdetailpotongan.next()){
+                                                detailpotongan=rsdetailpotongan.getDouble(1);
+                                            }
+                                        } catch (Exception e) {
+                                            System.out.println("Notif : "+e);
+                                        } finally{
+                                            if(rsdetailpotongan!=null){
+                                                rsdetailpotongan.close();
+                                            }
+                                            if(psdetailpotongan!=null){
+                                                psdetailpotongan.close();
+                                            }
+                                        }
+                                        ttlpotongan=ttlpotongan+detailpotongan;
 
-                            detailregistrasi=0;
-                            psdetailregistrasi.setString(1,rspasien.getString(4));
-                            psdetailregistrasi.setString(2,rsdokter.getString(1));
-                            psdetailregistrasi.setString(3,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-                            psdetailregistrasi.setString(4,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-                            psdetailregistrasi.setString(5,rspoli.getString(1));
-                            rsdetailregistrasi=psdetailregistrasi.executeQuery();
-                            if(rsdetailregistrasi.next()){
-                                detailregistrasi=rsdetailregistrasi.getDouble(1);
-                            }
-                            ttlregistrasi=ttlregistrasi+detailregistrasi;
+                                        detailregistrasi=0;
+                                        psdetailregistrasi=koneksi.prepareStatement(
+                                                "select sum(reg_periksa.biaya_reg) from reg_periksa where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and reg_periksa.no_rawat=? and reg_periksa.kd_dokter=? "+
+                                                "and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=?");
+                                        try {
+                                            psdetailregistrasi.setString(1,rspasien.getString(4));
+                                            psdetailregistrasi.setString(2,rsdokter.getString(1));
+                                            psdetailregistrasi.setString(3,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                                            psdetailregistrasi.setString(4,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                                            psdetailregistrasi.setString(5,rspoli.getString(1));
+                                            rsdetailregistrasi=psdetailregistrasi.executeQuery();
+                                            if(rsdetailregistrasi.next()){
+                                                detailregistrasi=rsdetailregistrasi.getDouble(1);
+                                            }
+                                        } catch (Exception e) {
+                                            System.out.println("Notif : "+e);
+                                        } finally{
+                                            if(rsdetailregistrasi!=null){
+                                                rsdetailregistrasi.close();
+                                            }
+                                            if(psdetailregistrasi!=null){
+                                                psdetailregistrasi.close();
+                                            }
+                                        }
+                                        ttlregistrasi=ttlregistrasi+detailregistrasi;
                             
-                            detailradiologi=0;
-                            psdetailradiologi.setString(1,rspasien.getString(4));
-                            psdetailradiologi.setString(2,rsdokter.getString(1));
-                            psdetailradiologi.setString(3,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-                            psdetailradiologi.setString(4,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-                            psdetailradiologi.setString(5,rspoli.getString(1));
-                            rsdetailradiologi=psdetailradiologi.executeQuery();
-                            if(rsdetailradiologi.next()){
-                                 detailradiologi=rsdetailradiologi.getDouble(1);
-                            }
-                            ttlradiologi=ttlradiologi+detailradiologi;
+                                        detailradiologi=0;
+                                        psdetailradiologi=koneksi.prepareStatement(
+                                                "select sum(periksa_radiologi.biaya) from periksa_radiologi inner join reg_periksa on periksa_radiologi.no_rawat=reg_periksa.no_rawat "+
+                                                "where reg_periksa.no_rawat not in(select no_rawat from kamar_inap) and periksa_radiologi.no_rawat=? and reg_periksa.kd_dokter=? and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=? ");
+                                        try {
+                                            psdetailradiologi.setString(1,rspasien.getString(4));
+                                            psdetailradiologi.setString(2,rsdokter.getString(1));
+                                            psdetailradiologi.setString(3,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                                            psdetailradiologi.setString(4,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                                            psdetailradiologi.setString(5,rspoli.getString(1));
+                                            rsdetailradiologi=psdetailradiologi.executeQuery();
+                                            if(rsdetailradiologi.next()){
+                                                 detailradiologi=rsdetailradiologi.getDouble(1);
+                                            }
+                                        } catch (Exception e) {
+                                            System.out.println("Notif : "+e);
+                                        } finally{
+                                            if(rsdetailradiologi!=null){
+                                                rsdetailradiologi.close();
+                                            }
+                                            if(psdetailradiologi!=null){
+                                                psdetailradiologi.close();
+                                            }
+                                        }
+                                        ttlradiologi=ttlradiologi+detailradiologi;
                             
-                            ttlbiaya=ttlbiaya+detaillaborat+detailradiologi+detailobat+detailobatlangsung-detailpotongan+detailregistrasi+detailtambahan+detailtindakan+detailtindakan2;
+                                        ttlbiaya=ttlbiaya+detaillaborat+detailradiologi+detailobat+detailobatlangsung-detailpotongan+detailregistrasi+detailtambahan+detailtindakan+detailtindakan2;
 
-                            carabayar="";
-                            pscarabayar.setString(1,rspasien.getString(5));
-                            rscarabayar=pscarabayar.executeQuery();
-                            if(rscarabayar.next()){
-                                carabayar=rscarabayar.getString(1);
-                            }   
-                            tabMode.addRow(new Object[]{"",rspasien.getString(1)+" "+rspasien.getString(3)+" ("+carabayar+")","",Valid.SetAngka(detailobat+detailobatlangsung),Valid.SetAngka(detaillaborat),Valid.SetAngka(detailtindakan+detailtindakan2),
-                                Valid.SetAngka(detailtambahan),Valid.SetAngka(detailpotongan),Valid.SetAngka(detailregistrasi),Valid.SetAngka(detailradiologi),Valid.SetAngka(detailtindakan+detailtindakan2+detailobat+detailobatlangsung+detaillaborat+detailradiologi+detailtambahan+detailregistrasi-detailpotongan)});
-                       }                       
+                                        carabayar="";
+                                        pscarabayar=koneksi.prepareStatement("select penjab.png_jawab from penjab where penjab.kd_pj=?");
+                                        try {
+                                            pscarabayar.setString(1,rspasien.getString(5));
+                                            rscarabayar=pscarabayar.executeQuery();
+                                            if(rscarabayar.next()){
+                                                carabayar=rscarabayar.getString(1);
+                                            }   
+                                        } catch (Exception e) {
+                                            System.out.println("Notif : "+e);
+                                        } finally{
+                                            if(rscarabayar!=null){
+                                                rscarabayar.close();
+                                            }
+                                            if(pscarabayar!=null){
+                                                pscarabayar.close();
+                                            }
+                                        }
+                                        tabMode.addRow(new Object[]{"",rspasien.getString(1)+" "+rspasien.getString(3)+" ("+carabayar+")","",Valid.SetAngka(detailobat+detailobatlangsung),Valid.SetAngka(detaillaborat),Valid.SetAngka(detailtindakan+detailtindakan2),
+                                            Valid.SetAngka(detailtambahan),Valid.SetAngka(detailpotongan),Valid.SetAngka(detailregistrasi),Valid.SetAngka(detailradiologi),Valid.SetAngka(detailtindakan+detailtindakan2+detailobat+detailobatlangsung+detaillaborat+detailradiologi+detailtambahan+detailregistrasi-detailpotongan)});
+                                   }                       
+                               }
+                           } catch (Exception e) {
+                               System.out.println("Notif : "+e);
+                           } finally{
+                               if(rspasien!=null){
+                                   rspasien.close();
+                               }
+                               if(pspasien!=null){
+                                   pspasien.close();
+                               }
+                           }
+                           a++;
+                       }
+                   } catch (Exception e) {
+                       System.out.println("Notif : "+e);
+                   } finally{
+                       if(rsdokter!=null){
+                           rsdokter.close();
+                       }
+                       if(psdokter!=null){
+                           psdokter.close();
+                       }
                    }
-                   a++;
+                   i++;
                }
-               i++;
+           } catch (Exception e) {
+               System.out.println("Notif : "+e);
+           } finally{
+               if(rspoli!=null){
+                   rspoli.close();
+               }
+               if(pspoli!=null){
+                   pspoli.close();
+               }
            }
            tabMode.addRow(new Object[]{">>","Total ",":",Valid.SetAngka(ttlobat+ttlobatlangsung),Valid.SetAngka(ttllaborat),Valid.SetAngka(ttljm),Valid.SetAngka(ttltambahan),Valid.SetAngka(ttlpotongan),Valid.SetAngka(ttlregistrasi),Valid.SetAngka(ttlradiologi),Valid.SetAngka(ttlbiaya)});
            this.setCursor(Cursor.getDefaultCursor());             
@@ -1513,82 +2152,6 @@ private void ppTampilkanPasienBtnPrintActionPerformed(java.awt.event.ActionEvent
     @Override
     public void dispose() {
         executor.shutdownNow();
-        try {
-            if(pspoli!=null){
-                pspoli.close();
-            }
-            if(psdokter!=null){
-                psdokter.close();
-            }
-            if(pstindakan!=null){
-                pstindakan.close();
-            }
-            if(pstindakan2!=null){
-                pstindakan2.close();
-            }
-            if(psobat!=null){
-                psobat.close();
-            }
-            if(psobatlangsung!=null){
-                psobatlangsung.close();
-            }
-            if(pstambahan!=null){
-                pstambahan.close();
-            }
-            if(pspotongan!=null){
-                pspotongan.close();
-            }
-            if(pslaborat!=null){
-                pslaborat.close();
-            }
-            if(psitemlaborat!=null){
-                psitemlaborat.close();
-            }
-            if(psradiologi!=null){
-                psradiologi.close();
-            }
-            if(psdetaillaborat!=null){
-                psdetaillaborat.close();
-            }
-            if(psdetailradiologi!=null){
-                psdetailradiologi.close();
-            }
-            if(psdetailitemlaborat!=null){
-                psdetailitemlaborat.close();
-            }
-            if(pspasien!=null){
-                pspasien.close();
-            }
-            if(psdetailtindakan!=null){
-                psdetailtindakan.close();
-            }
-            if(psdetailtindakan2!=null){
-                psdetailtindakan2.close();
-            }
-            if(psdetailobat!=null){
-                psdetailobat.close();
-            }
-            if(psdetailobatlangsung!=null){
-                psdetailobatlangsung.close();
-            }
-            if(psdetailtambahan!=null){
-                psdetailtambahan.close();
-            }
-            if(psdetailpotongan!=null){
-                psdetailpotongan.close();
-            }
-            if(psregistrasi!=null){
-                psregistrasi.close();
-            }
-            if(psdetailregistrasi!=null){
-                psdetailregistrasi.close();
-            }
-            if(pscarabayar!=null){
-                pscarabayar.close();
-            }
-        } catch (Exception e) {
-            System.out.println("Notifikasi : "+e);
-        }
         super.dispose();
     }
 }

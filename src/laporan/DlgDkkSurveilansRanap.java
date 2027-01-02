@@ -68,6 +68,8 @@ public final class DlgDkkSurveilansRanap extends javax.swing.JDialog {
     private StringBuilder iyembuilder;
     private String kode="";
     private int jmlkunjungan=0;
+    private String umur="";
+    private double nilaiumur=0;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
     private int i=0,hr0s7=0,hr8s28=0,kr1th=0,th1s4=0,th5s9=0,th10s14=0,th15s19=0,th20s44=0,th45s54=0,th55s59=0,
@@ -1254,32 +1256,35 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                             per=per+1;
                                             break;
                                     }
-                                    if(rs2.getString("umur").contains("Hr")){
-                                        if(Valid.SetAngka(rs2.getString("umur").replaceAll(" Hr","").replaceAll("Hr","").replaceAll(" ",""))<=7){
+                                    umur=rs2.getString("umur");
+                                    if(umur.contains("Hr")){
+                                        nilaiumur=Valid.SetAngka(umur.replaceAll(" Hr","").replaceAll("Hr","").replaceAll(" ",""));
+                                        if(nilaiumur<=7){
                                             hr0s7=hr0s7+1;
-                                        }else if(Valid.SetAngka(rs2.getString("umur").replaceAll(" Hr","").replaceAll("Hr","").replaceAll(" ",""))<=28){
+                                        }else if(nilaiumur<=28){
                                             hr8s28=hr8s28+1;
                                         }
-                                    }else if(rs2.getString("umur").contains("Bl")){
+                                    }else if(umur.contains("Bl")){
                                         kr1th=kr1th+1;
-                                    }else if(rs2.getString("umur").contains("Th")){
-                                        if(Valid.SetAngka(rs2.getString("umur").replaceAll(" Th","").replaceAll("Th","").replaceAll(" ",""))<=4){
+                                    }else if(umur.contains("Th")){
+                                        nilaiumur=Valid.SetAngka(umur.replaceAll(" Th","").replaceAll("Th","").replaceAll(" ",""));
+                                        if(nilaiumur<=4){
                                             th1s4=th1s4+1;
-                                        }else if(Valid.SetAngka(rs2.getString("umur").replaceAll(" Th","").replaceAll("Th","").replaceAll(" ",""))<=9){
+                                        }else if(nilaiumur<=9){
                                             th5s9=th5s9+1;
-                                        }else if(Valid.SetAngka(rs2.getString("umur").replaceAll(" Th","").replaceAll("Th","").replaceAll(" ",""))<=14){
+                                        }else if(nilaiumur<=14){
                                             th10s14=th10s14+1;
-                                        }else if(Valid.SetAngka(rs2.getString("umur").replaceAll(" Th","").replaceAll("Th","").replaceAll(" ",""))<=19){
+                                        }else if(nilaiumur<=19){
                                             th15s19=th15s19+1;
-                                        }else if(Valid.SetAngka(rs2.getString("umur").replaceAll(" Th","").replaceAll("Th","").replaceAll(" ",""))<=44){
+                                        }else if(nilaiumur<=44){
                                             th20s44=th20s44+1;
-                                        }else if(Valid.SetAngka(rs2.getString("umur").replaceAll(" Th","").replaceAll("Th","").replaceAll(" ",""))<=54){
+                                        }else if(nilaiumur<=54){
                                             th45s54=th45s54+1;
-                                        }else if(Valid.SetAngka(rs2.getString("umur").replaceAll(" Th","").replaceAll("Th","").replaceAll(" ",""))<=59){
+                                        }else if(nilaiumur<=59){
                                             th55s59=th55s59+1;
-                                        }else if(Valid.SetAngka(rs2.getString("umur").replaceAll(" Th","").replaceAll("Th","").replaceAll(" ",""))<=69){
+                                        }else if(nilaiumur<=69){
                                             th60s69=th60s69+1;
-                                        }else if(Valid.SetAngka(rs2.getString("umur").replaceAll(" Th","").replaceAll("Th","").replaceAll(" ",""))>=70){
+                                        }else if(nilaiumur>=70){
                                             th70plus=th70plus+1;
                                         }
                                     }
@@ -1316,6 +1321,7 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
             System.out.println("Notifikasi : "+e);
         }finally {
             if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
+            if (myObj != null) try { myObj.close(); } catch (Exception e) {}
             response = null;
             root = null;
         }
@@ -1404,32 +1410,35 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                             per=per+1;
                                             break;
                                     }
-                                    if(rs2.getString("umur").contains("Hr")){
-                                        if(Valid.SetAngka(rs2.getString("umur").replaceAll(" Hr","").replaceAll("Hr","").replaceAll(" ",""))<=7){
+                                    umur=rs2.getString("umur");
+                                    if(umur.contains("Hr")){
+                                        nilaiumur=Valid.SetAngka(umur.replaceAll(" Hr","").replaceAll("Hr","").replaceAll(" ",""));
+                                        if(nilaiumur<=7){
                                             hr0s7=hr0s7+1;
-                                        }else if(Valid.SetAngka(rs2.getString("umur").replaceAll(" Hr","").replaceAll("Hr","").replaceAll(" ",""))<=28){
+                                        }else if(nilaiumur<=28){
                                             hr8s28=hr8s28+1;
                                         }
-                                    }else if(rs2.getString("umur").contains("Bl")){
+                                    }else if(umur.contains("Bl")){
                                         kr1th=kr1th+1;
-                                    }else if(rs2.getString("umur").contains("Th")){
-                                        if(Valid.SetAngka(rs2.getString("umur").replaceAll(" Th","").replaceAll("Th","").replaceAll(" ",""))<=4){
+                                    }else if(umur.contains("Th")){
+                                        nilaiumur=Valid.SetAngka(umur.replaceAll(" Th","").replaceAll("Th","").replaceAll(" ",""));
+                                        if(nilaiumur<=4){
                                             th1s4=th1s4+1;
-                                        }else if(Valid.SetAngka(rs2.getString("umur").replaceAll(" Th","").replaceAll("Th","").replaceAll(" ",""))<=9){
+                                        }else if(nilaiumur<=9){
                                             th5s9=th5s9+1;
-                                        }else if(Valid.SetAngka(rs2.getString("umur").replaceAll(" Th","").replaceAll("Th","").replaceAll(" ",""))<=14){
+                                        }else if(nilaiumur<=14){
                                             th10s14=th10s14+1;
-                                        }else if(Valid.SetAngka(rs2.getString("umur").replaceAll(" Th","").replaceAll("Th","").replaceAll(" ",""))<=19){
+                                        }else if(nilaiumur<=19){
                                             th15s19=th15s19+1;
-                                        }else if(Valid.SetAngka(rs2.getString("umur").replaceAll(" Th","").replaceAll("Th","").replaceAll(" ",""))<=44){
+                                        }else if(nilaiumur<=44){
                                             th20s44=th20s44+1;
-                                        }else if(Valid.SetAngka(rs2.getString("umur").replaceAll(" Th","").replaceAll("Th","").replaceAll(" ",""))<=54){
+                                        }else if(nilaiumur<=54){
                                             th45s54=th45s54+1;
-                                        }else if(Valid.SetAngka(rs2.getString("umur").replaceAll(" Th","").replaceAll("Th","").replaceAll(" ",""))<=59){
+                                        }else if(nilaiumur<=59){
                                             th55s59=th55s59+1;
-                                        }else if(Valid.SetAngka(rs2.getString("umur").replaceAll(" Th","").replaceAll("Th","").replaceAll(" ",""))<=69){
+                                        }else if(nilaiumur<=69){
                                             th60s69=th60s69+1;
-                                        }else if(Valid.SetAngka(rs2.getString("umur").replaceAll(" Th","").replaceAll("Th","").replaceAll(" ",""))>=70){
+                                        }else if(nilaiumur>=70){
                                             th70plus=th70plus+1;
                                         }
                                     }
@@ -1466,6 +1475,7 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
             System.out.println("Notifikasi : "+e);
         }finally {
             if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
+            if (myObj != null) try { myObj.close(); } catch (Exception e) {}
             response = null;
             root = null;
         }

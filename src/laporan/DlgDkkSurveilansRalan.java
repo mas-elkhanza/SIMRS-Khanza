@@ -65,6 +65,8 @@ public final class DlgDkkSurveilansRalan extends javax.swing.JDialog {
     private StringBuilder iyembuilder;
     private String kode="";
     private int jmlkunjungan=0;
+    private String umur="";
+    private double nilaiumur=0;
     private int i=0,hr0s7=0,hr8s28=0,kr1th=0,th1s4=0,th5s9=0,th10s14=0,th15s19=0,th20s44=0,th45s54=0,th55s59=0,
                 th60s69=0,th70plus=0,laki=0,per=0,jml=0,ttl=0,jmltotal;
     /** Creates new form DlgLhtBiaya
@@ -120,17 +122,6 @@ public final class DlgDkkSurveilansRalan extends javax.swing.JDialog {
         tbBangsal.setDefaultRenderer(Object.class, new WarnaTable());
 
         TKd.setDocument(new batasInput((byte)20).getKata(TKd));
-        try {
-            ps=koneksi.prepareStatement("select diagnosa_pasien.kd_penyakit,SUBSTRING(penyakit.nm_penyakit,1,80) as nm_penyakit from diagnosa_pasien inner join penyakit "+
-                    "inner join reg_periksa on diagnosa_pasien.kd_penyakit=penyakit.kd_penyakit and reg_periksa.no_rawat=diagnosa_pasien.no_rawat "+
-                    "where diagnosa_pasien.status='Ralan' and diagnosa_pasien.prioritas='1' and reg_periksa.tgl_registrasi between ? and ? and diagnosa_pasien.kd_penyakit<>'-' group by diagnosa_pasien.kd_penyakit ");
-            ps2=koneksi.prepareStatement("select concat(reg_periksa.umurdaftar,' ',reg_periksa.sttsumur) as umur,pasien.jk,pasien.no_rkm_medis from pasien inner join reg_periksa inner join diagnosa_pasien "+
-                    "on pasien.no_rkm_medis=reg_periksa.no_rkm_medis and reg_periksa.no_rawat=diagnosa_pasien.no_rawat where "+
-                    "diagnosa_pasien.status='Ralan' and diagnosa_pasien.prioritas='1' and reg_periksa.tgl_registrasi between ? and ? and diagnosa_pasien.kd_penyakit=? "+
-                    "group by diagnosa_pasien.no_rawat");
-        } catch (Exception e) {
-            System.out.println(e);
-        }
     }    
 
     /** This method is called from within the constructor to
@@ -644,109 +635,141 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
         try{   
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR)); 
             Valid.tabelKosong(tabMode);    
-            ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-            ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-            rs=ps.executeQuery();
-            i=1;
-            jmltotal=0;
-            while(rs.next()){
-                hr0s7=0;hr8s28=0;kr1th=0;th1s4=0;th5s9=0;th10s14=0;th15s19=0;th20s44=0;th45s54=0;th55s59=0;th60s69=0;th70plus=0;laki=0;per=0;jml=0;ttl=0;
-                file=new File("./cache/dkksurveilansralan.iyem");
-                file.createNewFile();
-                fileWriter = new FileWriter(file);
-                iyembuilder = new StringBuilder();
-                ps3=koneksi.prepareStatement(
-                        "select reg_periksa.no_rkm_medis,count(diagnosa_pasien.no_rawat) as kunjungan from reg_periksa inner join diagnosa_pasien on reg_periksa.no_rawat=diagnosa_pasien.no_rawat where "+
-                        "diagnosa_pasien.status='Ralan' and reg_periksa.tgl_registrasi between ? and ? and diagnosa_pasien.kd_penyakit=? group by reg_periksa.no_rkm_medis");
-                try {
-                    ps3.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-                    ps3.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-                    ps3.setString(3,rs.getString("kd_penyakit"));
-                    rs3=ps3.executeQuery();
-                    while(rs3.next()){
-                        iyembuilder.append("{\"NoRM\":\"").append(rs3.getString("no_rkm_medis")).append("\",\"Kunjungan\":\"").append(rs3.getString("kunjungan")).append("\"},");
-                    }
-                } catch (Exception e) {
-                    System.out.println("Notif : "+e);
-                } finally{
-                    if(rs3!=null){
-                        rs3.close();
-                    }
-                    if(ps3!=null){
-                        ps3.close();
-                    }
-                }
-                if (iyembuilder.length() > 0) {
-                    iyembuilder.setLength(iyembuilder.length() - 1);
-                }
-                fileWriter.write("{\"dkksurveilansralan\":["+iyembuilder+"]}");
-                fileWriter.flush();
-                fileWriter.close();
-                iyembuilder=null;
-                myObj = new FileReader("./cache/dkksurveilansralan.iyem");
-                root = mapper.readTree(myObj);
-                response = root.path("dkksurveilansralan");
-                myObj.close();
-                ps2.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+""));
-                ps2.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+""));
-                ps2.setString(3,rs.getString("kd_penyakit"));
-                rs2=ps2.executeQuery();
-                while(rs2.next()){            
-                    ttl=ttl+1;
-                    jmltotal=jmltotal+1;
-                    jmlkunjungan=0;
-                    kode=rs2.getString("no_rkm_medis");
-                    for(JsonNode list:response){
-                        if(list.path("NoRM").asText().equals(kode)){
-                            jmlkunjungan=list.path("Kunjungan").asInt();
-                            break;
+            ps=koneksi.prepareStatement("select diagnosa_pasien.kd_penyakit,SUBSTRING(penyakit.nm_penyakit,1,80) as nm_penyakit from diagnosa_pasien inner join penyakit "+
+                    "inner join reg_periksa on diagnosa_pasien.kd_penyakit=penyakit.kd_penyakit and reg_periksa.no_rawat=diagnosa_pasien.no_rawat "+
+                    "where diagnosa_pasien.status='Ralan' and diagnosa_pasien.prioritas='1' and reg_periksa.tgl_registrasi between ? and ? and diagnosa_pasien.kd_penyakit<>'-' group by diagnosa_pasien.kd_penyakit ");
+            try {
+                ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                rs=ps.executeQuery();
+                i=1;
+                jmltotal=0;
+                while(rs.next()){
+                    hr0s7=0;hr8s28=0;kr1th=0;th1s4=0;th5s9=0;th10s14=0;th15s19=0;th20s44=0;th45s54=0;th55s59=0;th60s69=0;th70plus=0;laki=0;per=0;jml=0;ttl=0;
+                    file=new File("./cache/dkksurveilansralan.iyem");
+                    file.createNewFile();
+                    fileWriter = new FileWriter(file);
+                    iyembuilder = new StringBuilder();
+                    ps3=koneksi.prepareStatement(
+                            "select reg_periksa.no_rkm_medis,count(diagnosa_pasien.no_rawat) as kunjungan from reg_periksa inner join diagnosa_pasien on reg_periksa.no_rawat=diagnosa_pasien.no_rawat where "+
+                            "diagnosa_pasien.status='Ralan' and reg_periksa.tgl_registrasi between ? and ? and diagnosa_pasien.kd_penyakit=? group by reg_periksa.no_rkm_medis");
+                    try {
+                        ps3.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                        ps3.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                        ps3.setString(3,rs.getString("kd_penyakit"));
+                        rs3=ps3.executeQuery();
+                        while(rs3.next()){
+                            iyembuilder.append("{\"NoRM\":\"").append(rs3.getString("no_rkm_medis")).append("\",\"Kunjungan\":\"").append(rs3.getString("kunjungan")).append("\"},");
+                        }
+                    } catch (Exception e) {
+                        System.out.println("Notif : "+e);
+                    } finally{
+                        if(rs3!=null){
+                            rs3.close();
+                        }
+                        if(ps3!=null){
+                            ps3.close();
                         }
                     }
-                    if(jmlkunjungan==1){
-                            switch (rs2.getString("jk")) {
-                                case "L":
-                                    laki=laki+1;
+                    if (iyembuilder.length() > 0) {
+                        iyembuilder.setLength(iyembuilder.length() - 1);
+                    }
+                    fileWriter.write("{\"dkksurveilansralan\":["+iyembuilder+"]}");
+                    fileWriter.flush();
+                    fileWriter.close();
+                    iyembuilder=null;
+                    myObj = new FileReader("./cache/dkksurveilansralan.iyem");
+                    root = mapper.readTree(myObj);
+                    response = root.path("dkksurveilansralan");
+                    myObj.close();
+                    ps2=koneksi.prepareStatement("select concat(reg_periksa.umurdaftar,' ',reg_periksa.sttsumur) as umur,pasien.jk,pasien.no_rkm_medis from pasien inner join reg_periksa inner join diagnosa_pasien "+
+                            "on pasien.no_rkm_medis=reg_periksa.no_rkm_medis and reg_periksa.no_rawat=diagnosa_pasien.no_rawat where "+
+                            "diagnosa_pasien.status='Ralan' and diagnosa_pasien.prioritas='1' and reg_periksa.tgl_registrasi between ? and ? and diagnosa_pasien.kd_penyakit=? "+
+                            "group by diagnosa_pasien.no_rawat");
+                    try {
+                        ps2.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                        ps2.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                        ps2.setString(3,rs.getString("kd_penyakit"));
+                        rs2=ps2.executeQuery();
+                        while(rs2.next()){            
+                            ttl=ttl+1;
+                            jmltotal=jmltotal+1;
+                            jmlkunjungan=0;
+                            kode=rs2.getString("no_rkm_medis");
+                            for(JsonNode list:response){
+                                if(list.path("NoRM").asText().equals(kode)){
+                                    jmlkunjungan=list.path("Kunjungan").asInt();
                                     break;
-                                case "P":
-                                    per=per+1;
-                                    break;
-                            }
-                            if(rs2.getString("umur").contains("Hr")){
-                                if(Valid.SetAngka(rs2.getString("umur").replaceAll(" Hr","").replaceAll("Hr","").replaceAll(" ",""))<=7){
-                                    hr0s7=hr0s7+1;
-                                }else if(Valid.SetAngka(rs2.getString("umur").replaceAll(" Hr","").replaceAll("Hr","").replaceAll(" ",""))<=28){
-                                    hr8s28=hr8s28+1;
-                                }
-                            }else if(rs2.getString("umur").contains("Bl")){
-                                kr1th=kr1th+1;
-                            }else if(rs2.getString("umur").contains("Th")){
-                                if(Valid.SetAngka(rs2.getString("umur").replaceAll(" Th","").replaceAll("Th","").replaceAll(" ",""))<=4){
-                                    th1s4=th1s4+1;
-                                }else if(Valid.SetAngka(rs2.getString("umur").replaceAll(" Th","").replaceAll("Th","").replaceAll(" ",""))<=9){
-                                    th5s9=th5s9+1;
-                                }else if(Valid.SetAngka(rs2.getString("umur").replaceAll(" Th","").replaceAll("Th","").replaceAll(" ",""))<=14){
-                                    th10s14=th10s14+1;
-                                }else if(Valid.SetAngka(rs2.getString("umur").replaceAll(" Th","").replaceAll("Th","").replaceAll(" ",""))<=19){
-                                    th15s19=th15s19+1;
-                                }else if(Valid.SetAngka(rs2.getString("umur").replaceAll(" Th","").replaceAll("Th","").replaceAll(" ",""))<=44){
-                                    th20s44=th20s44+1;
-                                }else if(Valid.SetAngka(rs2.getString("umur").replaceAll(" Th","").replaceAll("Th","").replaceAll(" ",""))<=54){
-                                    th45s54=th45s54+1;
-                                }else if(Valid.SetAngka(rs2.getString("umur").replaceAll(" Th","").replaceAll("Th","").replaceAll(" ",""))<=59){
-                                    th55s59=th55s59+1;
-                                }else if(Valid.SetAngka(rs2.getString("umur").replaceAll(" Th","").replaceAll("Th","").replaceAll(" ",""))<=69){
-                                    th60s69=th60s69+1;
-                                }else if(Valid.SetAngka(rs2.getString("umur").replaceAll(" Th","").replaceAll("Th","").replaceAll(" ",""))>=70){
-                                    th70plus=th70plus+1;
                                 }
                             }
-                    }                                       
+                            if(jmlkunjungan==1){
+                                    switch (rs2.getString("jk")) {
+                                        case "L":
+                                            laki=laki+1;
+                                            break;
+                                        case "P":
+                                            per=per+1;
+                                            break;
+                                    }
+                                    umur=rs2.getString("umur");
+                                    if(umur.contains("Hr")){
+                                        nilaiumur=Valid.SetAngka(umur.replaceAll(" Hr","").replaceAll("Hr","").replaceAll(" ",""));
+                                        if(nilaiumur<=7){
+                                            hr0s7=hr0s7+1;
+                                        }else if(nilaiumur<=28){
+                                            hr8s28=hr8s28+1;
+                                        }
+                                    }else if(umur.contains("Bl")){
+                                        kr1th=kr1th+1;
+                                    }else if(umur.contains("Th")){
+                                        nilaiumur=Valid.SetAngka(umur.replaceAll(" Th","").replaceAll("Th","").replaceAll(" ",""));
+                                        if(nilaiumur<=4){
+                                            th1s4=th1s4+1;
+                                        }else if(nilaiumur<=9){
+                                            th5s9=th5s9+1;
+                                        }else if(nilaiumur<=14){
+                                            th10s14=th10s14+1;
+                                        }else if(nilaiumur<=19){
+                                            th15s19=th15s19+1;
+                                        }else if(nilaiumur<=44){
+                                            th20s44=th20s44+1;
+                                        }else if(nilaiumur<=54){
+                                            th45s54=th45s54+1;
+                                        }else if(nilaiumur<=59){
+                                            th55s59=th55s59+1;
+                                        }else if(nilaiumur<=69){
+                                            th60s69=th60s69+1;
+                                        }else if(nilaiumur>=70){
+                                            th70plus=th70plus+1;
+                                        }
+                                    }
+                            }                                       
+                        }
+                    } catch (Exception e) {
+                        System.out.println("Notif : "+e);
+                    } finally{
+                        if(rs2!=null){
+                            rs2.close();
+                        }
+                        if(ps2!=null){
+                            ps2.close();
+                        }
+                    }
+                    jml=per+laki;
+                    tabMode.addRow(new Object[]{
+                       i,rs.getString("kd_penyakit"),rs.getString("nm_penyakit"),hr0s7,hr8s28,kr1th,th1s4,th5s9,th10s14,th15s19,th20s44,th45s54,th55s59,th60s69,th70plus,laki,per,jml,ttl
+                    });
+                    i++;
                 }
-                jml=per+laki;
-                tabMode.addRow(new Object[]{
-                   i,rs.getString("kd_penyakit"),rs.getString("nm_penyakit"),hr0s7,hr8s28,kr1th,th1s4,th5s9,th10s14,th15s19,th20s44,th45s54,th55s59,th60s69,th70plus,laki,per,jml,ttl
-                });
-                i++;
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
             }
                 
             this.setCursor(Cursor.getDefaultCursor());
@@ -754,6 +777,7 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
             System.out.println("Notifikasi : "+e);
         }finally {
             if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
+            if (myObj != null) try { myObj.close(); } catch (Exception e) {}
             response = null;
             root = null;
         }
@@ -788,16 +812,6 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
     @Override
     public void dispose() {
         executor.shutdownNow();
-        try {
-            if(ps!=null){
-                ps.close();
-            }
-            if(ps2!=null){
-                ps2.close();
-            }
-        } catch (Exception e) {
-            System.out.println("Notifikasi : "+e);
-        }
         super.dispose();
     }
 }

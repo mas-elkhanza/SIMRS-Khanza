@@ -660,7 +660,7 @@ public final class SatuSehatRujukanMasuk extends javax.swing.JDialog {
         }else{
             getData();
             DetailHTML.setText("");
-            WindowDetail.setSize(700,450);
+            WindowDetail.setSize(700,550);
             WindowDetail.setLocationRelativeTo(internalFrame1);
             WindowDetail.setVisible(true);
             runBackground(() ->tampilDetail());
@@ -1210,6 +1210,12 @@ public final class SatuSehatRujukanMasuk extends javax.swing.JDialog {
         if(waktu.equals("")){
             waktu=rujukan.path("occurrenceDateTime").asText();
         }
+        if(waktu.equals("")){
+            waktu=rujukan.path("meta").path("lastUpdated").asText();
+        }
+        if(waktu.length()==10){
+            waktu=waktu+"T00:00:00+07:00";
+        }
         try {
             tanggal=formatkhanza.format(formatsatusehat.parse(waktu.replaceAll("\\.[0-9]+","")));
         } catch (Exception e) {
@@ -1335,7 +1341,30 @@ public final class SatuSehatRujukanMasuk extends javax.swing.JDialog {
     }
 
     private void tampilDetail() {
-        String diagnosa="",catatan="",layanan="",transportasi="",instruksi="",rencana="",dokter="";
+        String diagnosa="",catatan="",layanan="",transportasi="",instruksi="",rencana="",dokter="",nik="",lahir="",jk="",alamat="",kontak="";
+        if(!idpasien.equals("")){
+            root=api.kirim("GET","/Patient/"+idpasien,"");
+            if(root!=null){
+                lahir=root.path("birthDate").asText();
+                alamat=root.path("address").path(0).path("line").path(0).asText();
+                if(root.path("gender").asText().equals("male")){
+                    jk="Laki-laki";
+                }else if(root.path("gender").asText().equals("female")){
+                    jk="Perempuan";
+                }
+                for(JsonNode list:root.path("identifier")){
+                    if(list.path("system").asText().equals("https://fhir.kemkes.go.id/id/nik")){
+                        nik=list.path("value").asText();
+                    }
+                }
+                for(JsonNode list:root.path("telecom")){
+                    if(list.path("system").asText().equals("phone")){
+                        kontak=list.path("value").asText();
+                    }
+                }
+            }
+        }
+
         if(!idcareplan.equals("")){
             root=api.kirim("GET","/CarePlan/"+idcareplan,"");
             if(root!=null){
@@ -1383,6 +1412,12 @@ public final class SatuSehatRujukanMasuk extends javax.swing.JDialog {
                 "<table width='100%' border='0' cellpadding='2px' cellspacing='0'>"+
                     "<tr class='isi2'><td valign='top' width='20%'>Tgl.Rujukan</td><td valign='top' width='80%'>: "+tanggalrujukan+"</td></tr>"+
                     "<tr class='isi2'><td valign='top' width='20%'>Nama Pasien</td><td valign='top' width='80%'>: "+namapasien+"</td></tr>"+
+                    "<tr class='isi2'><td valign='top' width='20%'>ID Pasien</td><td valign='top' width='80%'>: "+idpasien+"</td></tr>"+
+                    "<tr class='isi2'><td valign='top' width='20%'>NIK</td><td valign='top' width='80%'>: "+nik+"</td></tr>"+
+                    "<tr class='isi2'><td valign='top' width='20%'>Tgl.Lahir</td><td valign='top' width='80%'>: "+lahir+"</td></tr>"+
+                    "<tr class='isi2'><td valign='top' width='20%'>Jenis Kelamin</td><td valign='top' width='80%'>: "+jk+"</td></tr>"+
+                    "<tr class='isi2'><td valign='top' width='20%'>Alamat</td><td valign='top' width='80%'>: "+alamat.replaceAll("<","&lt;")+"</td></tr>"+
+                    "<tr class='isi2'><td valign='top' width='20%'>No.Telp</td><td valign='top' width='80%'>: "+kontak+"</td></tr>"+
                     "<tr class='isi2'><td valign='top' width='20%'>Faskes Perujuk</td><td valign='top' width='80%'>: "+namafaskes+"</td></tr>"+
                     "<tr class='isi2'><td valign='top' width='20%'>Dokter Perujuk</td><td valign='top' width='80%'>: "+dokter+"</td></tr>"+
                     "<tr class='isi2'><td valign='top' width='20%'>Jenis Rujukan</td><td valign='top' width='80%'>: "+jenisrujukan+"</td></tr>"+
@@ -1619,14 +1654,18 @@ public final class SatuSehatRujukanMasuk extends javax.swing.JDialog {
                 nama=daftarnama.get(id);
             }else{
                 JsonNode identitas=api.kirim("GET","/"+id,"");
-                if(identitas==null){
-                    nama=id.replaceAll("Patient/","").replaceAll("Organization/","");
-                }else if(id.contains("Patient/")){
-                    nama=identitas.path("name").path(0).path("text").asText();
-                }else{
-                    nama=identitas.path("name").asText();
+                if(identitas!=null){
+                    if(id.contains("Patient/")){
+                        nama=identitas.path("name").path(0).path("text").asText();
+                    }else{
+                        nama=identitas.path("name").asText();
+                    }
                 }
-                daftarnama.put(id,nama);
+                if(nama.equals("")){
+                    nama=id.replaceAll("Patient/","").replaceAll("Organization/","");
+                }else{
+                    daftarnama.put(id,nama);
+                }
             }
         }
         return nama;

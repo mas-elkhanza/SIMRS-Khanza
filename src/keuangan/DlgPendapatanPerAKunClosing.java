@@ -1119,6 +1119,7 @@ public final class DlgPendapatanPerAKunClosing extends javax.swing.JDialog {
             System.out.println("Notifikasi : "+e);
         }finally {
             if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
+            if (myObj != null) try { myObj.close(); } catch (Exception e) {}
             response = null;
             root = null;
         }
@@ -1692,6 +1693,7 @@ public final class DlgPendapatanPerAKunClosing extends javax.swing.JDialog {
             System.out.println("Notifikasi : "+e);
         }finally {
             if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
+            if (myObj != null) try { myObj.close(); } catch (Exception e) {}
             response = null;
             root = null;
         }
