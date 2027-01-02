@@ -1947,7 +1947,7 @@ public class DlgUser extends javax.swing.JDialog {
                 case 1277 -> column.setPreferredWidth(148);
                 case 1278 -> column.setPreferredWidth(157);
                 case 1279 -> column.setPreferredWidth(185);
-                case 1280 -> column.setPreferredWidth(144);
+                case 1280 -> column.setPreferredWidth(142);
                 default -> column.setPreferredWidth(133);
             }
         }
@@ -5659,7 +5659,8 @@ private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                             "user.penilaian_awal_keperawatan_invasif_non_bedah,user.satu_sehat_kirim_nutritionorder,user.satu_sehat_mapping_diet,user.penilaian_awal_fungsi_kognitif_moca_ina,"+
                             "user.satu_sehat_mapping_penjab,user.satu_sehat_coverage,user.penilaian_awal_keperawatan_intensif_dewasa,user.master_masalah_keperawatan_intensif,user.master_rencana_keperawatan_intensif,"+
                             "user.penilaian_awal_keperawatan_intensif_anak,user.master_masalah_keperawatan_intensif_anak,user.master_rencana_keperawatan_intensif_anak,user.penilaian_awal_keperawatan_intensif_neonatus,"+
-                            "user.master_masalah_keperawatan_intensif_neonatus,user.master_rencana_keperawatan_intensif_neonatus,user.rencana_kebutuhan_obat,user.indikator_pengelolaan_obat,user.bridging_log_api,user.suhu_penyimpanan_obat from user order by AES_DECRYPT(user.id_user,'nur')");
+                            "user.master_masalah_keperawatan_intensif_neonatus,user.master_rencana_keperawatan_intensif_neonatus,user.rencana_kebutuhan_obat,user.indikator_pengelolaan_obat,user.bridging_log_api,"+
+                            "user.suhu_penyimpanan_obat from user order by AES_DECRYPT(user.id_user,'nur')");
                         try {
                             rs=ps.executeQuery();
                             i=0;

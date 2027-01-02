@@ -62,6 +62,7 @@
                     <div class="btn-group user-helper-dropdown">
                         <i class="material-icons" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">keyboard_arrow_down</i>
                         <ul class="dropdown-menu pull-right">
+                            <li><a href="index.php?act=UpdatePassword"><i class="material-icons">person</i>Ubah Password</a></li>
                             <li><a href="pages/logout.php"><i class="material-icons">input</i>Log Out</a></li>
                         </ul>
                     </div>
@@ -80,6 +81,12 @@
                         <a href="index.php?act=Pasien">
                             <i class="material-icons">assignment_ind</i>
                             <span>Daftar Pasien</span>
+                        </a>
+                    </li>
+                    <li <?=$halaman=="JadwalBooking"?"class='active'":""?>>
+                        <a href="index.php?act=JadwalBooking">
+                            <i class="material-icons">date_range</i>
+                            <span>Jadwal Praktek & Booking</span>
                         </a>
                     </li>
                     <li <?=$halaman=="RujukanPoli"?"class='active'":""?>>

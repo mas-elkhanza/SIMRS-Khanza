@@ -725,6 +725,48 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 }
             }
             
+            ps2=koneksi.prepareStatement(
+                    "select reg_periksa.kd_poli,count(distinct reg_periksa.no_rawat) as jumlah from reg_periksa inner join kamar_inap on reg_periksa.no_rawat=kamar_inap.no_rawat "+
+                    "where reg_periksa.tgl_registrasi between ? and ? group by reg_periksa.kd_poli");
+            try {
+                ps2.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                ps2.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                rs2=ps2.executeQuery();
+                while(rs2.next()){
+                    iyembuilder.append("{\"KodePoli\":\"").append(rs2.getString("kd_poli")).append("\",\"Jenis\":\"").append("Dirawat").append("\",\"Jumlah\":\"").append(rs2.getString("jumlah")).append("\"},");
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs2!=null){
+                    rs2.close();
+                }
+                if(ps2!=null){
+                    ps2.close();
+                }
+            }
+            
+            ps2=koneksi.prepareStatement(
+                    "select reg_periksa.kd_poli,count(distinct rujuk.no_rawat) as jumlah from reg_periksa inner join rujuk on rujuk.no_rawat=reg_periksa.no_rawat "+
+                    "where reg_periksa.tgl_registrasi between ? and ? group by reg_periksa.kd_poli");
+            try {
+                ps2.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                ps2.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                rs2=ps2.executeQuery();
+                while(rs2.next()){
+                    iyembuilder.append("{\"KodePoli\":\"").append(rs2.getString("kd_poli")).append("\",\"Jenis\":\"").append("Dirujuk").append("\",\"Jumlah\":\"").append(rs2.getString("jumlah")).append("\"},");
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs2!=null){
+                    rs2.close();
+                }
+                if(ps2!=null){
+                    ps2.close();
+                }
+            }
+            
             if (iyembuilder.length() > 0) {
                 iyembuilder.setLength(iyembuilder.length() - 1);
             }
@@ -761,6 +803,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 while(rs.next()){
                     rujukan=0;
                     nonrujukan=0;
+                    dirawat=0;
+                    dirujuk=0;
                     meninggal=0;
                     kode=rs.getString("kd_poli");
                     for(JsonNode list:response){
@@ -772,6 +816,12 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                                 case "NonRujukan":
                                     nonrujukan=list.path("Jumlah").asInt();
                                     break;
+                                case "Dirawat":
+                                    dirawat=list.path("Jumlah").asInt();
+                                    break;
+                                case "Dirujuk":
+                                    dirujuk=list.path("Jumlah").asInt();
+                                    break;
                                 case "Meninggal":
                                     meninggal=list.path("Jumlah").asInt();
                                     break;
@@ -782,13 +832,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 
                     ttlnonrujukan=ttlnonrujukan+nonrujukan;
                 
-                    dirawat=Sequel.cariInteger("select count(distinct reg_periksa.no_rawat) from reg_periksa inner join kamar_inap "+
-                            "on reg_periksa.no_rawat=kamar_inap.no_rawat where reg_periksa.kd_poli='"+rs.getString("kd_poli")+"' and "+
-                            "reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"'");
                     ttldirawat=ttldirawat+dirawat;
                 
-                    dirujuk=Sequel.cariInteger("select count(distinct rujuk.no_rawat) from reg_periksa inner join rujuk on rujuk.no_rawat=reg_periksa.no_rawat "+
-                            "where reg_periksa.kd_poli='"+rs.getString("kd_poli")+"' and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"'");
                     ttldirujuk=ttldirujuk+dirujuk;
                 
                     ttlmeninggal=ttlmeninggal+meninggal;
@@ -820,6 +865,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             System.out.println("Notifikasi : "+e);
         }finally {
             if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
+            if (myObj != null) try { myObj.close(); } catch (Exception e) {}
             response = null;
             root = null;
         }

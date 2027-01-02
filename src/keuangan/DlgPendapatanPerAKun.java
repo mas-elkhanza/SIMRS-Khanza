@@ -624,7 +624,14 @@ public final class DlgPendapatanPerAKun extends javax.swing.JDialog {
             
             all=0;
             ps=koneksi.prepareStatement(
-                    "select tagihan_sadewa.no_nota,date_format(tagihan_sadewa.tgl_bayar,'%Y-%m-%d') as tgl_bayar,tagihan_sadewa.nama_pasien "+
+                    "select tagihan_sadewa.no_nota,date_format(tagihan_sadewa.tgl_bayar,'%Y-%m-%d') as tgl_bayar,tagihan_sadewa.nama_pasien,"+
+                    "ifnull((select nota_inap.no_nota from nota_inap where nota_inap.no_rawat=tagihan_sadewa.no_nota),'') as notainap,"+
+                    "ifnull((select nota_jalan.no_nota from nota_jalan where nota_jalan.no_rawat=tagihan_sadewa.no_nota),'') as notajalan,"+
+                    "ifnull((select penjualan.nota_jual from penjualan where penjualan.nota_jual=tagihan_sadewa.no_nota),'') as notapenjualan,"+
+                    "ifnull((select deposit.no_deposit from deposit where deposit.no_deposit=tagihan_sadewa.no_nota),'') as notadeposit,"+
+                    "ifnull((select pemasukan_lain.no_masuk from pemasukan_lain where pemasukan_lain.no_masuk=tagihan_sadewa.no_nota),'') as notapemasukanlain,"+
+                    "ifnull((select labkesling_pembayaran_pengujian_sampel.no_pembayaran from labkesling_pembayaran_pengujian_sampel where labkesling_pembayaran_pengujian_sampel.no_pembayaran=tagihan_sadewa.no_nota),'') as notakesling,"+
+                    "ifnull((select penjab.png_jawab from penjab inner join reg_periksa on penjab.kd_pj=reg_periksa.kd_pj where reg_periksa.no_rawat=tagihan_sadewa.no_nota),'') as png_jawab "+
                     "from tagihan_sadewa where tagihan_sadewa.tgl_bayar between ? and ? order by tagihan_sadewa.tgl_bayar,tagihan_sadewa.no_nota");
             try {
                 ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
@@ -639,32 +646,32 @@ public final class DlgPendapatanPerAKun extends javax.swing.JDialog {
                     nopemasukanlain="";
                     nodeposit="";
                     notakesling="";
-                    nonota=Sequel.cariIsi("select nota_inap.no_nota from nota_inap where nota_inap.no_rawat=?",rs.getString("no_nota"));
+                    nonota=rs.getString("notainap");
                     if(!nonota.equals("")){
                         norawatinap=rs.getString("no_nota");
-                        carabayar=Sequel.cariIsi("select penjab.png_jawab from penjab inner join reg_periksa on penjab.kd_pj=reg_periksa.kd_pj where reg_periksa.no_rawat=?",rs.getString("no_nota"));
+                        carabayar=rs.getString("png_jawab");
                     }else if(nonota.equals("")){
-                        nonota=Sequel.cariIsi("select nota_jalan.no_nota from nota_jalan where nota_jalan.no_rawat=?",rs.getString("no_nota"));
+                        nonota=rs.getString("notajalan");
                         if(!nonota.equals("")){
                             norawatjalan=rs.getString("no_nota");
-                            carabayar=Sequel.cariIsi("select penjab.png_jawab from penjab inner join reg_periksa on penjab.kd_pj=reg_periksa.kd_pj where reg_periksa.no_rawat=?",rs.getString("no_nota"));
+                            carabayar=rs.getString("png_jawab");
                         }else if(nonota.equals("")){
-                            nonota=Sequel.cariIsi("select penjualan.nota_jual from penjualan where penjualan.nota_jual=?",rs.getString("no_nota"));
+                            nonota=rs.getString("notapenjualan");
                             if(!nonota.equals("")){
                                 notajual=rs.getString("no_nota");
                                 carabayar="Penjualan Apotek";
                             }else if(nonota.equals("")){
-                                nonota=Sequel.cariIsi("select deposit.no_deposit from deposit where deposit.no_deposit=?",rs.getString("no_nota"));
+                                nonota=rs.getString("notadeposit");
                                 if(!nonota.equals("")){
                                     nodeposit=rs.getString("no_nota");
                                     carabayar="Deposit Pasien";
                                 }else{
-                                    nonota=Sequel.cariIsi("select pemasukan_lain.no_masuk from pemasukan_lain where pemasukan_lain.no_masuk=?",rs.getString("no_nota"));
+                                    nonota=rs.getString("notapemasukanlain");
                                     if(!nonota.equals("")){
                                         nopemasukanlain=rs.getString("no_nota");
                                         carabayar="Pemasukan Lain-lain";
                                     }else{
-                                        nonota=Sequel.cariIsi("select labkesling_pembayaran_pengujian_sampel.no_pembayaran from labkesling_pembayaran_pengujian_sampel where labkesling_pembayaran_pengujian_sampel.no_pembayaran=?",rs.getString("no_nota"));
+                                        nonota=rs.getString("notakesling");
                                         if(!nonota.equals("")){
                                             notakesling=rs.getString("no_nota");
                                             carabayar="Lab Kesehatan Lingkungan";
@@ -1087,7 +1094,14 @@ public final class DlgPendapatanPerAKun extends javax.swing.JDialog {
             
             all=0;
             ps=koneksi.prepareStatement(
-                    "select tagihan_sadewa.no_nota,date_format(tagihan_sadewa.tgl_bayar,'%Y-%m-%d') as tgl_bayar,tagihan_sadewa.nama_pasien "+
+                    "select tagihan_sadewa.no_nota,date_format(tagihan_sadewa.tgl_bayar,'%Y-%m-%d') as tgl_bayar,tagihan_sadewa.nama_pasien,"+
+                    "ifnull((select nota_inap.no_nota from nota_inap where nota_inap.no_rawat=tagihan_sadewa.no_nota),'') as notainap,"+
+                    "ifnull((select nota_jalan.no_nota from nota_jalan where nota_jalan.no_rawat=tagihan_sadewa.no_nota),'') as notajalan,"+
+                    "ifnull((select penjualan.nota_jual from penjualan where penjualan.nota_jual=tagihan_sadewa.no_nota),'') as notapenjualan,"+
+                    "ifnull((select deposit.no_deposit from deposit where deposit.no_deposit=tagihan_sadewa.no_nota),'') as notadeposit,"+
+                    "ifnull((select pemasukan_lain.no_masuk from pemasukan_lain where pemasukan_lain.no_masuk=tagihan_sadewa.no_nota),'') as notapemasukanlain,"+
+                    "ifnull((select labkesling_pembayaran_pengujian_sampel.no_pembayaran from labkesling_pembayaran_pengujian_sampel where labkesling_pembayaran_pengujian_sampel.no_pembayaran=tagihan_sadewa.no_nota),'') as notakesling,"+
+                    "ifnull((select penjab.png_jawab from penjab inner join reg_periksa on penjab.kd_pj=reg_periksa.kd_pj where reg_periksa.no_rawat=tagihan_sadewa.no_nota),'') as png_jawab "+
                     "from tagihan_sadewa where tagihan_sadewa.tgl_bayar between ? and ? order by tagihan_sadewa.tgl_bayar,tagihan_sadewa.no_nota");
             try {
                 ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
@@ -1102,32 +1116,32 @@ public final class DlgPendapatanPerAKun extends javax.swing.JDialog {
                     nopemasukanlain="";
                     nodeposit="";
                     notakesling="";
-                    nonota=Sequel.cariIsi("select nota_inap.no_nota from nota_inap where nota_inap.no_rawat=?",rs.getString("no_nota"));
+                    nonota=rs.getString("notainap");
                     if(!nonota.equals("")){
                         norawatinap=rs.getString("no_nota");
-                        carabayar=Sequel.cariIsi("select penjab.png_jawab from penjab inner join reg_periksa on penjab.kd_pj=reg_periksa.kd_pj where reg_periksa.no_rawat=?",rs.getString("no_nota"));
+                        carabayar=rs.getString("png_jawab");
                     }else if(nonota.equals("")){
-                        nonota=Sequel.cariIsi("select nota_jalan.no_nota from nota_jalan where nota_jalan.no_rawat=?",rs.getString("no_nota"));
+                        nonota=rs.getString("notajalan");
                         if(!nonota.equals("")){
                             norawatjalan=rs.getString("no_nota");
-                            carabayar=Sequel.cariIsi("select penjab.png_jawab from penjab inner join reg_periksa on penjab.kd_pj=reg_periksa.kd_pj where reg_periksa.no_rawat=?",rs.getString("no_nota"));
+                            carabayar=rs.getString("png_jawab");
                         }else if(nonota.equals("")){
-                            nonota=Sequel.cariIsi("select penjualan.nota_jual from penjualan where penjualan.nota_jual=?",rs.getString("no_nota"));
+                            nonota=rs.getString("notapenjualan");
                             if(!nonota.equals("")){
                                 notajual=rs.getString("no_nota");
                                 carabayar="Penjualan Apotek";
                             }else if(nonota.equals("")){
-                                nonota=Sequel.cariIsi("select deposit.no_deposit from deposit where deposit.no_deposit=?",rs.getString("no_nota"));
+                                nonota=rs.getString("notadeposit");
                                 if(!nonota.equals("")){
                                     nodeposit=rs.getString("no_nota");
                                     carabayar="Deposit Pasien";
                                 }else{
-                                    nonota=Sequel.cariIsi("select pemasukan_lain.no_masuk from pemasukan_lain where pemasukan_lain.no_masuk=?",rs.getString("no_nota"));
+                                    nonota=rs.getString("notapemasukanlain");
                                     if(!nonota.equals("")){
                                         nopemasukanlain=rs.getString("no_nota");
                                         carabayar="Pemasukan Lain-lain";
                                     }else{
-                                        nonota=Sequel.cariIsi("select labkesling_pembayaran_pengujian_sampel.no_pembayaran from labkesling_pembayaran_pengujian_sampel where labkesling_pembayaran_pengujian_sampel.no_pembayaran=?",rs.getString("no_nota"));
+                                        nonota=rs.getString("notakesling");
                                         if(!nonota.equals("")){
                                             notakesling=rs.getString("no_nota");
                                             carabayar="Lab Kesehatan Lingkungan";

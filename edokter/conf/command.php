@@ -34,7 +34,8 @@
         if (!cekSessiAdmin()) {
             $form = array (
                 'HomeUser','Pasien','KonsultasiDokter','KonsultasiPerawat','BalasKonsultasiDokter','BalasKonsultasiPerawat',
-                'HasilRadiologi','BacaanRadiologi','RawatInap','RujukanPoli','JadwalOperasi'            
+                'HasilRadiologi','BacaanRadiologi','RawatInap','RujukanPoli','JadwalOperasi',
+                'ResumeLaporanOperasi','JadwalBooking','KesanSaranLab','IsiKesanSaranLab','UpdatePassword'
             );
             foreach ($form as $page) {
                 if ($aksi==$page) {
@@ -66,6 +67,11 @@
             case "RawatInap"                : include_once("pages/listrawatinap.php"); break;
             case "RujukanPoli"              : include_once("pages/listrujukanpoli.php"); break;
             case "JadwalOperasi"            : include_once("pages/listjadwaloperasi.php"); break;
+            case "ResumeLaporanOperasi"     : include_once("pages/listresumelaporanoperasi.php"); break;
+            case "JadwalBooking"            : include_once("pages/listjadwalbooking.php"); break;
+            case "KesanSaranLab"            : include_once("pages/listkesansaranlab.php"); break;
+            case "IsiKesanSaranLab"         : include_once("pages/listisikesansaranlab.php"); break;
+            case "UpdatePassword"           : include_once("pages/updatepassword.php"); break;
             default                         : include_once("pages/listhome.php");
         }   
     }

@@ -1209,7 +1209,8 @@ public class DlgUpdateUser extends javax.swing.JDialog {
                 "user.penilaian_awal_keperawatan_invasif_non_bedah,user.satu_sehat_mapping_diet,user.satu_sehat_mapping_obat,user.penilaian_awal_fungsi_kognitif_moca_ina,user.satu_sehat_mapping_penjab,"+
                 "user.satu_sehat_coverage,user.penilaian_awal_keperawatan_intensif_dewasa,user.master_masalah_keperawatan_intensif,user.master_rencana_keperawatan_intensif,"+
                 "user.penilaian_awal_keperawatan_intensif_anak,user.master_masalah_keperawatan_intensif_anak,user.master_rencana_keperawatan_intensif_anak,user.penilaian_awal_keperawatan_intensif_neonatus,"+
-                "user.master_masalah_keperawatan_intensif_neonatus,user.master_rencana_keperawatan_intensif_neonatus,user.rencana_kebutuhan_obat,user.indikator_pengelolaan_obat,user.bridging_log_api,user.suhu_penyimpanan_obat from user where user.id_user=AES_ENCRYPT(?,'nur')");
+                "user.master_masalah_keperawatan_intensif_neonatus,user.master_rencana_keperawatan_intensif_neonatus,user.rencana_kebutuhan_obat,user.indikator_pengelolaan_obat,user.bridging_log_api,"+
+                "user.suhu_penyimpanan_obat from user where user.id_user=AES_ENCRYPT(?,'nur')");
             try {
                 ps.setString(1,user);
                 rs=ps.executeQuery();

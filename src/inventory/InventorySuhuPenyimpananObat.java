@@ -61,23 +61,7 @@ public final class InventorySuhuPenyimpananObat extends javax.swing.JDialog {
     public InventorySuhuPenyimpananObat(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
-        HTMLEditorKit kit = new HTMLEditorKit();
-        LoadHTML.setEditable(true);
-        LoadHTML.setEditorKit(kit);
-        StyleSheet styleSheet = kit.getStyleSheet();
-        styleSheet.addRule(
-                ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
-                ".isi2 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#323232;}"+
-                ".isi3 td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
-                ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
-                ".isi5 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#AA0000;}"+
-                ".isi6 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#FF0000;}"+
-                ".isi7 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#C8C800;}"+
-                ".isi8 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#00AA00;}"+
-                ".isi9 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#969696;}"
-        );
-        Document doc = kit.createDefaultDocument();
-        LoadHTML.setDocument(doc);
+        
         this.setLocation(8,1);
         setSize(628,674);
 
@@ -125,6 +109,24 @@ public final class InventorySuhuPenyimpananObat extends javax.swing.JDialog {
         
         ChkInput.setSelected(false);
         isForm();
+        
+        HTMLEditorKit kit = new HTMLEditorKit();
+        LoadHTML.setEditable(true);
+        LoadHTML.setEditorKit(kit);
+        StyleSheet styleSheet = kit.getStyleSheet();
+        styleSheet.addRule(
+                ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                ".isi2 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#323232;}"+
+                ".isi3 td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                ".isi5 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#AA0000;}"+
+                ".isi6 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#FF0000;}"+
+                ".isi7 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#C8C800;}"+
+                ".isi8 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#00AA00;}"+
+                ".isi9 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#969696;}"
+        );
+        Document doc = kit.createDefaultDocument();
+        LoadHTML.setDocument(doc);
     }
 
     /** This method is called from within the constructor to
@@ -648,8 +650,8 @@ public final class InventorySuhuPenyimpananObat extends javax.swing.JDialog {
             Kelembapan.requestFocus();
         }else{
             if(Sequel.menyimpantf("suhu_penyimpanan_obat","?,?,?,?,?,?,?","Data",7,new String[]{
-                    Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),
-                    KdDepo.getText(),Tempat.getText().trim(),Suhu.getText().trim(),Kelembapan.getText().trim(),Keterangan.getText().trim(),KdPetugas.getText()
+                    Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),KdDepo.getText(),
+                    Tempat.getText().trim(),Suhu.getText().trim(),Kelembapan.getText().trim(),Keterangan.getText().trim(),KdPetugas.getText()
                 })==true){
                     tabMode.addRow(new Object[]{
                         (tabMode.getRowCount()+1)+"",KdDepo.getText(),NmDepo.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),
@@ -736,9 +738,8 @@ public final class InventorySuhuPenyimpananObat extends javax.swing.JDialog {
             JOptionPane.showMessageDialog(null,"Silahkan anda pilih data terlebih dahulu..!!");
         }else if(akses.getkode().equals("Admin Utama")||akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString())){
             if(Sequel.mengedittf("suhu_penyimpanan_obat","tanggal=? and kd_bangsal=? and tempat=?","tanggal=?,kd_bangsal=?,tempat=?,suhu=?,kelembapan=?,keterangan=?,nip=?",10,new String[]{
-                    Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),
-                    KdDepo.getText(),Tempat.getText().trim(),Suhu.getText().trim(),Kelembapan.getText().trim(),Keterangan.getText().trim(),KdPetugas.getText(),
-                    tbObat.getValueAt(tbObat.getSelectedRow(),3).toString(),tbObat.getValueAt(tbObat.getSelectedRow(),1).toString(),
+                    Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),KdDepo.getText(),Tempat.getText().trim(),Suhu.getText().trim(),Kelembapan.getText().trim(),
+                    Keterangan.getText().trim(),KdPetugas.getText(),tbObat.getValueAt(tbObat.getSelectedRow(),3).toString(),tbObat.getValueAt(tbObat.getSelectedRow(),1).toString(),
                     tbObat.getValueAt(tbObat.getSelectedRow(),4).toString()
                 })==true){
                     tbObat.setValueAt(KdDepo.getText(),tbObat.getSelectedRow(),1);
@@ -1268,8 +1269,8 @@ private void btnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FI
                    "suhu_penyimpanan_obat.suhu,suhu_penyimpanan_obat.kelembapan,suhu_penyimpanan_obat.nip,petugas.nama,suhu_penyimpanan_obat.keterangan "+
                    "from suhu_penyimpanan_obat inner join bangsal on suhu_penyimpanan_obat.kd_bangsal=bangsal.kd_bangsal "+
                    "inner join petugas on suhu_penyimpanan_obat.nip=petugas.nip where suhu_penyimpanan_obat.tanggal between ? and ? "+
-                   (TCari.getText().trim().equals("")?"":"and (bangsal.nm_bangsal like ? or suhu_penyimpanan_obat.tempat like ? or petugas.nama like ? or suhu_penyimpanan_obat.keterangan like ?) ")+
-                   "order by suhu_penyimpanan_obat.tanggal");
+                   (TCari.getText().trim().equals("")?"":"and (bangsal.nm_bangsal like ? or suhu_penyimpanan_obat.tempat like ? or "+
+                   "petugas.nama like ? or suhu_penyimpanan_obat.keterangan like ?) ")+"order by suhu_penyimpanan_obat.tanggal");
             try {
                 ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00");
                 ps.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59");
@@ -1283,8 +1284,8 @@ private void btnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FI
                 i=1;
                 while(rs.next()){
                     tabMode.addRow(new Object[]{
-                        i+"",rs.getString("kd_bangsal"),rs.getString("nm_bangsal"),rs.getString("tanggal").substring(0,19),rs.getString("tempat"),rs.getString("suhu"),
-                        rs.getString("kelembapan"),rs.getString("nip"),rs.getString("nama"),rs.getString("keterangan")
+                        i+"",rs.getString("kd_bangsal"),rs.getString("nm_bangsal"),rs.getString("tanggal").substring(0,19),rs.getString("tempat"),
+                        rs.getString("suhu"),rs.getString("kelembapan"),rs.getString("nip"),rs.getString("nama"),rs.getString("keterangan")
                     });
                     i++;
                 }
@@ -1318,10 +1319,6 @@ private void btnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FI
             Tempat.setText(tbObat.getValueAt(tbObat.getSelectedRow(),4).toString());
             Suhu.setText(tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
             Kelembapan.setText(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString());
-            if(akses.getjml2()<1){
-                KdPetugas.setText(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString());
-                NmPetugas.setText(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString());
-            }
             Keterangan.setText(tbObat.getValueAt(tbObat.getSelectedRow(),9).toString());
         }
     }
